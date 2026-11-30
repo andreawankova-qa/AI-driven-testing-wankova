@@ -43,6 +43,14 @@ mindmap
     Modul 6: Bezpečnost a autorizace
       US-18 Řízení přístupu na základě rolí RBAC
       US-19 Ochrana proti podvržení požadavků CSRF
+    Modul 7: Navigace a UX
+      US-20 Externí odkaz Kitner v horní navigaci
+      US-21 Navigační odkazy na přihlašovací stránce
+      US-22 Indikace načítání obsahu stránek
+      US-23 Ošetření neexistující adresy 404
+      US-24 Dostupnost navigace na mobilních zařízeních
+      US-25 Zpětná vazba a ošetření chyb při komunikaci se serverem
+      US-26 Titulek záložky prohlížeče
 ```
 
 ---
@@ -66,6 +74,7 @@ mindmap
   - V případě neplatně vyplněných údajů zůstává uživatel na formuláři a pod příslušnými poli se zobrazí srozumitelná chybová hlášení.
   - Po úspěšné registraci je uživateli automaticky přiřazena role zákazníka, je rovnou přihlášen do systému a přesměrován na domovskou stránku.
   - Na stránce registrace je k dispozici přímý odkaz pro přihlášení již existujících uživatelů a odkaz pro obnovu zapomenutého hesla.
+  - Při přechodu na registrační formulář z přihlášení se automaticky vymažou předchozí validační chyby z přihlašovacího formuláře.
 
 #### US-02: Přihlášení do aplikace
 - **Jako:** Registrovaný uživatel (zákazník nebo lektor)
@@ -79,6 +88,8 @@ mindmap
   - Po úspěšném ověření údajů je uživatel přihlášen a přesměrován do systému na domovskou stránku.
   - Horní navigace se okamžitě přizpůsobí přihlášenému stavu: skryje se volba pro přihlášení a zpřístupní se privátní sekce (přehled kurzů, moje kurzy, domovská stránka, profil, odhlášení).
   - Formulář plně podporuje přístupné ovládání z klávesnice: přechod mezi prvky klávesou `Tab` (Email ➔ Heslo ➔ Přihlásit) a odeslání stiskem klávesy `Enter`.
+  - Přihlášení uživatele přetrvává i po obnovení stránky v prohlížeči (reload / F5) a navigace i dostupný obsah odpovídají jeho roli.
+  - Při přechodu na přihlašovací formulář z registrace se automaticky vymažou předchozí validační chyby z registračního formuláře.
 
 #### US-03: Bezpečné odhlášení ze systému
 - **Jako:** Přihlášený uživatel
@@ -180,6 +191,7 @@ mindmap
   - Pokud uživatel zadá IČO, systém prověří jeho platnost pomocí oficiálního algoritmu kontrolního součtu (8místné číslo s váženým součtem modulo 11).
   - V případě neplatného telefonu nebo IČO je uživatel upozorněn chybovou hláškou u daného pole a formulář se neodešle.
   - Zápis na kurz je povolen výhradně uživatelům v roli zákazníka.
+  - Zákazník se nemůže opakovaně zapsat na stejný běh kurzu, na který je již přihlášen – systém duplicitní zápis odmítne a zobrazí srozumitelnou informaci.
   - Zadané IČO a telefon se automaticky uloží do profilu uživatele a vytvoří se vazba přihlášeného studenta na daný běh kurzu.
   - Po úspěšném zápisu obdrží zákazník potvrzení o registraci a je přesměrován do sekce svých zapsaných kurzů.
 
@@ -190,6 +202,8 @@ mindmap
 - **Akceptační kritéria:**
   - Sekce *„Moje kurzy“* je přístupná z navigace pouze pro přihlášené zákazníky.
   - Přehled zobrazuje všechny kurzy, ke kterým má uživatel aktivní zápis.
+  - Pokud zákazník zatím není zapsán na žádný běh kurzu, zobrazí se srozumitelný prázdný stav (informace, že nemá žádné zapsané kurzy).
+  - Pokud je zákazník zapsán na více různých běhů téhož kurzu, zobrazí se mu v přehledu všechny jeho zapsané běhy (žádný není skryt).
   - U každého zapsaného kurzu se zobrazují klíčové organizační informace:
     - Název, popis a cena kurzu
     - Datum první a poslední lekce
@@ -232,6 +246,7 @@ mindmap
   - Možnost zobrazit účastníky běhu je dostupná pouze přihlášeným lektorům z detailu kurzu.
   - Seznam přehledně v tabulce zobrazuje: jméno a příjmení, e-mail, telefon a IČO každého zapsaného studenta.
   - Pokud student IČO nevyplnil, zobrazí se zástupná hodnota *„Neuvedeno“*.
+  - Pokud se na daný běh kurzu zatím nepřihlásil žádný účastník, zobrazí se lektorovi srozumitelný prázdný stav.
   - Běžní zákazníci ani nepřihlášení návštěvníci nemají k seznamu účastníků přístup.
 
 ---
@@ -273,6 +288,7 @@ mindmap
   - Běžný zákazník se nemůže dostat k lektorským operacím (požadavek je odmítnut s chybou oprávnění).
   - Lektor se nemůže zapisovat na běhy kurzů (zápis je vyhrazen zákazníkům).
   - Nepřihlášený uživatel pokoušející se přistoupit na privátní stránky (profil, moje kurzy) je automaticky přesměrován na katalog kurzů.
+  - Již přihlášený uživatel nemá mít přístup k autentizačním stránkám (`/login`, `/register`, `/forgot-password`, `/password-reset/:token`) – při pokusu o jejich otevření je automaticky přesměrován na domovskou stránku (`/home`).
   - Servisní a údržbové funkce systému (migrace, čištění cache) nesmí být volně vystaveny neautorizovaným návštěvníkům v produkčním prostředí.
 
 #### US-19: Ochrana proti podvržení požadavků (CSRF) a integrita sezení
@@ -283,3 +299,65 @@ mindmap
   - Veškeré formulářové požadavky odesílané z klientského rozhraní jsou chráněny platným bezpečnostním CSRF tokenem.
   - Požadavky s neplatným nebo chybějícím tokenem jsou serverem neprodleně odmítnuty.
   - Při každém přihlášení a odhlášení je sezení regenerováno, což zabraňuje únosu sezení (Session Fixation).
+
+---
+
+### Modul 7: Navigace a uživatelský zážitek (Navigation & UX)
+
+#### US-20: Externí odkaz na web „Kitner“ v horní navigaci
+- **Jako:** Návštěvník nebo přihlášený uživatel portálu
+- **Chci:** Mít v horní navigační liště odkaz na hlavní web provozovatele Kitner
+- **Abych:** Mohl kdykoliv přejít na hlavní informační stránky provozovatele mimo testovací portál
+- **Akceptační kritéria:**
+  - V levé části horní navigační lišty je trvale viditelný brandový odkaz **„Kitner“** pro nepřihlášené i přihlášené uživatele.
+  - Kliknutí na tento odkaz přesměruje uživatele na externí web `https://kitner.cz/`.
+
+#### US-21: Přímé odkazy na registraci a obnovu hesla z přihlašovací stránky
+- **Jako:** Nepřihlášený uživatel na přihlašovací stránce
+- **Chci:** Mít přímo pod přihlašovacím formulářem odkazy pro obnovu zapomenutého hesla a vytvoření nového účtu
+- **Abych:** Nemusel tyto možnosti složitě hledat, pokud ještě nemám účet nebo jsem zapomněl heslo
+- **Akceptační kritéria:**
+  - Přihlašovací stránka obsahuje přímý odkaz na stránku obnovy zapomenutého hesla.
+  - Přihlašovací stránka obsahuje přímý odkaz na registrační formulář pro vytvoření nového uživatelského účtu.
+  - Kliknutí na příslušný odkaz spolehlivě otevře cílový formulář (obnova hesla / registrace).
+
+#### US-22: Indikace načítání obsahu stránek
+- **Jako:** Uživatel prohlížející datové stránky portálu
+- **Chci:** Vidět srozumitelnou informaci o tom, že se obsah právě načítá
+- **Abych:** Věděl, že aplikace pracuje a stránka nezůstala prázdná ani zamrzlá
+- **Akceptační kritéria:**
+  - Během načítání dat na stránkách katalogu kurzů, detailu kurzu, *Mých kurzů*, seznamu účastníků a uživatelského profilu se uživateli zobrazuje indikátor načítání (*„Loading…“*).
+  - Jakmile jsou data připravena, indikátor načítání zmizí a nahradí jej samotný obsah stránky.
+
+#### US-23: Ošetření neexistující adresy (stránka nenalezena – 404)
+- **Jako:** Uživatel, který zadal chybnou nebo neexistující adresu v portálu
+- **Chci:** Vidět srozumitelnou informaci, že požadovaná stránka neexistuje, s možností návratu do aplikace
+- **Abych:** Nezůstal na prázdné obrazovce a mohl se snadno vrátit zpět k nabídce kurzů
+- **Akceptační kritéria:**
+  - Při otevření neexistující adresy v rámci portálu se uživateli zobrazí srozumitelná stránka s informací, že požadovaná stránka nebyla nalezena (namísto prázdné bílé obrazovky).
+  - Stránka nabízí přehledný způsob návratu zpět do katalogu kurzů nebo na hlavní rozcestník.
+
+#### US-24: Dostupnost navigace na mobilních zařízeních
+- **Jako:** Uživatel přistupující na portál z mobilního telefonu nebo úzké obrazovky
+- **Chci:** Mít dostupnou horní navigaci i na malých displejích
+- **Abych:** Mohl plnohodnotně přecházet mezi katalogem, přihlášením, profilem a dalšími sekcemi i z mobilu
+- **Akceptační kritéria:**
+  - Na mobilních zařízeních a úzkých oknech prohlížeče zůstávají položky navigace uživateli dostupné (např. prostřednictvím rozbalovacího mobilního menu).
+  - Uživatel se z mobilního rozhraní dostane ke všem sekcím odpovídajícím své roli (přehled kurzů, přihlášení/odhlášení, moje kurzy, profil).
+
+#### US-25: Zpětná vazba a ošetření chyb při komunikaci se serverem
+- **Jako:** Uživatel pracující s aplikací
+- **Chci:** Být srozumitelně informován o výsledku svých akcí i o případných chybách při komunikaci se serverem
+- **Abych:** Vždy věděl, zda byla moje akce úspěšně provedena, nebo selhala, a neměl zkreslený přehled o stavu svých dat
+- **Akceptační kritéria:**
+  - Při selhání načtení obsahu ze serveru (`GET`) nebo při chybě odeslání formuláře (`POST`, např. chyba serveru, překročení limitu požadavků nebo výpadek připojení) zobrazí aplikace uživateli srozumitelnou chybovou zprávu.
+  - Při chybě odeslání formuláře aplikace nikdy nezobrazí falešné potvrzení úspěchu a neprovede tiché přesměrování pryč z formuláře (uživatel neztratí přehled o tom, že akce selhala).
+  - Po úspěšném uložení či odeslání formulářů poskytuje aplikace jednotnou a srozumitelnou uživatelskou zpětnou vazbu přímo v rozhraní aplikace (nikoli nekonzistentní směs nativních dialogů prohlížeče a tichého přesměrování bez potvrzení).
+
+#### US-26: Titulek záložky prohlížeče
+- **Jako:** Uživatel webové aplikace (návštěvník, zákazník i lektor)
+- **Chci:** Vidět v záložce prohlížeče jasný a konzistentní titulek aplikace („Testování“)
+- **Abych:** Snadno rozpoznal otevřenou aplikaci mezi ostatními záložkami prohlížeče
+- **Akceptační kritéria:**
+  - Po načtení aplikace je v záložce prohlížeče (`<title>`) nastaven jednotný titulek „Testování“.
+  - Titulek záložky zůstává konzistentní napříč stránkami portálu pro nepřihlášeného i přihlášeného uživatele.
