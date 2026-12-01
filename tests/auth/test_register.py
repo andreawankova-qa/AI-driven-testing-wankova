@@ -223,3 +223,39 @@ class TestRegistration:
         expect(page).to_have_url(courses_page.URL, timeout=10000)
         expect(courses_page.logout_button).to_be_visible()
 
+    @pytest.mark.regression
+    def test_tc49_auth_clear_validation_errors_when_navigating_from_login_to_register(self, page: Page):
+        """TC-49-AUTH: Vymazání validačních chyb při přechodu z přihlášení na registraci."""
+        # =====================================================================
+        # 1. ARRANGE
+        # =====================================================================
+        login_page = LoginPage(page)
+        register_page = RegisterPage(page)
+        login_page.open()
+
+        # =====================================================================
+        # 2. ACT
+        # =====================================================================
+        # Odeslání prázdného přihlašovacího formuláře pro vyvolání validačních chyb
+        login_page.click_login()
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.email_error).to_be_visible()
+        expect(login_page.password_error).to_be_visible()
+
+        # Přechod na registrační stránku přes odkaz pod formulářem
+        login_page.click_register_link()
+
+        # =====================================================================
+        # 3. ASSERT (Routing + Session + UI Feedback bez zbytkových chyb)
+        # =====================================================================
+        expect(page).to_have_url(register_page.URL)
+        expect(register_page.register_form).to_be_visible()
+        expect(register_page.name_input).to_be_visible()
+        expect(register_page.navbar.login_link).to_be_visible()
+
+        # Předchozí validační chyby z přihlášení musí být vymazány
+        expect(register_page.name_error).not_to_be_visible()
+        expect(register_page.email_error).not_to_be_visible()
+        expect(register_page.password_error).not_to_be_visible()
+
+

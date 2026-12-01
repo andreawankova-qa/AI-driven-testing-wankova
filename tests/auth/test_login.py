@@ -13,6 +13,7 @@ import re
 import pytest
 from playwright.sync_api import Page, expect
 from pages.login_page import LoginPage
+from pages.register_page import RegisterPage
 from pages.courses_page import CoursesPage
 from utils.data_generator import load_json_data, generate_random_user
 from helpers.auth_helpers import logout_user, register_and_login_user
@@ -281,5 +282,41 @@ class TestLogin:
         # =====================================================================
         expect(page).to_have_url(courses_page.URL, timeout=10000)
         expect(courses_page.logout_button).to_be_visible()
+
+    @pytest.mark.regression
+    def test_tc51_auth_clear_validation_errors_when_navigating_from_register_to_login(self, page: Page):
+        """TC-51-AUTH: Vymazání validačních chyb při přechodu z registrace na přihlášení."""
+        # =====================================================================
+        # 1. ARRANGE
+        # =====================================================================
+        register_page = RegisterPage(page)
+        login_page = LoginPage(page)
+        register_page.open()
+
+        # =====================================================================
+        # 2. ACT
+        # =====================================================================
+        # Odeslání prázdného registračního formuláře pro vyvolání validačních chyb
+        register_page.click_register()
+        expect(page).to_have_url(register_page.URL)
+        expect(register_page.name_error).to_be_visible()
+        expect(register_page.email_error).to_be_visible()
+        expect(register_page.password_error).to_be_visible()
+
+        # Přechod na přihlašovací stránku přes odkaz pod formulářem
+        register_page.click_login_link()
+
+        # =====================================================================
+        # 3. ASSERT (Routing + Session + UI Feedback bez zbytkových chyb)
+        # =====================================================================
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.heading).to_be_visible()
+        expect(login_page.login_button).to_be_visible()
+        expect(login_page.navbar.login_link).to_be_visible()
+
+        # Předchozí validační chyby z registrace musí být vymazány
+        expect(login_page.email_error).not_to_be_visible()
+        expect(login_page.password_error).not_to_be_visible()
+
 
 

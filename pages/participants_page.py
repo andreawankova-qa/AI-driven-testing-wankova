@@ -20,6 +20,10 @@ class ParticipantsPage(BasePage):
         self.phone_header: Locator = page.get_by_test_id("phone_header")
         self.ico_header: Locator = page.get_by_test_id("ico_header")
         self.rows: Locator = page.get_by_test_id(re.compile(r"^participant_row_"))
+        self.table_body_rows: Locator = self.table.locator("tbody tr")
+        self.empty_state_message: Locator = self.section.get_by_text(
+            re.compile(r"žádn[ýí]|nepřihlásil|prázdn", re.IGNORECASE)
+        )
         self.name_cells: Locator = page.get_by_test_id(re.compile(r"^participant_name_"))
         self.email_cells: Locator = page.get_by_test_id(re.compile(r"^participant_email_"))
         self.phone_cells: Locator = page.get_by_test_id(re.compile(r"^participant_phone_"))

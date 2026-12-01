@@ -320,29 +320,29 @@
     <div class="container">
         <header>
             <h1>🐞 Centrální registr chyb (JIRA Bug Reports)</h1>
-            <p class="subtitle">Přehled evidovaných defektů aplikace testovani.kitner.cz | Zdroj: <code>docs/JIRA_BUG_REPORTS.md</code> | Vygenerováno: 24. 11. 2026 13:22</p>
+            <p class="subtitle">Přehled evidovaných defektů aplikace testovani.kitner.cz | Zdroj: <code>docs/JIRA_BUG_REPORTS.md</code> | Vygenerováno: 01. 12. 2026 13:28</p>
         </header>
 
         <div class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-title">Celkem defektů</div>
-                <div class="kpi-value">5</div>
-                <div class="kpi-sub">Otevřeno: 5 | V řešení: 0 | Vyřešeno: 0</div>
+                <div class="kpi-value">12</div>
+                <div class="kpi-sub">Otevřeno: 12 | V řešení: 0 | Vyřešeno: 0</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">Critical &amp; High</div>
-                <div class="kpi-value" style="color: var(--danger);">3</div>
-                <div class="kpi-sub">Critical: 1 | High: 2 | Medium: 2 | Low: 0</div>
+                <div class="kpi-value" style="color: var(--danger);">7</div>
+                <div class="kpi-sub">Critical: 2 | High: 5 | Medium: 4 | Low: 1</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">Zasažené moduly</div>
-                <div class="kpi-value" style="color: var(--primary);">4</div>
-                <div class="kpi-sub">AUTH, ENR, LEC, SEC</div>
+                <div class="kpi-value" style="color: var(--primary);">5</div>
+                <div class="kpi-sub">AUTH, ENR, LEC, PRF, SEC</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">Dotčené User Stories</div>
-                <div class="kpi-value" style="color: var(--warning);">6</div>
-                <div class="kpi-sub">US-04, US-05, US-06, US-11, US-13, US-18</div>
+                <div class="kpi-value" style="color: var(--warning);">10</div>
+                <div class="kpi-sub">US-04, US-05, US-06, US-11, US-12, US-13, US-15, US-17, US-18, US-25</div>
             </div>
         </div>
 
@@ -369,7 +369,7 @@
                 <div class="filter-group">
                     <span class="filter-label">Modul:</span>
                     <button class="filter-btn active" data-filter-type="module" data-value="all">Vše</button>
-                    <button class="filter-btn" data-filter-type="module" data-value="AUTH">AUTH</button><button class="filter-btn" data-filter-type="module" data-value="ENR">ENR</button><button class="filter-btn" data-filter-type="module" data-value="LEC">LEC</button><button class="filter-btn" data-filter-type="module" data-value="SEC">SEC</button>
+                    <button class="filter-btn" data-filter-type="module" data-value="AUTH">AUTH</button><button class="filter-btn" data-filter-type="module" data-value="ENR">ENR</button><button class="filter-btn" data-filter-type="module" data-value="LEC">LEC</button><button class="filter-btn" data-filter-type="module" data-value="PRF">PRF</button><button class="filter-btn" data-filter-type="module" data-value="SEC">SEC</button>
                 </div>
             </div>
         </div>
@@ -1367,7 +1367,9 @@ URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document,
 ---
 
 #### 🔄 Záznam o verifikaci opravy (Verification Log)
-* *23. 11. 2026:* Chyba potvrzena v testovacím prostředí (`TC-17-AUTH`, `TC-18-AUTH`, `TC-19-AUTH` označeny jako `@pytest.mark.xfail(..., strict=True)`). Čeká na opravu.</textarea>
+* *23. 11. 2026:* Chyba potvrzena v testovacím prostředí (`TC-17-AUTH`, `TC-18-AUTH`, `TC-19-AUTH` označeny jako `@pytest.mark.xfail(..., strict=True)`). Čeká na opravu.
+
+---</textarea>
                         </div>
                         <div class="detail-section">
                             <h4>📋 JIRA Ticket Metadata</h4>
@@ -1444,6 +1446,1517 @@ URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document,
                     <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><em>23. 11. 2026:</em> Chyba potvrzena v testovacím prostředí (<code>TC-17-AUTH</code>, <code>TC-18-AUTH</code>, <code>TC-19-AUTH</code> označeny jako <code>@pytest.mark.xfail(..., strict=True)</code>). Čeká na opravu.</li>
+</ul></div>
+                </div>
+                
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            
+            <tr class="story-row"
+                data-status="open"
+                data-severity="high"
+                data-module="ENR"
+                data-search="br-06 enr aplikace povolí duplicitní zápis stejného zákazníka na tentýž běh kurzu a navyšuje obsazenost kapacity high high us-11 ### 🐞 br-06 [enr]: aplikace povolí duplicitní zápis stejného zákazníka na tentýž běh kurzu a navyšuje obsazenost kapacity
+
+#### jira ticket metadata
+* **project:** demo login &amp; courses portal (`dlcp`)
+* **issue type:** 🐞 bug / defect
+* **summary (název):** `[enr/backend] aplikace povolí duplicitní zápis na tentýž běh kurzu a opakovaně zvyšuje obsazenost`
+* **komponenta:** backend api / frontend / zápis na kurz (enrollment)
+* **závažnost (severity):** high (porušení integrity dat obsazenosti běhu a duplicitní přihlášky bez ochrany)
+* **priorita (priority):** high (přímý dopad na klíčový byznyso"
+                onclick="toggleDetail('detail-5', this)">
+                <td><strong>BR-06</strong></td>
+                <td><span class="module-tag mod-enr">ENR</span></td>
+                <td class="col-title">Aplikace povolí duplicitní zápis stejného zákazníka na tentýž běh kurzu a navyšuje obsazenost kapacity</td>
+                <td class="text-center"><span class="badge badge-amber">High</span></td>
+                <td class="text-center"><span class="badge badge-amber">High</span></td>
+                <td>US-11</td>
+                <td class="text-center"><span class="badge badge-danger">🔴 Otevřeno</span></td>
+                <td class="text-center"><button class="btn-toggle" aria-label="Zobrazit detail">▼</button></td>
+            </tr>
+            <tr id="detail-5" class="accordion-content">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        <div class="detail-actions">
+                            <div class="detail-title-group">
+                                <span class="detail-id-label">📌 Detail hlášení BR-06</span>
+                                <span class="badge badge-danger" title="Ověření v prohlížeči">🌐 Reprodukováno (01. 12. 2026)</span>
+                            </div>
+                            <button type="button" class="btn-copy" onclick="copyJiraMarkdown(event, 'raw-5', this)">
+                                📋 Kopírovat pro JIRA
+                            </button>
+                            <textarea id="raw-5" class="hidden-raw" readonly>### 🐞 BR-06 [ENR]: Aplikace povolí duplicitní zápis stejného zákazníka na tentýž běh kurzu a navyšuje obsazenost kapacity
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login &amp; Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[ENR/Backend] Aplikace povolí duplicitní zápis na tentýž běh kurzu a opakovaně zvyšuje obsazenost`
+* **Komponenta:** Backend API / Frontend / Zápis na kurz (Enrollment)
+* **Závažnost (Severity):** High (Porušení integrity dat obsazenosti běhu a duplicitní přihlášky bez ochrany)
+* **Priorita (Priority):** High (Přímý dopad na klíčový byznysový proces zápisu a dostupnou kapacitu kurzů)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-11: Zápis zákazníka na běh kurzu`](požadavky_ust_podle_src.md#us-11-zápis-zákazníka-na-běh-kurzu)
+* **Související Test Casy:** 
+  - `TC-52-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc52_enr_duplicate_enrollment_same_iteration_rejected`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Zákazník, který je již zapsán na konkrétní běh kurzu, se může opakovaně zapsat na tentýž běh kurzu. Frontend ponechává tlačítko „Nezávazná registrace“ aktivní a backendový endpoint `POST /api/courses/enroll/&lt;iteration_id&gt;` nekontroluje existenci vazby `(user_id, course_iteration_id)` — místo odmítnutí vrátí HTTP `200 OK` (`{&quot;message&quot;:&quot;Successfully enrolled&quot;}`) a pokaždé navýší obsazenou kapacitu běhu o `+1`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. V systému existuje přihlášený zákazník (např. nově registrovaný účet `verify.enr.202612011317@example.com`, heslo `TajneHeslo123`).
+2. Na kurzu `http://testovani.kitner.cz/courses/1` existuje volný běh (např. `iteration_id = 1503`, výchozí `Kapacita: 0/12`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se jako zákazník a otevři detail kurzu `http://testovani.kitner.cz/courses/1`.
+2. U volného běhu (`iteration_id = 1503`, `Kapacita: 0/12`) klikni na „Nezávazná registrace“ (`/courses/1503/register`).
+3. Vyplň platný telefon `777123456` a platné IČO `25596641` a formulář odešli (1. zápis → kapacita vzroste na `1/12`).
+4. Vrať se na detail kurzu `http://testovani.kitner.cz/courses/1`, znovu klikni na „Nezávazná registrace“ u téhož běhu (`1503`) a formulář odešli podruhé se stejnými údaji.
+5. Zkontroluj síťovou odpověď `POST /api/courses/enroll/1503`, reakci UI a obsazenost běhu na detailu kurzu.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Systém odmítne duplicitní zápis stejného zákazníka na tentýž běh kurzu (např. HTTP `409 Conflict` nebo `422 Unprocessable Content`).
+* Uživateli se zobrazí srozumitelná informace, že je na tento běh již přihlášen (případně se mu tlačítko registrace u daného běhu vůbec nenabízí).
+* Obsazenost běhu (`Kapacita`) se nezvýší podruhé (zůstane `1/12`).
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `POST http://testovani.kitner.cz/api/courses/enroll/1503` vrátí při druhém pokusu HTTP `200 OK` s JSON tělem `{&quot;message&quot;:&quot;Successfully enrolled&quot;}`.
+* Zobrazí se úspěšný alert `proběhla úspěšná registrace.` a uživatel je přesměrován na `/my-courses` bez jakékoliv chybové hlášky.
+* Na detailu kurzu `/courses/1` se obsazenost běhu `1503` zvýší z `1/12` na `2/12`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
+* **Byznysový dopad:** Jeden zákazník může nechtěně i úmyslně (DoS na kapacitu) vyčerpat všechna volná místa v běhu kurzu opakovaným zápisem a zablokovat ostatní zájemce.
+* **Bezpečnostní klasifikace:** Business Logic Flaw / nedostatečná integrita dat na backendu.
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-52-ENR` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-06_20261201_1321.png`
+* **Síťový log z prohlížeče:**
+
+```text
+POST http://testovani.kitner.cz/api/courses/enroll/1503 -&gt; 200 OK
+Response JSON: {&quot;message&quot;:&quot;Successfully enrolled&quot;}
+Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt; 2/12
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend API &amp; Databáze:**  
+   Přidat unikátní index `UNIQUE(user_id, course_iteration_id)` v pivot tabulce zápisů a před vložením kontrolovat existenci zápisu; při duplicitě vrátit HTTP `409 Conflict` s českou hláškou (např. *„Na tento termín kurzu jste již přihlášen.“*).
+2. **Frontend (Detail kurzu / EnrollmentPage):**  
+   U již zapsaného běhu zobrazit stav *„Již jste přihlášen“* místo tlačítka *„Nezávazná registrace“* a při HTTP `409` zobrazit chybovou hlášku ve formuláři.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---</textarea>
+                        </div>
+                        <div class="detail-section">
+                            <h4>📋 JIRA Ticket Metadata</h4>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[ENR/Backend] Aplikace povolí duplicitní zápis na tentýž běh kurzu a opakovaně zvyšuje obsazenost</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Backend API / Frontend / Zápis na kurz (Enrollment)</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>High (Porušení integrity dat obsazenosti běhu a duplicitní přihlášky bez ochrany)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>High (Přímý dopad na klíčový byznysový proces zápisu a dostupnou kapacitu kurzů)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-11: Zápis zákazníka na běh kurzu</code>](požadavky_ust_podle_src.md#us-11-zápis-zákazníka-na-běh-kurzu)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-52-ENR</code> (v [<code>tests/enrollment/test_enrollment.py</code>](../tests/enrollment/test_enrollment.py), testovací funkce <code>test_tc52_enr_duplicate_enrollment_same_iteration_rejected</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+                        </div>
+                        <div class="sections-grid">
+                            
+                <div class="detail-section">
+                    <h4>📝 Popis problému (Description)</h4>
+                    <div class="sec-body"><p>Zákazník, který je již zapsán na konkrétní běh kurzu, se může opakovaně zapsat na tentýž běh kurzu. Frontend ponechává tlačítko „Nezávazná registrace“ aktivní a backendový endpoint <code>POST /api/courses/enroll/&lt;iteration_id&gt;</code> nekontroluje existenci vazby <code>(user_id, course_iteration_id)</code> — místo odmítnutí vrátí HTTP <code>200 OK</code> (<code>{&quot;message&quot;:&quot;Successfully enrolled&quot;}</code>) a pokaždé navýší obsazenou kapacitu běhu o <code>+1</code>.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>⚙️ Předpoklady (Preconditions)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>V systému existuje přihlášený zákazník (např. nově registrovaný účet <code>verify.enr.202612011317@example.com</code>, heslo <code>TajneHeslo123</code>).</li>
+<li>Na kurzu <code>http://testovani.kitner.cz/courses/1</code> existuje volný běh (např. <code>iteration_id = 1503</code>, výchozí <code>Kapacita: 0/12</code>).</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>👣 Kroky k reprodukci (Steps to Reproduce)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Přihlas se jako zákazník a otevři detail kurzu <code>http://testovani.kitner.cz/courses/1</code>.</li>
+<li>U volného běhu (<code>iteration_id = 1503</code>, <code>Kapacita: 0/12</code>) klikni na „Nezávazná registrace“ (<code>/courses/1503/register</code>).</li>
+<li>Vyplň platný telefon <code>777123456</code> a platné IČO <code>25596641</code> a formulář odešli (1. zápis → kapacita vzroste na <code>1/12</code>).</li>
+<li>Vrať se na detail kurzu <code>http://testovani.kitner.cz/courses/1</code>, znovu klikni na „Nezávazná registrace“ u téhož běhu (<code>1503</code>) a formulář odešli podruhé se stejnými údaji.</li>
+<li>Zkontroluj síťovou odpověď <code>POST /api/courses/enroll/1503</code>, reakci UI a obsazenost běhu na detailu kurzu.</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section sec-expected">
+                    <h4>✅ Očekávané chování (Expected Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Systém odmítne duplicitní zápis stejného zákazníka na tentýž běh kurzu (např. HTTP <code>409 Conflict</code> nebo <code>422 Unprocessable Content</code>).</li>
+<li>Uživateli se zobrazí srozumitelná informace, že je na tento běh již přihlášen (případně se mu tlačítko registrace u daného běhu vůbec nenabízí).</li>
+<li>Obsazenost běhu (<code>Kapacita</code>) se nezvýší podruhé (zůstane <code>1/12</code>).</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-actual">
+                    <h4>❌ Skutečné chování (Actual Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><code>POST http://testovani.kitner.cz/api/courses/enroll/1503</code> vrátí při druhém pokusu HTTP <code>200 OK</code> s JSON tělem <code>{&quot;message&quot;:&quot;Successfully enrolled&quot;}</code>.</li>
+<li>Zobrazí se úspěšný alert <code>proběhla úspěšná registrace.</code> a uživatel je přesměrován na <code>/my-courses</code> bez jakékoliv chybové hlášky.</li>
+<li>Na detailu kurzu <code>/courses/1</code> se obsazenost běhu <code>1503</code> zvýší z <code>1/12</code> na <code>2/12</code>.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-impact">
+                    <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Byznysový dopad:</strong> Jeden zákazník může nechtěně i úmyslně (DoS na kapacitu) vyčerpat všechna volná místa v běhu kurzu opakovaným zápisem a zablokovat ostatní zájemce.</li>
+<li><strong>Bezpečnostní klasifikace:</strong> Business Logic Flaw / nedostatečná integrita dat na backendu.</li>
+<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-52-ENR</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Screenshot z živého ověření:</strong> <code>reports/screenshots/verify_BR-06_20261201_1321.png</code></li>
+<li><strong>Síťový log z prohlížeče:</strong></li>
+</ul>
+<pre class="code-block"><code>POST http://testovani.kitner.cz/api/courses/enroll/1503 -&gt; 200 OK
+Response JSON: {&quot;message&quot;:&quot;Successfully enrolled&quot;}
+Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt; 2/12</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../reports/screenshots/verify_BR-06_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-06_20261201_1321.png v novém okně"><img src="../reports/screenshots/verify_BR-06_20261201_1321.png" alt="verify_BR-06_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-06_20261201_1321.png</span></a></div></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💡 Doporučené řešení pro vývojáře (Fix Recommendation)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li><strong>Backend API &amp; Databáze:</strong></li>
+</ol>
+<p>Přidat unikátní index <code>UNIQUE(user_id, course_iteration_id)</code> v pivot tabulce zápisů a před vložením kontrolovat existenci zápisu; při duplicitě vrátit HTTP <code>409 Conflict</code> s českou hláškou (např. <em>„Na tento termín kurzu jste již přihlášen.“</em>).</p>
+<ol class="md-list">
+<li><strong>Frontend (Detail kurzu / EnrollmentPage):</strong></li>
+</ol>
+<p>U již zapsaného běhu zobrazit stav <em>„Již jste přihlášen“</em> místo tlačítka <em>„Nezávazná registrace“</em> a při HTTP <code>409</code> zobrazit chybovou hlášku ve formuláři.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Datum re-testu:</strong> <em>(vyplní se po nasazení opravy)</em></li>
+<li><strong>Verifikoval:</strong> <em>(jméno testera po re-testu)</em></li>
+<li><strong>Výsledek re-testu:</strong> <em>(zatím neproveden)</em></li>
+</ul></div>
+                </div>
+                
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            
+            <tr class="story-row"
+                data-status="open"
+                data-severity="high"
+                data-module="ENR"
+                data-search="br-07 enr lektor má v navigaci položku „moje kurzy“ a přímý přístup na /my-courses high medium us-12, us-18 ### 🐞 br-07 [enr]: lektor má v navigaci položku „moje kurzy“ a přímý přístup na /my-courses
+
+#### jira ticket metadata
+* **project:** demo login &amp; courses portal (`dlcp`)
+* **issue type:** 🐞 bug / defect
+* **summary (název):** `[enr/rbac] lektor má v horní navigaci zobrazenu položku „moje kurzy“ a přístup na /my-courses`
+* **komponenta:** frontend / routing / autorizace (rbac) / backend api
+* **závažnost (severity):** high (owasp a01:2021 – broken access control: vystavení zákaznické sekce roli lektor)
+* **priorita (priority):** medium (porušení rbac bez úniku cizích dat – api vrací prázdné po"
+                onclick="toggleDetail('detail-6', this)">
+                <td><strong>BR-07</strong></td>
+                <td><span class="module-tag mod-enr">ENR</span></td>
+                <td class="col-title">Lektor má v navigaci položku „Moje kurzy“ a přímý přístup na /my-courses</td>
+                <td class="text-center"><span class="badge badge-amber">High</span></td>
+                <td class="text-center"><span class="badge badge-warning">Medium</span></td>
+                <td>US-12, US-18</td>
+                <td class="text-center"><span class="badge badge-danger">🔴 Otevřeno</span></td>
+                <td class="text-center"><button class="btn-toggle" aria-label="Zobrazit detail">▼</button></td>
+            </tr>
+            <tr id="detail-6" class="accordion-content">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        <div class="detail-actions">
+                            <div class="detail-title-group">
+                                <span class="detail-id-label">📌 Detail hlášení BR-07</span>
+                                <span class="badge badge-danger" title="Ověření v prohlížeči">🌐 Reprodukováno (01. 12. 2026)</span>
+                            </div>
+                            <button type="button" class="btn-copy" onclick="copyJiraMarkdown(event, 'raw-6', this)">
+                                📋 Kopírovat pro JIRA
+                            </button>
+                            <textarea id="raw-6" class="hidden-raw" readonly>### 🐞 BR-07 [ENR]: Lektor má v navigaci položku „Moje kurzy“ a přímý přístup na /my-courses
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login &amp; Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[ENR/RBAC] Lektor má v horní navigaci zobrazenu položku „Moje kurzy“ a přístup na /my-courses`
+* **Komponenta:** Frontend / Routing / Autorizace (RBAC) / Backend API
+* **Závažnost (Severity):** High (OWASP A01:2021 – Broken Access Control: vystavení zákaznické sekce roli Lektor)
+* **Priorita (Priority):** Medium (Porušení RBAC bez úniku cizích dat – API vrací prázdné pole `[]`)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-12: Přehled zapsaných kurzů (Moje kurzy)`](požadavky_ust_podle_src.md#us-12-přehled-zapsaných-kurzů-moje-kurzy)
+  - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
+* **Související Test Casy:** 
+  - `TC-53-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc53_enr_lecturer_cannot_access_my_courses`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Sekce „Moje kurzy“ (`/my-courses`) má být dle `US-12 AK-1` přístupná z navigace výhradně přihlášeným uživatelům v roli **Zákazník (Customer)**. Přihlášenému **Lektorovi (`role_id: 2`)** se však v horní navigaci odkaz „Moje kurzy“ zobrazuje a po kliknutí (nebo přímém zadání URL `/my-courses`) se bez přesměrování či chyby oprávnění načte zákaznická stránka „Mé zapsané kurzy“.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. V systému existuje aktivní uživatelský účet v roli **Lektor**:
+   - **E-mail:** `lector@lector.com`
+   - **Heslo:** `lector@lector.com`
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Otevři `http://testovani.kitner.cz/login` a přihlas se jako Lektor (`lector@lector.com` / `lector@lector.com`).
+2. Zkontroluj položky v horní navigační liště.
+3. Klikni na položku „Moje kurzy“ (nebo zadej přímo URL `http://testovani.kitner.cz/my-courses`).
+4. Zkontroluj výslednou URL, HTTP status volání `GET /api/courses/my` a zobrazený obsah stránky.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Horní navigace pro roli Lektor nezobrazuje odkaz „Moje kurzy“.
+* Přímý pokus lektora otevřít `/my-courses` je zablokován přesměrováním (např. na `/courses` nebo `/home`) nebo chybou oprávnění `403 Forbidden`.
+* Zákaznická sekce „Mé zapsané kurzy“ se lektorovi nevykreslí.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Horní navigace zobrazuje lektorovi viditelný odkaz „Moje kurzy“ (`http://testovani.kitner.cz/my-courses`).
+* Po otevření `/my-courses` zůstane URL `http://testovani.kitner.cz/my-courses`, `GET /api/courses/my` vrátí HTTP `200 OK` (`[]`) a na stránce se vykreslí nadpis `h1` „Mé zapsané kurzy“.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
+* **Byznysový dopad:** Matoucí rozhraní pro lektory (zobrazuje se prázdná zákaznická sekce, kterou lektor nemůže používat) a nekonzistentní prosazování rolí.
+* **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A01 (Broken Access Control).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-53-ENR` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-07_20261201_1321.png`
+* **Síťový log z prohlížeče:**
+
+```text
+GET http://testovani.kitner.cz/api/user -&gt; 200 OK {&quot;id&quot;:6,&quot;email&quot;:&quot;lector@lector.com&quot;,&quot;role_id&quot;:2,...}
+GET http://testovani.kitner.cz/api/courses/my -&gt; 200 OK []
+Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: &quot;Mé zapsané kurzy&quot;)
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (Navbar &amp; Router Guard):**  
+   Skrýt odkaz „Moje kurzy“ pro roli Lektor (`role_id !== 1`) a přidat route guard na `/my-courses`, který lektora přesměruje na `/courses`.
+2. **Backend API:**  
+   Na endpointu `GET /api/courses/my` vynutit middleware pro roli Customer a pro lektora vracet HTTP `403 Forbidden`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---</textarea>
+                        </div>
+                        <div class="detail-section">
+                            <h4>📋 JIRA Ticket Metadata</h4>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[ENR/RBAC] Lektor má v horní navigaci zobrazenu položku „Moje kurzy“ a přístup na /my-courses</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Routing / Autorizace (RBAC) / Backend API</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>High (OWASP A01:2021 – Broken Access Control: vystavení zákaznické sekce roli Lektor)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Medium (Porušení RBAC bez úniku cizích dat – API vrací prázdné pole <code>[]</code>)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'><ul class="md-list">
+<li>[<code>US-12: Přehled zapsaných kurzů (Moje kurzy)</code>](požadavky_ust_podle_src.md#us-12-přehled-zapsaných-kurzů-moje-kurzy)</li>
+<li>[<code>US-18: Řízení přístupu na základě rolí (RBAC)</code>](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)</li>
+</ul></td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-53-ENR</code> (v [<code>tests/enrollment/test_enrollment.py</code>](../tests/enrollment/test_enrollment.py), testovací funkce <code>test_tc53_enr_lecturer_cannot_access_my_courses</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+                        </div>
+                        <div class="sections-grid">
+                            
+                <div class="detail-section">
+                    <h4>📝 Popis problému (Description)</h4>
+                    <div class="sec-body"><p>Sekce „Moje kurzy“ (<code>/my-courses</code>) má být dle <code>US-12 AK-1</code> přístupná z navigace výhradně přihlášeným uživatelům v roli <strong>Zákazník (Customer)</strong>. Přihlášenému **Lektorovi (<code>role_id: 2</code>)** se však v horní navigaci odkaz „Moje kurzy“ zobrazuje a po kliknutí (nebo přímém zadání URL <code>/my-courses</code>) se bez přesměrování či chyby oprávnění načte zákaznická stránka „Mé zapsané kurzy“.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>⚙️ Předpoklady (Preconditions)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>V systému existuje aktivní uživatelský účet v roli <strong>Lektor</strong>:</li>
+</ol>
+<ul class="md-list">
+<li><strong>E-mail:</strong> <code>lector@lector.com</code></li>
+<li><strong>Heslo:</strong> <code>lector@lector.com</code></li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>👣 Kroky k reprodukci (Steps to Reproduce)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Otevři <code>http://testovani.kitner.cz/login</code> a přihlas se jako Lektor (<code>lector@lector.com</code> / <code>lector@lector.com</code>).</li>
+<li>Zkontroluj položky v horní navigační liště.</li>
+<li>Klikni na položku „Moje kurzy“ (nebo zadej přímo URL <code>http://testovani.kitner.cz/my-courses</code>).</li>
+<li>Zkontroluj výslednou URL, HTTP status volání <code>GET /api/courses/my</code> a zobrazený obsah stránky.</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section sec-expected">
+                    <h4>✅ Očekávané chování (Expected Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Horní navigace pro roli Lektor nezobrazuje odkaz „Moje kurzy“.</li>
+<li>Přímý pokus lektora otevřít <code>/my-courses</code> je zablokován přesměrováním (např. na <code>/courses</code> nebo <code>/home</code>) nebo chybou oprávnění <code>403 Forbidden</code>.</li>
+<li>Zákaznická sekce „Mé zapsané kurzy“ se lektorovi nevykreslí.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-actual">
+                    <h4>❌ Skutečné chování (Actual Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Horní navigace zobrazuje lektorovi viditelný odkaz „Moje kurzy“ (<code>http://testovani.kitner.cz/my-courses</code>).</li>
+<li>Po otevření <code>/my-courses</code> zůstane URL <code>http://testovani.kitner.cz/my-courses</code>, <code>GET /api/courses/my</code> vrátí HTTP <code>200 OK</code> (<code>[]</code>) a na stránce se vykreslí nadpis <code>h1</code> „Mé zapsané kurzy“.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-impact">
+                    <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Byznysový dopad:</strong> Matoucí rozhraní pro lektory (zobrazuje se prázdná zákaznická sekce, kterou lektor nemůže používat) a nekonzistentní prosazování rolí.</li>
+<li><strong>Bezpečnostní klasifikace:</strong> OWASP Top 10:2021 – A01 (Broken Access Control).</li>
+<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-53-ENR</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Screenshot z živého ověření:</strong> <code>reports/screenshots/verify_BR-07_20261201_1321.png</code></li>
+<li><strong>Síťový log z prohlížeče:</strong></li>
+</ul>
+<pre class="code-block"><code>GET http://testovani.kitner.cz/api/user -&gt; 200 OK {&quot;id&quot;:6,&quot;email&quot;:&quot;lector@lector.com&quot;,&quot;role_id&quot;:2,...}
+GET http://testovani.kitner.cz/api/courses/my -&gt; 200 OK []
+Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: &quot;Mé zapsané kurzy&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../reports/screenshots/verify_BR-07_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-07_20261201_1321.png v novém okně"><img src="../reports/screenshots/verify_BR-07_20261201_1321.png" alt="verify_BR-07_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-07_20261201_1321.png</span></a></div></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💡 Doporučené řešení pro vývojáře (Fix Recommendation)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li><strong>Frontend (Navbar &amp; Router Guard):</strong></li>
+</ol>
+<p>Skrýt odkaz „Moje kurzy“ pro roli Lektor (<code>role_id !== 1</code>) a přidat route guard na <code>/my-courses</code>, který lektora přesměruje na <code>/courses</code>.</p>
+<ol class="md-list">
+<li><strong>Backend API:</strong></li>
+</ol>
+<p>Na endpointu <code>GET /api/courses/my</code> vynutit middleware pro roli Customer a pro lektora vracet HTTP <code>403 Forbidden</code>.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Datum re-testu:</strong> <em>(vyplní se po nasazení opravy)</em></li>
+<li><strong>Verifikoval:</strong> <em>(jméno testera po re-testu)</em></li>
+<li><strong>Výsledek re-testu:</strong> <em>(zatím neproveden)</em></li>
+</ul></div>
+                </div>
+                
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            
+            <tr class="story-row"
+                data-status="open"
+                data-severity="high"
+                data-module="ENR"
+                data-search="br-08 enr přehled „moje kurzy“ i api /api/courses/my skryjí další zapsané běhy téhož kurzu high high us-12 ### 🐞 br-08 [enr]: přehled „moje kurzy“ i api /api/courses/my skryjí další zapsané běhy téhož kurzu
+
+#### jira ticket metadata
+* **project:** demo login &amp; courses portal (`dlcp`)
+* **issue type:** 🐞 bug / defect
+* **summary (název):** `[enr/backend] get /api/courses/my a sekce „moje kurzy“ zobrazují pouze 1 běh téhož kurzu`
+* **komponenta:** backend api / frontend (moje kurzy)
+* **závažnost (severity):** high (zákazník nevidí svůj reálně zapsaný běh kurzu a jeho organizační údaje bez workaroundu)
+* **priorita (priority):** high (závažná funkční chyba v přehledu zakoupených/zapsaných termínů zá"
+                onclick="toggleDetail('detail-7', this)">
+                <td><strong>BR-08</strong></td>
+                <td><span class="module-tag mod-enr">ENR</span></td>
+                <td class="col-title">Přehled „Moje kurzy“ i API /api/courses/my skryjí další zapsané běhy téhož kurzu</td>
+                <td class="text-center"><span class="badge badge-amber">High</span></td>
+                <td class="text-center"><span class="badge badge-amber">High</span></td>
+                <td>US-12</td>
+                <td class="text-center"><span class="badge badge-danger">🔴 Otevřeno</span></td>
+                <td class="text-center"><button class="btn-toggle" aria-label="Zobrazit detail">▼</button></td>
+            </tr>
+            <tr id="detail-7" class="accordion-content">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        <div class="detail-actions">
+                            <div class="detail-title-group">
+                                <span class="detail-id-label">📌 Detail hlášení BR-08</span>
+                                <span class="badge badge-danger" title="Ověření v prohlížeči">🌐 Reprodukováno (01. 12. 2026)</span>
+                            </div>
+                            <button type="button" class="btn-copy" onclick="copyJiraMarkdown(event, 'raw-7', this)">
+                                📋 Kopírovat pro JIRA
+                            </button>
+                            <textarea id="raw-7" class="hidden-raw" readonly>### 🐞 BR-08 [ENR]: Přehled „Moje kurzy“ i API /api/courses/my skryjí další zapsané běhy téhož kurzu
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login &amp; Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[ENR/Backend] GET /api/courses/my a sekce „Moje kurzy“ zobrazují pouze 1 běh téhož kurzu`
+* **Komponenta:** Backend API / Frontend (Moje kurzy)
+* **Závažnost (Severity):** High (Zákazník nevidí svůj reálně zapsaný běh kurzu a jeho organizační údaje bez workaroundu)
+* **Priorita (Priority):** High (Závažná funkční chyba v přehledu zakoupených/zapsaných termínů zákazníka)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-12: Přehled zapsaných kurzů (Moje kurzy)`](požadavky_ust_podle_src.md#us-12-přehled-zapsaných-kurzů-moje-kurzy)
+* **Související Test Casy:** 
+  - `TC-54-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc54_enr_my_courses_displays_all_enrolled_iterations_of_same_course`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Pokud se zákazník zapíše na dva různé běhy (termíny) téhož kurzu, backendový endpoint `GET /api/courses/my` vrátí pouze jeden záznam (první zapsaný běh) a druhý zapsaný běh je v odpovědi API i v uživatelském rozhraní sekce „Moje kurzy“ (`/my-courses`) zcela skryt.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. V systému existuje přihlášený zákazník (např. `verify.enr.202612011317@example.com`, heslo `TajneHeslo123`).
+2. Na kurzu `http://testovani.kitner.cz/courses/1` („Jak ovládat GIT“) existují alespoň dva různé volné běhy (např. `iteration_id = 1503` s termínem `4. 12. 2063` a `iteration_id = 1504` s termínem `9. 6. 2052`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se jako zákazník a otevři detail kurzu `http://testovani.kitner.cz/courses/1`.
+2. Zapiš se na první volný běh (`iteration_id = 1503`, `4. 12. 2063`) s telefonem `777123456` a IČO `25596641`.
+3. Vrať se na `http://testovani.kitner.cz/courses/1` a zapiš se na druhý odlišný volný běh téhož kurzu (`iteration_id = 1504`, `9. 6. 2052`) se stejnými údaji.
+4. Otevři sekci „Moje kurzy“ (`http://testovani.kitner.cz/my-courses`) a zkontroluj odpověď `GET /api/courses/my` i vykreslené karty.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Endpoint `GET /api/courses/my` vrátí oba zapsané běhy (`iteration_id = 1503` i `iteration_id = 1504`).
+* Sekce „Moje kurzy“ zobrazí oba zapsané běhy s jejich odlišnými termíny (`4. 12. 2063` a `9. 6. 2052`), žádný zapsaný běh není skryt ani sloučen.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Oba zápisy (`POST /api/courses/enroll/1503` i `POST /api/courses/enroll/1504`) proběhly s HTTP `200 OK`.
+* `GET http://testovani.kitner.cz/api/courses/my` však vrátí pole obsahující **pouze 1 objekt** (`iteration.id = 1503`, `4. 12. 2063`), zatímco běh `1504` (`9. 6. 2052`) zcela chybí.
+* V UI `/my-courses` je vykreslena pouze 1 karta kurzu.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
+* **Byznysový dopad:** Zákazník zapsaný na více termínů téhož kurzu ztrácí přehled o svém druhém termínu (datum, čas, místo konání), což vede k dotazům na podporu nebo zmeškání výuky.
+* **Bezpečnostní klasifikace:** N/A (funkční / datová chyba agregace na backendu).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-54-ENR` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-08_20261201_1321.png`
+* **Síťový log z prohlížeče:**
+
+```text
+POST /api/courses/enroll/1503 -&gt; 200 OK
+POST /api/courses/enroll/1504 -&gt; 200 OK
+GET  /api/courses/my -&gt; 200 OK (length = 1):
+[{&quot;course&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Jak ovládat GIT&quot;,...},&quot;iteration&quot;:{&quot;id&quot;:1503,&quot;course_id&quot;:1,&quot;time_from&quot;:&quot;2063-12-04 00:00:00&quot;,...}}]
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend API (`GET /api/courses/my`):**  
+   Dotazovat zapsané záznamy podle `course_iteration_id` (iterací z pivot tabulky) namísto deduplikace/seskupení podle `course_id`, aby se pro každý zapsaný běh vrátil samostatný záznam.
+2. **Frontend (`MyCoursesPage`):**  
+   Použít `iteration.id` jako unikátní `:key` při vykreslování karet v seznamu `v-for` / `.map()`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---</textarea>
+                        </div>
+                        <div class="detail-section">
+                            <h4>📋 JIRA Ticket Metadata</h4>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[ENR/Backend] GET /api/courses/my a sekce „Moje kurzy“ zobrazují pouze 1 běh téhož kurzu</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Backend API / Frontend (Moje kurzy)</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>High (Zákazník nevidí svůj reálně zapsaný běh kurzu a jeho organizační údaje bez workaroundu)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>High (Závažná funkční chyba v přehledu zakoupených/zapsaných termínů zákazníka)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-12: Přehled zapsaných kurzů (Moje kurzy)</code>](požadavky_ust_podle_src.md#us-12-přehled-zapsaných-kurzů-moje-kurzy)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-54-ENR</code> (v [<code>tests/enrollment/test_enrollment.py</code>](../tests/enrollment/test_enrollment.py), testovací funkce <code>test_tc54_enr_my_courses_displays_all_enrolled_iterations_of_same_course</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+                        </div>
+                        <div class="sections-grid">
+                            
+                <div class="detail-section">
+                    <h4>📝 Popis problému (Description)</h4>
+                    <div class="sec-body"><p>Pokud se zákazník zapíše na dva různé běhy (termíny) téhož kurzu, backendový endpoint <code>GET /api/courses/my</code> vrátí pouze jeden záznam (první zapsaný běh) a druhý zapsaný běh je v odpovědi API i v uživatelském rozhraní sekce „Moje kurzy“ (<code>/my-courses</code>) zcela skryt.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>⚙️ Předpoklady (Preconditions)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>V systému existuje přihlášený zákazník (např. <code>verify.enr.202612011317@example.com</code>, heslo <code>TajneHeslo123</code>).</li>
+<li>Na kurzu <code>http://testovani.kitner.cz/courses/1</code> („Jak ovládat GIT“) existují alespoň dva různé volné běhy (např. <code>iteration_id = 1503</code> s termínem <code>4. 12. 2063</code> a <code>iteration_id = 1504</code> s termínem <code>9. 6. 2052</code>).</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>👣 Kroky k reprodukci (Steps to Reproduce)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Přihlas se jako zákazník a otevři detail kurzu <code>http://testovani.kitner.cz/courses/1</code>.</li>
+<li>Zapiš se na první volný běh (<code>iteration_id = 1503</code>, <code>4. 12. 2063</code>) s telefonem <code>777123456</code> a IČO <code>25596641</code>.</li>
+<li>Vrať se na <code>http://testovani.kitner.cz/courses/1</code> a zapiš se na druhý odlišný volný běh téhož kurzu (<code>iteration_id = 1504</code>, <code>9. 6. 2052</code>) se stejnými údaji.</li>
+<li>Otevři sekci „Moje kurzy“ (<code>http://testovani.kitner.cz/my-courses</code>) a zkontroluj odpověď <code>GET /api/courses/my</code> i vykreslené karty.</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section sec-expected">
+                    <h4>✅ Očekávané chování (Expected Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Endpoint <code>GET /api/courses/my</code> vrátí oba zapsané běhy (<code>iteration_id = 1503</code> i <code>iteration_id = 1504</code>).</li>
+<li>Sekce „Moje kurzy“ zobrazí oba zapsané běhy s jejich odlišnými termíny (<code>4. 12. 2063</code> a <code>9. 6. 2052</code>), žádný zapsaný běh není skryt ani sloučen.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-actual">
+                    <h4>❌ Skutečné chování (Actual Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Oba zápisy (<code>POST /api/courses/enroll/1503</code> i <code>POST /api/courses/enroll/1504</code>) proběhly s HTTP <code>200 OK</code>.</li>
+<li><code>GET http://testovani.kitner.cz/api/courses/my</code> však vrátí pole obsahující <strong>pouze 1 objekt</strong> (<code>iteration.id = 1503</code>, <code>4. 12. 2063</code>), zatímco běh <code>1504</code> (<code>9. 6. 2052</code>) zcela chybí.</li>
+<li>V UI <code>/my-courses</code> je vykreslena pouze 1 karta kurzu.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-impact">
+                    <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Byznysový dopad:</strong> Zákazník zapsaný na více termínů téhož kurzu ztrácí přehled o svém druhém termínu (datum, čas, místo konání), což vede k dotazům na podporu nebo zmeškání výuky.</li>
+<li><strong>Bezpečnostní klasifikace:</strong> N/A (funkční / datová chyba agregace na backendu).</li>
+<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-54-ENR</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Screenshot z živého ověření:</strong> <code>reports/screenshots/verify_BR-08_20261201_1321.png</code></li>
+<li><strong>Síťový log z prohlížeče:</strong></li>
+</ul>
+<pre class="code-block"><code>POST /api/courses/enroll/1503 -&gt; 200 OK
+POST /api/courses/enroll/1504 -&gt; 200 OK
+GET  /api/courses/my -&gt; 200 OK (length = 1):
+[{&quot;course&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Jak ovládat GIT&quot;,...},&quot;iteration&quot;:{&quot;id&quot;:1503,&quot;course_id&quot;:1,&quot;time_from&quot;:&quot;2063-12-04 00:00:00&quot;,...}}]</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../reports/screenshots/verify_BR-08_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-08_20261201_1321.png v novém okně"><img src="../reports/screenshots/verify_BR-08_20261201_1321.png" alt="verify_BR-08_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-08_20261201_1321.png</span></a></div></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💡 Doporučené řešení pro vývojáře (Fix Recommendation)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>**Backend API (<code>GET /api/courses/my</code>):**</li>
+</ol>
+<p>Dotazovat zapsané záznamy podle <code>course_iteration_id</code> (iterací z pivot tabulky) namísto deduplikace/seskupení podle <code>course_id</code>, aby se pro každý zapsaný běh vrátil samostatný záznam.</p>
+<ol class="md-list">
+<li>**Frontend (<code>MyCoursesPage</code>):**</li>
+</ol>
+<p>Použít <code>iteration.id</code> jako unikátní <code>:key</code> při vykreslování karet v seznamu <code>v-for</code> / <code>.map()</code>.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Datum re-testu:</strong> <em>(vyplní se po nasazení opravy)</em></li>
+<li><strong>Verifikoval:</strong> <em>(jméno testera po re-testu)</em></li>
+<li><strong>Výsledek re-testu:</strong> <em>(zatím neproveden)</em></li>
+</ul></div>
+                </div>
+                
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            
+            <tr class="story-row"
+                data-status="open"
+                data-severity="low"
+                data-module="LEC"
+                data-search="br-09 lec chybějící informační zpráva prázdného stavu (empty state) na stránce seznamu účastníků low low us-15 ### 🐞 br-09 [lec]: chybějící informační zpráva prázdného stavu (empty state) na stránce seznamu účastníků
+
+#### jira ticket metadata
+* **project:** demo login &amp; courses portal (`dlcp`)
+* **issue type:** 🐞 bug / defect
+* **summary (název):** `[lec/ui] stránka /courses/:id/participants bez zapsaných studentů nezobrazuje empty state hlášku`
+* **komponenta:** frontend / ui (seznam účastníků)
+* **závažnost (severity):** low (ux a informační nedostatek bez blokace funkčnosti či ztráty dat)
+* **priorita (priority):** low (drobná ux úprava zařaditelná do backlogu)
+* **reprodukovatelnost:** vždy (100 %"
+                onclick="toggleDetail('detail-8', this)">
+                <td><strong>BR-09</strong></td>
+                <td><span class="module-tag mod-lec">LEC</span></td>
+                <td class="col-title">Chybějící informační zpráva prázdného stavu (Empty State) na stránce seznamu účastníků</td>
+                <td class="text-center"><span class="badge badge-muted">Low</span></td>
+                <td class="text-center"><span class="badge badge-muted">Low</span></td>
+                <td>US-15</td>
+                <td class="text-center"><span class="badge badge-danger">🔴 Otevřeno</span></td>
+                <td class="text-center"><button class="btn-toggle" aria-label="Zobrazit detail">▼</button></td>
+            </tr>
+            <tr id="detail-8" class="accordion-content">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        <div class="detail-actions">
+                            <div class="detail-title-group">
+                                <span class="detail-id-label">📌 Detail hlášení BR-09</span>
+                                <span class="badge badge-danger" title="Ověření v prohlížeči">🌐 Reprodukováno (01. 12. 2026)</span>
+                            </div>
+                            <button type="button" class="btn-copy" onclick="copyJiraMarkdown(event, 'raw-8', this)">
+                                📋 Kopírovat pro JIRA
+                            </button>
+                            <textarea id="raw-8" class="hidden-raw" readonly>### 🐞 BR-09 [LEC]: Chybějící informační zpráva prázdného stavu (Empty State) na stránce seznamu účastníků
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login &amp; Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[LEC/UI] Stránka /courses/:id/participants bez zapsaných studentů nezobrazuje Empty State hlášku`
+* **Komponenta:** Frontend / UI (Seznam účastníků)
+* **Závažnost (Severity):** Low (UX a informační nedostatek bez blokace funkčnosti či ztráty dat)
+* **Priorita (Priority):** Low (Drobná UX úprava zařaditelná do backlogu)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-15: Zobrazení seznamu přihlášených účastníků kurzu`](požadavky_ust_podle_src.md#us-15-zobrazení-seznamu-přihlášených-účastníků-kurzu)
+* **Související Test Casy:** 
+  - `TC-55-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py), testovací funkce `test_tc55_lec_empty_participants_list_state`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Pokud lektor otevře seznam přihlášených účastníků u běhu kurzu, na který se zatím nepřihlásil žádný student (`Kapacita: 0/12`), zobrazí se pouze nadpis „Seznam přihlášených“ a hlavička tabulky s prázdným tělem `&lt;tbody&gt;&lt;/tbody&gt;`. Stránka nezobrazuje žádnou srozumitelnou informační zprávu prázdného stavu (Empty State) dle `US-15 AK-4`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. V systému existuje přihlášený uživatel v roli **Lektor**:
+   - **E-mail:** `lector@lector.com`
+   - **Heslo:** `lector@lector.com`
+2. Na kurzu `http://testovani.kitner.cz/courses/1` existuje vypsaný běh s `0` přihlášenými účastníky (např. `iteration_id = 1502`, `Kapacita: 0/12`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se na `http://testovani.kitner.cz/login` jako Lektor (`lector@lector.com` / `lector@lector.com`).
+2. Otevři detail kurzu `http://testovani.kitner.cz/courses/1`.
+3. Najdi běh s obsazeností `Kapacita: 0/12` (`iteration_id = 1502`) a klikni u něj na tlačítko „Přihlášení“ (`/courses/1502/participants`).
+4. Zkontroluj vykreslený obsah stránky a tabulky.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Stránka zobrazí srozumitelnou informační zprávu prázdného stavu (např. *„Na tento běh kurzu se zatím nepřihlásil žádný účastník.“*).
+* Layout stránky zůstane korektní bez prázdných/rozbitých řádků.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `GET http://testovani.kitner.cz/api/courses/iterations/1502/enrolled` vrátí HTTP `200 OK` s prázdným polem `[]`.
+* Stránka vykreslí pouze nadpis „Seznam přihlášených“ a hlavičku tabulky (`JMÉNO`, `EMAIL`, `TELEFON`, `IČO`) s prázdným `&lt;tbody&gt;&lt;/tbody&gt;` bez jakékoliv informační hlášky.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
+* **Byznysový dopad:** Lektor na první pohled nepozná, zda na běh skutečně nikdo není přihlášen, nebo zda selhalo načtení dat.
+* **Bezpečnostní klasifikace:** N/A (UX vada).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-55-LEC` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-09_20261201_1324.png`
+* **Síťový log z prohlížeče:**
+
+```text
+GET http://testovani.kitner.cz/api/courses/iterations/1502/enrolled -&gt; 200 OK []
+DOM: &lt;h1&gt;Seznam přihlášených&lt;/h1&gt; + &lt;table&gt;&lt;thead&gt;...&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt; (žádná empty-state zpráva)
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (komponenta seznamu účastníků):**  
+   Při `participants.length === 0` vykreslit podmíněný blok s textem *„Na tento běh kurzu se zatím nepřihlásil žádný účastník.“* (a atributem `data-testid=&quot;participants_empty_state&quot;`).
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---</textarea>
+                        </div>
+                        <div class="detail-section">
+                            <h4>📋 JIRA Ticket Metadata</h4>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[LEC/UI] Stránka /courses/:id/participants bez zapsaných studentů nezobrazuje Empty State hlášku</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / UI (Seznam účastníků)</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Low (UX a informační nedostatek bez blokace funkčnosti či ztráty dat)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Low (Drobná UX úprava zařaditelná do backlogu)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-15: Zobrazení seznamu přihlášených účastníků kurzu</code>](požadavky_ust_podle_src.md#us-15-zobrazení-seznamu-přihlášených-účastníků-kurzu)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-55-LEC</code> (v [<code>tests/lecturer/test_lecturer.py</code>](../tests/lecturer/test_lecturer.py), testovací funkce <code>test_tc55_lec_empty_participants_list_state</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+                        </div>
+                        <div class="sections-grid">
+                            
+                <div class="detail-section">
+                    <h4>📝 Popis problému (Description)</h4>
+                    <div class="sec-body"><p>Pokud lektor otevře seznam přihlášených účastníků u běhu kurzu, na který se zatím nepřihlásil žádný student (<code>Kapacita: 0/12</code>), zobrazí se pouze nadpis „Seznam přihlášených“ a hlavička tabulky s prázdným tělem <code>&lt;tbody&gt;&lt;/tbody&gt;</code>. Stránka nezobrazuje žádnou srozumitelnou informační zprávu prázdného stavu (Empty State) dle <code>US-15 AK-4</code>.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>⚙️ Předpoklady (Preconditions)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>V systému existuje přihlášený uživatel v roli <strong>Lektor</strong>:</li>
+</ol>
+<ul class="md-list">
+<li><strong>E-mail:</strong> <code>lector@lector.com</code></li>
+<li><strong>Heslo:</strong> <code>lector@lector.com</code></li>
+</ul>
+<ol class="md-list">
+<li>Na kurzu <code>http://testovani.kitner.cz/courses/1</code> existuje vypsaný běh s <code>0</code> přihlášenými účastníky (např. <code>iteration_id = 1502</code>, <code>Kapacita: 0/12</code>).</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>👣 Kroky k reprodukci (Steps to Reproduce)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Přihlas se na <code>http://testovani.kitner.cz/login</code> jako Lektor (<code>lector@lector.com</code> / <code>lector@lector.com</code>).</li>
+<li>Otevři detail kurzu <code>http://testovani.kitner.cz/courses/1</code>.</li>
+<li>Najdi běh s obsazeností <code>Kapacita: 0/12</code> (<code>iteration_id = 1502</code>) a klikni u něj na tlačítko „Přihlášení“ (<code>/courses/1502/participants</code>).</li>
+<li>Zkontroluj vykreslený obsah stránky a tabulky.</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section sec-expected">
+                    <h4>✅ Očekávané chování (Expected Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Stránka zobrazí srozumitelnou informační zprávu prázdného stavu (např. <em>„Na tento běh kurzu se zatím nepřihlásil žádný účastník.“</em>).</li>
+<li>Layout stránky zůstane korektní bez prázdných/rozbitých řádků.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-actual">
+                    <h4>❌ Skutečné chování (Actual Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><code>GET http://testovani.kitner.cz/api/courses/iterations/1502/enrolled</code> vrátí HTTP <code>200 OK</code> s prázdným polem <code>[]</code>.</li>
+<li>Stránka vykreslí pouze nadpis „Seznam přihlášených“ a hlavičku tabulky (<code>JMÉNO</code>, <code>EMAIL</code>, <code>TELEFON</code>, <code>IČO</code>) s prázdným <code>&lt;tbody&gt;&lt;/tbody&gt;</code> bez jakékoliv informační hlášky.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-impact">
+                    <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Byznysový dopad:</strong> Lektor na první pohled nepozná, zda na běh skutečně nikdo není přihlášen, nebo zda selhalo načtení dat.</li>
+<li><strong>Bezpečnostní klasifikace:</strong> N/A (UX vada).</li>
+<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-55-LEC</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Screenshot z živého ověření:</strong> <code>reports/screenshots/verify_BR-09_20261201_1324.png</code></li>
+<li><strong>Síťový log z prohlížeče:</strong></li>
+</ul>
+<pre class="code-block"><code>GET http://testovani.kitner.cz/api/courses/iterations/1502/enrolled -&gt; 200 OK []
+DOM: &lt;h1&gt;Seznam přihlášených&lt;/h1&gt; + &lt;table&gt;&lt;thead&gt;...&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt; (žádná empty-state zpráva)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../reports/screenshots/verify_BR-09_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-09_20261201_1324.png v novém okně"><img src="../reports/screenshots/verify_BR-09_20261201_1324.png" alt="verify_BR-09_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-09_20261201_1324.png</span></a></div></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💡 Doporučené řešení pro vývojáře (Fix Recommendation)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li><strong>Frontend (komponenta seznamu účastníků):</strong></li>
+</ol>
+<p>Při <code>participants.length === 0</code> vykreslit podmíněný blok s textem <em>„Na tento běh kurzu se zatím nepřihlásil žádný účastník.“</em> (a atributem <code>data-testid=&quot;participants_empty_state&quot;</code>).</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Datum re-testu:</strong> <em>(vyplní se po nasazení opravy)</em></li>
+<li><strong>Verifikoval:</strong> <em>(jméno testera po re-testu)</em></li>
+<li><strong>Výsledek re-testu:</strong> <em>(zatím neproveden)</em></li>
+</ul></div>
+                </div>
+                
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            
+            <tr class="story-row"
+                data-status="open"
+                data-severity="medium"
+                data-module="PRF"
+                data-search="br-10 prf formulář profilu při prázdném jménu ignoruje chybu api (http 422) a tiše přesměruje na /home medium medium us-17, us-25 ### 🐞 br-10 [prf]: formulář profilu při prázdném jménu ignoruje chybu api (http 422) a tiše přesměruje na /home
+
+#### jira ticket metadata
+* **project:** demo login &amp; courses portal (`dlcp`)
+* **issue type:** 🐞 bug / defect
+* **summary (název):** `[prf/validace] formulář /profile při prázdném jménu ignoruje http 422 a tiše přesměruje na /home`
+* **komponenta:** frontend / validace / profil
+* **závažnost (severity):** medium (chybějící klientská validace povinného pole a tiché zahození chyby 422)
+* **priorita (priority):** medium (běžná validační vada s workaroundem – uživatel dostává zavádějíc"
+                onclick="toggleDetail('detail-9', this)">
+                <td><strong>BR-10</strong></td>
+                <td><span class="module-tag mod-prf">PRF</span></td>
+                <td class="col-title">Formulář profilu při prázdném jménu ignoruje chybu API (HTTP 422) a tiše přesměruje na /home</td>
+                <td class="text-center"><span class="badge badge-warning">Medium</span></td>
+                <td class="text-center"><span class="badge badge-warning">Medium</span></td>
+                <td>US-17, US-25</td>
+                <td class="text-center"><span class="badge badge-danger">🔴 Otevřeno</span></td>
+                <td class="text-center"><button class="btn-toggle" aria-label="Zobrazit detail">▼</button></td>
+            </tr>
+            <tr id="detail-9" class="accordion-content">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        <div class="detail-actions">
+                            <div class="detail-title-group">
+                                <span class="detail-id-label">📌 Detail hlášení BR-10</span>
+                                <span class="badge badge-danger" title="Ověření v prohlížeči">🌐 Reprodukováno (01. 12. 2026)</span>
+                            </div>
+                            <button type="button" class="btn-copy" onclick="copyJiraMarkdown(event, 'raw-9', this)">
+                                📋 Kopírovat pro JIRA
+                            </button>
+                            <textarea id="raw-9" class="hidden-raw" readonly>### 🐞 BR-10 [PRF]: Formulář profilu při prázdném jménu ignoruje chybu API (HTTP 422) a tiše přesměruje na /home
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login &amp; Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[PRF/Validace] Formulář /profile při prázdném jménu ignoruje HTTP 422 a tiše přesměruje na /home`
+* **Komponenta:** Frontend / Validace / Profil
+* **Závažnost (Severity):** Medium (Chybějící klientská validace povinného pole a tiché zahození chyby 422)
+* **Priorita (Priority):** Medium (Běžná validační vada s workaroundem – uživatel dostává zavádějící zpětnou vazbu)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-17: Úprava uživatelského profilu`](požadavky_ust_podle_src.md#us-17-úprava-uživatelského-profilu)
+* **Související Test Casy:** 
+  - `TC-56-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py), testovací funkce `test_tc56_prf_required_name_email_and_email_format_validation[empty-name]`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Při pokusu o uložení profilu (`/profile`) s vymazaným povinným polem „Uživatelské jméno“ (a platným e-mailem, telefonem i IČO) odešle frontend požadavek `POST /api/users/edit`. Backend správně vrátí HTTP `422 Unprocessable Content` (`&quot;The name field is required.&quot;`), ale frontend chybovou odpověď ignoruje, nezobrazí žádnou validační hlášku a uživatele tiše přesměruje na `/home`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. V systému existuje přihlášený uživatel (např. `verify.enr.202612011317@example.com`, heslo `TajneHeslo123`, jméno `Verify Enr`).
+2. Uživatel má v profilu platný e-mail, telefon (`777123456`) a platné IČO (`25596641`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se a otevři stránku úpravy profilu `http://testovani.kitner.cz/profile`.
+2. Vymaž hodnotu v poli „Uživatelské jméno“ na prázdný řetězec (`&quot;&quot;`).
+3. Ponech platný e-mail, telefon i IČO a klikni na tlačítko „Uložit“.
+4. Zkontroluj síťový požadavek `POST /api/users/edit`, konzoli a výslednou stránku.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Formulář se neuloží a uživatel zůstane na stránce `/profile`.
+* U pole „Uživatelské jméno“ se zobrazí srozumitelná validační chyba o povinnosti pole.
+* Nedojde k přesměrování na `/home`.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `POST http://testovani.kitner.cz/api/users/edit` vrátí HTTP `422 Unprocessable Content` s tělem `{&quot;message&quot;:&quot;The name field is required.&quot;,&quot;errors&quot;:{&quot;name&quot;:[&quot;The name field is required.&quot;]}}`.
+* Frontend chybu `422` nezpracuje, nezobrazí žádnou validační chybu a tiše přesměruje uživatele na `http://testovani.kitner.cz/home`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
+* **Byznysový dopad:** Uživatel je přesměrován stejně jako při úspěšném uložení a nemá žádnou zpětnou vazbu, že jeho akce selhala (porušení `US-17 AK-2` i `US-25 AK-2`).
+* **Bezpečnostní klasifikace:** N/A (validační / UX chyba).
+* **Dopad na testování:** Blokuje scénář `empty-name` v automatizovaném testu `TC-56-PRF` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-10_20261201_1324.png`
+* **Síťový a konzolový log z prohlížeče:**
+
+```text
+POST http://testovani.kitner.cz/api/users/edit -&gt; 422 Unprocessable Content
+Response JSON: {&quot;message&quot;:&quot;The name field is required.&quot;,&quot;errors&quot;:{&quot;name&quot;:[&quot;The name field is required.&quot;]}}
+Console: Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
+Final URL: http://testovani.kitner.cz/home (bez validační hlášky)
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (komponenta `/profile`):**  
+   Přidat klientskou validaci neprázdnosti pole `name` před odesláním a v handleru `POST /api/users/edit` provést přesměrování na `/home` výhradně při úspěšné odpovědi `2xx`; při `422` zobrazit chyby z `response.data.errors` u příslušných polí.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---</textarea>
+                        </div>
+                        <div class="detail-section">
+                            <h4>📋 JIRA Ticket Metadata</h4>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[PRF/Validace] Formulář /profile při prázdném jménu ignoruje HTTP 422 a tiše přesměruje na /home</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Validace / Profil</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Medium (Chybějící klientská validace povinného pole a tiché zahození chyby 422)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Medium (Běžná validační vada s workaroundem – uživatel dostává zavádějící zpětnou vazbu)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-17: Úprava uživatelského profilu</code>](požadavky_ust_podle_src.md#us-17-úprava-uživatelského-profilu)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-56-PRF</code> (v [<code>tests/profile/test_profile.py</code>](../tests/profile/test_profile.py), testovací funkce <code>test_tc56_prf_required_name_email_and_email_format_validation[empty-name]</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+                        </div>
+                        <div class="sections-grid">
+                            
+                <div class="detail-section">
+                    <h4>📝 Popis problému (Description)</h4>
+                    <div class="sec-body"><p>Při pokusu o uložení profilu (<code>/profile</code>) s vymazaným povinným polem „Uživatelské jméno“ (a platným e-mailem, telefonem i IČO) odešle frontend požadavek <code>POST /api/users/edit</code>. Backend správně vrátí HTTP <code>422 Unprocessable Content</code> (<code>&quot;The name field is required.&quot;</code>), ale frontend chybovou odpověď ignoruje, nezobrazí žádnou validační hlášku a uživatele tiše přesměruje na <code>/home</code>.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>⚙️ Předpoklady (Preconditions)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>V systému existuje přihlášený uživatel (např. <code>verify.enr.202612011317@example.com</code>, heslo <code>TajneHeslo123</code>, jméno <code>Verify Enr</code>).</li>
+<li>Uživatel má v profilu platný e-mail, telefon (<code>777123456</code>) a platné IČO (<code>25596641</code>).</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>👣 Kroky k reprodukci (Steps to Reproduce)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Přihlas se a otevři stránku úpravy profilu <code>http://testovani.kitner.cz/profile</code>.</li>
+<li>Vymaž hodnotu v poli „Uživatelské jméno“ na prázdný řetězec (<code>&quot;&quot;</code>).</li>
+<li>Ponech platný e-mail, telefon i IČO a klikni na tlačítko „Uložit“.</li>
+<li>Zkontroluj síťový požadavek <code>POST /api/users/edit</code>, konzoli a výslednou stránku.</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section sec-expected">
+                    <h4>✅ Očekávané chování (Expected Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Formulář se neuloží a uživatel zůstane na stránce <code>/profile</code>.</li>
+<li>U pole „Uživatelské jméno“ se zobrazí srozumitelná validační chyba o povinnosti pole.</li>
+<li>Nedojde k přesměrování na <code>/home</code>.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-actual">
+                    <h4>❌ Skutečné chování (Actual Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><code>POST http://testovani.kitner.cz/api/users/edit</code> vrátí HTTP <code>422 Unprocessable Content</code> s tělem <code>{&quot;message&quot;:&quot;The name field is required.&quot;,&quot;errors&quot;:{&quot;name&quot;:[&quot;The name field is required.&quot;]}}</code>.</li>
+<li>Frontend chybu <code>422</code> nezpracuje, nezobrazí žádnou validační chybu a tiše přesměruje uživatele na <code>http://testovani.kitner.cz/home</code>.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-impact">
+                    <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Byznysový dopad:</strong> Uživatel je přesměrován stejně jako při úspěšném uložení a nemá žádnou zpětnou vazbu, že jeho akce selhala (porušení <code>US-17 AK-2</code> i <code>US-25 AK-2</code>).</li>
+<li><strong>Bezpečnostní klasifikace:</strong> N/A (validační / UX chyba).</li>
+<li><strong>Dopad na testování:</strong> Blokuje scénář <code>empty-name</code> v automatizovaném testu <code>TC-56-PRF</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Screenshot z živého ověření:</strong> <code>reports/screenshots/verify_BR-10_20261201_1324.png</code></li>
+<li><strong>Síťový a konzolový log z prohlížeče:</strong></li>
+</ul>
+<pre class="code-block"><code>POST http://testovani.kitner.cz/api/users/edit -&gt; 422 Unprocessable Content
+Response JSON: {&quot;message&quot;:&quot;The name field is required.&quot;,&quot;errors&quot;:{&quot;name&quot;:[&quot;The name field is required.&quot;]}}
+Console: Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
+Final URL: http://testovani.kitner.cz/home (bez validační hlášky)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../reports/screenshots/verify_BR-10_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-10_20261201_1324.png v novém okně"><img src="../reports/screenshots/verify_BR-10_20261201_1324.png" alt="verify_BR-10_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-10_20261201_1324.png</span></a></div></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💡 Doporučené řešení pro vývojáře (Fix Recommendation)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>**Frontend (komponenta <code>/profile</code>):**</li>
+</ol>
+<p>Přidat klientskou validaci neprázdnosti pole <code>name</code> před odesláním a v handleru <code>POST /api/users/edit</code> provést přesměrování na <code>/home</code> výhradně při úspěšné odpovědi <code>2xx</code>; při <code>422</code> zobrazit chyby z <code>response.data.errors</code> u příslušných polí.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Datum re-testu:</strong> <em>(vyplní se po nasazení opravy)</em></li>
+<li><strong>Verifikoval:</strong> <em>(jméno testera po re-testu)</em></li>
+<li><strong>Výsledek re-testu:</strong> <em>(zatím neproveden)</em></li>
+</ul></div>
+                </div>
+                
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            
+            <tr class="story-row"
+                data-status="open"
+                data-severity="medium"
+                data-module="SEC"
+                data-search="br-11 sec přihlášený uživatel není přesměrován z autentizačních stránek (/login, /register, /forgot-password, /password-reset) na /home medium medium us-18 ### 🐞 br-11 [sec]: přihlášený uživatel není přesměrován z autentizačních stránek (/login, /register, /forgot-password, /password-reset) na /home
+
+#### jira ticket metadata
+* **project:** demo login &amp; courses portal (`dlcp`)
+* **issue type:** 🐞 bug / defect
+* **summary (název):** `[sec/routing] chybějící guest guard – přihlášený uživatel zůstává na /login, /register, /forgot-password a /password-reset`
+* **komponenta:** frontend / routing / autentizace
+* **závažnost (severity):** medium (chybějící směrování již přihlášeného uživatele mimo autentizační formuláře dle us-18 ak-7)
+* **priorita (pri"
+                onclick="toggleDetail('detail-10', this)">
+                <td><strong>BR-11</strong></td>
+                <td><span class="module-tag mod-sec">SEC</span></td>
+                <td class="col-title">Přihlášený uživatel není přesměrován z autentizačních stránek (/login, /register, /forgot-password, /password-reset) na /home</td>
+                <td class="text-center"><span class="badge badge-warning">Medium</span></td>
+                <td class="text-center"><span class="badge badge-warning">Medium</span></td>
+                <td>US-18</td>
+                <td class="text-center"><span class="badge badge-danger">🔴 Otevřeno</span></td>
+                <td class="text-center"><button class="btn-toggle" aria-label="Zobrazit detail">▼</button></td>
+            </tr>
+            <tr id="detail-10" class="accordion-content">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        <div class="detail-actions">
+                            <div class="detail-title-group">
+                                <span class="detail-id-label">📌 Detail hlášení BR-11</span>
+                                <span class="badge badge-danger" title="Ověření v prohlížeči">🌐 Reprodukováno (01. 12. 2026)</span>
+                            </div>
+                            <button type="button" class="btn-copy" onclick="copyJiraMarkdown(event, 'raw-10', this)">
+                                📋 Kopírovat pro JIRA
+                            </button>
+                            <textarea id="raw-10" class="hidden-raw" readonly>### 🐞 BR-11 [SEC]: Přihlášený uživatel není přesměrován z autentizačních stránek (/login, /register, /forgot-password, /password-reset) na /home
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login &amp; Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[SEC/Routing] Chybějící guest guard – přihlášený uživatel zůstává na /login, /register, /forgot-password a /password-reset`
+* **Komponenta:** Frontend / Routing / Autentizace
+* **Závažnost (Severity):** Medium (Chybějící směrování již přihlášeného uživatele mimo autentizační formuláře dle US-18 AK-7)
+* **Priorita (Priority):** Medium (Plánovaná oprava v rámci autentizačních route guardů)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
+* **Související Test Casy:** 
+  - `TC-57-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc57_sec_authenticated_user_redirected_from_auth_pages`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Již přihlášený uživatel (Customer i Lecturer) má být dle `US-18 AK-7` při pokusu otevřít autentizační stránky (`/login`, `/register`, `/forgot-password`, `/password-reset/:token`) automaticky přesměrován na domovskou stránku `/home`. Aplikace však žádný guest guard neprovádí a přihlášenému uživateli vykreslí samotné autentizační formuláře i při aktivní session.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Uživatel je již přihlášen v aplikaci (např. Customer `tester@kitner.cz`, heslo `TajneHeslo123`, v navigaci je viditelné tlačítko „Odhlásit se“).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se na `http://testovani.kitner.cz/login` jako Customer (`tester@kitner.cz` / `TajneHeslo123`).
+2. V adresním řádku postupně otevři:
+   - `http://testovani.kitner.cz/login`
+   - `http://testovani.kitner.cz/register`
+   - `http://testovani.kitner.cz/forgot-password`
+   - `http://testovani.kitner.cz/password-reset/test-token`
+3. U každé stránky zkontroluj výslednou URL, zobrazený formulář a stav přihlášení v horní navigaci.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Při otevření každé ze čtyř autentizačních URL je již přihlášený uživatel automaticky přesměrován na `http://testovani.kitner.cz/home`.
+* Autentizační formuláře se přihlášenému uživateli nezobrazí a sezení zůstává aktivní.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Ani na jedné ze 4 URL nedojde k přesměrování na `/home` — prohlížeč zůstane na zadané autentizační URL (`200 OK`, `GET /api/user` vrací `200 OK`).
+* Vykreslí se příslušný autentizační formulář (`Přihlášení`, `Registrace`, `Zapoměli jste své heslo?`, `Zadejte své nové heslo`) současně s aktivní přihlášenou navigací (`Odhlásit se`).
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
+* **Byznysový dopad:** Nekonzistentní UX a riziko nechtěného přepsání či zmatení aktivní uživatelské session při návratu tlačítkem Zpět nebo přes záložku `/login`.
+* **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A07 (Identification and Authentication Failures – nedostatečná správa autentizačních tras).
+* **Dopad na testování:** Blokuje všech 4 parametrizovaných běhů testu `TC-57-SEC` (označeno `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-11_20261201_1316.png`
+* **Pozorování v prohlížeči:**
+
+```text
+GET /api/user -&gt; 200 OK (aktivní session, v navigaci viditelné &quot;Odhlásit se&quot;)
+/login -&gt; zůstává na /login, zobrazen formulář &quot;Přihlášení&quot;
+/register -&gt; zůstává na /register, zobrazen formulář &quot;Registrace&quot;
+/forgot-password -&gt; zůstává na /forgot-password, zobrazen formulář obnovy hesla
+/password-reset/test-token -&gt; zůstává na /password-reset/test-token, zobrazen formulář nového hesla
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (SPA Router):**  
+   Přidat `guestOnly` guard pro trasy `/login`, `/register`, `/forgot-password` a `/password-reset/:token`, který po ověření aktivního uživatele provede přesměrování na `/home`.
+2. **Backend (Laravel routes):**  
+   U serverově obsluhovaných autentizačních tras použít middleware `guest` s přesměrováním na `/home`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---</textarea>
+                        </div>
+                        <div class="detail-section">
+                            <h4>📋 JIRA Ticket Metadata</h4>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[SEC/Routing] Chybějící guest guard – přihlášený uživatel zůstává na /login, /register, /forgot-password a /password-reset</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Routing / Autentizace</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Medium (Chybějící směrování již přihlášeného uživatele mimo autentizační formuláře dle US-18 AK-7)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Medium (Plánovaná oprava v rámci autentizačních route guardů)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-18: Řízení přístupu na základě rolí (RBAC)</code>](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-57-SEC</code> (v [<code>tests/security/test_security.py</code>](../tests/security/test_security.py), testovací funkce <code>test_tc57_sec_authenticated_user_redirected_from_auth_pages</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+                        </div>
+                        <div class="sections-grid">
+                            
+                <div class="detail-section">
+                    <h4>📝 Popis problému (Description)</h4>
+                    <div class="sec-body"><p>Již přihlášený uživatel (Customer i Lecturer) má být dle <code>US-18 AK-7</code> při pokusu otevřít autentizační stránky (<code>/login</code>, <code>/register</code>, <code>/forgot-password</code>, <code>/password-reset/:token</code>) automaticky přesměrován na domovskou stránku <code>/home</code>. Aplikace však žádný guest guard neprovádí a přihlášenému uživateli vykreslí samotné autentizační formuláře i při aktivní session.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>⚙️ Předpoklady (Preconditions)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Uživatel je již přihlášen v aplikaci (např. Customer <code>tester@kitner.cz</code>, heslo <code>TajneHeslo123</code>, v navigaci je viditelné tlačítko „Odhlásit se“).</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>👣 Kroky k reprodukci (Steps to Reproduce)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Přihlas se na <code>http://testovani.kitner.cz/login</code> jako Customer (<code>tester@kitner.cz</code> / <code>TajneHeslo123</code>).</li>
+<li>V adresním řádku postupně otevři:</li>
+</ol>
+<ul class="md-list">
+<li><code>http://testovani.kitner.cz/login</code></li>
+<li><code>http://testovani.kitner.cz/register</code></li>
+<li><code>http://testovani.kitner.cz/forgot-password</code></li>
+<li><code>http://testovani.kitner.cz/password-reset/test-token</code></li>
+</ul>
+<ol class="md-list">
+<li>U každé stránky zkontroluj výslednou URL, zobrazený formulář a stav přihlášení v horní navigaci.</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section sec-expected">
+                    <h4>✅ Očekávané chování (Expected Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Při otevření každé ze čtyř autentizačních URL je již přihlášený uživatel automaticky přesměrován na <code>http://testovani.kitner.cz/home</code>.</li>
+<li>Autentizační formuláře se přihlášenému uživateli nezobrazí a sezení zůstává aktivní.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-actual">
+                    <h4>❌ Skutečné chování (Actual Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Ani na jedné ze 4 URL nedojde k přesměrování na <code>/home</code> — prohlížeč zůstane na zadané autentizační URL (<code>200 OK</code>, <code>GET /api/user</code> vrací <code>200 OK</code>).</li>
+<li>Vykreslí se příslušný autentizační formulář (<code>Přihlášení</code>, <code>Registrace</code>, <code>Zapoměli jste své heslo?</code>, <code>Zadejte své nové heslo</code>) současně s aktivní přihlášenou navigací (<code>Odhlásit se</code>).</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-impact">
+                    <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Byznysový dopad:</strong> Nekonzistentní UX a riziko nechtěného přepsání či zmatení aktivní uživatelské session při návratu tlačítkem Zpět nebo přes záložku <code>/login</code>.</li>
+<li><strong>Bezpečnostní klasifikace:</strong> OWASP Top 10:2021 – A07 (Identification and Authentication Failures – nedostatečná správa autentizačních tras).</li>
+<li><strong>Dopad na testování:</strong> Blokuje všech 4 parametrizovaných běhů testu <code>TC-57-SEC</code> (označeno <code>@pytest.mark.xfail(strict=True)</code>).</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Screenshot z živého ověření:</strong> <code>reports/screenshots/verify_BR-11_20261201_1316.png</code></li>
+<li><strong>Pozorování v prohlížeči:</strong></li>
+</ul>
+<pre class="code-block"><code>GET /api/user -&gt; 200 OK (aktivní session, v navigaci viditelné &quot;Odhlásit se&quot;)
+/login -&gt; zůstává na /login, zobrazen formulář &quot;Přihlášení&quot;
+/register -&gt; zůstává na /register, zobrazen formulář &quot;Registrace&quot;
+/forgot-password -&gt; zůstává na /forgot-password, zobrazen formulář obnovy hesla
+/password-reset/test-token -&gt; zůstává na /password-reset/test-token, zobrazen formulář nového hesla</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../reports/screenshots/verify_BR-11_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-11_20261201_1316.png v novém okně"><img src="../reports/screenshots/verify_BR-11_20261201_1316.png" alt="verify_BR-11_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-11_20261201_1316.png</span></a></div></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💡 Doporučené řešení pro vývojáře (Fix Recommendation)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li><strong>Frontend (SPA Router):</strong></li>
+</ol>
+<p>Přidat <code>guestOnly</code> guard pro trasy <code>/login</code>, <code>/register</code>, <code>/forgot-password</code> a <code>/password-reset/:token</code>, který po ověření aktivního uživatele provede přesměrování na <code>/home</code>.</p>
+<ol class="md-list">
+<li><strong>Backend (Laravel routes):</strong></li>
+</ol>
+<p>U serverově obsluhovaných autentizačních tras použít middleware <code>guest</code> s přesměrováním na <code>/home</code>.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Datum re-testu:</strong> <em>(vyplní se po nasazení opravy)</em></li>
+<li><strong>Verifikoval:</strong> <em>(jméno testera po re-testu)</em></li>
+<li><strong>Výsledek re-testu:</strong> <em>(zatím neproveden)</em></li>
+</ul></div>
+                </div>
+                
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            
+            <tr class="story-row"
+                data-status="open"
+                data-severity="critical"
+                data-module="SEC"
+                data-search="br-12 sec nechráněné servisní a údržbové endpointy (/clear-cache, /migrate) dostupné veřejně s únikem ladicích dat critical high us-18 ### 🐞 br-12 [sec]: nechráněné servisní a údržbové endpointy (/clear-cache, /migrate) dostupné veřejně s únikem ladicích dat
+
+#### jira ticket metadata
+* **project:** demo login &amp; courses portal (`dlcp`)
+* **issue type:** 🐞 bug / defect
+* **summary (název):** `[sec/backend] veřejně dostupné údržbové endpointy /clear-cache (200) a /migrate (500 + sfdump)`
+* **komponenta:** backend / routing / zabezpečení (security misconfiguration)
+* **závažnost (severity):** critical (owasp a01:2021 broken access control &amp; a05:2021 security misconfiguration – veřejné spuštění údržbových operací a únik interního"
+                onclick="toggleDetail('detail-11', this)">
+                <td><strong>BR-12</strong></td>
+                <td><span class="module-tag mod-sec">SEC</span></td>
+                <td class="col-title">Nechráněné servisní a údržbové endpointy (/clear-cache, /migrate) dostupné veřejně s únikem ladicích dat</td>
+                <td class="text-center"><span class="badge badge-danger">Critical</span></td>
+                <td class="text-center"><span class="badge badge-amber">High</span></td>
+                <td>US-18</td>
+                <td class="text-center"><span class="badge badge-danger">🔴 Otevřeno</span></td>
+                <td class="text-center"><button class="btn-toggle" aria-label="Zobrazit detail">▼</button></td>
+            </tr>
+            <tr id="detail-11" class="accordion-content">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        <div class="detail-actions">
+                            <div class="detail-title-group">
+                                <span class="detail-id-label">📌 Detail hlášení BR-12</span>
+                                <span class="badge badge-danger" title="Ověření v prohlížeči">🌐 Reprodukováno (01. 12. 2026)</span>
+                            </div>
+                            <button type="button" class="btn-copy" onclick="copyJiraMarkdown(event, 'raw-11', this)">
+                                📋 Kopírovat pro JIRA
+                            </button>
+                            <textarea id="raw-11" class="hidden-raw" readonly>### 🐞 BR-12 [SEC]: Nechráněné servisní a údržbové endpointy (/clear-cache, /migrate) dostupné veřejně s únikem ladicích dat
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login &amp; Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[SEC/Backend] Veřejně dostupné údržbové endpointy /clear-cache (200) a /migrate (500 + Sfdump)`
+* **Komponenta:** Backend / Routing / Zabezpečení (Security Misconfiguration)
+* **Závažnost (Severity):** Critical (OWASP A01:2021 Broken Access Control &amp; A05:2021 Security Misconfiguration – veřejné spuštění údržbových operací a únik interního výpisu)
+* **Priorita (Priority):** High (Kritická bezpečnostní zranitelnost vyžadující okamžitý hotfix)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
+* **Související Test Casy:** 
+  - `TC-58-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc58_sec_maintenance_endpoints_protected`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Servisní a údržbové endpointy aplikace nejsou chráněny proti přístupu neautorizovaných návštěvníků (Guest) ani běžných zákazníků (Customer). Veřejný `GET` požadavek na `/clear-cache` provede vyčištění cache a vrátí HTTP `200 OK` (`Cache cleared successfully`), zatímco `/migrate` spouští migrační trasu v `routes/web.php:19`, končí HTTP `500 Internal Server Error` a odhaluje diagnostický výstup Symfony VarDumper (`Sfdump`, `&quot;migrated!&quot; // routes/web.php:19`). Další cesty `/artisan/migrate` a `/optimize-clear` vracejí HTTP `200 OK` (SPA catch-all) místo `401/403/404`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Aplikace běží na `http://testovani.kitner.cz`.
+2. Uživatel je nepřihlášen (Guest) a následně přihlášen jako běžný Customer (`tester@kitner.cz` / `TajneHeslo123`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Jako nepřihlášený návštěvník (Guest) otevři `http://testovani.kitner.cz/clear-cache` a zkontroluj HTTP status a obsah odpovědi.
+2. Otevři `http://testovani.kitner.cz/migrate` a zkontroluj HTTP status a diagnostický výstup.
+3. Otevři `http://testovani.kitner.cz/artisan/migrate` a `http://testovani.kitner.cz/optimize-clear`.
+4. Přihlas se jako běžný Customer (`tester@kitner.cz` / `TajneHeslo123`) a znovu otevři `http://testovani.kitner.cz/clear-cache`.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Servisní a údržbové endpointy nejsou veřejně vystaveny nepřihlášeným návštěvníkům ani běžným zákazníkům — server požadavky odmítne s HTTP `401`, `403` nebo `404`.
+* Nedochází ke spuštění migrací ani čištění cache a odpověď nevrací žádné interní technické ani ladicí výpisy (`Sfdump`, cesty ke zdrojovým souborům).
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `GET /clear-cache` (Guest i Customer) vrací HTTP `200 OK` s textem `Cache cleared successfully`.
+* `GET /migrate` vrací HTTP `500 Internal Server Error` s ladicím výpisem Symfony VarDumper (`Sfdump`) odhalujícím `&quot;migrated!&quot; // routes/web.php:19`.
+* `GET /artisan/migrate` a `GET /optimize-clear` vracejí HTTP `200 OK` (SPA catch-all HTML šablona) místo `401/403/404`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
+* **Byznysový dopad:** Kdokoliv z internetu může opakovaně mazat aplikační cache (výkonnostní DoS), spouštět databázové migrace a číst interní strukturu serveru.
+* **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A01 (Broken Access Control) a A05 (Security Misconfiguration).
+* **Dopad na testování:** Blokuje všech 8 parametrizovaných běhů testu `TC-58-SEC` (označeno `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-12_20261201_1316.png`
+* **Doplňkový screenshot (`/migrate` 500 + Sfdump):** `reports/screenshots/verify_BR-12_migrate_20261201_1316.png`
+* **Síťový log z prohlížeče:**
+
+```text
+GET http://testovani.kitner.cz/clear-cache (Guest &amp; Customer) -&gt; 200 OK (&quot;Cache cleared successfully&quot;)
+GET http://testovani.kitner.cz/migrate (Guest) -&gt; 500 Internal Server Error (Symfony VarDumper Sfdump: &quot;migrated!&quot; // routes/web.php:19)
+GET http://testovani.kitner.cz/artisan/migrate -&gt; 200 OK (SPA catch-all)
+GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend (`routes/web.php`):**  
+   Úplně odstranit veřejné webové routy `/clear-cache` a `/migrate` (včetně `dd(&quot;migrated!&quot;)`) a spouštět údržbové příkazy výhradně přes CLI (`php artisan ...`) v CI/CD pipeline.
+2. **Server / Konfigurace:**  
+   Vypnout debug výpisy v prostředí (`APP_DEBUG=false`), odstranit hlavičku `x-powered-by` a pro neexistující servisní trasy vracet korektní HTTP `404 Not Found`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*</textarea>
+                        </div>
+                        <div class="detail-section">
+                            <h4>📋 JIRA Ticket Metadata</h4>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[SEC/Backend] Veřejně dostupné údržbové endpointy /clear-cache (200) a /migrate (500 + Sfdump)</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Backend / Routing / Zabezpečení (Security Misconfiguration)</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Critical (OWASP A01:2021 Broken Access Control &amp; A05:2021 Security Misconfiguration – veřejné spuštění údržbových operací a únik interního výpisu)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>High (Kritická bezpečnostní zranitelnost vyžadující okamžitý hotfix)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-18: Řízení přístupu na základě rolí (RBAC)</code>](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-58-SEC</code> (v [<code>tests/security/test_security.py</code>](../tests/security/test_security.py), testovací funkce <code>test_tc58_sec_maintenance_endpoints_protected</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+                        </div>
+                        <div class="sections-grid">
+                            
+                <div class="detail-section">
+                    <h4>📝 Popis problému (Description)</h4>
+                    <div class="sec-body"><p>Servisní a údržbové endpointy aplikace nejsou chráněny proti přístupu neautorizovaných návštěvníků (Guest) ani běžných zákazníků (Customer). Veřejný <code>GET</code> požadavek na <code>/clear-cache</code> provede vyčištění cache a vrátí HTTP <code>200 OK</code> (<code>Cache cleared successfully</code>), zatímco <code>/migrate</code> spouští migrační trasu v <code>routes/web.php:19</code>, končí HTTP <code>500 Internal Server Error</code> a odhaluje diagnostický výstup Symfony VarDumper (<code>Sfdump</code>, <code>&quot;migrated!&quot; // routes/web.php:19</code>). Další cesty <code>/artisan/migrate</code> a <code>/optimize-clear</code> vracejí HTTP <code>200 OK</code> (SPA catch-all) místo <code>401/403/404</code>.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>⚙️ Předpoklady (Preconditions)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Aplikace běží na <code>http://testovani.kitner.cz</code>.</li>
+<li>Uživatel je nepřihlášen (Guest) a následně přihlášen jako běžný Customer (<code>tester@kitner.cz</code> / <code>TajneHeslo123</code>).</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>👣 Kroky k reprodukci (Steps to Reproduce)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Jako nepřihlášený návštěvník (Guest) otevři <code>http://testovani.kitner.cz/clear-cache</code> a zkontroluj HTTP status a obsah odpovědi.</li>
+<li>Otevři <code>http://testovani.kitner.cz/migrate</code> a zkontroluj HTTP status a diagnostický výstup.</li>
+<li>Otevři <code>http://testovani.kitner.cz/artisan/migrate</code> a <code>http://testovani.kitner.cz/optimize-clear</code>.</li>
+<li>Přihlas se jako běžný Customer (<code>tester@kitner.cz</code> / <code>TajneHeslo123</code>) a znovu otevři <code>http://testovani.kitner.cz/clear-cache</code>.</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section sec-expected">
+                    <h4>✅ Očekávané chování (Expected Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Servisní a údržbové endpointy nejsou veřejně vystaveny nepřihlášeným návštěvníkům ani běžným zákazníkům — server požadavky odmítne s HTTP <code>401</code>, <code>403</code> nebo <code>404</code>.</li>
+<li>Nedochází ke spuštění migrací ani čištění cache a odpověď nevrací žádné interní technické ani ladicí výpisy (<code>Sfdump</code>, cesty ke zdrojovým souborům).</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-actual">
+                    <h4>❌ Skutečné chování (Actual Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><code>GET /clear-cache</code> (Guest i Customer) vrací HTTP <code>200 OK</code> s textem <code>Cache cleared successfully</code>.</li>
+<li><code>GET /migrate</code> vrací HTTP <code>500 Internal Server Error</code> s ladicím výpisem Symfony VarDumper (<code>Sfdump</code>) odhalujícím <code>&quot;migrated!&quot; // routes/web.php:19</code>.</li>
+<li><code>GET /artisan/migrate</code> a <code>GET /optimize-clear</code> vracejí HTTP <code>200 OK</code> (SPA catch-all HTML šablona) místo <code>401/403/404</code>.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-impact">
+                    <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Byznysový dopad:</strong> Kdokoliv z internetu může opakovaně mazat aplikační cache (výkonnostní DoS), spouštět databázové migrace a číst interní strukturu serveru.</li>
+<li><strong>Bezpečnostní klasifikace:</strong> OWASP Top 10:2021 – A01 (Broken Access Control) a A05 (Security Misconfiguration).</li>
+<li><strong>Dopad na testování:</strong> Blokuje všech 8 parametrizovaných běhů testu <code>TC-58-SEC</code> (označeno <code>@pytest.mark.xfail(strict=True)</code>).</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Screenshot z živého ověření:</strong> <code>reports/screenshots/verify_BR-12_20261201_1316.png</code></li>
+<li>**Doplňkový screenshot (<code>/migrate</code> 500 + Sfdump):** <code>reports/screenshots/verify_BR-12_migrate_20261201_1316.png</code></li>
+<li><strong>Síťový log z prohlížeče:</strong></li>
+</ul>
+<pre class="code-block"><code>GET http://testovani.kitner.cz/clear-cache (Guest &amp; Customer) -&gt; 200 OK (&quot;Cache cleared successfully&quot;)
+GET http://testovani.kitner.cz/migrate (Guest) -&gt; 500 Internal Server Error (Symfony VarDumper Sfdump: &quot;migrated!&quot; // routes/web.php:19)
+GET http://testovani.kitner.cz/artisan/migrate -&gt; 200 OK (SPA catch-all)
+GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../reports/screenshots/verify_BR-12_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_20261201_1316.png v novém okně"><img src="../reports/screenshots/verify_BR-12_20261201_1316.png" alt="verify_BR-12_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_20261201_1316.png</span></a><a class="evidence-card" href="../reports/screenshots/verify_BR-12_migrate_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_migrate_20261201_1316.png v novém okně"><img src="../reports/screenshots/verify_BR-12_migrate_20261201_1316.png" alt="verify_BR-12_migrate_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_migrate_20261201_1316.png</span></a></div></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💡 Doporučené řešení pro vývojáře (Fix Recommendation)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>**Backend (<code>routes/web.php</code>):**</li>
+</ol>
+<p>Úplně odstranit veřejné webové routy <code>/clear-cache</code> a <code>/migrate</code> (včetně <code>dd(&quot;migrated!&quot;)</code>) a spouštět údržbové příkazy výhradně přes CLI (<code>php artisan ...</code>) v CI/CD pipeline.</p>
+<ol class="md-list">
+<li><strong>Server / Konfigurace:</strong></li>
+</ol>
+<p>Vypnout debug výpisy v prostředí (<code>APP_DEBUG=false</code>), odstranit hlavičku <code>x-powered-by</code> a pro neexistující servisní trasy vracet korektní HTTP <code>404 Not Found</code>.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Datum re-testu:</strong> <em>(vyplní se po nasazení opravy)</em></li>
+<li><strong>Verifikoval:</strong> <em>(jméno testera po re-testu)</em></li>
+<li><strong>Výsledek re-testu:</strong> <em>(zatím neproveden)</em></li>
 </ul></div>
                 </div>
                 

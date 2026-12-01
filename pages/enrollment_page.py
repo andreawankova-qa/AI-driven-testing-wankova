@@ -1,5 +1,6 @@
 from playwright.sync_api import Page, Locator
 from pages.base_page import BasePage
+from config.settings import settings
 
 
 class EnrollmentPage(BasePage):
@@ -12,6 +13,15 @@ class EnrollmentPage(BasePage):
         self.ico_input: Locator = page.get_by_test_id("ico_input")
         self.phone_input: Locator = page.get_by_test_id("phone_input")
         self.submit_button: Locator = page.get_by_test_id("registration_link")
+
+    def get_url(self, iteration_id: int) -> str:
+        """Vrátí URL adresu registračního formuláře pro konkrétní běh kurzu."""
+        return f"{settings.BASE_URL}/courses/{iteration_id}/register"
+
+    def open(self, iteration_id: int):
+        """Otevře registrační formulář pro konkrétní běh (iteraci) kurzu."""
+        self.navigate_to(self.get_url(iteration_id))
+        return self
 
     def fill_enrollment_form(self, phone: str, ico: str = None):
         """Vyplní formulář zápisu na kurz."""

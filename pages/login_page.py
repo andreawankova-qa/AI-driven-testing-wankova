@@ -41,6 +41,11 @@ class LoginPage(BasePage):
         self.login_button.click()
         return self
 
+    def click_register_link(self):
+        """Klikne na odkaz pro přechod na registrační stránku."""
+        self.register_link.click()
+        return self
+
     def login(self, email: str, password: str):
         """Provede kompletní přihlašovací proces."""
         self.fill_email(email)

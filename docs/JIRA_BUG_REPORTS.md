@@ -14,6 +14,13 @@ Každá zaznamenaná chyba má přiděleno unikátní identifikační číslo (`
 | [**BR-03**](#br-03-auth-chybějící-klientské-rozhraní-pro-dokončení-obnovy-hesla-na-reset-password) | `AUTH` | Chybějící klientské rozhraní pro dokončení obnovy hesla na `/reset-password` | **High** | **High** | US-05 | 🔴 Otevřeno |
 | [**BR-04**](#br-04-enr-chybná-validace-nepovinného-ičo--prázdné-pole-způsobuje-chybu-neplatné-ičo-a-blokuje-zápis) | `ENR` | Chybná validace nepovinného IČO – prázdné pole blokuje registraci s chybou „Neplatné IČO“ | **Medium** | **High** | US-11 | 🔴 Otevřeno |
 | [**BR-05**](#br-05-auth-chybějící-klientské-rozhraní-pro-ověření-e-mailu-overeni-emailu-a-emailverify) | `AUTH` | Chybějící klientské rozhraní pro ověření e-mailu (/overeni-emailu a /email/verify) | **High** | **Medium** | US-06 | 🔴 Otevřeno |
+| [**BR-06**](#br-06-enr-aplikace-povolí-duplicitní-zápis-stejného-zákazníka-na-tentýž-běh-kurzu-a-navyšuje-obsazenost-kapacity) | `ENR` | Aplikace povolí duplicitní zápis stejného zákazníka na tentýž běh kurzu a navyšuje obsazenost kapacity | **High** | **High** | US-11 | 🔴 Otevřeno |
+| [**BR-07**](#br-07-enr-lektor-má-v-navigaci-položku-moje-kurzy-a-přímý-přístup-na-my-courses) | `ENR` | Lektor má v navigaci položku „Moje kurzy“ a přímý přístup na /my-courses | **High** | **Medium** | US-12, US-18 | 🔴 Otevřeno |
+| [**BR-08**](#br-08-enr-přehled-moje-kurzy-i-api-apicoursesmy-skryjí-další-zapsané-běhy-téhož-kurzu) | `ENR` | Přehled „Moje kurzy“ i API /api/courses/my skryjí další zapsané běhy téhož kurzu | **High** | **High** | US-12 | 🔴 Otevřeno |
+| [**BR-09**](#br-09-lec-chybějící-informační-zpráva-prázdného-stavu-empty-state-na-stránce-seznamu-účastníků) | `LEC` | Chybějící informační zpráva prázdného stavu (Empty State) na stránce seznamu účastníků | **Low** | **Low** | US-15 | 🔴 Otevřeno |
+| [**BR-10**](#br-10-prf-formulář-profilu-při-prázdném-jménu-ignoruje-chybu-api-http-422-a-tiše-přesměruje-na-home) | `PRF` | Formulář profilu při prázdném jménu ignoruje chybu API (HTTP 422) a tiše přesměruje na /home | **Medium** | **Medium** | US-17, US-25 | 🔴 Otevřeno |
+| [**BR-11**](#br-11-sec-přihlášený-uživatel-není-přesměrován-z-autentizačních-stránek-login-register-forgot-password-password-reset-na-home) | `SEC` | Přihlášený uživatel není přesměrován z autentizačních stránek (/login, /register, /forgot-password, /password-reset) na /home | **Medium** | **Medium** | US-18 | 🔴 Otevřeno |
+| [**BR-12**](#br-12-sec-nechráněné-servisní-a-údržbové-endpointy-clear-cache-migrate-dostupné-veřejně-s-únikem-ladicích-dat) | `SEC` | Nechráněné servisní a údržbové endpointy (/clear-cache, /migrate) dostupné veřejně s únikem ladicích dat | **Critical** | **High** | US-18 | 🔴 Otevřeno |
 
 > [!NOTE]
 > **Životní cyklus stavů incidentu:** `🔴 Otevřeno (Open)` ➔ `🟡 V řešení (In Progress)` ➔ `🟢 Vyřešeno (Closed / Verified)`  
@@ -455,3 +462,619 @@ URL: http://testovani.kitner.cz/email/verify -> status: 200, TITLE: Document, TE
 
 #### 🔄 Záznam o verifikaci opravy (Verification Log)
 * *23. 11. 2026:* Chyba potvrzena v testovacím prostředí (`TC-17-AUTH`, `TC-18-AUTH`, `TC-19-AUTH` označeny jako `@pytest.mark.xfail(..., strict=True)`). Čeká na opravu.
+
+---
+
+### 🐞 BR-06 [ENR]: Aplikace povolí duplicitní zápis stejného zákazníka na tentýž běh kurzu a navyšuje obsazenost kapacity
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[ENR/Backend] Aplikace povolí duplicitní zápis na tentýž běh kurzu a opakovaně zvyšuje obsazenost`
+* **Komponenta:** Backend API / Frontend / Zápis na kurz (Enrollment)
+* **Závažnost (Severity):** High (Porušení integrity dat obsazenosti běhu a duplicitní přihlášky bez ochrany)
+* **Priorita (Priority):** High (Přímý dopad na klíčový byznysový proces zápisu a dostupnou kapacitu kurzů)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-11: Zápis zákazníka na běh kurzu`](požadavky_ust_podle_src.md#us-11-zápis-zákazníka-na-běh-kurzu)
+* **Související Test Casy:** 
+  - `TC-52-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc52_enr_duplicate_enrollment_same_iteration_rejected`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Zákazník, který je již zapsán na konkrétní běh kurzu, se může opakovaně zapsat na tentýž běh kurzu. Frontend ponechává tlačítko „Nezávazná registrace“ aktivní a backendový endpoint `POST /api/courses/enroll/<iteration_id>` nekontroluje existenci vazby `(user_id, course_iteration_id)` — místo odmítnutí vrátí HTTP `200 OK` (`{"message":"Successfully enrolled"}`) a pokaždé navýší obsazenou kapacitu běhu o `+1`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. V systému existuje přihlášený zákazník (např. nově registrovaný účet `verify.enr.202612011317@example.com`, heslo `TajneHeslo123`).
+2. Na kurzu `http://testovani.kitner.cz/courses/1` existuje volný běh (např. `iteration_id = 1503`, výchozí `Kapacita: 0/12`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se jako zákazník a otevři detail kurzu `http://testovani.kitner.cz/courses/1`.
+2. U volného běhu (`iteration_id = 1503`, `Kapacita: 0/12`) klikni na „Nezávazná registrace“ (`/courses/1503/register`).
+3. Vyplň platný telefon `777123456` a platné IČO `25596641` a formulář odešli (1. zápis → kapacita vzroste na `1/12`).
+4. Vrať se na detail kurzu `http://testovani.kitner.cz/courses/1`, znovu klikni na „Nezávazná registrace“ u téhož běhu (`1503`) a formulář odešli podruhé se stejnými údaji.
+5. Zkontroluj síťovou odpověď `POST /api/courses/enroll/1503`, reakci UI a obsazenost běhu na detailu kurzu.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Systém odmítne duplicitní zápis stejného zákazníka na tentýž běh kurzu (např. HTTP `409 Conflict` nebo `422 Unprocessable Content`).
+* Uživateli se zobrazí srozumitelná informace, že je na tento běh již přihlášen (případně se mu tlačítko registrace u daného běhu vůbec nenabízí).
+* Obsazenost běhu (`Kapacita`) se nezvýší podruhé (zůstane `1/12`).
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `POST http://testovani.kitner.cz/api/courses/enroll/1503` vrátí při druhém pokusu HTTP `200 OK` s JSON tělem `{"message":"Successfully enrolled"}`.
+* Zobrazí se úspěšný alert `proběhla úspěšná registrace.` a uživatel je přesměrován na `/my-courses` bez jakékoliv chybové hlášky.
+* Na detailu kurzu `/courses/1` se obsazenost běhu `1503` zvýší z `1/12` na `2/12`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Jeden zákazník může nechtěně i úmyslně (DoS na kapacitu) vyčerpat všechna volná místa v běhu kurzu opakovaným zápisem a zablokovat ostatní zájemce.
+* **Bezpečnostní klasifikace:** Business Logic Flaw / nedostatečná integrita dat na backendu.
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-52-ENR` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-06_20261201_1321.png`
+* **Síťový log z prohlížeče:**
+
+```text
+POST http://testovani.kitner.cz/api/courses/enroll/1503 -> 200 OK
+Response JSON: {"message":"Successfully enrolled"}
+Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -> 1/12 -> 2/12
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend API & Databáze:**  
+   Přidat unikátní index `UNIQUE(user_id, course_iteration_id)` v pivot tabulce zápisů a před vložením kontrolovat existenci zápisu; při duplicitě vrátit HTTP `409 Conflict` s českou hláškou (např. *„Na tento termín kurzu jste již přihlášen.“*).
+2. **Frontend (Detail kurzu / EnrollmentPage):**  
+   U již zapsaného běhu zobrazit stav *„Již jste přihlášen“* místo tlačítka *„Nezávazná registrace“* a při HTTP `409` zobrazit chybovou hlášku ve formuláři.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-07 [ENR]: Lektor má v navigaci položku „Moje kurzy“ a přímý přístup na /my-courses
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[ENR/RBAC] Lektor má v horní navigaci zobrazenu položku „Moje kurzy“ a přístup na /my-courses`
+* **Komponenta:** Frontend / Routing / Autorizace (RBAC) / Backend API
+* **Závažnost (Severity):** High (OWASP A01:2021 – Broken Access Control: vystavení zákaznické sekce roli Lektor)
+* **Priorita (Priority):** Medium (Porušení RBAC bez úniku cizích dat – API vrací prázdné pole `[]`)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-12: Přehled zapsaných kurzů (Moje kurzy)`](požadavky_ust_podle_src.md#us-12-přehled-zapsaných-kurzů-moje-kurzy)
+  - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
+* **Související Test Casy:** 
+  - `TC-53-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc53_enr_lecturer_cannot_access_my_courses`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Sekce „Moje kurzy“ (`/my-courses`) má být dle `US-12 AK-1` přístupná z navigace výhradně přihlášeným uživatelům v roli **Zákazník (Customer)**. Přihlášenému **Lektorovi (`role_id: 2`)** se však v horní navigaci odkaz „Moje kurzy“ zobrazuje a po kliknutí (nebo přímém zadání URL `/my-courses`) se bez přesměrování či chyby oprávnění načte zákaznická stránka „Mé zapsané kurzy“.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. V systému existuje aktivní uživatelský účet v roli **Lektor**:
+   - **E-mail:** `lector@lector.com`
+   - **Heslo:** `lector@lector.com`
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Otevři `http://testovani.kitner.cz/login` a přihlas se jako Lektor (`lector@lector.com` / `lector@lector.com`).
+2. Zkontroluj položky v horní navigační liště.
+3. Klikni na položku „Moje kurzy“ (nebo zadej přímo URL `http://testovani.kitner.cz/my-courses`).
+4. Zkontroluj výslednou URL, HTTP status volání `GET /api/courses/my` a zobrazený obsah stránky.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Horní navigace pro roli Lektor nezobrazuje odkaz „Moje kurzy“.
+* Přímý pokus lektora otevřít `/my-courses` je zablokován přesměrováním (např. na `/courses` nebo `/home`) nebo chybou oprávnění `403 Forbidden`.
+* Zákaznická sekce „Mé zapsané kurzy“ se lektorovi nevykreslí.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Horní navigace zobrazuje lektorovi viditelný odkaz „Moje kurzy“ (`http://testovani.kitner.cz/my-courses`).
+* Po otevření `/my-courses` zůstane URL `http://testovani.kitner.cz/my-courses`, `GET /api/courses/my` vrátí HTTP `200 OK` (`[]`) a na stránce se vykreslí nadpis `h1` „Mé zapsané kurzy“.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Matoucí rozhraní pro lektory (zobrazuje se prázdná zákaznická sekce, kterou lektor nemůže používat) a nekonzistentní prosazování rolí.
+* **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A01 (Broken Access Control).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-53-ENR` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-07_20261201_1321.png`
+* **Síťový log z prohlížeče:**
+
+```text
+GET http://testovani.kitner.cz/api/user -> 200 OK {"id":6,"email":"lector@lector.com","role_id":2,...}
+GET http://testovani.kitner.cz/api/courses/my -> 200 OK []
+Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: "Mé zapsané kurzy")
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (Navbar & Router Guard):**  
+   Skrýt odkaz „Moje kurzy“ pro roli Lektor (`role_id !== 1`) a přidat route guard na `/my-courses`, který lektora přesměruje na `/courses`.
+2. **Backend API:**  
+   Na endpointu `GET /api/courses/my` vynutit middleware pro roli Customer a pro lektora vracet HTTP `403 Forbidden`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-08 [ENR]: Přehled „Moje kurzy“ i API /api/courses/my skryjí další zapsané běhy téhož kurzu
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[ENR/Backend] GET /api/courses/my a sekce „Moje kurzy“ zobrazují pouze 1 běh téhož kurzu`
+* **Komponenta:** Backend API / Frontend (Moje kurzy)
+* **Závažnost (Severity):** High (Zákazník nevidí svůj reálně zapsaný běh kurzu a jeho organizační údaje bez workaroundu)
+* **Priorita (Priority):** High (Závažná funkční chyba v přehledu zakoupených/zapsaných termínů zákazníka)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-12: Přehled zapsaných kurzů (Moje kurzy)`](požadavky_ust_podle_src.md#us-12-přehled-zapsaných-kurzů-moje-kurzy)
+* **Související Test Casy:** 
+  - `TC-54-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc54_enr_my_courses_displays_all_enrolled_iterations_of_same_course`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Pokud se zákazník zapíše na dva různé běhy (termíny) téhož kurzu, backendový endpoint `GET /api/courses/my` vrátí pouze jeden záznam (první zapsaný běh) a druhý zapsaný běh je v odpovědi API i v uživatelském rozhraní sekce „Moje kurzy“ (`/my-courses`) zcela skryt.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. V systému existuje přihlášený zákazník (např. `verify.enr.202612011317@example.com`, heslo `TajneHeslo123`).
+2. Na kurzu `http://testovani.kitner.cz/courses/1` („Jak ovládat GIT“) existují alespoň dva různé volné běhy (např. `iteration_id = 1503` s termínem `4. 12. 2063` a `iteration_id = 1504` s termínem `9. 6. 2052`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se jako zákazník a otevři detail kurzu `http://testovani.kitner.cz/courses/1`.
+2. Zapiš se na první volný běh (`iteration_id = 1503`, `4. 12. 2063`) s telefonem `777123456` a IČO `25596641`.
+3. Vrať se na `http://testovani.kitner.cz/courses/1` a zapiš se na druhý odlišný volný běh téhož kurzu (`iteration_id = 1504`, `9. 6. 2052`) se stejnými údaji.
+4. Otevři sekci „Moje kurzy“ (`http://testovani.kitner.cz/my-courses`) a zkontroluj odpověď `GET /api/courses/my` i vykreslené karty.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Endpoint `GET /api/courses/my` vrátí oba zapsané běhy (`iteration_id = 1503` i `iteration_id = 1504`).
+* Sekce „Moje kurzy“ zobrazí oba zapsané běhy s jejich odlišnými termíny (`4. 12. 2063` a `9. 6. 2052`), žádný zapsaný běh není skryt ani sloučen.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Oba zápisy (`POST /api/courses/enroll/1503` i `POST /api/courses/enroll/1504`) proběhly s HTTP `200 OK`.
+* `GET http://testovani.kitner.cz/api/courses/my` však vrátí pole obsahující **pouze 1 objekt** (`iteration.id = 1503`, `4. 12. 2063`), zatímco běh `1504` (`9. 6. 2052`) zcela chybí.
+* V UI `/my-courses` je vykreslena pouze 1 karta kurzu.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Zákazník zapsaný na více termínů téhož kurzu ztrácí přehled o svém druhém termínu (datum, čas, místo konání), což vede k dotazům na podporu nebo zmeškání výuky.
+* **Bezpečnostní klasifikace:** N/A (funkční / datová chyba agregace na backendu).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-54-ENR` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-08_20261201_1321.png`
+* **Síťový log z prohlížeče:**
+
+```text
+POST /api/courses/enroll/1503 -> 200 OK
+POST /api/courses/enroll/1504 -> 200 OK
+GET  /api/courses/my -> 200 OK (length = 1):
+[{"course":{"id":1,"name":"Jak ovládat GIT",...},"iteration":{"id":1503,"course_id":1,"time_from":"2063-12-04 00:00:00",...}}]
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend API (`GET /api/courses/my`):**  
+   Dotazovat zapsané záznamy podle `course_iteration_id` (iterací z pivot tabulky) namísto deduplikace/seskupení podle `course_id`, aby se pro každý zapsaný běh vrátil samostatný záznam.
+2. **Frontend (`MyCoursesPage`):**  
+   Použít `iteration.id` jako unikátní `:key` při vykreslování karet v seznamu `v-for` / `.map()`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-09 [LEC]: Chybějící informační zpráva prázdného stavu (Empty State) na stránce seznamu účastníků
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[LEC/UI] Stránka /courses/:id/participants bez zapsaných studentů nezobrazuje Empty State hlášku`
+* **Komponenta:** Frontend / UI (Seznam účastníků)
+* **Závažnost (Severity):** Low (UX a informační nedostatek bez blokace funkčnosti či ztráty dat)
+* **Priorita (Priority):** Low (Drobná UX úprava zařaditelná do backlogu)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-15: Zobrazení seznamu přihlášených účastníků kurzu`](požadavky_ust_podle_src.md#us-15-zobrazení-seznamu-přihlášených-účastníků-kurzu)
+* **Související Test Casy:** 
+  - `TC-55-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py), testovací funkce `test_tc55_lec_empty_participants_list_state`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Pokud lektor otevře seznam přihlášených účastníků u běhu kurzu, na který se zatím nepřihlásil žádný student (`Kapacita: 0/12`), zobrazí se pouze nadpis „Seznam přihlášených“ a hlavička tabulky s prázdným tělem `<tbody></tbody>`. Stránka nezobrazuje žádnou srozumitelnou informační zprávu prázdného stavu (Empty State) dle `US-15 AK-4`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. V systému existuje přihlášený uživatel v roli **Lektor**:
+   - **E-mail:** `lector@lector.com`
+   - **Heslo:** `lector@lector.com`
+2. Na kurzu `http://testovani.kitner.cz/courses/1` existuje vypsaný běh s `0` přihlášenými účastníky (např. `iteration_id = 1502`, `Kapacita: 0/12`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se na `http://testovani.kitner.cz/login` jako Lektor (`lector@lector.com` / `lector@lector.com`).
+2. Otevři detail kurzu `http://testovani.kitner.cz/courses/1`.
+3. Najdi běh s obsazeností `Kapacita: 0/12` (`iteration_id = 1502`) a klikni u něj na tlačítko „Přihlášení“ (`/courses/1502/participants`).
+4. Zkontroluj vykreslený obsah stránky a tabulky.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Stránka zobrazí srozumitelnou informační zprávu prázdného stavu (např. *„Na tento běh kurzu se zatím nepřihlásil žádný účastník.“*).
+* Layout stránky zůstane korektní bez prázdných/rozbitých řádků.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `GET http://testovani.kitner.cz/api/courses/iterations/1502/enrolled` vrátí HTTP `200 OK` s prázdným polem `[]`.
+* Stránka vykreslí pouze nadpis „Seznam přihlášených“ a hlavičku tabulky (`JMÉNO`, `EMAIL`, `TELEFON`, `IČO`) s prázdným `<tbody></tbody>` bez jakékoliv informační hlášky.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Lektor na první pohled nepozná, zda na běh skutečně nikdo není přihlášen, nebo zda selhalo načtení dat.
+* **Bezpečnostní klasifikace:** N/A (UX vada).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-55-LEC` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-09_20261201_1324.png`
+* **Síťový log z prohlížeče:**
+
+```text
+GET http://testovani.kitner.cz/api/courses/iterations/1502/enrolled -> 200 OK []
+DOM: <h1>Seznam přihlášených</h1> + <table><thead>...</thead><tbody></tbody></table> (žádná empty-state zpráva)
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (komponenta seznamu účastníků):**  
+   Při `participants.length === 0` vykreslit podmíněný blok s textem *„Na tento běh kurzu se zatím nepřihlásil žádný účastník.“* (a atributem `data-testid="participants_empty_state"`).
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-10 [PRF]: Formulář profilu při prázdném jménu ignoruje chybu API (HTTP 422) a tiše přesměruje na /home
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[PRF/Validace] Formulář /profile při prázdném jménu ignoruje HTTP 422 a tiše přesměruje na /home`
+* **Komponenta:** Frontend / Validace / Profil
+* **Závažnost (Severity):** Medium (Chybějící klientská validace povinného pole a tiché zahození chyby 422)
+* **Priorita (Priority):** Medium (Běžná validační vada s workaroundem – uživatel dostává zavádějící zpětnou vazbu)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-17: Úprava uživatelského profilu`](požadavky_ust_podle_src.md#us-17-úprava-uživatelského-profilu)
+* **Související Test Casy:** 
+  - `TC-56-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py), testovací funkce `test_tc56_prf_required_name_email_and_email_format_validation[empty-name]`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Při pokusu o uložení profilu (`/profile`) s vymazaným povinným polem „Uživatelské jméno“ (a platným e-mailem, telefonem i IČO) odešle frontend požadavek `POST /api/users/edit`. Backend správně vrátí HTTP `422 Unprocessable Content` (`"The name field is required."`), ale frontend chybovou odpověď ignoruje, nezobrazí žádnou validační hlášku a uživatele tiše přesměruje na `/home`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. V systému existuje přihlášený uživatel (např. `verify.enr.202612011317@example.com`, heslo `TajneHeslo123`, jméno `Verify Enr`).
+2. Uživatel má v profilu platný e-mail, telefon (`777123456`) a platné IČO (`25596641`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se a otevři stránku úpravy profilu `http://testovani.kitner.cz/profile`.
+2. Vymaž hodnotu v poli „Uživatelské jméno“ na prázdný řetězec (`""`).
+3. Ponech platný e-mail, telefon i IČO a klikni na tlačítko „Uložit“.
+4. Zkontroluj síťový požadavek `POST /api/users/edit`, konzoli a výslednou stránku.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Formulář se neuloží a uživatel zůstane na stránce `/profile`.
+* U pole „Uživatelské jméno“ se zobrazí srozumitelná validační chyba o povinnosti pole.
+* Nedojde k přesměrování na `/home`.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `POST http://testovani.kitner.cz/api/users/edit` vrátí HTTP `422 Unprocessable Content` s tělem `{"message":"The name field is required.","errors":{"name":["The name field is required."]}}`.
+* Frontend chybu `422` nezpracuje, nezobrazí žádnou validační chybu a tiše přesměruje uživatele na `http://testovani.kitner.cz/home`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Uživatel je přesměrován stejně jako při úspěšném uložení a nemá žádnou zpětnou vazbu, že jeho akce selhala (porušení `US-17 AK-2` i `US-25 AK-2`).
+* **Bezpečnostní klasifikace:** N/A (validační / UX chyba).
+* **Dopad na testování:** Blokuje scénář `empty-name` v automatizovaném testu `TC-56-PRF` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-10_20261201_1324.png`
+* **Síťový a konzolový log z prohlížeče:**
+
+```text
+POST http://testovani.kitner.cz/api/users/edit -> 422 Unprocessable Content
+Response JSON: {"message":"The name field is required.","errors":{"name":["The name field is required."]}}
+Console: Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
+Final URL: http://testovani.kitner.cz/home (bez validační hlášky)
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (komponenta `/profile`):**  
+   Přidat klientskou validaci neprázdnosti pole `name` před odesláním a v handleru `POST /api/users/edit` provést přesměrování na `/home` výhradně při úspěšné odpovědi `2xx`; při `422` zobrazit chyby z `response.data.errors` u příslušných polí.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-11 [SEC]: Přihlášený uživatel není přesměrován z autentizačních stránek (/login, /register, /forgot-password, /password-reset) na /home
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[SEC/Routing] Chybějící guest guard – přihlášený uživatel zůstává na /login, /register, /forgot-password a /password-reset`
+* **Komponenta:** Frontend / Routing / Autentizace
+* **Závažnost (Severity):** Medium (Chybějící směrování již přihlášeného uživatele mimo autentizační formuláře dle US-18 AK-7)
+* **Priorita (Priority):** Medium (Plánovaná oprava v rámci autentizačních route guardů)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
+* **Související Test Casy:** 
+  - `TC-57-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc57_sec_authenticated_user_redirected_from_auth_pages`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Již přihlášený uživatel (Customer i Lecturer) má být dle `US-18 AK-7` při pokusu otevřít autentizační stránky (`/login`, `/register`, `/forgot-password`, `/password-reset/:token`) automaticky přesměrován na domovskou stránku `/home`. Aplikace však žádný guest guard neprovádí a přihlášenému uživateli vykreslí samotné autentizační formuláře i při aktivní session.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Uživatel je již přihlášen v aplikaci (např. Customer `tester@kitner.cz`, heslo `TajneHeslo123`, v navigaci je viditelné tlačítko „Odhlásit se“).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se na `http://testovani.kitner.cz/login` jako Customer (`tester@kitner.cz` / `TajneHeslo123`).
+2. V adresním řádku postupně otevři:
+   - `http://testovani.kitner.cz/login`
+   - `http://testovani.kitner.cz/register`
+   - `http://testovani.kitner.cz/forgot-password`
+   - `http://testovani.kitner.cz/password-reset/test-token`
+3. U každé stránky zkontroluj výslednou URL, zobrazený formulář a stav přihlášení v horní navigaci.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Při otevření každé ze čtyř autentizačních URL je již přihlášený uživatel automaticky přesměrován na `http://testovani.kitner.cz/home`.
+* Autentizační formuláře se přihlášenému uživateli nezobrazí a sezení zůstává aktivní.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Ani na jedné ze 4 URL nedojde k přesměrování na `/home` — prohlížeč zůstane na zadané autentizační URL (`200 OK`, `GET /api/user` vrací `200 OK`).
+* Vykreslí se příslušný autentizační formulář (`Přihlášení`, `Registrace`, `Zapoměli jste své heslo?`, `Zadejte své nové heslo`) současně s aktivní přihlášenou navigací (`Odhlásit se`).
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Nekonzistentní UX a riziko nechtěného přepsání či zmatení aktivní uživatelské session při návratu tlačítkem Zpět nebo přes záložku `/login`.
+* **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A07 (Identification and Authentication Failures – nedostatečná správa autentizačních tras).
+* **Dopad na testování:** Blokuje všech 4 parametrizovaných běhů testu `TC-57-SEC` (označeno `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-11_20261201_1316.png`
+* **Pozorování v prohlížeči:**
+
+```text
+GET /api/user -> 200 OK (aktivní session, v navigaci viditelné "Odhlásit se")
+/login -> zůstává na /login, zobrazen formulář "Přihlášení"
+/register -> zůstává na /register, zobrazen formulář "Registrace"
+/forgot-password -> zůstává na /forgot-password, zobrazen formulář obnovy hesla
+/password-reset/test-token -> zůstává na /password-reset/test-token, zobrazen formulář nového hesla
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (SPA Router):**  
+   Přidat `guestOnly` guard pro trasy `/login`, `/register`, `/forgot-password` a `/password-reset/:token`, který po ověření aktivního uživatele provede přesměrování na `/home`.
+2. **Backend (Laravel routes):**  
+   U serverově obsluhovaných autentizačních tras použít middleware `guest` s přesměrováním na `/home`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-12 [SEC]: Nechráněné servisní a údržbové endpointy (/clear-cache, /migrate) dostupné veřejně s únikem ladicích dat
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[SEC/Backend] Veřejně dostupné údržbové endpointy /clear-cache (200) a /migrate (500 + Sfdump)`
+* **Komponenta:** Backend / Routing / Zabezpečení (Security Misconfiguration)
+* **Závažnost (Severity):** Critical (OWASP A01:2021 Broken Access Control & A05:2021 Security Misconfiguration – veřejné spuštění údržbových operací a únik interního výpisu)
+* **Priorita (Priority):** High (Kritická bezpečnostní zranitelnost vyžadující okamžitý hotfix)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
+* **Související Test Casy:** 
+  - `TC-58-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc58_sec_maintenance_endpoints_protected`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Servisní a údržbové endpointy aplikace nejsou chráněny proti přístupu neautorizovaných návštěvníků (Guest) ani běžných zákazníků (Customer). Veřejný `GET` požadavek na `/clear-cache` provede vyčištění cache a vrátí HTTP `200 OK` (`Cache cleared successfully`), zatímco `/migrate` spouští migrační trasu v `routes/web.php:19`, končí HTTP `500 Internal Server Error` a odhaluje diagnostický výstup Symfony VarDumper (`Sfdump`, `"migrated!" // routes/web.php:19`). Další cesty `/artisan/migrate` a `/optimize-clear` vracejí HTTP `200 OK` (SPA catch-all) místo `401/403/404`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Aplikace běží na `http://testovani.kitner.cz`.
+2. Uživatel je nepřihlášen (Guest) a následně přihlášen jako běžný Customer (`tester@kitner.cz` / `TajneHeslo123`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Jako nepřihlášený návštěvník (Guest) otevři `http://testovani.kitner.cz/clear-cache` a zkontroluj HTTP status a obsah odpovědi.
+2. Otevři `http://testovani.kitner.cz/migrate` a zkontroluj HTTP status a diagnostický výstup.
+3. Otevři `http://testovani.kitner.cz/artisan/migrate` a `http://testovani.kitner.cz/optimize-clear`.
+4. Přihlas se jako běžný Customer (`tester@kitner.cz` / `TajneHeslo123`) a znovu otevři `http://testovani.kitner.cz/clear-cache`.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Servisní a údržbové endpointy nejsou veřejně vystaveny nepřihlášeným návštěvníkům ani běžným zákazníkům — server požadavky odmítne s HTTP `401`, `403` nebo `404`.
+* Nedochází ke spuštění migrací ani čištění cache a odpověď nevrací žádné interní technické ani ladicí výpisy (`Sfdump`, cesty ke zdrojovým souborům).
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `GET /clear-cache` (Guest i Customer) vrací HTTP `200 OK` s textem `Cache cleared successfully`.
+* `GET /migrate` vrací HTTP `500 Internal Server Error` s ladicím výpisem Symfony VarDumper (`Sfdump`) odhalujícím `"migrated!" // routes/web.php:19`.
+* `GET /artisan/migrate` a `GET /optimize-clear` vracejí HTTP `200 OK` (SPA catch-all HTML šablona) místo `401/403/404`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Kdokoliv z internetu může opakovaně mazat aplikační cache (výkonnostní DoS), spouštět databázové migrace a číst interní strukturu serveru.
+* **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A01 (Broken Access Control) a A05 (Security Misconfiguration).
+* **Dopad na testování:** Blokuje všech 8 parametrizovaných běhů testu `TC-58-SEC` (označeno `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-12_20261201_1316.png`
+* **Doplňkový screenshot (`/migrate` 500 + Sfdump):** `reports/screenshots/verify_BR-12_migrate_20261201_1316.png`
+* **Síťový log z prohlížeče:**
+
+```text
+GET http://testovani.kitner.cz/clear-cache (Guest & Customer) -> 200 OK ("Cache cleared successfully")
+GET http://testovani.kitner.cz/migrate (Guest) -> 500 Internal Server Error (Symfony VarDumper Sfdump: "migrated!" // routes/web.php:19)
+GET http://testovani.kitner.cz/artisan/migrate -> 200 OK (SPA catch-all)
+GET http://testovani.kitner.cz/optimize-clear -> 200 OK (SPA catch-all)
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend (`routes/web.php`):**  
+   Úplně odstranit veřejné webové routy `/clear-cache` a `/migrate` (včetně `dd("migrated!")`) a spouštět údržbové příkazy výhradně přes CLI (`php artisan ...`) v CI/CD pipeline.
+2. **Server / Konfigurace:**  
+   Vypnout debug výpisy v prostředí (`APP_DEBUG=false`), odstranit hlavičku `x-powered-by` a pro neexistující servisní trasy vracet korektní HTTP `404 Not Found`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
