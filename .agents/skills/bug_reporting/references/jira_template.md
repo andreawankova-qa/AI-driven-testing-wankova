@@ -69,7 +69,7 @@ Tato šablona definuje povinnou strukturu pro hlášení incidentů a chyb v pro
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
-* **Screenshot / Vizuální důkaz:** `reports/screenshots/<nazev_screenshotu>.png` (nebo odkaz na obrázek)
+* **Screenshot / Vizuální důkaz:** `docs/screenshots/<nazev_screenshotu>.png` (nebo odkaz na obrázek)
 * **Playwright Trace:** `reports/traces/<nazev_trace>.zip` (případně odkaz na HTML report v `reports/html/report.html`)
 * **Chybový výpis z testu (Console / Call Log / Traceback):**
 

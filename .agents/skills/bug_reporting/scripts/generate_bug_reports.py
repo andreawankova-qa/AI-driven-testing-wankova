@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import os
 import re
 import sys
 from datetime import datetime
@@ -363,10 +364,7 @@ def _resolve_screenshot_href(raw_path: str, output_dir: Path) -> str:
         resolved = candidate
 
     try:
-        return Path(
-            *([".."] * len(output_dir.resolve().relative_to(PROJECT_ROOT.resolve()).parts)),
-            resolved.relative_to(PROJECT_ROOT.resolve()),
-        ).as_posix()
+        return Path(os.path.relpath(resolved, output_dir.resolve())).as_posix()
     except ValueError:
         return cleaned
 
@@ -374,7 +372,7 @@ def _resolve_screenshot_href(raw_path: str, output_dir: Path) -> str:
 def render_screenshot_gallery(sec_body: str, output_dir: Path) -> str:
     """Vyhledá odkazy na obrázky screenshotů v textu a vykreslí jejich HTML náhledy."""
     img_matches = re.findall(
-        r"(?:!\[[^\]]*\]\(([^)]+\.(?:png|jpe?g|webp|gif))\)|[`\"']?((?:\.\./)?reports/screenshots/[^\s`\"')>]+?\.(?:png|jpe?g|webp|gif))[`\"']?)",
+        r"(?:!\[[^\]]*\]\(([^)]+\.(?:png|jpe?g|webp|gif))\)|[`\"']?((?:(?:\.\./)?(?:docs|reports)/screenshots/|screenshots/)[^\s`\"')>]+?\.(?:png|jpe?g|webp|gif))[`\"']?)",
         sec_body,
         flags=re.IGNORECASE,
     )

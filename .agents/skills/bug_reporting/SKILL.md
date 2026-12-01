@@ -67,7 +67,7 @@ Agent **vždy nejprve aktivně ověří** stav testů a reprodukuje chybu:
   - **Pokud již chyba existuje (DUPLICITA):** **Nový ticket se NEVYTVÁŘÍ.** Agent odkáže na existující `BR-XX` a jeho stav (`🔴 Otevřeno` / `🟡 V řešení`).
 
 ### 🌐 Krok 3: Povinné živé ověření v prohlížeči (`bug_verification`)
-Před založením nového `BR-XX` agent aktivuje skill `bug_verification` a pokusí se chybu nasimulovat přímo přes `browser` subagenta (nikoli jen testem), přičemž pořídí screenshot do `reports/screenshots/`:
+Před založením nového `BR-XX` agent aktivuje skill `bug_verification` a pokusí se chybu nasimulovat přímo přes `browser` subagenta (nikoli jen testem), přičemž pořídí screenshot do `docs/screenshots/`:
 * Pokud se chyba v prohlížeči **NEreprodukuje** ➔ **JIRA se nezakládá**, jde pravděpodobně o *Test Bug* (opravit a znovu spustit test).
 * Pokud se chyba v prohlížeči **reprodukuje** ➔ *Product Bug* je potvrzen, do metadat se zapíše `* **Ověření v prohlížeči:** Reprodukováno (<DD. MM. RRRR>)` a přiloží se screenshot.
 
@@ -102,7 +102,7 @@ Hodnoty se určují výhradně podle matice v [severity_vs_priority.md](./refere
 
 Ticket se striktně řídí šablonou v [jira_template.md](./references/jira_template.md). Každé hlášení musí obsahovat:
 * **JIRA Metadata:** ID (`BR-XX`), Summary s modulem `[MODUL/Komponenta]`, Komponenta, Severity, Priority, **Reprodukovatelnost** (`Vždy (100 %)` / `Nahodile` / `Pouze jednou`), vázané US, TC, Prostředí, Nahlásil (`Andrea Wanková`), Datum.
-* **Obsah:** Popis, Předpoklady, Kroky k reprodukci, Očekávané vs. Skutečné chování, Bezpečnostní/Byznysový dopad (OWASP), **Technický důkaz a vizuální záznamy** (screenshot z `reports/screenshots/`, trace z `reports/traces/`, failure log), Doporučené řešení (Frontend/Backend) a Verifikaci.
+* **Obsah:** Popis, Předpoklady, Kroky k reprodukci, Očekávané vs. Skutečné chování, Bezpečnostní/Byznysový dopad (OWASP), **Technický důkaz a vizuální záznamy** (screenshot z `docs/screenshots/`, trace z `reports/traces/`, failure log), Doporučené řešení (Frontend/Backend) a Verifikaci.
 
 ---
 

@@ -39,3 +39,6 @@ reports/screenshots/*
 # IDE & Editors
 .vscode/
 .idea/
+
+# Cloned source code of the application under test (read-only)
+app_src/
