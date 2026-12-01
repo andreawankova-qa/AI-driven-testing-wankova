@@ -21,6 +21,11 @@ Každá zaznamenaná chyba má přiděleno unikátní identifikační číslo (`
 | [**BR-10**](#br-10-prf-formulář-profilu-při-prázdném-jménu-ignoruje-chybu-api-http-422-a-tiše-přesměruje-na-home) | `PRF` | Formulář profilu při prázdném jménu ignoruje chybu API (HTTP 422) a tiše přesměruje na /home | **Medium** | **Medium** | US-17, US-25 | 🔴 Otevřeno |
 | [**BR-11**](#br-11-sec-přihlášený-uživatel-není-přesměrován-z-autentizačních-stránek-login-register-forgot-password-password-reset-na-home) | `SEC` | Přihlášený uživatel není přesměrován z autentizačních stránek (/login, /register, /forgot-password, /password-reset) na /home | **Medium** | **Medium** | US-18 | 🔴 Otevřeno |
 | [**BR-12**](#br-12-sec-nechráněné-servisní-a-údržbové-endpointy-clear-cache-migrate-dostupné-veřejně-s-únikem-ladicích-dat) | `SEC` | Nechráněné servisní a údržbové endpointy (/clear-cache, /migrate) dostupné veřejně s únikem ladicích dat | **Critical** | **High** | US-18 | 🔴 Otevřeno |
+| [**BR-13**](#br-13-nav-chybějící-stránka-404-a-zmizení-horní-navigace-včetně-odkazu-kitner-na-neexistující-url) | `NAV` | Chybějící stránka 404 a zmizení horní navigace (včetně odkazu „Kitner“) na neexistující URL | **Medium** | **Medium** | US-23, US-20 | 🔴 Otevřeno |
+| [**BR-14**](#br-14-nav-nekonzistentní-titulek-záložky-prohlížeče-napříč-stránkami-místo-jednotného-testování) | `NAV` | Nekonzistentní titulek záložky prohlížeče napříč stránkami místo jednotného „Testování“ | **Low** | **Low** | US-26 | 🔴 Otevřeno |
+| [**BR-15**](#br-15-nav-chybějící-chybová-zpráva-při-selhání-načítání-obsahu-z-api-get-http-500-síťová-chyba) | `NAV` | Chybějící chybová zpráva při selhání načítání obsahu z API (GET HTTP 500 / síťová chyba) | **High** | **Medium** | US-25, US-22 | 🔴 Otevřeno |
+| [**BR-16**](#br-16-nav-falešný-úspěch-proběhla-úspěšná-registrace-při-chybě-post-apicoursesenroll-a-tiché-přesměrování-formulářů-při-http-500) | `NAV` | Falešný úspěch „proběhla úspěšná registrace“ při chybě POST /api/courses/enroll a tiché přesměrování formulářů při HTTP 500 | **High** | **High** | US-25, US-11 | 🔴 Otevřeno |
+| [**BR-17**](#br-17-nav-chybějící-jednotná-potvrzovací-zpětná-vazba-v-dom-po-úspěšném-uložení-profilu-a-odeslání-formulářů) | `NAV` | Chybějící jednotná potvrzovací zpětná vazba v DOM po úspěšném uložení profilu a odeslání formulářů | **Medium** | **Low** | US-25, US-17 | 🔴 Otevřeno |
 
 > [!NOTE]
 > **Životní cyklus stavů incidentu:** `🔴 Otevřeno (Open)` ➔ `🟡 V řešení (In Progress)` ➔ `🟢 Vyřešeno (Closed / Verified)`  
@@ -102,7 +107,7 @@ Běžný přihlášený uživatel s klientskou rolí **Zákazník (Customer)** t
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Výstup z běhu testů:** `tests/lecturer/test_lecturer.py::TestLecturerCourseManagement::test_tc38_lec_customer_cannot_access_lecturer_create_course` a `tests/security/test_security.py::TestSecurityAndAuthorization::test_tc44_sec_customer_cannot_access_lecturer_operations`
-* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-01_20261124_1318.png`
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-01_20261124_1318.png`
 * **Chybový výpis z Playwrightu (AssertionError & Call Log):**
 
 ```text
@@ -207,7 +212,7 @@ Lektor tak ztrácí kontext, nezíská žádnou zpětnou vazbu o neúspěšném 
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Výstup z běhu testu:** `tests/lecturer/test_lecturer.py::TestLecturerCourseManagement::test_tc34_lec_validation_required_fields_and_numeric_values`
-* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-02_20261124_1322.png`
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-02_20261124_1322.png`
 * **Zachycená síťová komunikace:**
 ```text
 Request: POST http://testovani.kitner.cz/api/courses
@@ -294,7 +299,7 @@ Pokud však uživatel otevře odkaz pro dokončení resetu hesla s tokenem (nap�
 ---
 
 #### 💻 Technický důkaz (Failure Log)
-* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-03_20261124_1322.png`
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-03_20261124_1322.png`
 ```text
 > expect(reset_page.password_input).to_be_visible()
 E AssertionError: Locator expected to be visible
@@ -366,7 +371,7 @@ V aplikaci však validační logika na klientské straně vyhodnocuje i prázdn�
 ---
 
 #### 💻 Technický důkaz (Failure Log)
-* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-04_20261124_1322.png`
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-04_20261124_1322.png`
 ```text
 > expect(page).to_have_url(my_courses_page.URL)
 E AssertionError: Page URL expected to be 'http://testovani.kitner.cz/my-courses'
@@ -445,7 +450,7 @@ Aplikace vrací na adresách `/overeni-emailu?token=...` a `/email/verify` stavo
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
-* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-05_20261124_1322.png`
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-05_20261124_1322.png`
 ```text
 URL: http://testovani.kitner.cz/overeni-emailu?token=platny_verifikacni_token_123 -> status: 200, TITLE: Document, TEXT: ""
 URL: http://testovani.kitner.cz/overeni-emailu?token=neplatny_token_xyz -> status: 200, TITLE: Document, TEXT: ""
@@ -528,7 +533,7 @@ Zákazník, který je již zapsán na konkrétní běh kurzu, se může opakovan
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
-* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-06_20261201_1321.png`
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-06_20261201_1321.png`
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -617,7 +622,7 @@ Sekce „Moje kurzy“ (`/my-courses`) má být dle `US-12 AK-1` přístupná z 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
-* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-07_20261201_1321.png`
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-07_20261201_1321.png`
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -704,7 +709,7 @@ Pokud se zákazník zapíše na dva různé běhy (termíny) téhož kurzu, back
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
-* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-08_20261201_1321.png`
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-08_20261201_1321.png`
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -793,7 +798,7 @@ Pokud lektor otevře seznam přihlášených účastníků u běhu kurzu, na kte
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
-* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-09_20261201_1324.png`
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-09_20261201_1324.png`
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -877,7 +882,7 @@ Při pokusu o uložení profilu (`/profile`) s vymazaným povinným polem „Už
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
-* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-10_20261201_1324.png`
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-10_20261201_1324.png`
 * **Síťový a konzolový log z prohlížeče:**
 
 ```text
@@ -964,7 +969,7 @@ Již přihlášený uživatel (Customer i Lecturer) má být dle `US-18 AK-7` p�
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
-* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-11_20261201_1316.png`
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-11_20261201_1316.png`
 * **Pozorování v prohlížeči:**
 
 ```text
@@ -1053,8 +1058,8 @@ Servisní a údržbové endpointy aplikace nejsou chráněny proti přístupu ne
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
-* **Screenshot z živého ověření:** `reports/screenshots/verify_BR-12_20261201_1316.png`
-* **Doplňkový screenshot (`/migrate` 500 + Sfdump):** `reports/screenshots/verify_BR-12_migrate_20261201_1316.png`
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-12_20261201_1316.png`
+* **Doplňkový screenshot (`/migrate` 500 + Sfdump):** `docs/screenshots/verify_BR-12_migrate_20261201_1316.png`
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -1071,6 +1076,442 @@ GET http://testovani.kitner.cz/optimize-clear -> 200 OK (SPA catch-all)
    Úplně odstranit veřejné webové routy `/clear-cache` a `/migrate` (včetně `dd("migrated!")`) a spouštět údržbové příkazy výhradně přes CLI (`php artisan ...`) v CI/CD pipeline.
 2. **Server / Konfigurace:**  
    Vypnout debug výpisy v prostředí (`APP_DEBUG=false`), odstranit hlavičku `x-powered-by` a pro neexistující servisní trasy vracet korektní HTTP `404 Not Found`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-13 [NAV]: Chybějící stránka 404 a zmizení horní navigace (včetně odkazu „Kitner“) na neexistující URL
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[NAV/Routing] Chybějící stránka 404 a zmizení horní navigace (včetně odkazu „Kitner“) na neexistující URL`
+* **Komponenta:** Frontend / Routing / UI (Navigace)
+* **Závažnost (Severity):** Medium (Uživatel zůstává na prázdné bílé stránce bez vysvětlení a bez možnosti návratu do aplikace)
+* **Priorita (Priority):** Medium (Snižuje použitelnost a spolehlivost navigace při překlepu v URL nebo neplatném odkazu)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-23: Ošetření neexistující adresy (stránka 404)`](požadavky_ust_podle_src.md#us-23-ošetření-neexistující-adresy-stránka-404)
+  - [`US-20: Externí odkaz „Kitner“ v horní navigaci`](požadavky_ust_podle_src.md#us-20-externí-odkaz-kitner-v-horní-navigaci)
+* **Související Test Casy:** 
+  - `TC-65-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc65_nav_not_found_page_and_return_to_catalog`)
+  - `TC-60-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc60_nav_kitner_link_stability_in_error_and_session_states`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chrome / Playwright
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Při přechodu na neexistující URL adresu (např. `/neexistujici-stranka-kitner`) klientský router nevykreslí chybovou stránku `404 Not Found` ani návratový odkaz zpět do katalogu kurzů. Místo toho zobrazí zcela prázdnou bílou stránku (`page_container` bez obsahu) a současně zmizí i celá horní navigační lišta včetně externího odkazu „Kitner“.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Uživatel je v odhlášeném nebo přihlášeném stavu a má přístup k aplikaci `http://testovani.kitner.cz`.
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Otevři v prohlížeči neexistující adresu: `http://testovani.kitner.cz/neexistujici-stranka-kitner`.
+2. Vyčkej na dokončení načtení stránky.
+3. Zkontroluj zobrazený obsah stránky, horní navigační lištu a titulek záložky prohlížeče.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Aplikace zobrazí srozumitelnou chybovou stránku **404** (informace, že požadovaná stránka nebyla nalezena).
+* Na stránce je k dispozici funkční návratový odkaz zpět do katalogu kurzů (`/courses`) a horní navigační lišta (včetně odkazu „Kitner“) zůstává viditelná a použitelná.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Stránka se vykreslí jako zcela prázdná bílá plocha (`RootWebArea "Document"` neobsahuje žádné podřízené prvky).
+* Horní navigace i odkaz „Kitner“ úplně zmizely.
+* Chybí jakákoliv hláška 404 i odkaz pro návrat do aplikace; titulek záložky se změní na výchozí `"Document"`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Uživatel při překlepu v URL nebo kliknutí na zastaralý odkaz narazí na prázdnou bílou obrazovku bez možnosti návratu, což působí jako výpadek portálu a vede k opuštění stránky.
+* **Dopad na testování:** Blokuje úspěšný průchod `TC-60-NAV` a `TC-65-NAV` (označeny `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-13_20261201_1416.png`
+* **Pozorování v Chrome DevTools:**
+
+```text
+URL: http://testovani.kitner.cz/neexistujici-stranka-kitner
+document.title: "Document"
+DOM / A11y tree: RootWebArea "Document" (0 prvků, chybí navbar i odkaz Kitner, chybí text 404)
+Console: [issue] Page layout may be unexpected due to Quirks Mode
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (SPA Router):**  
+   Přidat catch-all fallback route (`path: '/:pathMatch(.*)*'`) směrující na dedikovanou komponentu `NotFoundPage` (404) v rámci hlavního layoutu se zachovanou horní navigací a tlačítkem „Zpět na přehled kurzů“.
+2. **Backend (Laravel):**  
+   Ověřit, že fallback route vrací hlavní SPA šablonu se správným HTML dokumentem a stavovým kódem 404 tam, kde je to vhodné.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-14 [NAV]: Nekonzistentní titulek záložky prohlížeče napříč stránkami místo jednotného „Testování“
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[NAV/UI] Nekonzistentní titulek záložky prohlížeče napříč stránkami místo jednotného „Testování“`
+* **Komponenta:** Frontend / UI / Routing
+* **Závažnost (Severity):** Low (Kosmetická a UX nekonzistence titulku záložky prohlížeče)
+* **Priorita (Priority):** Low (Neblokuje byznysové procesy, vhodné k sjednocení v rámci údržby UI)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-26: Jednotný titulek záložky prohlížeče`](požadavky_ust_podle_src.md#us-26-jednotný-titulek-záložky-prohlížeče)
+* **Související Test Casy:** 
+  - `TC-71-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc71_nav_consistent_browser_tab_title_across_pages`)
+  - `TC-72-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc72_nav_tab_title_consistency_after_reload_and_errors`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chrome / Playwright
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Aplikace nedodržuje požadavek `US-26` na jednotný a konzistentní titulek záložky prohlížeče `"Testování"` napříč všemi stránkami, po obnovení stránky (F5) i v chybových stavech. Jednotlivé stránky nastavují rozdílné titulky s nekonzistentní velikostí písmen a na neexistující URL se zobrazí výchozí `"Document"`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Aplikace je dostupná na `http://testovani.kitner.cz`.
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Otevři postupně stránky `http://testovani.kitner.cz/courses`, `http://testovani.kitner.cz/login` a `http://testovani.kitner.cz/courses/1`.
+2. Na každé stránce zkontroluj titulek záložky prohlížeče (`document.title`).
+3. Na `/courses` obnov stránku (F5 / reload) a zkontroluj titulek znovu.
+4. Otevři neexistující stránku `http://testovani.kitner.cz/neexistujici-stranka-kitner` a zkontroluj titulek.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Napříč všemi veřejnými i chráněnými stránkami, po obnovení stránky i v chybových stavech má záložka prohlížeče jednotný titulek `"Testování"` dle specifikace `US-26`.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Stránky nastavují odlišné titulky a navíc s nekonzistentní kapitalizací za pomlčkou:
+  - `/courses` → `"Testování - Přehled kurzů"` (i po reloadu)
+  - `/login` → `"Testování - přihlášení"`
+  - `/courses/1` → `"Testování - detail kurzu"`
+  - `/profile` → `"Testování - profil"`
+  - `/home` → `"Testování - domovská stránka"`
+  - `/neexistujici-stranka-kitner` → `"Document"`
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Nekonzistentní branding a zobrazení technického `"Document"` v záložce prohlížeče snižují profesionální dojem z portálu.
+* **Dopad na testování:** Blokuje průchod `TC-71-NAV` a `TC-72-NAV` (označeny `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-14_20261201_1416.png`
+* **Naměřené hodnoty `document.title` v Chrome:**
+
+```text
+/courses                      -> "Testování - Přehled kurzů"
+/login                        -> "Testování - přihlášení"
+/courses/1                    -> "Testování - detail kurzu"
+/courses (po reloadu)         -> "Testování - Přehled kurzů"
+/profile                      -> "Testování - profil"
+/home                         -> "Testování - domovská stránka"
+/neexistujici-stranka-kitner  -> "Document"
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (Router / `index.html`):**  
+   Nastavit výchozí `<title>Testování</title>` v hlavní HTML šabloně a sjednotit `router.afterEach` tak, aby `document.title` byl jednotně `"Testování"` (nebo sladit specifikaci US-26 s produktem a sjednotit kapitalizaci i fallback na 404).
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-15 [NAV]: Chybějící chybová zpráva při selhání načítání obsahu z API (GET HTTP 500 / síťová chyba)
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[NAV/ErrorHandling] Chybějící chybová zpráva při selhání načítání obsahu z API (GET HTTP 500 / síťová chyba)`
+* **Komponenta:** Frontend / API komunikace / UX
+* **Závažnost (Severity):** High (Uživatel při výpadku API vidí prázdnou stránku nebo dojde k tichému přesměrování bez vysvětlení)
+* **Priorita (Priority):** Medium (Výrazně zhoršuje uživatelskou zkušenost a diagnostiku chyb při výpadku serveru)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-25: Zpětná vazba a ošetření chyb při komunikaci se serverem`](požadavky_ust_podle_src.md#us-25-zpětná-vazba-a-ošetření-chyb-při-komunikaci-se-serverem)
+  - [`US-22: Indikace načítání obsahu stránek`](požadavky_ust_podle_src.md#us-22-indikace-načítání-obsahu-stránek)
+* **Související Test Casy:** 
+  - `TC-64-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc64_nav_loading_replaced_by_error_state_on_courses_api_failure`)
+  - `TC-68-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc68_nav_get_error_displays_user_friendly_message`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chrome / Playwright
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Pokud selže načítání dat ze serveru (`GET /api/courses`, detail kurzu nebo profil – např. HTTP `500 Internal Server Error` nebo výpadek sítě), indikátor `"Loading..."` sice zmizí, ale není nahrazen žádnou srozumitelnou chybovou zprávou pro uživatele. Katalog kurzů zůstane prázdný bez vysvětlení (uživatel neví, zda nejsou žádné kurzy, nebo zda došlo k chybě serveru), detail kurzu zobrazí prázdnou obrazovku a profil tiše přesměruje na `/courses`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Uživatel má otevřený prohlížeč s aplikací `http://testovani.kitner.cz`.
+2. Požadavek `GET /api/courses` vrací chybu serveru HTTP `500 Internal Server Error` (simulováno přes `initScript` / DevTools nebo `page.route()`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Otevři v prohlížeči `http://testovani.kitner.cz/login` s nastaveným zachycením požadavku `GET /api/courses` na HTTP `500 Internal Server Error`.
+2. Klikni v horní navigaci na odkaz `"Kurzy"` (SPA přechod na `/courses`).
+3. Počkej na dokončení požadavku a zmizení indikátoru `"Loading..."`.
+4. Zkontroluj zobrazený obsah v katalogu kurzů.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Indikátor `"Loading..."` je po selhání požadavku nahrazen jasnou a srozumitelnou chybovou zprávou v UI (např. *„Nepodařilo se načíst seznam kurzů. Zkuste to prosím později.“*).
+* Uživatel není ponechán na prázdné stránce bez zpětné vazby ani tiše přesměrován bez vysvětlení.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Indikátor `"Loading..."` zmizí, ale v katalogu se nevykreslí žádný kurz ani žádná chybová zpráva – zůstane pouze nadpis `"Seznam kurzů"` a spodní patička `"Máte zájem o naše kurzy? Zaregistrujte se zde"`.
+* Stejně tak u detailu kurzu při přerušení požadavku zůstane prázdná stránka a u `/profile` při HTTP 500 dojde k tichému přesměrování na `/courses` bez chybového hlášení.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Při dočasném výpadku backendu se katalog tváří jako prázdný (žádné kurzy v nabídce), což mate zákazníky a snižuje důvěryhodnost portálu.
+* **Dopad na testování:** Blokuje průchod `TC-64-NAV` (chybová větev) a `TC-68-NAV` (označeny `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-15_20261201_1416.png`
+* **Konzolový log z živého ověření v Chrome:**
+
+```text
+[log] MOCKED_XHR_500: http://testovani.kitner.cz/api/courses
+Výsledek UI: "Loading..." zmizelo, seznam kurzů je prázdný, v DOM chybí jakýkoliv chybový banner/alert.
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (datové komponenty / Axios interceptor):**  
+   V `catch` větvích načítání dat (`CoursesPage`, `CourseDetailPage`, `ProfilePage`) nastavit reaktivní stav `error` a vykreslit jednotnou chybovou komponentu (např. `<div role="alert" data-testid="api_error_banner">...</div>`) s možností opakovat načtení.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-16 [NAV]: Falešný úspěch „proběhla úspěšná registrace“ při chybě POST /api/courses/enroll a tiché přesměrování formulářů při HTTP 500
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[NAV/ErrorHandling] Falešný úspěch „proběhla úspěšná registrace“ při chybě POST /api/courses/enroll a tiché přesměrování při HTTP 500`
+* **Komponenta:** Frontend / Formuláře / API komunikace
+* **Závažnost (Severity):** High (Uživatel je mylně informován o úspěšném zápisu na kurz a přesměrován, přestože požadavek na serveru selhal)
+* **Priorita (Priority):** High (Kritický dopad na obchodní proces zápisu na kurzy – zákazník se domnívá, že je zapsán, ačkoli objednávka neexistuje)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-25: Zpětná vazba a ošetření chyb při komunikaci se serverem`](požadavky_ust_podle_src.md#us-25-zpětná-vazba-a-ošetření-chyb-při-komunikaci-se-serverem)
+  - [`US-11: Zápis zákazníka na běh kurzu`](požadavky_ust_podle_src.md#us-11-zápis-zákazníka-na-běh-kurzu)
+* **Související Test Casy:** 
+  - `TC-69-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc69_nav_post_error_shows_error_without_false_success`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chrome / Playwright
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Při selhání odeslání formuláře zápisu na kurz (`POST /api/courses/enroll/:id` – např. HTTP `500 Internal Server Error`, HTTP `429` nebo přerušení sítě) frontend chybu ignoruje, zobrazí uživateli falešný dialog `window.alert("proběhla úspěšná registrace")` a přesměruje jej na `/my-courses`, ačkoliv zápis na serveru vůbec neproběhl. Obdobně formulář profilu (`POST /api/users/edit`) při HTTP `500` tiše přesměruje na `/home` bez zobrazení chyby *(souvisí s `BR-10` pro HTTP 422)*.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Existuje přihlášený zákaznický účet:
+   - **E-mail:** `tester@kitner.cz`
+   - **Heslo:** `TajneHeslo123`
+2. Na kurzu `http://testovani.kitner.cz/courses/1` existuje běh s volnou kapacitou.
+3. Požadavek `POST /api/courses/enroll/:id` vrací chybu serveru HTTP `500 Internal Server Error` (simulováno přes `initScript` / `page.route()`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se jako zákazník (`tester@kitner.cz` / `TajneHeslo123`) na `http://testovani.kitner.cz/login`.
+2. Otevři `http://testovani.kitner.cz/courses/1` a klikni na `"Nezávazná registrace"` u volného běhu (např. `/courses/1507/register`).
+3. Nastav simulaci HTTP `500 Internal Server Error` pro `POST /api/courses/enroll/*`.
+4. Vyplň IČO `27082440` a Telefon `777111222` a odešli formulář tlačítkem `"Nezávazná registrace"`.
+5. Sleduj zobrazený dialog, konzoli a výslednou URL.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Uživatel zůstává na formuláři zápisu (`/courses/:id/register`), vyplněná data nejsou ztracena.
+* Zobrazí se srozumitelná chybová zpráva o neúspěšném odeslání požadavku.
+* **Nesmí** se zobrazit potvrzení o úspěšné registraci ani dojít k přesměrování na `/my-courses`.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* I přes HTTP `500` z API aplikace vyvolá `window.alert("proběhla úspěšná registrace")` a zaloguje `Registered successfully`.
+* Následně uživatele přesměruje na `http://testovani.kitner.cz/my-courses` bez zobrazení jakékoliv chybové hlášky.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Zákazník obdrží explicitní potvrzení, že je zapsán na kurz, ačkoli se objednávka neuložila – přímá ztráta zákazníků, reklamace a poškození důvěryhodnosti portálu.
+* **Dopad na testování:** Blokuje průchod smoke testu `TC-69-NAV` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-16_20261201_1416.png`
+* **Konzolový log z živého ověření v Chrome:**
+
+```text
+[log] Registered successfully
+[log] MOCKED_ENROLL_XHR_500: http://testovani.kitner.cz/api/courses/enroll/1507
+[log] CAPTURED_ALERT: proběhla úspěšná registrace
+Výsledná URL: http://testovani.kitner.cz/my-courses (bez chybové zprávy)
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (`EnrollmentPage` / `ProfilePage`):**  
+   Spouštět potvrzení úspěchu a `router.push(...)` výhradně po úspěšném `await` / `.then()` s kontrolou stavového kódu `2xx`; v `.catch()` větvi zůstat na formuláři a zobrazit chybovou zprávu v DOM (bez volání `window.alert`).
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-17 [NAV]: Chybějící jednotná potvrzovací zpětná vazba v DOM po úspěšném uložení profilu a odeslání formulářů
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[NAV/UX] Chybějící jednotná potvrzovací zpětná vazba v DOM po úspěšném uložení profilu a odeslání formulářů`
+* **Komponenta:** Frontend / UI / UX
+* **Závažnost (Severity):** Medium (Uživatel nedostává v rozhraní potvrzení o uložení profilu či odeslání obnovy hesla; zápis na kurz používá nekonzistentní blokující `window.alert`)
+* **Priorita (Priority):** Low (Funkcionalita uložení funguje, ale porušuje požadavek US-25 AK-3 na jednotnou zpětnou vazbu v UI)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-25: Zpětná vazba a ošetření chyb při komunikaci se serverem`](požadavky_ust_podle_src.md#us-25-zpětná-vazba-a-ošetření-chyb-při-komunikaci-se-serverem)
+  - [`US-17: Úprava uživatelského profilu`](požadavky_ust_podle_src.md#us-17-úprava-uživatelského-profilu)
+* **Související Test Casy:** 
+  - `TC-70-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc70_nav_consistent_ui_feedback_after_successful_form_submissions`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chrome / Playwright
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Po úspěšném uložení formuláře v uživatelském profilu (`/profile`) je uživatel přesměrován na `/home`, aniž by se v DOM zobrazila jakákoliv potvrzovací zpráva (toast, banner nebo status alert) o tom, že změny byly úspěšně uloženy. Stejně tak formulář obnovy hesla (`/forgot-password`) neposkytuje v DOM jasnou potvrzovací zpětnou vazbu, zatímco zápis na kurz používá nativní blokující `window.alert()`. Zpětná vazba po úspěšných akcích tedy není jednotná ani spolehlivá.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Existuje přihlášený zákaznický účet:
+   - **E-mail:** `tester@kitner.cz`
+   - **Heslo:** `TajneHeslo123`
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se jako zákazník (`tester@kitner.cz` / `TajneHeslo123`) na `http://testovani.kitner.cz/login`.
+2. Otevři stránku profilu `http://testovani.kitner.cz/profile`.
+3. Klikni na tlačítko `"Uložit"`.
+4. Sleduj výslednou stránku `/home` a vyhledej v DOM potvrzovací zprávu o uložení profilu.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Po úspěšném uložení profilu (i odeslání ostatních formulářů) aplikace zobrazí jednotnou, neblokující potvrzovací zprávu přímo v rozhraní DOM (např. toast/banner s textem *„Profil byl úspěšně aktualizován“*).
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Aplikace okamžitě přesměruje na `http://testovani.kitner.cz/home`, kde je zobrazen pouze standardní pozdrav `"Vítej uživateli Test Tester!"` a horní navigace.
+* V DOM se nezobrazí žádný toast, banner ani status alert potvrzující uložení profilu.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Uživatel si nemůže být jistý, zda se úprava profilu skutečně uložila (zvláště v kombinaci s `BR-10`, kdy i při chybě dojde ke stejnému přesměrování na `/home`).
+* **Dopad na testování:** Blokuje průchod `TC-70-NAV` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-17_20261201_1416.png`
+* **Pozorování v Chrome DevTools:**
+
+```text
+Akce: Kliknutí na "Uložit" na http://testovani.kitner.cz/profile
+Výsledná URL: http://testovani.kitner.cz/home
+DOM obsah: Pouze navigace + "Vítej uživateli Test Tester!" (žádný toast / banner / status alert).
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (globální notifikační komponenta):**  
+   Zavést jednotný toast/banner systém (např. v root layoutu s `role="status"` / `data-testid="toast_success"`), který nahradí `window.alert()` u zápisu a zobrazí potvrzení po uložení profilu i odeslání obnovy hesla.
 
 ---
 
