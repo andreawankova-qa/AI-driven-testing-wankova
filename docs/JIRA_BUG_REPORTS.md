@@ -118,6 +118,8 @@ Běžný přihlášený uživatel s klientskou rolí **Zákazník (Customer)** t
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Výstup z běhu testů:** `tests/lecturer/test_lecturer.py::TestLecturerCourseManagement::test_tc38_lec_customer_cannot_access_lecturer_create_course` a `tests/security/test_security.py::TestSecurityAndAuthorization::test_tc44_sec_customer_cannot_access_lecturer_operations`
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-01_20261124_1318.png`
+
+![Screenshot BR-01 (verify_BR-01_20261124_1318.png)](screenshots/verify_BR-01_20261124_1318.png)
 * **Chybový výpis z Playwrightu (AssertionError & Call Log):**
 
 ```text
@@ -223,6 +225,8 @@ Lektor tak ztrácí kontext, nezíská žádnou zpětnou vazbu o neúspěšném 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Výstup z běhu testu:** `tests/lecturer/test_lecturer.py::TestLecturerCourseManagement::test_tc34_lec_validation_required_fields_and_numeric_values`
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-02_20261124_1322.png`
+
+![Screenshot BR-02 (verify_BR-02_20261124_1322.png)](screenshots/verify_BR-02_20261124_1322.png)
 * **Zachycená síťová komunikace:**
 ```text
 Request: POST http://testovani.kitner.cz/api/courses
@@ -310,6 +314,8 @@ Pokud však uživatel otevře odkaz pro dokončení resetu hesla s tokenem (nap�
 
 #### 💻 Technický důkaz (Failure Log)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-03_20261124_1322.png`
+
+![Screenshot BR-03 (verify_BR-03_20261124_1322.png)](screenshots/verify_BR-03_20261124_1322.png)
 ```text
 > expect(reset_page.password_input).to_be_visible()
 E AssertionError: Locator expected to be visible
@@ -382,6 +388,8 @@ V aplikaci však validační logika na klientské straně vyhodnocuje i prázdn�
 
 #### 💻 Technický důkaz (Failure Log)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-04_20261124_1322.png`
+
+![Screenshot BR-04 (verify_BR-04_20261124_1322.png)](screenshots/verify_BR-04_20261124_1322.png)
 ```text
 > expect(page).to_have_url(my_courses_page.URL)
 E AssertionError: Page URL expected to be 'http://testovani.kitner.cz/my-courses'
@@ -461,6 +469,8 @@ Aplikace vrací na adresách `/overeni-emailu?token=...` a `/email/verify` stavo
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-05_20261124_1322.png`
+
+![Screenshot BR-05 (verify_BR-05_20261124_1322.png)](screenshots/verify_BR-05_20261124_1322.png)
 ```text
 URL: http://testovani.kitner.cz/overeni-emailu?token=platny_verifikacni_token_123 -> status: 200, TITLE: Document, TEXT: ""
 URL: http://testovani.kitner.cz/overeni-emailu?token=neplatny_token_xyz -> status: 200, TITLE: Document, TEXT: ""
@@ -544,6 +554,8 @@ Zákazník, který je již zapsán na konkrétní běh kurzu, se může opakovan
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-06_20261201_1321.png`
+
+![Screenshot BR-06 (verify_BR-06_20261201_1321.png)](screenshots/verify_BR-06_20261201_1321.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -633,6 +645,8 @@ Sekce „Moje kurzy“ (`/my-courses`) má být dle `US-12 AK-1` přístupná z 
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-07_20261201_1321.png`
+
+![Screenshot BR-07 (verify_BR-07_20261201_1321.png)](screenshots/verify_BR-07_20261201_1321.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -720,6 +734,8 @@ Pokud se zákazník zapíše na dva různé běhy (termíny) téhož kurzu, back
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-08_20261201_1321.png`
+
+![Screenshot BR-08 (verify_BR-08_20261201_1321.png)](screenshots/verify_BR-08_20261201_1321.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -809,6 +825,8 @@ Pokud lektor otevře seznam přihlášených účastníků u běhu kurzu, na kte
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-09_20261201_1324.png`
+
+![Screenshot BR-09 (verify_BR-09_20261201_1324.png)](screenshots/verify_BR-09_20261201_1324.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -893,6 +911,8 @@ Při pokusu o uložení profilu (`/profile`) s vymazaným povinným polem „Už
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-10_20261201_1324.png`
+
+![Screenshot BR-10 (verify_BR-10_20261201_1324.png)](screenshots/verify_BR-10_20261201_1324.png)
 * **Síťový a konzolový log z prohlížeče:**
 
 ```text
@@ -980,6 +1000,8 @@ Již přihlášený uživatel (Customer i Lecturer) má být dle `US-18 AK-7` p�
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-11_20261201_1316.png`
+
+![Screenshot BR-11 (verify_BR-11_20261201_1316.png)](screenshots/verify_BR-11_20261201_1316.png)
 * **Pozorování v prohlížeči:**
 
 ```text
@@ -1069,7 +1091,11 @@ Servisní a údržbové endpointy aplikace nejsou chráněny proti přístupu ne
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-12_20261201_1316.png`
+
+![Screenshot BR-12 (verify_BR-12_20261201_1316.png)](screenshots/verify_BR-12_20261201_1316.png)
 * **Doplňkový screenshot (`/migrate` 500 + Sfdump):** `docs/screenshots/verify_BR-12_migrate_20261201_1316.png`
+
+![Screenshot BR-12 (verify_BR-12_migrate_20261201_1316.png)](screenshots/verify_BR-12_migrate_20261201_1316.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -1157,6 +1183,8 @@ Při přechodu na neexistující URL adresu (např. `/neexistujici-stranka-kitne
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-13_20261201_1416.png`
+
+![Screenshot BR-13 (verify_BR-13_20261201_1416.png)](screenshots/verify_BR-13_20261201_1416.png)
 * **Pozorování v Chrome DevTools:**
 
 ```text
@@ -1247,6 +1275,8 @@ Aplikace nedodržuje požadavek `US-26` na jednotný a konzistentní titulek zá
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-14_20261201_1416.png`
+
+![Screenshot BR-14 (verify_BR-14_20261201_1416.png)](screenshots/verify_BR-14_20261201_1416.png)
 * **Naměřené hodnoty `document.title` v Chrome:**
 
 ```text
@@ -1336,6 +1366,8 @@ Pokud selže načítání dat ze serveru (`GET /api/courses`, detail kurzu nebo 
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-15_20261201_1416.png`
+
+![Screenshot BR-15 (verify_BR-15_20261201_1416.png)](screenshots/verify_BR-15_20261201_1416.png)
 * **Konzolový log z živého ověření v Chrome:**
 
 ```text
@@ -1424,6 +1456,8 @@ Při selhání odeslání formuláře zápisu na kurz (`POST /api/courses/enroll
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-16_20261201_1416.png`
+
+![Screenshot BR-16 (verify_BR-16_20261201_1416.png)](screenshots/verify_BR-16_20261201_1416.png)
 * **Konzolový log z živého ověření v Chrome:**
 
 ```text
@@ -1509,6 +1543,8 @@ Po úspěšném uložení formuláře v uživatelském profilu (`/profile`) je u
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-17_20261201_1416.png`
+
+![Screenshot BR-17 (verify_BR-17_20261201_1416.png)](screenshots/verify_BR-17_20261201_1416.png)
 * **Pozorování v Chrome DevTools:**
 
 ```text
@@ -1590,6 +1626,8 @@ Registrační formulář na `/register` i backendový endpoint `POST /register` 
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-18_20261201_1811.png`
+
+![Screenshot BR-18 (verify_BR-18_20261201_1811.png)](screenshots/verify_BR-18_20261201_1811.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -1672,6 +1710,8 @@ Pokud má přihlášený uživatel otevřenou aplikaci ve dvou záložkách (Zá
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-19_20261201_1820.png`
+
+![Screenshot BR-19 (verify_BR-19_20261201_1820.png)](screenshots/verify_BR-19_20261201_1820.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -1754,6 +1794,8 @@ Formulář obnovy hesla na `/forgot-password` vykazuje dvě závažné vady:
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-20_20261201_1811.png`
+
+![Screenshot BR-20 (verify_BR-20_20261201_1811.png)](screenshots/verify_BR-20_20261201_1811.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -1835,6 +1877,8 @@ Při otevření detailu neexistujícího kurzu (`/courses/999999`) nebo neexistu
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-21_20261201_1811.png`
+
+![Screenshot BR-21 (verify_BR-21_20261201_1811.png)](screenshots/verify_BR-21_20261201_1811.png)
 * **Konzole a síť v prohlížeči:**
 
 ```text
@@ -1918,6 +1962,8 @@ Omezení kapacity běhu kurzu je řešeno pouze skrytím tlačítka registrace n
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-22_20261201_1820.png`
+
+![Screenshot BR-22 (verify_BR-22_20261201_1820.png)](screenshots/verify_BR-22_20261201_1820.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -2000,6 +2046,8 @@ Validace polí Telefon a IČO na formuláři zápisu `/courses/<id>/register` a 
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-23_20261201_1820.png`
+
+![Screenshot BR-23 (verify_BR-23_20261201_1820.png)](screenshots/verify_BR-23_20261201_1820.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -2079,6 +2127,8 @@ Formulář pro založení nového kurzu na `/courses/create` ani backendový end
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-24_20261201_1820.png`
+
+![Screenshot BR-24 (verify_BR-24_20261201_1820.png)](screenshots/verify_BR-24_20261201_1820.png)
 * **Síťový log:**
 
 ```text
@@ -2159,6 +2209,8 @@ Formulář pro vypsání nového termínu kurzu (`/courses/:id/create-iteration`
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-25_20261201_1820.png`
+
+![Screenshot BR-25 (verify_BR-25_20261201_1820.png)](screenshots/verify_BR-25_20261201_1820.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -2243,6 +2295,8 @@ Validace formuláře uživatelského profilu na `/profile` má tři nesoulady v�
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-26_20261201_1811.png`
+
+![Screenshot BR-26 (verify_BR-26_20261201_1811.png)](screenshots/verify_BR-26_20261201_1811.png)
 * **Pozorování v Chrome DevTools:**
 
 ```text
@@ -2321,6 +2375,8 @@ V mobilním zobrazení (viewport `375×667` px, pod breakpointem `768px`) po roz
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-27_20261201_1811.png`
+
+![Screenshot BR-27 (verify_BR-27_20261201_1811.png)](screenshots/verify_BR-27_20261201_1811.png)
 * **Pozorování v Chrome DevTools:**
 
 ```text
