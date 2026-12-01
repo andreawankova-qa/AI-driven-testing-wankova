@@ -265,29 +265,29 @@
     <div class="container">
         <header>
             <h1>📊 Přehled pokrytí User Stories automatizovanými testy</h1>
-            <p class="subtitle">E2E Testovací sada Kitner.cz | Vygenerováno: 23. 11. 2026 v 14:08</p>
+            <p class="subtitle">E2E Testovací sada Kitner.cz | Vygenerováno: 01. 12. 2026 v 15:00</p>
         </header>
 
         <!-- KPI Summary Cards -->
         <div class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-title">Míra pokrytí požadavků</div>
-                <div class="kpi-value">100.0 %</div>
-                <div class="kpi-sub">19 z 19 User Stories pokryto</div>
+                <div class="kpi-value">96.2 %</div>
+                <div class="kpi-sub">25 z 26 User Stories pokryto</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">User Stories</div>
-                <div class="kpi-value">19</div>
-                <div class="kpi-sub">🟢 19 plně | 🟡 0 část. | 🔴 0 ne</div>
+                <div class="kpi-value">26</div>
+                <div class="kpi-sub">🟢 25 plně | 🟡 1 část. | 🔴 0 ne</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">Test Casy vs. Kód AT</div>
-                <div class="kpi-value">48 / 48</div>
-                <div class="kpi-sub">100.0 % testovacích případů v kódu</div>
+                <div class="kpi-value">71 / 72</div>
+                <div class="kpi-sub">98.6 % testovacích případů v kódu</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">Evidované defekty aplikace</div>
-                <div class="kpi-value">11</div>
+                <div class="kpi-value">26</div>
                 <div class="kpi-sub">Označené testy jako @pytest.mark.xfail</div>
             </div>
         </div>
@@ -296,10 +296,10 @@
         <div class="toolbar">
             <div class="filter-group">
                 <span style="font-size: 13px; font-weight: 600; color: #475569; margin-right: 4px;">Stav:</span>
-                <button class="filter-btn active" onclick="setStatusFilter('all', this)">Vše (19)</button>
-                <button class="filter-btn" onclick="setStatusFilter('full', this)">🟢 Plně pokryto (8)</button>
-                <button class="filter-btn" onclick="setStatusFilter('xfail', this)">⚠️ S defektem (11)</button>
-                <button class="filter-btn" onclick="setStatusFilter('partial', this)">🟡 Částečně (0)</button>
+                <button class="filter-btn active" onclick="setStatusFilter('all', this)">Vše (26)</button>
+                <button class="filter-btn" onclick="setStatusFilter('full', this)">🟢 Plně pokryto (-1)</button>
+                <button class="filter-btn" onclick="setStatusFilter('xfail', this)">⚠️ S defektem (26)</button>
+                <button class="filter-btn" onclick="setStatusFilter('partial', this)">🟡 Částečně (1)</button>
                 <button class="filter-btn" onclick="setStatusFilter('uncovered', this)">🔴 Nepokryto (0)</button>
             </div>
             <input type="text" id="searchInput" class="search-box" placeholder="Hledat US, název, TC, modul..." oninput="applyFilters()">
@@ -326,14 +326,14 @@
                 <td><span class="module-tag mod-auth">AUTH</span></td>
                 <td><strong>US-01</strong></td>
                 <td class="col-title">Registrace zákaznického účtu s automatickým přihlášením</td>
-                <td class="text-center"><code>5</code></td>
-                <td class="text-center"><code>5</code></td>
+                <td class="text-center"><code>6</code></td>
+                <td class="text-center"><code>6</code></td>
                 <td>
                     <div class="progress-wrap">
                         <div class="progress-bar">
                             <div class="progress-fill" style="width: 100.0%;"></div>
                         </div>
-                        <span class="crit-label">8/8 (100 %)</span>
+                        <span class="crit-label">9/9 (100 %)</span>
                     </div>
                 </td>
                 <td><span class="badge badge-success">Plně pokryto</span></td>
@@ -350,7 +350,7 @@
                         
                         <div class="detail-grid">
                             <div class="detail-col">
-                                <h4>🎯 Akceptační kritéria (8/8 pokryto):</h4>
+                                <h4>🎯 Akceptační kritéria (9/9 pokryto):</h4>
                                 <ul class="crit-list">
                                     
                 <li class="crit-item">
@@ -417,10 +417,18 @@
                     <div class="crit-text">Na stránce registrace je k dispozici přímý odkaz pro přihlášení již existujících uživatelů a odkaz pro obnovu zapomenutého hesla.</div>
                 </li>
             
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-9</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-49-AUTH</code></span>
+                    </div>
+                    <div class="crit-text">Při přechodu na registrační formulář z přihlášení se automaticky vymažou předchozí validační chyby z přihlašovacího formuláře.</div>
+                </li>
+            
                                 </ul>
                             </div>
                             <div class="detail-col">
-                                <h4>🧪 Test Casy & Automatizace (5/5):</h4>
+                                <h4>🧪 Test Casy & Automatizace (6/6):</h4>
                                 <div class="tc-list">
                                     
                 <div class="tc-card">
@@ -465,7 +473,7 @@
                 <div class="tc-card">
                     <div class="tc-top">
                         <span class="tc-id"><code>TC-04-AUTH</code></span>
-                        <span class="tc-title"><strong>Validace povinných polí a neplatného e-mailu</strong></span>
+                        <span class="tc-title"><strong>Validace povinných polí, neplatného e-mailu a krátkého hesla</strong></span>
                         <span class="tc-type">(Validační / P2)</span>
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
@@ -488,6 +496,19 @@
                     </div>
                 </div>
             
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-49-AUTH</code></span>
+                        <span class="tc-title"><strong>Vymazání validačních chyb při přechodu z přihlášení na registraci</strong></span>
+                        <span class="tc-type">(Validační / P3)</span>
+                        <span class="pill pill-success">🟢 AT Implementován</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_register.py:227</code> &rarr; <code>test_tc49_auth_clear_validation_errors_when_navigating_from_login_to_register</code></span>
+                        <span class="tc-aks">Pokrývá: AK-9</span>
+                    </div>
+                </div>
+            
                                 </div>
                             </div>
                         </div>
@@ -496,21 +517,21 @@
             </tr>
         
 
-            <tr class="story-row" data-module="AUTH" data-status="full" onclick="toggleAccordion('US-02')">
+            <tr class="story-row" data-module="AUTH" data-status="partial" onclick="toggleAccordion('US-02')">
                 <td><span class="module-tag mod-auth">AUTH</span></td>
                 <td><strong>US-02</strong></td>
                 <td class="col-title">Přihlášení do aplikace</td>
-                <td class="text-center"><code>5</code></td>
-                <td class="text-center"><code>5</code></td>
+                <td class="text-center"><code>7</code></td>
+                <td class="text-center"><code>6</code></td>
                 <td>
                     <div class="progress-wrap">
                         <div class="progress-bar">
-                            <div class="progress-fill" style="width: 100.0%;"></div>
+                            <div class="progress-fill" style="width: 88.88888888888889%;"></div>
                         </div>
-                        <span class="crit-label">7/7 (100 %)</span>
+                        <span class="crit-label">8/9 (89 %)</span>
                     </div>
                 </td>
-                <td><span class="badge badge-success">Plně pokryto</span></td>
+                <td><span class="badge badge-amber">Částečně (6/7 AT)</span></td>
                 <td class="text-center"><button class="btn-toggle" id="btn-US-02" title="Zobrazit detail">&#9660;</button></td>
             </tr>
             <tr class="accordion-content" id="detail-US-02">
@@ -524,7 +545,7 @@
                         
                         <div class="detail-grid">
                             <div class="detail-col">
-                                <h4>🎯 Akceptační kritéria (7/7 pokryto):</h4>
+                                <h4>🎯 Akceptační kritéria (8/9 pokryto):</h4>
                                 <ul class="crit-list">
                                     
                 <li class="crit-item">
@@ -545,7 +566,7 @@
             
                 <li class="crit-item">
                     <div class="crit-header">
-                        <strong>AK-3</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
+                        <strong>AK-3</strong> <span class="pill pill-muted">🔴 Nepokryto v kódu</span>
                         <span class="crit-tcs">Navázané TC: <code>TC-09-AUTH</code></span>
                     </div>
                     <div class="crit-text">Zadaný e-mail je tolerantní k velikosti písmen (case-insensitive) a systém automaticky ořezává mezery před a za adresou.</div>
@@ -583,10 +604,26 @@
                     <div class="crit-text">Formulář plně podporuje přístupné ovládání z klávesnice: přechod mezi prvky klávesou `Tab` (Email ➔ Heslo ➔ Přihlásit) a odeslání stiskem klávesy `Enter`.</div>
                 </li>
             
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-8</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-50-AUTH</code></span>
+                    </div>
+                    <div class="crit-text">Přihlášení uživatele přetrvává i po obnovení stránky v prohlížeči (reload / F5) a navigace i dostupný obsah odpovídají jeho roli.</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-9</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-51-AUTH</code></span>
+                    </div>
+                    <div class="crit-text">Při přechodu na přihlašovací formulář z registrace se automaticky vymažou předchozí validační chyby z registračního formuláře.</div>
+                </li>
+            
                                 </ul>
                             </div>
                             <div class="detail-col">
-                                <h4>🧪 Test Casy & Automatizace (5/5):</h4>
+                                <h4>🧪 Test Casy & Automatizace (6/7):</h4>
                                 <div class="tc-list">
                                     
                 <div class="tc-card">
@@ -597,7 +634,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:156</code> &rarr; <code>test_tc06_auth_form_ui_elements_state</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:157</code> &rarr; <code>test_tc06_auth_form_ui_elements_state</code></span>
                         <span class="tc-aks">Pokrývá: AK-1, AK-5, AK-6</span>
                     </div>
                 </div>
@@ -610,7 +647,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:106</code> &rarr; <code>test_tc07_auth_invalid_and_incomplete_login_credentials</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:107</code> &rarr; <code>test_tc07_auth_invalid_and_incomplete_login_credentials</code></span>
                         <span class="tc-aks">Pokrývá: AK-4</span>
                     </div>
                 </div>
@@ -623,7 +660,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:128</code> &rarr; <code>test_tc08_auth_invalid_email_format_validation</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:129</code> &rarr; <code>test_tc08_auth_invalid_email_format_validation</code></span>
                         <span class="tc-aks">Pokrývá: AK-2</span>
                     </div>
                 </div>
@@ -633,10 +670,10 @@
                         <span class="tc-id"><code>TC-09-AUTH</code></span>
                         <span class="tc-title"><strong>Přihlášení s velkými písmeny a mezerami v e-mailu</strong></span>
                         <span class="tc-type">(Hraniční / P2)</span>
-                        <span class="pill pill-success">🟢 AT Implementován</span>
+                        <span class="pill pill-danger">🔴 Chybí v kódu</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_logout.py:33</code> &rarr; <code>test_tc09_auth_session_persists_after_page_reload</code></span>
+                        <span class="tc-impl">Implementace: <span class='text-muted'>Zatím nezautomatizováno</span></span>
                         <span class="tc-aks">Pokrývá: AK-3</span>
                     </div>
                 </div>
@@ -649,8 +686,34 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:255</code> &rarr; <code>test_tc10_auth_keyboard_navigation_tab_and_enter</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:256</code> &rarr; <code>test_tc10_auth_keyboard_navigation_tab_and_enter</code></span>
                         <span class="tc-aks">Pokrývá: AK-7</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-50-AUTH</code></span>
+                        <span class="tc-title"><strong>Přetrvání přihlášení po obnovení stránky (F5 / reload)</strong></span>
+                        <span class="tc-type">(Funkční / P1)</span>
+                        <span class="pill pill-success">🟢 AT Implementován</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_logout.py:34</code> &rarr; <code>test_tc50_auth_session_persists_after_page_reload</code></span>
+                        <span class="tc-aks">Pokrývá: AK-8</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-51-AUTH</code></span>
+                        <span class="tc-title"><strong>Vymazání validačních chyb při přechodu z registrace na přihlášení</strong></span>
+                        <span class="tc-type">(Validační / P3)</span>
+                        <span class="pill pill-success">🟢 AT Implementován</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:287</code> &rarr; <code>test_tc51_auth_clear_validation_errors_when_navigating_from_register_to_login</code></span>
+                        <span class="tc-aks">Pokrývá: AK-9</span>
                     </div>
                 </div>
             
@@ -739,7 +802,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_logout.py:20</code> &rarr; <code>test_tc11_auth_login_and_logout_lifecycle</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_logout.py:21</code> &rarr; <code>test_tc11_auth_login_and_logout_lifecycle</code></span>
                         <span class="tc-aks">Pokrývá: AK-1, AK-2, AK-3, AK-4</span>
                     </div>
                 </div>
@@ -966,7 +1029,7 @@
                 <div class="tc-card">
                     <div class="tc-top">
                         <span class="tc-id"><code>TC-16-AUTH</code></span>
-                        <span class="tc-title"><strong>Změna hesla s neshodným potvrzením</strong></span>
+                        <span class="tc-title"><strong>Změna hesla s neshodným potvrzením nebo krátkým heslem</strong></span>
                         <span class="tc-type">(Validační / P3)</span>
                         <span class="pill pill-warning">⚠️ XFAIL (BR-03)</span>
                     </div>
@@ -1190,7 +1253,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:172</code> &rarr; <code>test_tc20_auth_temporary_lockout_after_five_failed_logins</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:173</code> &rarr; <code>test_tc20_auth_temporary_lockout_after_five_failed_logins</code></span>
                         <span class="tc-aks">Pokrývá: AK-1, AK-2, AK-3</span>
                     </div>
                 </div>
@@ -1203,7 +1266,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:207</code> &rarr; <code>test_tc21_auth_reset_failed_login_counter_on_success</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_login.py:208</code> &rarr; <code>test_tc21_auth_reset_failed_login_counter_on_success</code></span>
                         <span class="tc-aks">Pokrývá: AK-4</span>
                     </div>
                 </div>
@@ -1516,17 +1579,17 @@
                 <td><span class="module-tag mod-enr">ENR</span></td>
                 <td><strong>US-11</strong></td>
                 <td class="col-title">Nezávazná registrace na běh kurzu s validací IČO a telefonu</td>
-                <td class="text-center"><code>4</code></td>
-                <td class="text-center"><code>4</code></td>
+                <td class="text-center"><code>5</code></td>
+                <td class="text-center"><code>5</code></td>
                 <td>
                     <div class="progress-wrap">
                         <div class="progress-bar">
                             <div class="progress-fill" style="width: 100.0%;"></div>
                         </div>
-                        <span class="crit-label">7/7 (100 %)</span>
+                        <span class="crit-label">8/8 (100 %)</span>
                     </div>
                 </td>
-                <td><span class="badge badge-warning">Pokryto (1 defekt)</span></td>
+                <td><span class="badge badge-warning">Pokryto (2 defekt)</span></td>
                 <td class="text-center"><button class="btn-toggle" id="btn-US-11" title="Zobrazit detail">&#9660;</button></td>
             </tr>
             <tr class="accordion-content" id="detail-US-11">
@@ -1538,9 +1601,14 @@
                 </div>
             
                         
+                <div class="story-bugs">
+                    <h5>🐛 Evidované defekty aplikace (JIRA):</h5>
+                    <ul><li><strong>BR-06:</strong> BR-06 (US-11 AK-6): Aplikace povolí duplicitní zápis na tentýž běh kurzu — POST /api/courses/enroll/<id> vrací HTTP 200 'Successfully enrolled', přesměruje na /my-courses bez chybové hlášky a zvýší obsazenost běhu (users_count) o +1. <span class='badge badge-warning'>Defekt</span></li></ul>
+                </div>
+            
                         <div class="detail-grid">
                             <div class="detail-col">
-                                <h4>🎯 Akceptační kritéria (7/7 pokryto):</h4>
+                                <h4>🎯 Akceptační kritéria (8/8 pokryto):</h4>
                                 <ul class="crit-list">
                                     
                 <li class="crit-item">
@@ -1585,7 +1653,15 @@
             
                 <li class="crit-item">
                     <div class="crit-header">
-                        <strong>AK-6</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
+                        <strong>AK-6</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-52-ENR</code></span>
+                    </div>
+                    <div class="crit-text">Zákazník se nemůže opakovaně zapsat na stejný běh kurzu, na který je již přihlášen – systém duplicitní zápis odmítne a zobrazí srozumitelnou informaci.</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-7</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
                         <span class="crit-tcs">Navázané TC: <code>TC-27-ENR</code></span>
                     </div>
                     <div class="crit-text">Zadané IČO a telefon se automaticky uloží do profilu uživatele a vytvoří se vazba přihlášeného studenta na daný běh kurzu.</div>
@@ -1593,7 +1669,7 @@
             
                 <li class="crit-item">
                     <div class="crit-header">
-                        <strong>AK-7</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
+                        <strong>AK-8</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
                         <span class="crit-tcs">Navázané TC: <code>TC-27-ENR</code></span>
                     </div>
                     <div class="crit-text">Po úspěšném zápisu obdrží zákazník potvrzení o registraci a je přesměrován do sekce svých zapsaných kurzů.</div>
@@ -1602,7 +1678,7 @@
                                 </ul>
                             </div>
                             <div class="detail-col">
-                                <h4>🧪 Test Casy & Automatizace (4/4):</h4>
+                                <h4>🧪 Test Casy & Automatizace (5/5):</h4>
                                 <div class="tc-list">
                                     
                 <div class="tc-card">
@@ -1613,8 +1689,8 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:35</code> &rarr; <code>test_tc27_enr_successful_enrollment_with_ico_and_phone</code></span>
-                        <span class="tc-aks">Pokrývá: AK-1, AK-5, AK-6, AK-7</span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:39</code> &rarr; <code>test_tc27_enr_successful_enrollment_with_ico_and_phone</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-5, AK-7, AK-8</span>
                     </div>
                 </div>
             
@@ -1626,7 +1702,7 @@
                         <span class="pill pill-warning">⚠️ XFAIL (Defekt)</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:72</code> &rarr; <code>test_tc28_enr_successful_enrollment_without_ico</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:76</code> &rarr; <code>test_tc28_enr_successful_enrollment_without_ico</code></span>
                         <span class="tc-aks">Pokrývá: AK-1, AK-3</span>
                     </div>
                 </div>
@@ -1639,7 +1715,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:97</code> &rarr; <code>test_tc29_enr_invalid_ico_validation</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:101</code> &rarr; <code>test_tc29_enr_invalid_ico_validation</code></span>
                         <span class="tc-aks">Pokrývá: AK-3, AK-4</span>
                     </div>
                 </div>
@@ -1652,8 +1728,21 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:114</code> &rarr; <code>test_tc30_enr_short_phone_validation</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:118</code> &rarr; <code>test_tc30_enr_short_phone_validation</code></span>
                         <span class="tc-aks">Pokrývá: AK-2, AK-4</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-52-ENR</code></span>
+                        <span class="tc-title"><strong>Odmítnutí duplicitního zápisu na tentýž běh kurzu</strong></span>
+                        <span class="tc-type">(Negativní / P2)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-06)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:217</code> &rarr; <code>test_tc52_enr_reject_duplicate_enrollment_for_same_iteration</code></span>
+                        <span class="tc-aks">Pokrývá: AK-6</span>
                     </div>
                 </div>
             
@@ -1665,21 +1754,21 @@
             </tr>
         
 
-            <tr class="story-row" data-module="ENR" data-status="full" onclick="toggleAccordion('US-12')">
+            <tr class="story-row" data-module="ENR" data-status="xfail" onclick="toggleAccordion('US-12')">
                 <td><span class="module-tag mod-enr">ENR</span></td>
                 <td><strong>US-12</strong></td>
                 <td class="col-title">Přehled mých zapsaných kurzů</td>
-                <td class="text-center"><code>2</code></td>
-                <td class="text-center"><code>2</code></td>
+                <td class="text-center"><code>4</code></td>
+                <td class="text-center"><code>4</code></td>
                 <td>
                     <div class="progress-wrap">
                         <div class="progress-bar">
-                            <div class="progress-fill" style="width: 100.0%;"></div>
+                            <div class="progress-fill" style="width: 90.0%;"></div>
                         </div>
-                        <span class="crit-label">8/8 (100 %)</span>
+                        <span class="crit-label">9/10 (90 %)</span>
                     </div>
                 </td>
-                <td><span class="badge badge-success">Plně pokryto</span></td>
+                <td><span class="badge badge-warning">Pokryto (2 defekt)</span></td>
                 <td class="text-center"><button class="btn-toggle" id="btn-US-12" title="Zobrazit detail">&#9660;</button></td>
             </tr>
             <tr class="accordion-content" id="detail-US-12">
@@ -1691,23 +1780,28 @@
                 </div>
             
                         
+                <div class="story-bugs">
+                    <h5>🐛 Evidované defekty aplikace (JIRA):</h5>
+                    <ul><li><strong>BR-07:</strong> BR-07 (US-12 AK-1): Přihlášenému lektorovi se v horní navigaci zobrazuje položka 'Moje kurzy' a přímý přístup na /my-courses vrací HTTP 200 se zobrazenou zákaznickou sekcí 'Mé zapsané kurzy'. <span class='badge badge-warning'>Defekt</span></li><li><strong>BR-08:</strong> BR-08 (US-12 AK-4): Po zápisu zákazníka na dva různé běhy téhož kurzu vrací GET /api/courses/my i stránka /my-courses pouze 1 záznam (první běh), druhý zapsaný běh téhož kurzu je skryt. <span class='badge badge-warning'>Defekt</span></li></ul>
+                </div>
+            
                         <div class="detail-grid">
                             <div class="detail-col">
-                                <h4>🎯 Akceptační kritéria (8/8 pokryto):</h4>
+                                <h4>🎯 Akceptační kritéria (9/10 pokryto):</h4>
                                 <ul class="crit-list">
                                     
                 <li class="crit-item">
                     <div class="crit-header">
-                        <strong>AK-1</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
-                        <span class="crit-tcs">Navázané TC: <code>TC-31-ENR</code>, <code>TC-48-ENR</code></span>
+                        <strong>AK-1</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-48-ENR</code>, <code>TC-53-ENR</code></span>
                     </div>
                     <div class="crit-text">Sekce *„Moje kurzy“* je přístupná z navigace pouze pro přihlášené zákazníky.</div>
                 </li>
             
                 <li class="crit-item">
                     <div class="crit-header">
-                        <strong>AK-2</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
-                        <span class="crit-tcs">Navázané TC: <code>TC-31-ENR</code>, <code>TC-48-ENR</code></span>
+                        <strong>AK-2</strong> <span class="pill pill-muted">🔴 Nepokryto v kódu</span>
+                        <span class="crit-tcs">Navázané TC: —</span>
                     </div>
                     <div class="crit-text">Přehled zobrazuje všechny kurzy, ke kterým má uživatel aktivní zápis.</div>
                 </li>
@@ -1715,17 +1809,17 @@
                 <li class="crit-item">
                     <div class="crit-header">
                         <strong>AK-3</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
-                        <span class="crit-tcs">Navázané TC: <code>TC-31-ENR</code></span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-48-ENR</code></span>
                     </div>
-                    <div class="crit-text">U každého zapsaného kurzu se zobrazují klíčové organizační informace:</div>
+                    <div class="crit-text">Pokud zákazník zatím není zapsán na žádný běh kurzu, zobrazí se srozumitelný prázdný stav (informace, že nemá žádné zapsané kurzy).</div>
                 </li>
             
                 <li class="crit-item">
                     <div class="crit-header">
-                        <strong>AK-4</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
-                        <span class="crit-tcs">Navázané TC: <code>TC-31-ENR</code></span>
+                        <strong>AK-4</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-54-ENR</code></span>
                     </div>
-                    <div class="crit-text">Název, popis a cena kurzu</div>
+                    <div class="crit-text">Pokud je zákazník zapsán na více různých běhů téhož kurzu, zobrazí se mu v přehledu všechny jeho zapsané běhy (žádný není skryt).</div>
                 </li>
             
                 <li class="crit-item">
@@ -1733,7 +1827,7 @@
                         <strong>AK-5</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
                         <span class="crit-tcs">Navázané TC: <code>TC-31-ENR</code></span>
                     </div>
-                    <div class="crit-text">Datum první a poslední lekce</div>
+                    <div class="crit-text">U každého zapsaného kurzu se zobrazují klíčové organizační informace:</div>
                 </li>
             
                 <li class="crit-item">
@@ -1741,7 +1835,7 @@
                         <strong>AK-6</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
                         <span class="crit-tcs">Navázané TC: <code>TC-31-ENR</code></span>
                     </div>
-                    <div class="crit-text">Den v týdnu a čas konání lekcí</div>
+                    <div class="crit-text">Název, popis a cena kurzu</div>
                 </li>
             
                 <li class="crit-item">
@@ -1749,12 +1843,28 @@
                         <strong>AK-7</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
                         <span class="crit-tcs">Navázané TC: <code>TC-31-ENR</code></span>
                     </div>
-                    <div class="crit-text">Místo konání nebo forma výuky (např. prezenční adresa či online)</div>
+                    <div class="crit-text">Datum první a poslední lekce</div>
                 </li>
             
                 <li class="crit-item">
                     <div class="crit-header">
                         <strong>AK-8</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-31-ENR</code></span>
+                    </div>
+                    <div class="crit-text">Den v týdnu a čas konání lekcí</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-9</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-31-ENR</code></span>
+                    </div>
+                    <div class="crit-text">Místo konání nebo forma výuky (např. prezenční adresa či online)</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-10</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
                         <span class="crit-tcs">Navázané TC: <code>TC-31-ENR</code></span>
                     </div>
                     <div class="crit-text">Z každého kurzu v přehledu je možné přejít na detail daného kurzu.</div>
@@ -1763,7 +1873,7 @@
                                 </ul>
                             </div>
                             <div class="detail-col">
-                                <h4>🧪 Test Casy & Automatizace (2/2):</h4>
+                                <h4>🧪 Test Casy & Automatizace (4/4):</h4>
                                 <div class="tc-list">
                                     
                 <div class="tc-card">
@@ -1774,8 +1884,8 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:130</code> &rarr; <code>test_tc31_enr_my_courses_overview_display</code></span>
-                        <span class="tc-aks">Pokrývá: AK-1, AK-2, AK-3, AK-4, AK-5, AK-6, AK-7, AK-8</span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:134</code> &rarr; <code>test_tc31_enr_my_courses_overview_display</code></span>
+                        <span class="tc-aks">Pokrývá: AK-5, AK-6, AK-7, AK-8, AK-9, AK-10</span>
                     </div>
                 </div>
             
@@ -1787,8 +1897,34 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:176</code> &rarr; <code>test_tc48_enr_empty_state_my_courses_without_enrollments</code></span>
-                        <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:180</code> &rarr; <code>test_tc48_enr_empty_state_my_courses_without_enrollments</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-3</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-53-ENR</code></span>
+                        <span class="tc-title"><strong>Zamezení přístupu lektora k sekci „Moje kurzy“</strong></span>
+                        <span class="tc-type">(Bezpečnostní / P2)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-07)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:270</code> &rarr; <code>test_tc53_enr_lecturer_cannot_access_my_courses</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-54-ENR</code></span>
+                        <span class="tc-title"><strong>Zobrazení všech zapsaných běhů téhož kurzu v „Moje kurzy“</strong></span>
+                        <span class="tc-type">(Hraniční / P2)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-08)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_enrollment.py:297</code> &rarr; <code>test_tc54_enr_my_courses_displays_all_enrolled_runs_of_same_course</code></span>
+                        <span class="tc-aks">Pokrývá: AK-4</span>
                     </div>
                 </div>
             
@@ -1893,7 +2029,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:35</code> &rarr; <code>test_tc32_lec_create_course_with_16_9_aspect_ratio_image</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:37</code> &rarr; <code>test_tc32_lec_create_course_with_16_9_aspect_ratio_image</code></span>
                         <span class="tc-aks">Pokrývá: AK-1, AK-2, AK-4, AK-6</span>
                     </div>
                 </div>
@@ -1906,7 +2042,7 @@
                         <span class="pill pill-warning">⚠️ XFAIL (Defekt)</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:63</code> &rarr; <code>test_tc33_lec_reject_invalid_aspect_ratio_image</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:65</code> &rarr; <code>test_tc33_lec_reject_invalid_aspect_ratio_image</code></span>
                         <span class="tc-aks">Pokrývá: AK-5</span>
                     </div>
                 </div>
@@ -1919,7 +2055,7 @@
                         <span class="pill pill-warning">⚠️ XFAIL (Defekt)</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:87</code> &rarr; <code>test_tc34_lec_validation_required_fields_and_numeric_values</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:89</code> &rarr; <code>test_tc34_lec_validation_required_fields_and_numeric_values</code></span>
                         <span class="tc-aks">Pokrývá: AK-2, AK-3</span>
                     </div>
                 </div>
@@ -2017,7 +2153,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:105</code> &rarr; <code>test_tc35_lec_create_course_iteration_by_lecturer</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:107</code> &rarr; <code>test_tc35_lec_create_course_iteration_by_lecturer</code></span>
                         <span class="tc-aks">Pokrývá: AK-1, AK-2, AK-4, AK-5</span>
                     </div>
                 </div>
@@ -2030,7 +2166,7 @@
                         <span class="pill pill-warning">⚠️ XFAIL (Defekt)</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:136</code> &rarr; <code>test_tc36_lec_validation_iteration_required_fields</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:138</code> &rarr; <code>test_tc36_lec_validation_iteration_required_fields</code></span>
                         <span class="tc-aks">Pokrývá: AK-3</span>
                     </div>
                 </div>
@@ -2047,17 +2183,17 @@
                 <td><span class="module-tag mod-lec">LEC</span></td>
                 <td><strong>US-15</strong></td>
                 <td class="col-title">Zobrazení seznamu přihlášených účastníků pro lektora</td>
-                <td class="text-center"><code>2</code></td>
-                <td class="text-center"><code>2</code></td>
+                <td class="text-center"><code>3</code></td>
+                <td class="text-center"><code>3</code></td>
                 <td>
                     <div class="progress-wrap">
                         <div class="progress-bar">
                             <div class="progress-fill" style="width: 100.0%;"></div>
                         </div>
-                        <span class="crit-label">4/4 (100 %)</span>
+                        <span class="crit-label">5/5 (100 %)</span>
                     </div>
                 </td>
-                <td><span class="badge badge-warning">Pokryto (1 defekt)</span></td>
+                <td><span class="badge badge-warning">Pokryto (2 defekt)</span></td>
                 <td class="text-center"><button class="btn-toggle" id="btn-US-15" title="Zobrazit detail">&#9660;</button></td>
             </tr>
             <tr class="accordion-content" id="detail-US-15">
@@ -2071,12 +2207,12 @@
                         
                 <div class="story-bugs">
                     <h5>🐛 Evidované defekty aplikace (JIRA):</h5>
-                    <ul><li><strong>BR-01:</strong> BR-01: Aplikace v rozporu s US-18 nezabezpečuje /courses/create před rolí Zákazník <span class='badge badge-warning'>Defekt</span></li></ul>
+                    <ul><li><strong>BR-01:</strong> BR-01: Aplikace v rozporu s US-18 nezabezpečuje /courses/create před rolí Zákazník <span class='badge badge-warning'>Defekt</span></li><li><strong>BR-09:</strong> BR-09 (US-15 AK-4): Aplikace nezobrazuje srozumitelnou informační zprávu prázdného stavu pro běh bez přihlášených účastníků (vykreslí pouze prázdnou tabulku bez řádků) <span class='badge badge-warning'>Defekt</span></li></ul>
                 </div>
             
                         <div class="detail-grid">
                             <div class="detail-col">
-                                <h4>🎯 Akceptační kritéria (4/4 pokryto):</h4>
+                                <h4>🎯 Akceptační kritéria (5/5 pokryto):</h4>
                                 <ul class="crit-list">
                                     
                 <li class="crit-item">
@@ -2106,6 +2242,14 @@
                 <li class="crit-item">
                     <div class="crit-header">
                         <strong>AK-4</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-55-LEC</code></span>
+                    </div>
+                    <div class="crit-text">Pokud se na daný běh kurzu zatím nepřihlásil žádný účastník, zobrazí se lektorovi srozumitelný prázdný stav.</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-5</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
                         <span class="crit-tcs">Navázané TC: <code>TC-38-LEC</code></span>
                     </div>
                     <div class="crit-text">Běžní zákazníci ani nepřihlášení návštěvníci nemají k seznamu účastníků přístup.</div>
@@ -2114,7 +2258,7 @@
                                 </ul>
                             </div>
                             <div class="detail-col">
-                                <h4>🧪 Test Casy & Automatizace (2/2):</h4>
+                                <h4>🧪 Test Casy & Automatizace (3/3):</h4>
                                 <div class="tc-list">
                                     
                 <div class="tc-card">
@@ -2125,7 +2269,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:152</code> &rarr; <code>test_tc37_lec_lecturer_interface_and_navigation</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:154</code> &rarr; <code>test_tc37_lec_lecturer_interface_and_navigation</code></span>
                         <span class="tc-aks">Pokrývá: AK-1, AK-2, AK-3</span>
                     </div>
                 </div>
@@ -2133,12 +2277,25 @@
                 <div class="tc-card">
                     <div class="tc-top">
                         <span class="tc-id"><code>TC-38-LEC</code></span>
-                        <span class="tc-title"><strong>Zamezení přístupu k účastníkům pro zákazníka</strong></span>
+                        <span class="tc-title"><strong>Zamezení přístupu k účastníkům pro zákazníka i nepřihlášeného návštěvníka</strong></span>
                         <span class="tc-type">(Bezpečnostní / P1)</span>
                         <span class="pill pill-warning">⚠️ XFAIL (BR-01)</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:201</code> &rarr; <code>test_tc38_lec_customer_cannot_access_lecturer_create_course</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:203</code> &rarr; <code>test_tc38_lec_customer_cannot_access_lecturer_create_course</code></span>
+                        <span class="tc-aks">Pokrývá: AK-5</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-55-LEC</code></span>
+                        <span class="tc-title"><strong>Prázdný stav seznamu účastníků bez zapsaných studentů (Empty State)</strong></span>
+                        <span class="tc-type">(Hraniční / P3)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-09)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_lecturer.py:222</code> &rarr; <code>test_tc55_lec_empty_participants_list_state</code></span>
                         <span class="tc-aks">Pokrývá: AK-4</span>
                     </div>
                 </div>
@@ -2212,7 +2369,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_profile.py:29</code> &rarr; <code>test_tc39_prf_personalized_welcome_dashboard</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_profile.py:31</code> &rarr; <code>test_tc39_prf_personalized_welcome_dashboard</code></span>
                         <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
                     </div>
                 </div>
@@ -2229,8 +2386,8 @@
                 <td><span class="module-tag mod-prf">PRF</span></td>
                 <td><strong>US-17</strong></td>
                 <td class="col-title">Zobrazení a aktualizace uživatelského profilu</td>
-                <td class="text-center"><code>3</code></td>
-                <td class="text-center"><code>3</code></td>
+                <td class="text-center"><code>4</code></td>
+                <td class="text-center"><code>4</code></td>
                 <td>
                     <div class="progress-wrap">
                         <div class="progress-bar">
@@ -2267,7 +2424,7 @@
                 <li class="crit-item">
                     <div class="crit-header">
                         <strong>AK-2</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
-                        <span class="crit-tcs">Navázané TC: <code>TC-42-PRF</code></span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-42-PRF</code>, <code>TC-56-PRF</code></span>
                     </div>
                     <div class="crit-text">Jméno a e-mail jsou povinná pole; e-mail musí mít platný formát a nesmí být obsazen jiným uživatelem.</div>
                 </li>
@@ -2307,7 +2464,7 @@
                                 </ul>
                             </div>
                             <div class="detail-col">
-                                <h4>🧪 Test Casy & Automatizace (3/3):</h4>
+                                <h4>🧪 Test Casy & Automatizace (4/4):</h4>
                                 <div class="tc-list">
                                     
                 <div class="tc-card">
@@ -2318,7 +2475,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_profile.py:38</code> &rarr; <code>test_tc40_prf_display_and_update_profile</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_profile.py:40</code> &rarr; <code>test_tc40_prf_display_and_update_profile</code></span>
                         <span class="tc-aks">Pokrývá: AK-1, AK-3, AK-6</span>
                     </div>
                 </div>
@@ -2331,7 +2488,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_profile.py:65</code> &rarr; <code>test_tc41_prf_ico_and_phone_validation_in_profile</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_profile.py:67</code> &rarr; <code>test_tc41_prf_ico_and_phone_validation_in_profile</code></span>
                         <span class="tc-aks">Pokrývá: AK-4, AK-5</span>
                     </div>
                 </div>
@@ -2344,7 +2501,20 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_profile.py:77</code> &rarr; <code>test_tc42_prf_duplicate_email_change_rejected</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_profile.py:79</code> &rarr; <code>test_tc42_prf_duplicate_email_change_rejected</code></span>
+                        <span class="tc-aks">Pokrývá: AK-2</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-56-PRF</code></span>
+                        <span class="tc-title"><strong>Validace povinnosti jména/e-mailu a neplatného formátu e-mailu v profilu</strong></span>
+                        <span class="tc-type">(Validační / P2)</span>
+                        <span class="pill pill-success">🟢 AT Implementován</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_profile.py:126</code> &rarr; <code>test_tc56_prf_required_name_email_and_email_format_validation</code></span>
                         <span class="tc-aks">Pokrývá: AK-2</span>
                     </div>
                 </div>
@@ -2361,17 +2531,17 @@
                 <td><span class="module-tag mod-sec">SEC</span></td>
                 <td><strong>US-18</strong></td>
                 <td class="col-title">Řízení přístupu na základě rolí (RBAC a autorizace API)</td>
-                <td class="text-center"><code>3</code></td>
-                <td class="text-center"><code>3</code></td>
+                <td class="text-center"><code>5</code></td>
+                <td class="text-center"><code>5</code></td>
                 <td>
                     <div class="progress-wrap">
                         <div class="progress-bar">
                             <div class="progress-fill" style="width: 100.0%;"></div>
                         </div>
-                        <span class="crit-label">7/7 (100 %)</span>
+                        <span class="crit-label">8/8 (100 %)</span>
                     </div>
                 </td>
-                <td><span class="badge badge-warning">Pokryto (1 defekt)</span></td>
+                <td><span class="badge badge-warning">Pokryto (3 defekt)</span></td>
                 <td class="text-center"><button class="btn-toggle" id="btn-US-18" title="Zobrazit detail">&#9660;</button></td>
             </tr>
             <tr class="accordion-content" id="detail-US-18">
@@ -2385,12 +2555,12 @@
                         
                 <div class="story-bugs">
                     <h5>🐛 Evidované defekty aplikace (JIRA):</h5>
-                    <ul><li><strong>BR-01:</strong> BR-01: Aplikace v rozporu s US-18 nezabezpečuje /courses/create před rolí Zákazník <span class='badge badge-warning'>Defekt</span></li></ul>
+                    <ul><li><strong>BR-01:</strong> BR-01: Aplikace v rozporu s US-18 nezabezpečuje /courses/create před rolí Zákazník <span class='badge badge-warning'>Defekt</span></li><li><strong>BR-11:</strong> BR-11 (US-18/AK-7): Aplikace nepřesměrovává již přihlášeného uživatele z autentizačních stránek (/login, /register, /forgot-password, /password-reset/:token) na /home a nadále zobrazuje autentizační formuláře. <span class='badge badge-warning'>Defekt</span></li><li><strong>BR-12:</strong> BR-12 (US-18/AK-8): Servisní endpointy nejsou zabezpečeny – /clear-cache vrací HTTP 200 'Cache cleared successfully', /migrate vrací HTTP 500 se Symfony VarDumper (Sfdump) diagnostickým výstupem, /artisan/migrate a /optimize-clear vrací HTTP 200 (SPA fallback) místo 401/403/404. <span class='badge badge-warning'>Defekt</span></li></ul>
                 </div>
             
                         <div class="detail-grid">
                             <div class="detail-col">
-                                <h4>🎯 Akceptační kritéria (7/7 pokryto):</h4>
+                                <h4>🎯 Akceptační kritéria (8/8 pokryto):</h4>
                                 <ul class="crit-list">
                                     
                 <li class="crit-item">
@@ -2443,8 +2613,16 @@
             
                 <li class="crit-item">
                     <div class="crit-header">
-                        <strong>AK-7</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
-                        <span class="crit-tcs">Navázané TC: <code>TC-43-SEC</code></span>
+                        <strong>AK-7</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-57-SEC</code></span>
+                    </div>
+                    <div class="crit-text">Již přihlášený uživatel nemá mít přístup k autentizačním stránkám (`/login`, `/register`, `/forgot-password`, `/password-reset/:token`) – při pokusu o jejich otevření je automaticky přesměrován na domovskou stránku (`/home`).</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-8</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-58-SEC</code></span>
                     </div>
                     <div class="crit-text">Servisní a údržbové funkce systému (migrace, čištění cache) nesmí být volně vystaveny neautorizovaným návštěvníkům v produkčním prostředí.</div>
                 </li>
@@ -2452,19 +2630,19 @@
                                 </ul>
                             </div>
                             <div class="detail-col">
-                                <h4>🧪 Test Casy & Automatizace (3/3):</h4>
+                                <h4>🧪 Test Casy & Automatizace (5/5):</h4>
                                 <div class="tc-list">
                                     
                 <div class="tc-card">
                     <div class="tc-top">
                         <span class="tc-id"><code>TC-43-SEC</code></span>
-                        <span class="tc-title"><strong>Přesměrování nepřihlášeného z privátních stránek na katalog</strong></span>
+                        <span class="tc-title"><strong>Přesměrování nepřihlášeného z privátních, zápisových a lektorských URL</strong></span>
                         <span class="tc-type">(Bezpečnostní / P1)</span>
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_security.py:29</code> &rarr; <code>test_tc43_sec_unauthenticated_private_url_access_blocked</code></span>
-                        <span class="tc-aks">Pokrývá: AK-1, AK-2, AK-6, AK-7</span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_security.py:35</code> &rarr; <code>test_tc43_sec_unauthenticated_private_url_access_blocked</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2, AK-6</span>
                     </div>
                 </div>
             
@@ -2476,7 +2654,7 @@
                         <span class="pill pill-warning">⚠️ XFAIL (BR-01)</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_security.py:48</code> &rarr; <code>test_tc44_sec_customer_cannot_access_lecturer_operations</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_security.py:54</code> &rarr; <code>test_tc44_sec_customer_cannot_access_lecturer_operations</code></span>
                         <span class="tc-aks">Pokrývá: AK-3, AK-4</span>
                     </div>
                 </div>
@@ -2489,8 +2667,34 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_security.py:60</code> &rarr; <code>test_tc45_sec_lecturer_cannot_enroll_as_customer</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_security.py:66</code> &rarr; <code>test_tc45_sec_lecturer_cannot_enroll_as_customer</code></span>
                         <span class="tc-aks">Pokrývá: AK-5</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-57-SEC</code></span>
+                        <span class="tc-title"><strong>Přesměrování již přihlášeného uživatele z autentizačních stránek na `/home`</strong></span>
+                        <span class="tc-type">(Bezpečnostní / P2)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-11)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_security.py:137</code> &rarr; <code>test_tc57_sec_authenticated_user_redirected_from_auth_pages</code></span>
+                        <span class="tc-aks">Pokrývá: AK-7</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-58-SEC</code></span>
+                        <span class="tc-title"><strong>Zabezpečení servisních a údržbových funkcí před neautorizovaným přístupem</strong></span>
+                        <span class="tc-type">(Bezpečnostní / P1)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-12)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_security.py:185</code> &rarr; <code>test_tc58_sec_maintenance_endpoints_blocked_for_unauthorized_users</code></span>
+                        <span class="tc-aks">Pokrývá: AK-8</span>
                     </div>
                 </div>
             
@@ -2571,7 +2775,7 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_security.py:72</code> &rarr; <code>test_tc46_sec_csrf_cookie_present_for_stateful_forms</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_security.py:78</code> &rarr; <code>test_tc46_sec_csrf_cookie_present_for_stateful_forms</code></span>
                         <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
                     </div>
                 </div>
@@ -2584,8 +2788,663 @@
                         <span class="pill pill-success">🟢 AT Implementován</span>
                     </div>
                     <div class="tc-bottom">
-                        <span class="tc-impl">Implementace: <code class='code-loc'>test_security.py:87</code> &rarr; <code>test_tc47_sec_session_regeneration_on_login_and_logout</code></span>
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_security.py:93</code> &rarr; <code>test_tc47_sec_session_regeneration_on_login_and_logout</code></span>
                         <span class="tc-aks">Pokrývá: AK-3</span>
+                    </div>
+                </div>
+            
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        
+
+            <tr class="story-row" data-module="SEC" data-status="xfail" onclick="toggleAccordion('US-20')">
+                <td><span class="module-tag mod-sec">SEC</span></td>
+                <td><strong>US-20</strong></td>
+                <td class="col-title">Externí odkaz na web „Kitner“ v horní navigaci</td>
+                <td class="text-center"><code>2</code></td>
+                <td class="text-center"><code>2</code></td>
+                <td>
+                    <div class="progress-wrap">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100.0%;"></div>
+                        </div>
+                        <span class="crit-label">2/2 (100 %)</span>
+                    </div>
+                </td>
+                <td><span class="badge badge-warning">Pokryto (1 defekt)</span></td>
+                <td class="text-center"><button class="btn-toggle" id="btn-US-20" title="Zobrazit detail">&#9660;</button></td>
+            </tr>
+            <tr class="accordion-content" id="detail-US-20">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        
+                <div class="story-desc">
+                    <p><strong>Jako:</strong> Návštěvník nebo přihlášený uživatel portálu | <strong>Chci:</strong> Mít v horní navigační liště odkaz na hlavní web provozovatele Kitner | <strong>Abych:</strong> Mohl kdykoliv přejít na hlavní informační stránky provozovatele mimo testovací portál</p>
+                </div>
+            
+                        
+                <div class="story-bugs">
+                    <h5>🐛 Evidované defekty aplikace (JIRA):</h5>
+                    <ul><li><strong>BR-13:</strong> BR-13 – Product Bug (US-20/US-23): Na neexistující URL (/neexistujici-stranka-kitner) se nevykresluje horní navigace ani brandový odkaz 'Kitner' (prázdný page_container). <span class='badge badge-warning'>Defekt</span></li></ul>
+                </div>
+            
+                        <div class="detail-grid">
+                            <div class="detail-col">
+                                <h4>🎯 Akceptační kritéria (2/2 pokryto):</h4>
+                                <ul class="crit-list">
+                                    
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-1</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-59-NAV</code>, <code>TC-60-NAV</code></span>
+                    </div>
+                    <div class="crit-text">V levé části horní navigační lišty je trvale viditelný brandový odkaz **„Kitner“** pro nepřihlášené i přihlášené uživatele.</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-2</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-59-NAV</code>, <code>TC-60-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Kliknutí na tento odkaz přesměruje uživatele na externí web `https://kitner.cz/`.</div>
+                </li>
+            
+                                </ul>
+                            </div>
+                            <div class="detail-col">
+                                <h4>🧪 Test Casy & Automatizace (2/2):</h4>
+                                <div class="tc-list">
+                                    
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-59-NAV</code></span>
+                        <span class="tc-title"><strong>Zobrazení a přesměrování externího odkazu „Kitner“ v horní navigaci</strong></span>
+                        <span class="tc-type">(Smoke / P2)</span>
+                        <span class="pill pill-success">🟢 AT Implementován</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_navigation.py:68</code> &rarr; <code>test_tc59_nav_kitner_external_link_display_and_redirect</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-60-NAV</code></span>
+                        <span class="tc-title"><strong>Stabilita odkazu „Kitner“ v chybových a přechodových stavech sezení</strong></span>
+                        <span class="tc-type">(Hraniční / P3)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-13)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_navigation.py:116</code> &rarr; <code>test_tc60_nav_kitner_link_stability_in_error_and_session_transitions</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
+                    </div>
+                </div>
+            
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        
+
+            <tr class="story-row" data-module="SEC" data-status="full" onclick="toggleAccordion('US-21')">
+                <td><span class="module-tag mod-sec">SEC</span></td>
+                <td><strong>US-21</strong></td>
+                <td class="col-title">Přímé odkazy na registraci a obnovu hesla z přihlašovací stránky</td>
+                <td class="text-center"><code>2</code></td>
+                <td class="text-center"><code>2</code></td>
+                <td>
+                    <div class="progress-wrap">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100.0%;"></div>
+                        </div>
+                        <span class="crit-label">3/3 (100 %)</span>
+                    </div>
+                </td>
+                <td><span class="badge badge-success">Plně pokryto</span></td>
+                <td class="text-center"><button class="btn-toggle" id="btn-US-21" title="Zobrazit detail">&#9660;</button></td>
+            </tr>
+            <tr class="accordion-content" id="detail-US-21">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        
+                <div class="story-desc">
+                    <p><strong>Jako:</strong> Nepřihlášený uživatel na přihlašovací stránce | <strong>Chci:</strong> Mít přímo pod přihlašovacím formulářem odkazy pro obnovu zapomenutého hesla a vytvoření nového účtu | <strong>Abych:</strong> Nemusel tyto možnosti složitě hledat, pokud ještě nemám účet nebo jsem zapomněl heslo</p>
+                </div>
+            
+                        
+                        <div class="detail-grid">
+                            <div class="detail-col">
+                                <h4>🎯 Akceptační kritéria (3/3 pokryto):</h4>
+                                <ul class="crit-list">
+                                    
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-1</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-61-NAV</code>, <code>TC-62-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Přihlašovací stránka obsahuje přímý odkaz na stránku obnovy zapomenutého hesla.</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-2</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-61-NAV</code>, <code>TC-62-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Přihlašovací stránka obsahuje přímý odkaz na registrační formulář pro vytvoření nového uživatelského účtu.</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-3</strong> <span class="pill pill-success">🟢 Pokryto AT</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-61-NAV</code>, <code>TC-62-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Kliknutí na příslušný odkaz spolehlivě otevře cílový formulář (obnova hesla / registrace).</div>
+                </li>
+            
+                                </ul>
+                            </div>
+                            <div class="detail-col">
+                                <h4>🧪 Test Casy & Automatizace (2/2):</h4>
+                                <div class="tc-list">
+                                    
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-61-NAV</code></span>
+                        <span class="tc-title"><strong>Přímé odkazy na obnovu hesla a registraci z přihlašovací stránky</strong></span>
+                        <span class="tc-type">(Smoke / P2)</span>
+                        <span class="pill pill-success">🟢 AT Implementován</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_navigation.py:158</code> &rarr; <code>test_tc61_nav_login_form_footer_links</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2, AK-3</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-62-NAV</code></span>
+                        <span class="tc-title"><strong>Funkčnost odkazů na registraci a obnovu hesla po validační chybě přihlášení</strong></span>
+                        <span class="tc-type">(Negativní / P3)</span>
+                        <span class="pill pill-success">🟢 AT Implementován</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_navigation.py:180</code> &rarr; <code>test_tc62_nav_login_links_functional_after_validation_error</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2, AK-3</span>
+                    </div>
+                </div>
+            
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        
+
+            <tr class="story-row" data-module="SEC" data-status="xfail" onclick="toggleAccordion('US-22')">
+                <td><span class="module-tag mod-sec">SEC</span></td>
+                <td><strong>US-22</strong></td>
+                <td class="col-title">Indikace načítání obsahu stránek</td>
+                <td class="text-center"><code>2</code></td>
+                <td class="text-center"><code>2</code></td>
+                <td>
+                    <div class="progress-wrap">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100.0%;"></div>
+                        </div>
+                        <span class="crit-label">2/2 (100 %)</span>
+                    </div>
+                </td>
+                <td><span class="badge badge-warning">Pokryto (1 defekt)</span></td>
+                <td class="text-center"><button class="btn-toggle" id="btn-US-22" title="Zobrazit detail">&#9660;</button></td>
+            </tr>
+            <tr class="accordion-content" id="detail-US-22">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        
+                <div class="story-desc">
+                    <p><strong>Jako:</strong> Uživatel prohlížející datové stránky portálu | <strong>Chci:</strong> Vidět srozumitelnou informaci o tom, že se obsah právě načítá | <strong>Abych:</strong> Věděl, že aplikace pracuje a stránka nezůstala prázdná ani zamrzlá</p>
+                </div>
+            
+                        
+                <div class="story-bugs">
+                    <h5>🐛 Evidované defekty aplikace (JIRA):</h5>
+                    <ul><li><strong>BR-15:</strong> BR-15 – Product Bug (US-22/TC-64-NAV): Při HTTP 500 na GET /api/courses zmizí Loading..., ale není nahrazen chybovým stavem (zobrazí se prázdný katalog). <span class='badge badge-warning'>Defekt</span></li></ul>
+                </div>
+            
+                        <div class="detail-grid">
+                            <div class="detail-col">
+                                <h4>🎯 Akceptační kritéria (2/2 pokryto):</h4>
+                                <ul class="crit-list">
+                                    
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-1</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-63-NAV</code>, <code>TC-64-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Během načítání dat na stránkách katalogu kurzů, detailu kurzu, *Mých kurzů*, seznamu účastníků a uživatelského profilu se uživateli zobrazuje indikátor načítání (*„Loading…“*).</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-2</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-63-NAV</code>, <code>TC-64-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Jakmile jsou data připravena, indikátor načítání zmizí a nahradí jej samotný obsah stránky.</div>
+                </li>
+            
+                                </ul>
+                            </div>
+                            <div class="detail-col">
+                                <h4>🧪 Test Casy & Automatizace (2/2):</h4>
+                                <div class="tc-list">
+                                    
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-63-NAV</code></span>
+                        <span class="tc-title"><strong>Zobrazení indikátoru „Loading…“ a jeho nahrazení obsahem na datových stránkách</strong></span>
+                        <span class="tc-type">(Funkční / P2)</span>
+                        <span class="pill pill-success">🟢 AT Implementován</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_loading_and_errors.py:160</code> &rarr; <code>test_tc63_nav_loading_indicator_on_lecturer_participants</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-64-NAV</code></span>
+                        <span class="tc-title"><strong>Chování indikátoru „Loading…“ při prázdných datech a při chybě načtení</strong></span>
+                        <span class="tc-type">(Hraniční / P3)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-15)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_loading_and_errors.py:216</code> &rarr; <code>test_tc64_nav_loading_indicator_replaced_by_error_state_on_server_error</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
+                    </div>
+                </div>
+            
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        
+
+            <tr class="story-row" data-module="SEC" data-status="xfail" onclick="toggleAccordion('US-23')">
+                <td><span class="module-tag mod-sec">SEC</span></td>
+                <td><strong>US-23</strong></td>
+                <td class="col-title">Ošetření neexistující adresy (stránka nenalezena – 404)</td>
+                <td class="text-center"><code>1</code></td>
+                <td class="text-center"><code>1</code></td>
+                <td>
+                    <div class="progress-wrap">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100.0%;"></div>
+                        </div>
+                        <span class="crit-label">2/2 (100 %)</span>
+                    </div>
+                </td>
+                <td><span class="badge badge-warning">Pokryto (1 defekt)</span></td>
+                <td class="text-center"><button class="btn-toggle" id="btn-US-23" title="Zobrazit detail">&#9660;</button></td>
+            </tr>
+            <tr class="accordion-content" id="detail-US-23">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        
+                <div class="story-desc">
+                    <p><strong>Jako:</strong> Uživatel, který zadal chybnou nebo neexistující adresu v portálu | <strong>Chci:</strong> Vidět srozumitelnou informaci, že požadovaná stránka neexistuje, s možností návratu do aplikace | <strong>Abych:</strong> Nezůstal na prázdné obrazovce a mohl se snadno vrátit zpět k nabídce kurzů</p>
+                </div>
+            
+                        
+                <div class="story-bugs">
+                    <h5>🐛 Evidované defekty aplikace (JIRA):</h5>
+                    <ul><li><strong>BR-13:</strong> BR-13 – Product Bug (US-23): Neexistující URL zobrazuje prázdnou stránku (prázdný page_container) bez hlášky 404 a bez odkazu pro návrat do aplikace. <span class='badge badge-warning'>Defekt</span></li></ul>
+                </div>
+            
+                        <div class="detail-grid">
+                            <div class="detail-col">
+                                <h4>🎯 Akceptační kritéria (2/2 pokryto):</h4>
+                                <ul class="crit-list">
+                                    
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-1</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-65-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Při otevření neexistující adresy v rámci portálu se uživateli zobrazí srozumitelná stránka s informací, že požadovaná stránka nebyla nalezena (namísto prázdné bílé obrazovky).</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-2</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-65-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Stránka nabízí přehledný způsob návratu zpět do katalogu kurzů nebo na hlavní rozcestník.</div>
+                </li>
+            
+                                </ul>
+                            </div>
+                            <div class="detail-col">
+                                <h4>🧪 Test Casy & Automatizace (1/1):</h4>
+                                <div class="tc-list">
+                                    
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-65-NAV</code></span>
+                        <span class="tc-title"><strong>Ošetření neexistující adresy (404) a návrat zpět do aplikace</strong></span>
+                        <span class="tc-type">(Negativní / P2)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-13)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_navigation.py:225</code> &rarr; <code>test_tc65_nav_not_found_404_and_return_to_app</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
+                    </div>
+                </div>
+            
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        
+
+            <tr class="story-row" data-module="SEC" data-status="xfail" onclick="toggleAccordion('US-24')">
+                <td><span class="module-tag mod-sec">SEC</span></td>
+                <td><strong>US-24</strong></td>
+                <td class="col-title">Dostupnost navigace na mobilních zařízeních</td>
+                <td class="text-center"><code>2</code></td>
+                <td class="text-center"><code>2</code></td>
+                <td>
+                    <div class="progress-wrap">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100.0%;"></div>
+                        </div>
+                        <span class="crit-label">2/2 (100 %)</span>
+                    </div>
+                </td>
+                <td><span class="badge badge-warning">Pokryto (1 defekt)</span></td>
+                <td class="text-center"><button class="btn-toggle" id="btn-US-24" title="Zobrazit detail">&#9660;</button></td>
+            </tr>
+            <tr class="accordion-content" id="detail-US-24">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        
+                <div class="story-desc">
+                    <p><strong>Jako:</strong> Uživatel přistupující na portál z mobilního telefonu nebo úzké obrazovky | <strong>Chci:</strong> Mít dostupnou horní navigaci i na malých displejích | <strong>Abych:</strong> Mohl plnohodnotně přecházet mezi katalogem, přihlášením, profilem a dalšími sekcemi i z mobilu</p>
+                </div>
+            
+                        
+                <div class="story-bugs">
+                    <h5>🐛 Evidované defekty aplikace (JIRA):</h5>
+                    <ul><li><strong>BR-07:</strong> BR-07 – Product Bug (US-24 / US-12 AK-1): Mobilní navigace pro roli Lektor na hraničních šířkách 320×568 px i 768×1024 px zobrazuje neoprávněnou zákaznickou položku 'Moje kurzy' (/my-courses). <span class='badge badge-warning'>Defekt</span></li></ul>
+                </div>
+            
+                        <div class="detail-grid">
+                            <div class="detail-col">
+                                <h4>🎯 Akceptační kritéria (2/2 pokryto):</h4>
+                                <ul class="crit-list">
+                                    
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-1</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-66-NAV</code>, <code>TC-67-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Na mobilních zařízeních a úzkých oknech prohlížeče zůstávají položky navigace uživateli dostupné (např. prostřednictvím rozbalovacího mobilního menu).</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-2</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-66-NAV</code>, <code>TC-67-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Uživatel se z mobilního rozhraní dostane ke všem sekcím odpovídajícím své roli (přehled kurzů, přihlášení/odhlášení, moje kurzy, profil).</div>
+                </li>
+            
+                                </ul>
+                            </div>
+                            <div class="detail-col">
+                                <h4>🧪 Test Casy & Automatizace (2/2):</h4>
+                                <div class="tc-list">
+                                    
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-66-NAV</code></span>
+                        <span class="tc-title"><strong>Dostupnost navigace a přechod mezi sekcemi na mobilních zařízeních</strong></span>
+                        <span class="tc-type">(Funkční / P2)</span>
+                        <span class="pill pill-success">🟢 AT Implementován</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_mobile_navigation.py:71</code> &rarr; <code>test_tc66_nav_mobile_navigation_and_section_transitions</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-67-NAV</code></span>
+                        <span class="tc-title"><strong>Hraniční šířky viewportu a zachování RBAC omezení v mobilní navigaci</strong></span>
+                        <span class="tc-type">(Hraniční / P3)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-07)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_mobile_navigation.py:302</code> &rarr; <code>test_tc67_nav_lecturer_boundary_viewports_rbac_hides_my_courses</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
+                    </div>
+                </div>
+            
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        
+
+            <tr class="story-row" data-module="SEC" data-status="xfail" onclick="toggleAccordion('US-25')">
+                <td><span class="module-tag mod-sec">SEC</span></td>
+                <td><strong>US-25</strong></td>
+                <td class="col-title">Zpětná vazba a ošetření chyb při komunikaci se serverem</td>
+                <td class="text-center"><code>3</code></td>
+                <td class="text-center"><code>3</code></td>
+                <td>
+                    <div class="progress-wrap">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100.0%;"></div>
+                        </div>
+                        <span class="crit-label">3/3 (100 %)</span>
+                    </div>
+                </td>
+                <td><span class="badge badge-warning">Pokryto (3 defekt)</span></td>
+                <td class="text-center"><button class="btn-toggle" id="btn-US-25" title="Zobrazit detail">&#9660;</button></td>
+            </tr>
+            <tr class="accordion-content" id="detail-US-25">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        
+                <div class="story-desc">
+                    <p><strong>Jako:</strong> Uživatel pracující s aplikací | <strong>Chci:</strong> Být srozumitelně informován o výsledku svých akcí i o případných chybách při komunikaci se serverem | <strong>Abych:</strong> Vždy věděl, zda byla moje akce úspěšně provedena, nebo selhala, a neměl zkreslený přehled o stavu svých dat</p>
+                </div>
+            
+                        
+                <div class="story-bugs">
+                    <h5>🐛 Evidované defekty aplikace (JIRA):</h5>
+                    <ul><li><strong>BR-15:</strong> BR-15 – Product Bug (US-25/TC-68-NAV): Při HTTP 500 na GET /api/user aplikace tiše přesměruje z /profile na /courses bez chybové zprávy. <span class='badge badge-warning'>Defekt</span></li><li><strong>BR-16:</strong> BR-16 – Product Bug (US-25/TC-69-NAV): Při HTTP 429 / síťovém výpadku zápisu na kurz aplikace nezobrazí chybu a zobrazí falešný alert 'proběhla úspěšná registrace'. <span class='badge badge-warning'>Defekt</span></li><li><strong>BR-17:</strong> BR-17 – Product Bug (US-25/TC-70-NAV): Profil a obnova hesla nezobrazují potvrzovací zpětnou vazbu v DOM; zápis na kurz používá nejednotný blokující window.alert(). <span class='badge badge-warning'>Defekt</span></li></ul>
+                </div>
+            
+                        <div class="detail-grid">
+                            <div class="detail-col">
+                                <h4>🎯 Akceptační kritéria (3/3 pokryto):</h4>
+                                <ul class="crit-list">
+                                    
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-1</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-68-NAV</code>, <code>TC-69-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Při selhání načtení obsahu ze serveru (`GET`) nebo při chybě odeslání formuláře (`POST`, např. chyba serveru, překročení limitu požadavků nebo výpadek připojení) zobrazí aplikace uživateli srozumitelnou chybovou zprávu.</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-2</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-69-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Při chybě odeslání formuláře aplikace nikdy nezobrazí falešné potvrzení úspěchu a neprovede tiché přesměrování pryč z formuláře (uživatel neztratí přehled o tom, že akce selhala).</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-3</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-70-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Po úspěšném uložení či odeslání formulářů poskytuje aplikace jednotnou a srozumitelnou uživatelskou zpětnou vazbu přímo v rozhraní aplikace (nikoli nekonzistentní směs nativních dialogů prohlížeče a tichého přesměrování bez potvrzení).</div>
+                </li>
+            
+                                </ul>
+                            </div>
+                            <div class="detail-col">
+                                <h4>🧪 Test Casy & Automatizace (3/3):</h4>
+                                <div class="tc-list">
+                                    
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-68-NAV</code></span>
+                        <span class="tc-title"><strong>Zobrazení srozumitelné chybové zprávy při selhání načtení obsahu (GET)</strong></span>
+                        <span class="tc-type">(Negativní / P2)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-15)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_loading_and_errors.py:304</code> &rarr; <code>test_tc68_nav_error_message_on_profile_get_500</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-69-NAV</code></span>
+                        <span class="tc-title"><strong>Ošetření chyby odeslání formuláře (POST) bez falešného úspěchu a přesměrování</strong></span>
+                        <span class="tc-type">(Negativní / P1)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-16)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_loading_and_errors.py:383</code> &rarr; <code>test_tc69_nav_enrollment_post_error_no_false_success</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-70-NAV</code></span>
+                        <span class="tc-title"><strong>Jednotná uživatelská zpětná vazba v rozhraní po úspěšném odeslání formulářů</strong></span>
+                        <span class="tc-type">(Funkční / P2)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-17)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_loading_and_errors.py:435</code> &rarr; <code>test_tc70_nav_unified_in_ui_feedback_after_successful_form_submissions</code></span>
+                        <span class="tc-aks">Pokrývá: AK-3</span>
+                    </div>
+                </div>
+            
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        
+
+            <tr class="story-row" data-module="SEC" data-status="xfail" onclick="toggleAccordion('US-26')">
+                <td><span class="module-tag mod-sec">SEC</span></td>
+                <td><strong>US-26</strong></td>
+                <td class="col-title">Titulek záložky prohlížeče</td>
+                <td class="text-center"><code>2</code></td>
+                <td class="text-center"><code>2</code></td>
+                <td>
+                    <div class="progress-wrap">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100.0%;"></div>
+                        </div>
+                        <span class="crit-label">2/2 (100 %)</span>
+                    </div>
+                </td>
+                <td><span class="badge badge-warning">Pokryto (2 defekt)</span></td>
+                <td class="text-center"><button class="btn-toggle" id="btn-US-26" title="Zobrazit detail">&#9660;</button></td>
+            </tr>
+            <tr class="accordion-content" id="detail-US-26">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        
+                <div class="story-desc">
+                    <p><strong>Jako:</strong> Uživatel webové aplikace (návštěvník, zákazník i lektor) | <strong>Chci:</strong> Vidět v záložce prohlížeče jasný a konzistentní titulek aplikace („Testování“) | <strong>Abych:</strong> Snadno rozpoznal otevřenou aplikaci mezi ostatními záložkami prohlížeče</p>
+                </div>
+            
+                        
+                <div class="story-bugs">
+                    <h5>🐛 Evidované defekty aplikace (JIRA):</h5>
+                    <ul><li><strong>BR-14:</strong> BR-14 – Product Bug (US-26): Aplikace používá rozdílné titulky podle stránky (např. 'Testování - Přehled kurzů') místo jednotného titulku 'Testování'. <span class='badge badge-warning'>Defekt</span></li><li><strong>BR-14:</strong> BR-14 – Product Bug (US-26): Titulek záložky není jednotný 'Testování' po reloadu ('Testování - Přehled kurzů'), po chybě loginu ani na 404 (zobrazuje 'Document'). <span class='badge badge-warning'>Defekt</span></li></ul>
+                </div>
+            
+                        <div class="detail-grid">
+                            <div class="detail-col">
+                                <h4>🎯 Akceptační kritéria (2/2 pokryto):</h4>
+                                <ul class="crit-list">
+                                    
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-1</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-71-NAV</code>, <code>TC-72-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Po načtení aplikace je v záložce prohlížeče (`<title>`) nastaven jednotný titulek „Testování“.</div>
+                </li>
+            
+                <li class="crit-item">
+                    <div class="crit-header">
+                        <strong>AK-2</strong> <span class="pill pill-warning">⚠️ XFAIL</span>
+                        <span class="crit-tcs">Navázané TC: <code>TC-71-NAV</code>, <code>TC-72-NAV</code></span>
+                    </div>
+                    <div class="crit-text">Titulek záložky zůstává konzistentní napříč stránkami portálu pro nepřihlášeného i přihlášeného uživatele.</div>
+                </li>
+            
+                                </ul>
+                            </div>
+                            <div class="detail-col">
+                                <h4>🧪 Test Casy & Automatizace (2/2):</h4>
+                                <div class="tc-list">
+                                    
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-71-NAV</code></span>
+                        <span class="tc-title"><strong>Jednotný a konzistentní titulek záložky „Testování“ napříč stránkami</strong></span>
+                        <span class="tc-type">(Funkční / P3)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-14)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_navigation.py:258</code> &rarr; <code>test_tc71_nav_consistent_browser_tab_title_across_pages</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
+                    </div>
+                </div>
+            
+                <div class="tc-card">
+                    <div class="tc-top">
+                        <span class="tc-id"><code>TC-72-NAV</code></span>
+                        <span class="tc-title"><strong>Konzistence titulku záložky „Testování“ po obnovení stránky a v chybových stavech</strong></span>
+                        <span class="tc-type">(Hraniční / P3)</span>
+                        <span class="pill pill-warning">⚠️ XFAIL (BR-14)</span>
+                    </div>
+                    <div class="tc-bottom">
+                        <span class="tc-impl">Implementace: <code class='code-loc'>test_navigation.py:306</code> &rarr; <code>test_tc72_nav_consistent_tab_title_after_reload_and_error_states</code></span>
+                        <span class="tc-aks">Pokrývá: AK-1, AK-2</span>
                     </div>
                 </div>
             
