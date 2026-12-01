@@ -1,34 +1,38 @@
-# Analýza pokrytí User Stories (US-01 až US-26) automatizovanými testy a asercemi
+# Analýza pokrytí User Stories (US-01 až US-26) a Test Cases (TC-01 až TC-72) automatizovanými testy a asercemi (výchozí stav před doplněním testů)
 
-Tento dokument představuje kompletní, křížově ověřenou analýzu pokrytí všech 26 User Stories ze specifikace [docs/požadavky_ust_podle_src.md](file:///Users/andreawank/Software%20tester/AI%20automatizovan%C3%A9%20testov%C3%A1n%C3%AD/docs/po%C5%BEadavky_ust_podle_src.md) automatizovanými E2E testy v adresáři `tests/`. Veškeré uvedené názvy testovacích funkcí a citované aserce byly ověřeny přímo proti AST a zdrojovému kódu všech 10 testovacích souborů v repozitáři.
+Tento dokument představuje výchozí analýzu pokrytí všech 26 User Stories ze specifikace [docs/požadavky_ust_podle_src.md](po%C5%BEadavky_ust_podle_src.md) a všech **72 Test Cases** z aktualizovaného katalogu [docs/TEST_CASES.md](TEST_CASES.md) (`TC-01-AUTH` až `TC-72-NAV`) stávajícími automatizovanými E2E testy v adresáři `tests/` **před doplněním nových automatizovaných testů (Baseline pro PR #2)**.
 
 ---
 
-## 1. Manažerské shrnutí pokrytí
+## 1. Manažerské shrnutí pokrytí (Baseline před PR #2)
 
 | Metrika | Hodnota | Poznámka |
 | :--- | :---: | :--- |
 | **Celkem User Stories** | **26** | `US-01` až `US-26` (7 funkčních modulů) |
-| **Plně pokryté US** | **2** | `US-07`, `US-21` |
-| **Částečně pokryté US** | **19** | `US-01`–`US-06`, `US-08`–`US-19`, `US-26` *(z toho 6 US obsahuje testy blokované `xfail`)* |
-| **Zcela nepokryté US** | **5** | `US-20`, `US-22`, `US-23`, `US-24`, `US-25` *(vše z Modulu 7: Navigace a UX)* |
+| **Celkem Test Cases v `docs/TEST_CASES.md`** | **72** | `TC-01` až `TC-72` (100 % pokrytí všech 26 US po PR #1) |
+| **Automatizované TC v `tests/`** | **50 / 72 (69,4 %)** | 48 původních + 2 nové pokryté pod starým ID (`TC-50-AUTH` jako `tc09`, `TC-61-NAV` jako `tc02_nav`) *(u `TC-38-LEC` kód testuje jinou URL než specifikace)* |
+| **Zatím neautomatizované TC (k doplnění v PR #2)** | **22 / 72 (30,6 %)** | `TC-49-AUTH`, `TC-51-AUTH`, `TC-52-ENR`–`TC-60-NAV`, `TC-62-NAV`–`TC-72-NAV` |
+| **Plně pokryté US automatizovanými testy** | **2** | `US-07`, `US-21` |
+| **Částečně pokryté US automatizovanými testy** | **19** | `US-01`–`US-06`, `US-08`–`US-19`, `US-26` *(z toho 6 US obsahuje testy blokované `xfail`)* |
+| **Zcela nepokryté US automatizovanými testy** | **5** | `US-20`, `US-22`, `US-23`, `US-24`, `US-25` *(vše z Modulu 7: Navigace a UX)* |
 | **Celkem testovacích funkcí (`def test_*`)** | **58** | Napříč 10 soubory v `tests/` *(5 funkcí je parametrizovaných)* |
 | **Aktivní testovací funkce (bez `xfail`)** | **46** | Ověřují funkční stav aplikace |
 | **Testy blokované defekty (`@pytest.mark.xfail(strict=True)`)** | **12** | Navázány na `BR-01` až `BR-05` a chybějící frontend validace v `US-13`, `US-14` |
 
 ### Klíčová zjištění z verifikace
-1. **100% účetnictví testů:** Všech **58** testovacích funkcí v `tests/**/*.py` je zmapováno k příslušným User Stories.
-2. **Kritické mezery v testech i asercích:**
+1. **100% účetnictví stávajících testů:** Všech **58** testovacích funkcí v `tests/**/*.py` je zmapováno k příslušným User Stories.
+2. **Nově doplněné TC z PR #1 čekající na automatizaci:** Po rozšíření `docs/TEST_CASES.md` ze 48 na **72 TC** zbývá zautomatizovat **22 nových TC** (`TC-49`, `TC-51`–`TC-60`, `TC-62`–`TC-72`) a sjednotit ID u 2 stávajících testů (`TC-50-AUTH` vs. `test_tc09_auth_session_persists_after_page_reload`, `TC-61-NAV` vs. `test_tc02_nav_login_form_footer_links`).
+3. **Kritické mezery v existujících testech i asercích:**
    - **Neodeslaný formulář:** `test_tc32_lec_create_course_with_16_9_aspect_ratio_image` (`US-13 AK-6`) formulář vůbec neodešle (chybí `submit()`) a neověřuje uložení kurzu ani přesměrování.
    - **Neověřený zákaz zápisu lektora:** `test_tc45_sec_lecturer_cannot_enroll_as_customer` (`US-11 AK-5` / `US-18 AK-5`) kontroluje pouze katalog a tlačítko „Přidat kurz“, vůbec neotevře detail kurzu ani `/courses/:id/register`.
    - **Neasertovaná rotace session po odhlášení:** `test_tc47_sec_session_regeneration_on_login_and_logout` (`US-03 AK-2` / `US-19 AK-3`) sice načte `logged_out_cookies`, ale nikdy na nich neprovede aserci.
    - **Falešná pozitivita u `US-05 AK-5`:** `test_tc15_auth_password_reset_invalid_or_expired_token` prochází jen proto, že `/reset-password` nemá žádné UI (`BR-03`) — neověřuje chybovou hlášku o neplatném tokenu.
    - **Falešné pokrytí `US-08 AK-5`:** `test_tc22_crs_catalog_display_for_guest` ověřuje pouze `navbar.login_link` místo výzvy k registraci pod katalogem.
    - **Chybějící validace chybových hlášek:** Více negativních testů (`TC-13`, `TC-29`, `TC-30`, `TC-33`, `TC-34`, `TC-36`, `TC-41`) ověřuje pouze setrvání na stránce / viditelnost formuláře bez kontroly zobrazení chybové hlášky.
-3. **Nesoulad katalogu `docs/TEST_CASES.md` s kódem:**
-   - Modul 7 (`US-20` až `US-26`) nemá v `docs/TEST_CASES.md` žádné záznamy (chybí i existující `TC-01-NAV` až `TC-03-NAV`).
+4. **Nesoulad ID v kódu vůči aktualizovanému `docs/TEST_CASES.md`:**
    - Kolize ID `TC-37-LEC`: používá se jak v `tests/auth/test_login.py` (přihlášení lektora), tak v `tests/lecturer/test_lecturer.py` (seznam účastníků).
    - `TC-38-LEC` v katalogu popisuje blokaci seznamu účastníků (`US-15 AK-5`), ale v kódu testuje `/courses/create` (duplicita s `TC-44-SEC`).
+   - Starší ID v `tests/navigation/test_navigation.py` (`TC-01-NAV` až `TC-03-NAV`) a `test_tc09_auth_session_persists_after_page_reload` neodpovídají novému číslování (`TC-50-AUTH`, `TC-61-NAV`).
 
 ---
 
@@ -105,13 +109,13 @@ Tento dokument představuje kompletní, křížově ověřenou analýzu pokrytí
 | **US-11 / AK-3:** Validace IČO (modulo 11) + nepovinnost prázdného IČO | `tests/enrollment/test_enrollment.py` | `test_tc29_enr_invalid_ico_validation`<br>`test_tc28_enr_successful_enrollment_without_ico` | 1) Neplatné IČO (`TC-29`): `expect(enrollment_page.form).to_be_visible()`.<br>2) Prázdné IČO (`TC-28`, **`xfail`**): `expect(enrollment_page.phone_input).to_have_value(valid_phone)`, `expect(enrollment_page.ico_input).to_have_value("")`, `expect(page).to_have_url(my_courses_page.URL)`, `expect(my_courses_page.navbar.logout_button).to_be_visible()`, `expect(my_courses_page.section).to_be_visible()`. | **xfail** (`BR-04`) |
 | **US-11 / AK-4:** Chybová hláška u daného pole při neplatném telefonu/IČO a neodeslání | `tests/enrollment/test_enrollment.py` | `test_tc29_enr_invalid_ico_validation`<br>`test_tc30_enr_short_phone_validation` | Po odeslání neplatného IČO/telefonu ověřují pouze `expect(enrollment_page.form).to_be_visible()`.<br>*(Zcela chybí aserce na chybovou hlášku u pole IČO i telefonu.)* | Částečně |
 | **US-11 / AK-5:** Zápis povolen výhradně uživatelům v roli zákazníka | `tests/security/test_security.py` | `test_tc45_sec_lecturer_cannot_enroll_as_customer` | Přihlášení lektora a kontrola katalogu.<br>**Assert:** `expect(courses_page.courses_header).to_be_visible()`, `expect(courses_page.add_course_button).to_have_text("Přidat kurz")`.<br>*(Kritická mezera: neotevírá detail kurzu ani `/courses/:id/register`, neověřuje absenci tlačítka zápisu ani odmítnutí zápisu.)* | Částečně |
-| **US-11 / AK-6:** Odmítnutí duplicitního zápisu na stejný běh kurzu + srozumitelná informace | — | — | Netestováno (chybí v `TEST_CASES.md` i v kódu). | Nepokryto |
+| **US-11 / AK-6:** Odmítnutí duplicitního zápisu na stejný běh kurzu + srozumitelná informace | — | — | Zatím neautomatizováno (v `TEST_CASES.md` doplněno jako `TC-52-ENR`). | Nepokryto |
 | **US-11 / AK-7:** Uložení IČO a telefonu do profilu + vytvoření vazby studenta na běh kurzu | `tests/enrollment/test_enrollment.py` | `test_tc27_enr_successful_enrollment_with_ico_and_phone` | Po odeslání zápisu otevře `/profile` a ověří propsání dat.<br>**Assert:** `expect(profile_page.phone_input).to_have_value(valid_phone)`, `expect(profile_page.ico_input).to_have_value(valid_ico)`, `expect(my_courses_page.section).to_be_visible()`, `to_contain_text("Mé zapsané kurzy")`.<br>*(Chybí ověření, že se konkrétní nově zapsaný běh objevil v seznamu „Moje kurzy“.)* | Částečně |
 | **US-11 / AK-8:** Potvrzení o registraci a přesměrování do sekce „Moje kurzy“ | `tests/enrollment/test_enrollment.py` | `test_tc27_enr_successful_enrollment_with_ico_and_phone` | Po odeslání formuláře zápisu.<br>**Assert:** `expect(page).to_have_url(my_courses_page.URL)`, `expect(my_courses_page.navbar.logout_button).to_be_visible()`, `expect(my_courses_page.section).to_be_visible()`.<br>*(Chybí aserce na potvrzovací zprávu o registraci.)* | Částečně |
 | **US-12 / AK-1:** Sekce „Moje kurzy“ přístupná z navigace pouze pro přihlášené zákazníky | `tests/enrollment/test_enrollment.py`<br>`tests/security/test_security.py` | `test_tc48_enr_empty_state_my_courses_without_enrollments`<br>`test_tc31_enr_my_courses_overview_display`<br>`test_tc43_sec_unauthenticated_private_url_access_blocked` | Kliknutí na `navbar.click_my_courses()` (zákazník) / přímé otevření (host).<br>**Assert:** `expect(page).to_have_url(my_courses_page.URL)`, `expect(my_courses_page.navbar.logout_button).to_be_visible()`; pro hosta `expect(my_courses_page.navbar.login_link).to_be_visible()`.<br>*(Chybí ověření, že lektor nemá přístup k „Moje kurzy“.)* | Částečně |
 | **US-12 / AK-2:** Přehled zobrazuje všechny kurzy s aktivním zápisem | `tests/enrollment/test_enrollment.py` | `test_tc31_enr_my_courses_overview_display` | Otevření `/my-courses` pro zákazníka se zápisem.<br>**Assert:** `expect(my_courses_page.header).to_be_visible()`, `expect(my_courses_page.title).to_have_text("Mé zapsané kurzy")`, `expect(my_courses_page.primary_course_card).to_be_visible()`. | Pokryto |
 | **US-12 / AK-3:** Srozumitelný prázdný stav, pokud zákazník není zapsán na žádný běh | `tests/enrollment/test_enrollment.py` | `test_tc48_enr_empty_state_my_courses_without_enrollments` | Registrace nového zákazníka a otevření `/my-courses`.<br>**Assert:** `expect(my_courses_page.section).to_be_visible()`, `expect(my_courses_page.header).to_be_visible()`, `expect(my_courses_page.title).to_have_text("Mé zapsané kurzy")`, `expect(my_courses_page.course_cards).to_have_count(0)`.<br>*(Neověřuje zobrazení srozumitelného informačního textu prázdného stavu.)* | Částečně |
-| **US-12 / AK-4:** Zobrazení všech zapsaných běhů téhož kurzu (žádný není skryt) | — | — | Netestováno (chybí v `TEST_CASES.md` i v kódu). | Nepokryto |
+| **US-12 / AK-4:** Zobrazení všech zapsaných běhů téhož kurzu (žádný není skryt) | — | — | Zatím neautomatizováno (v `TEST_CASES.md` doplněno jako `TC-54-ENR`). | Nepokryto |
 | **US-12 / AK-5:** Organizační informace u kurzu (název, popis, cena, 1. a poslední lekce, den/čas, místo) | `tests/enrollment/test_enrollment.py` | `test_tc31_enr_my_courses_overview_display` | Kontrola karty zapsaného kurzu.<br>**Assert:** `course_name`, `course_description`, `course_price` (`+ "Kč"`), `course_image`, `date_time_from` (`+ "První lekce:"`), `date_time_to` (`+ "Poslední lekce:"`), `day_information` (`+ "Kdy:"`), `place_information` (`+ "Kde:"`) — vše `to_be_visible()`. | Pokryto |
 | **US-12 / AK-6:** Přechod z kurzu v přehledu „Moje kurzy“ na detail kurzu | `tests/enrollment/test_enrollment.py` | `test_tc31_enr_my_courses_overview_display` | Kliknutí `my_courses_page.click_course_detail()`.<br>**Assert:** `expect(page).to_have_url(course_detail.URL)`, `expect(course_detail.container).to_be_visible()`. | Pokryto |
 
@@ -135,7 +139,7 @@ Tento dokument představuje kompletní, křížově ověřenou analýzu pokrytí
 | **US-15 / AK-1:** Možnost zobrazit účastníky dostupná lektorům z detailu kurzu | `tests/lecturer/test_lecturer.py` | `test_tc37_lec_lecturer_interface_and_navigation` | Přechod z detailu kurzu přes `click_iteration_participants()`.<br>**Assert:** `expect(course_detail_page.container).to_be_visible()`, `expect(course_detail_page.runs_heading).to_be_visible()`, `expect(page).to_have_url(participants_page.URL_PATTERN)`, `expect(courses_page.navbar.logout_button).to_be_visible()`. | Pokryto |
 | **US-15 / AK-2:** Tabulka účastníků se sloupci jméno, e-mail, telefon a IČO | `tests/lecturer/test_lecturer.py` | `test_tc37_lec_lecturer_interface_and_navigation` | Kontrola tabulky na stránce účastníků.<br>**Assert:** `expect(participants_page.header_title).to_have_text("Seznam přihlášených")`, `expect(participants_page.table).to_be_visible()`, hlavičky `name_header` (`"Jméno"`), `email_header` (`"Email"`), `phone_header` (`"Telefon"`), `ico_header` (`"IČO"`) a 1. řádek (`primary_row`, `primary_name`, `primary_email`, `primary_phone`, `primary_ico` – vše `to_be_visible()`). | Pokryto |
 | **US-15 / AK-3:** Zástupná hodnota „Neuvedeno“ při nevyplněném IČO | — | — | Netestováno (v kódu `TC-37-LEC` chybí, přestože `TEST_CASES.md` AK-3 uvádí). | Nepokryto |
-| **US-15 / AK-4:** Prázdný stav při nulovém počtu přihlášených účastníků | — | — | Netestováno (chybí v `TEST_CASES.md` i v kódu). | Nepokryto |
+| **US-15 / AK-4:** Prázdný stav při nulovém počtu přihlášených účastníků | — | — | Zatím neautomatizováno (v `TEST_CASES.md` doplněno jako `TC-55-LEC`). | Nepokryto |
 | **US-15 / AK-5:** Zákazníci ani nepřihlášení nemají přístup k seznamu účastníků | — | — | Netestováno (`TC-38-LEC` v kódu testuje `/courses/create`, nikoli `ParticipantsPage`). | Nepokryto |
 
 ---
@@ -162,8 +166,8 @@ Tento dokument představuje kompletní, křížově ověřenou analýzu pokrytí
 | **US-18 / AK-2 & AK-6:** Odmítnutí neautentizovaného přístupu na privátní operace a přesměrování z `/profile`, `/my-courses` na katalog | `tests/security/test_security.py` | `test_tc43_sec_unauthenticated_private_url_access_blocked` | Nepřihlášený uživatel otevře `/profile` a `/my-courses`.<br>**Assert:** `expect(profile_page.navbar.login_link).to_be_visible()`, `expect(profile_page.form).not_to_be_visible()`, `expect(my_courses_page.navbar.login_link).to_be_visible()`.<br>*(Chybí `to_have_url(...)` na katalog, skrytí obsahu `/my-courses` i testy dalších privátních URL/API.)* | Částečně |
 | **US-18 / AK-3 & AK-4:** Lektorské akce jen lektorům; zákazník odmítnut s chybou oprávnění | `tests/security/test_security.py`<br>`tests/lecturer/test_lecturer.py` | `test_tc44_sec_customer_cannot_access_lecturer_operations`<br>`test_tc38_lec_customer_cannot_access_lecturer_create_course` | Přihlášený zákazník otevře `/courses/create`.<br>**Assert:** `expect(create_course_page.form).not_to_be_visible()`.<br>*(Netestuje `/courses/:id/create-iteration`, `/iterations/:id/participants` ani POST na lektorské API.)* | **xfail** (`BR-01`) |
 | **US-18 / AK-5:** Lektor se nemůže zapisovat na běhy kurzů | `tests/security/test_security.py` | `test_tc45_sec_lecturer_cannot_enroll_as_customer` | Přihlášení lektora na `/courses`.<br>**Assert:** `expect(courses_page.courses_header).to_be_visible()`, `expect(courses_page.add_course_button).to_have_text("Přidat kurz")`.<br>*(Kritická mezera: neotevírá detail kurzu ani `/courses/:id/register`.)* | Částečně |
-| **US-18 / AK-7:** Přihlášený uživatel přesměrován z `/login`, `/register`, `/forgot-password`, `/password-reset/:token` na `/home` | — | — | Netestováno (žádný test v projektu). | Nepokryto |
-| **US-18 / AK-8:** Servisní a údržbové funkce nevystaveny neautorizovaným návštěvníkům | — | — | Netestováno (chybí v `TEST_CASES.md` i v kódu). | Nepokryto |
+| **US-18 / AK-7:** Přihlášený uživatel přesměrován z `/login`, `/register`, `/forgot-password`, `/password-reset/:token` na `/home` | — | — | Zatím neautomatizováno (v `TEST_CASES.md` doplněno jako `TC-57-SEC`). | Nepokryto |
+| **US-18 / AK-8:** Servisní a údržbové funkce nevystaveny neautorizovaným návštěvníkům | — | — | Zatím neautomatizováno (v `TEST_CASES.md` doplněno jako `TC-58-SEC`). | Nepokryto |
 | **US-19 / AK-1:** Formulářové požadavky chráněny platným CSRF tokenem | `tests/security/test_security.py` | `test_tc46_sec_csrf_cookie_present_for_stateful_forms` | Otevření `/login` a kontrola cookies.<br>**Assert:** `assert has_security_cookie` (`any("XSRF" in name or "session" in name.lower() ...)`).<br>*(Slabá aserce: podmínka `or "session"` projde i bez `XSRF-TOKEN`; testuje jen `/login`.)* | Částečně |
 | **US-19 / AK-2:** Požadavky s neplatným nebo chybějícím CSRF tokenem serverem odmítnuty | — | — | Netestováno (v `TC-46-SEC` v kódu chybí krok odeslání požadavku bez/s pozměněným CSRF tokenem). | Nepokryto |
 | **US-19 / AK-3:** Regenerace session ID při přihlášení i odhlášení (Session Fixation) | `tests/security/test_security.py` | `test_tc47_sec_session_regeneration_on_login_and_logout` | Porovnání `laravel_session` před a po přihlášení + odhlášení.<br>**Assert:** `assert initial_session is not None`, `assert logged_in_session is not None`, `assert logged_in_session != initial_session`; po `logout_user(page)`: `expect(courses_page.login_link).to_be_visible()`, `expect(courses_page.logout_button).not_to_be_visible()`.<br>*(Chybí aserce na `logged_out_cookies` – regenerace/smazání po odhlášení není ověřena.)* | Částečně |
@@ -238,3 +242,34 @@ Tento dokument představuje kompletní, křížově ověřenou analýzu pokrytí
 | 10 | `tests/lecturer/test_lecturer.py` | `test_tc36_lec_validation_iteration_required_fields` | US-14 | Formulář termínu se odesílá bez klientské validace povinných polí |
 | 11 | `tests/lecturer/test_lecturer.py` | `test_tc38_lec_customer_cannot_access_lecturer_create_course` | US-13 / US-18 | `BR-01`: `/courses/create` není zabezpečeno před rolí Zákazník |
 | 12 | `tests/security/test_security.py` | `test_tc44_sec_customer_cannot_access_lecturer_operations` | US-13 / US-18 | `BR-01`: `/courses/create` není zabezpečeno před rolí Zákazník |
+
+---
+
+### 3.5 Přehled nově doplněných Test Cases z PR #1 (`TC-49` až `TC-72`) vs. současná automatizace
+
+| Kód TC | US / AK | Název Test Casu v `docs/TEST_CASES.md` | Stav automatizace před PR #2 |
+| :--- | :--- | :--- | :--- |
+| `TC-49-AUTH` | US-01 / AK-9 | Vymazání validačních chyb při přechodu z přihlášení na registraci | ❌ Zatím neautomatizováno |
+| `TC-50-AUTH` | US-02 / AK-8 | Přetrvání přihlášení po obnovení stránky (F5 / reload) | ⚠️ Existuje pod starým ID `test_tc09_auth_session_persists_after_page_reload` (sjednotit ID) |
+| `TC-51-AUTH` | US-02 / AK-9 | Vymazání validačních chyb při přechodu z registrace na přihlášení | ❌ Zatím neautomatizováno |
+| `TC-52-ENR` | US-11 / AK-6 | Odmítnutí duplicitního zápisu na tentýž běh kurzu | ❌ Zatím neautomatizováno |
+| `TC-53-ENR` | US-12 / AK-1 | Zamezení přístupu lektora k sekci „Moje kurzy“ | ❌ Zatím neautomatizováno |
+| `TC-54-ENR` | US-12 / AK-4 | Zobrazení všech zapsaných běhů téhož kurzu v „Moje kurzy“ | ❌ Zatím neautomatizováno |
+| `TC-55-LEC` | US-15 / AK-4 | Prázdný stav seznamu účastníků bez zapsaných studentů (Empty State) | ❌ Zatím neautomatizováno |
+| `TC-56-PRF` | US-17 / AK-2 | Validace povinnosti jména/e-mailu a neplatného formátu e-mailu v profilu | ❌ Zatím neautomatizováno |
+| `TC-57-SEC` | US-18 / AK-7 | Přesměrování již přihlášeného uživatele z autentizačních stránek na `/home` | ❌ Zatím neautomatizováno |
+| `TC-58-SEC` | US-18 / AK-8 | Zabezpečení servisních a údržbových funkcí před neautorizovaným přístupem | ❌ Zatím neautomatizováno |
+| `TC-59-NAV` | US-20 / AK-1, AK-2 | Zobrazení a přesměrování externího odkazu „Kitner“ v horní navigaci | ❌ Zatím neautomatizováno |
+| `TC-60-NAV` | US-20 / AK-1, AK-2 | Stabilita odkazu „Kitner“ v chybových a přechodových stavech sezení | ❌ Zatím neautomatizováno |
+| `TC-61-NAV` | US-21 / AK-1..AK-3 | Přímé odkazy na obnovu hesla a registraci z přihlašovací stránky | ⚠️ Existuje pod starým ID `test_tc02_nav_login_form_footer_links` (sjednotit ID) |
+| `TC-62-NAV` | US-21 / AK-1..AK-3 | Funkčnost odkazů na registraci a obnovu hesla po validační chybě přihlášení | ❌ Zatím neautomatizováno |
+| `TC-63-NAV` | US-22 / AK-1, AK-2 | Zobrazení indikátoru „Loading…“ a jeho nahrazení obsahem na datových stránkách | ❌ Zatím neautomatizováno |
+| `TC-64-NAV` | US-22 / AK-1, AK-2 | Chování indikátoru „Loading…“ při prázdných datech a při chybě načtení | ❌ Zatím neautomatizováno |
+| `TC-65-NAV` | US-23 / AK-1, AK-2 | Ošetření neexistující adresy (404) a návrat zpět do aplikace | ❌ Zatím neautomatizováno |
+| `TC-66-NAV` | US-24 / AK-1, AK-2 | Dostupnost navigace a přechod mezi sekcemi na mobilních zařízeních | ❌ Zatím neautomatizováno |
+| `TC-67-NAV` | US-24 / AK-1, AK-2 | Hraniční šířky viewportu a zachování RBAC omezení v mobilní navigaci | ❌ Zatím neautomatizováno |
+| `TC-68-NAV` | US-25 / AK-1 | Zobrazení srozumitelné chybové zprávy při selhání načtení obsahu (GET) | ❌ Zatím neautomatizováno |
+| `TC-69-NAV` | US-25 / AK-1, AK-2 | Ošetření chyby odeslání formuláře (POST) bez falešného úspěchu a přesměrování | ❌ Zatím neautomatizováno |
+| `TC-70-NAV` | US-25 / AK-3 | Jednotná uživatelská zpětná vazba v rozhraní po úspěšném odeslání formulářů | ❌ Zatím neautomatizováno |
+| `TC-71-NAV` | US-26 / AK-1, AK-2 | Jednotný a konzistentní titulek záložky „Testování“ napříč stránkami | ❌ Zatím neautomatizováno *(pouze dílčí kontrola `/login` v `TC-06-AUTH`)* |
+| `TC-72-NAV` | US-26 / AK-1, AK-2 | Konzistence titulku záložky „Testování“ po obnovení stránky a v chybových stavech | ❌ Zatím neautomatizováno |
