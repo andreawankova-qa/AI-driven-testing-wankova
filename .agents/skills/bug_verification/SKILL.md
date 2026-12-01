@@ -4,7 +4,7 @@ description: >-
   POVINNĚ aktivuj tento skill VŽDY před založením nového bug reportu (BR-XX) z bug_reporting i kdykoliv
   uživatel požaduje ověření, zda je chyba nebo nahlášený BR-XX report skutečný (např. 'ověř chybu v prohlížeči',
   'zkontroluj BR-01', 'reprodukuj chybu', 'je ten bug reálný?'). Vynucuje živou simulaci kroků přímo v prohlížeči
-  přes browser subagenta (nikoli spuštěním automatizovaného testu), pořízení screenshotu do reports/screenshots/
+  přes browser subagenta (nikoli spuštěním automatizovaného testu), pořízení screenshotu do docs/screenshots/
   a doplnění stavu 'Reprodukováno' / 'Nereprodukováno' do docs/JIRA_BUG_REPORTS.md a docs/bug_reports.html.
 ---
 
@@ -30,9 +30,9 @@ Metodika pro nezávislé ověření, zda je hlášená nebo testem zachycená ch
    - **Zákaz:** Nepoužívej `pytest` ani náhradní Playwright skript jako důkaz živé reprodukce.
 3. **Pořízení a uložení screenshotu:**
    - `browser` subagent nemá přístup k souborovému systému — pořídí screenshot výsledného stavu a vrátí cestu ke souboru.
-   - **Hlavní agent** zajistí existenci cílové složky (`mkdir -p reports/screenshots`) a screenshot do ní zkopíruje:
-     - existující report: `reports/screenshots/verify_BR-XX_<YYYYMMDD_HHMM>.png`
-     - nový nález: `reports/screenshots/verify_<modul>_<YYYYMMDD_HHMM>.png`
+   - **Hlavní agent** zajistí existenci cílové složky (`mkdir -p docs/screenshots`) a screenshot do ní zkopíruje:
+     - existující report: `docs/screenshots/verify_BR-XX_<YYYYMMDD_HHMM>.png`
+     - nový nález: `docs/screenshots/verify_<modul>_<YYYYMMDD_HHMM>.png`
 4. **Vyhodnocení a zápis:**
    - **Reprodukováno** *(aplikace v prohlížeči skutečně chybuje)*:
      - *Nový pád testu:* Potvrď *Product Bug* a předej screenshot + stav `Reprodukováno` do `bug_reporting` k založení `BR-XX`.
@@ -57,6 +57,6 @@ Metodika pro nezávislé ověření, zda je hlášená nebo testem zachycená ch
   *(nebo `Nereprodukováno (24. 11. 2026)`)*
 * **V sekci `#### 💻 Technický důkaz a vizuální záznamy`:**
   ```markdown
-  * **Screenshot z živého ověření:** `reports/screenshots/verify_BR-01_20261124_1245.png`
+  * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-01_20261124_1245.png`
   ```
 * Generátor `generate_bug_reports.py` z těchto údajů automaticky vykreslí náhled obrázku i stavový badge v [docs/bug_reports.html](../../../docs/bug_reports.html).

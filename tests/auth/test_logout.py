@@ -10,6 +10,7 @@ Architektura testů:
 import pytest
 from playwright.sync_api import Page, expect
 from helpers.auth_helpers import login_user
+from pages.profile_page import ProfilePage
 
 
 @pytest.mark.auth
@@ -30,14 +31,42 @@ class TestLogoutAndSession:
         expect(courses_page.logout_button).not_to_be_visible()
 
     @pytest.mark.smoke
-    def test_tc09_auth_session_persists_after_page_reload(self, page: Page, test_user: dict):
-        """TC-09-AUTH: Ověření perzistence přihlášení po obnovení stránky (Reload / F5)."""
-        # 1. Přihlášení přes sdílený helper (DRY princip)
+    def test_tc50_auth_session_persists_after_page_reload(self, page: Page, test_user: dict):
+        """TC-50-AUTH: Přetrvání přihlášení po obnovení stránky (F5 / reload)."""
+        # =====================================================================
+        # 1. ARRANGE
+        # =====================================================================
         courses_page = login_user(page, test_user["email"], test_user["password"])
+        profile_page = ProfilePage(page)
 
-        # 2. Obnovení stránky
+        # =====================================================================
+        # 2. ACT (Obnovení katalogu, přechod do privátní sekce a druhé obnovení)
+        # =====================================================================
         page.reload()
 
-        # 3. Ověření, že uživatel zůstal přihlášen
-        expect(courses_page.logout_button).to_be_visible(timeout=5000)
+        # =====================================================================
+        # 3. ASSERT (Routing + Session + UI dle role po prvním reloadu)
+        # =====================================================================
         expect(page).to_have_url(courses_page.URL)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        expect(courses_page.navbar.my_courses_link).to_be_visible()
+        expect(courses_page.navbar.profile_link).to_be_visible()
+        expect(courses_page.navbar.home_link).to_be_visible()
+        expect(courses_page.navbar.login_link).not_to_be_visible()
+
+        # Přechod do privátní sekce (/profile) a opětovné obnovení stránky (F5)
+        courses_page.navbar.click_profile()
+        expect(page).to_have_url(profile_page.URL)
+        expect(profile_page.heading).to_be_visible()
+
+        page.reload()
+
+        # Ověření zachování relace a dat uživatele i po reloadu privátní sekce
+        expect(page).to_have_url(profile_page.URL)
+        expect(profile_page.navbar.logout_button).to_be_visible()
+        expect(profile_page.navbar.my_courses_link).to_be_visible()
+        expect(profile_page.navbar.profile_link).to_be_visible()
+        expect(profile_page.navbar.login_link).not_to_be_visible()
+        expect(profile_page.heading).to_be_visible()
+        expect(profile_page.email_input).to_have_value(test_user["email"])
+

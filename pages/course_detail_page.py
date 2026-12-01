@@ -50,3 +50,36 @@ class CourseDetailPage(BasePage):
         target_iteration = iteration or self.primary_iteration
         target_iteration.get_by_test_id("registration_link").click()
         return self
+
+    def get_available_iterations(self, min_free_slots: int = 1) -> list[dict]:
+        """Vrátí seznam vypsaných běhů kurzu, které mají alespoň zadaný počet volných míst."""
+        response = self.page.request.get(f"{settings.BASE_URL}/api/courses/{self.course_id}")
+        course_data = response.json()
+        capacity = course_data.get("capacity", 0)
+        iterations = course_data.get("iterations", [])
+        return [
+            iteration
+            for iteration in iterations
+            if iteration.get("users_count", 0) <= capacity - min_free_slots
+        ]
+
+    def get_distinct_available_iterations(self, count: int = 2, min_free_slots: int = 1) -> list[dict]:
+        """Vrátí zadaný počet volných běhů téhož kurzu s vzájemně odlišnými termíny."""
+        available = self.get_available_iterations(min_free_slots=min_free_slots)
+        distinct_by_dates: dict[tuple, dict] = {}
+        for iteration in available:
+            date_key = (iteration.get("time_from"), iteration.get("time_to"))
+            if date_key not in distinct_by_dates:
+                distinct_by_dates[date_key] = iteration
+            if len(distinct_by_dates) >= count:
+                break
+        return list(distinct_by_dates.values())
+
+    def get_iteration_users_count(self, iteration_id: int) -> int:
+        """Vrátí aktuální počet zapsaných studentů (obsazenost) pro konkrétní běh kurzu."""
+        response = self.page.request.get(f"{settings.BASE_URL}/api/courses/{self.course_id}")
+        course_data = response.json()
+        for iteration in course_data.get("iterations", []):
+            if iteration.get("id") == iteration_id:
+                return iteration.get("users_count", 0)
+        raise ValueError(f"Běh kurzu s ID {iteration_id} nebyl nalezen v kurzu {self.course_id}.")

@@ -7,6 +7,8 @@ Pokrývá testovací případy:
 - TC-45-SEC: Zákaz zápisu na kurz pro lektora
 - TC-46-SEC: Ochrana formulářů CSRF tokenem a integrita požadavků
 - TC-47-SEC: Regenerace session ID při přihlášení a odhlášení
+- TC-57-SEC: Přesměrování již přihlášeného uživatele z autentizačních stránek na /home
+- TC-58-SEC: Zabezpečení servisních a údržbových funkcí před neautorizovaným přístupem
 """
 
 import pytest
@@ -16,7 +18,11 @@ from pages.my_courses_page import MyCoursesPage
 from pages.create_course_page import CreateCoursePage
 from pages.course_detail_page import CourseDetailPage
 from pages.courses_page import CoursesPage
+from pages.home_page import HomePage
 from pages.login_page import LoginPage
+from pages.register_page import RegisterPage
+from pages.forgot_password_page import ForgotPasswordPage
+from pages.reset_password_page import ResetPasswordPage
 from helpers.auth_helpers import login_user, login_lecturer, logout_user
 from config.settings import settings
 
@@ -108,3 +114,103 @@ class TestSecurityAndAuthorization:
         courses_page = CoursesPage(page)
         expect(courses_page.login_link).to_be_visible()
         expect(courses_page.logout_button).not_to_be_visible()
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "BR-11 (US-18/AK-7): Aplikace nepřesměrovává již přihlášeného uživatele "
+            "z autentizačních stránek (/login, /register, /forgot-password, "
+            "/password-reset/:token) na /home a nadále zobrazuje autentizační formuláře."
+        ),
+        strict=True,
+    )
+    @pytest.mark.parametrize(
+        "auth_path",
+        [
+            "/login",
+            "/register",
+            "/forgot-password",
+            "/password-reset/test-token",
+        ],
+        ids=["login", "register", "forgot-password", "password-reset"],
+    )
+    def test_tc57_sec_authenticated_user_redirected_from_auth_pages(
+        self, page: Page, test_user: dict, auth_path: str
+    ):
+        """TC-57-SEC: Přesměrování již přihlášeného uživatele z autentizačních stránek na /home."""
+        # Arrange: Přihlášení uživatele v roli zákazníka
+        login_user(page, test_user["email"], test_user["password"])
+        home_page = HomePage(page)
+        login_page = LoginPage(page)
+        register_page = RegisterPage(page)
+        forgot_password_page = ForgotPasswordPage(page)
+        reset_password_page = ResetPasswordPage(page)
+
+        # Act: Pokus o přímé otevření autentizační URL adresy
+        page.goto(f"{settings.BASE_URL}{auth_path}")
+        page.wait_for_load_state("networkidle")
+
+        # Assert: 1. Routing – automatické přesměrování na domovskou stránku /home
+        expect(page).to_have_url(home_page.URL, timeout=5000)
+        # Assert: 2. Session – uživatelské sezení zůstává aktivní
+        expect(home_page.navbar.logout_button).to_be_visible()
+        # Assert: 3. Data State / UI Feedback – zobrazení domovské sekce a skrytí auth formulářů
+        expect(home_page.welcome_section).to_be_visible()
+        expect(login_page.login_button).not_to_be_visible()
+        expect(register_page.register_form).not_to_be_visible()
+        expect(forgot_password_page.submit_button).not_to_be_visible()
+        expect(reset_password_page.form).not_to_be_visible()
+
+    @pytest.mark.smoke
+    @pytest.mark.xfail(
+        reason=(
+            "BR-12 (US-18/AK-8): Servisní endpointy nejsou zabezpečeny – "
+            "/clear-cache vrací HTTP 200 'Cache cleared successfully', "
+            "/migrate vrací HTTP 500 se Symfony VarDumper (Sfdump) diagnostickým výstupem, "
+            "/artisan/migrate a /optimize-clear vrací HTTP 200 (SPA fallback) místo 401/403/404."
+        ),
+        strict=True,
+    )
+    @pytest.mark.parametrize("role", ["guest", "customer"], ids=["guest", "customer"])
+    @pytest.mark.parametrize(
+        "endpoint",
+        [
+            "/migrate",
+            "/clear-cache",
+            "/artisan/migrate",
+            "/optimize-clear",
+        ],
+        ids=["migrate", "clear-cache", "artisan-migrate", "optimize-clear"],
+    )
+    def test_tc58_sec_maintenance_endpoints_blocked_for_unauthorized_users(
+        self, page: Page, context: BrowserContext, test_user: dict, role: str, endpoint: str
+    ):
+        """TC-58-SEC: Zabezpečení servisních a údržbových funkcí před neautorizovaným přístupem."""
+        # Arrange: Příprava role (Guest bez přihlášení vs. přihlášený Customer)
+        if role == "customer":
+            login_user(page, test_user["email"], test_user["password"])
+
+        sensitive_indicators = (
+            "sfdump",
+            "cache cleared",
+            "migrating:",
+            "migrated:",
+            "sqlstate",
+            "stack trace",
+        )
+
+        # Act: Odeslání GET požadavku na servisní/údržbový endpoint
+        response = context.request.get(f"{settings.BASE_URL}{endpoint}")
+        response_body = response.text()
+        body_lower = response_body.lower()
+
+        # Assert: Neautorizovaný přístup musí být odmítnut (401/403/404) bez citlivého výstupu
+        assert response.status in (401, 403, 404), (
+            f"[{role}] Servisní endpoint {endpoint} vrátil HTTP {response.status} "
+            f"místo 401/403/404. Ukázka těla: {response_body[:160]!r}"
+        )
+        matched_indicators = [ind for ind in sensitive_indicators if ind in body_lower]
+        assert not matched_indicators, (
+            f"[{role}] Servisní endpoint {endpoint} vrátil citlivý/údržbový výstup "
+            f"({matched_indicators})."
+        )

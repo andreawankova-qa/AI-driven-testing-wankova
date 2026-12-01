@@ -6,8 +6,10 @@ Pokrývá testovací případy:
 - TC-40-PRF: Úspěšná aktualizace údajů profilu (jméno, IČO, telefon)
 - TC-41-PRF: Validace formátu IČO a telefonu v profilu
 - TC-42-PRF: Pokus o změnu e-mailu na již obsazenou adresu
+- TC-56-PRF: Validace povinnosti jména/e-mailu a neplatného formátu e-mailu v profilu
 """
 
+import re
 import pytest
 from playwright.sync_api import Page, expect
 from pages.home_page import HomePage
@@ -85,5 +87,80 @@ class TestUserProfileAndDashboard:
 
         # Znovunačtení profilu ověří, že e-mail nebyl přepsán na cizí adresu
         profile_page.open()
+        expect(profile_page.email_input).to_have_value(test_user["email"])
+
+    @pytest.mark.regression
+    @pytest.mark.parametrize(
+        "name_override, email_override, error_attr, expected_error",
+        [
+            pytest.param(
+                "",
+                None,
+                "name_error",
+                re.compile(r"jmén|name|povinn|required", re.IGNORECASE),
+                marks=pytest.mark.xfail(
+                    reason=(
+                        "BR-10 (US-17 AK-2): Aplikace nemá klientskou validaci povinnosti jména v profilu, "
+                        "ignoruje HTTP 422 z POST /api/users/edit a tiše přesměruje uživatele na /home bez chyby"
+                    ),
+                    strict=True,
+                ),
+                id="empty-name",
+            ),
+            pytest.param(
+                None,
+                "",
+                "email_error",
+                "Neplatný email",
+                id="empty-email",
+            ),
+            pytest.param(
+                None,
+                "neplatny-email-bez-zavinace",
+                "email_error",
+                "Neplatný email",
+                id="invalid-email-format",
+            ),
+        ],
+    )
+    def test_tc56_prf_required_name_email_and_email_format_validation(
+        self,
+        page: Page,
+        test_user: dict,
+        name_override: str,
+        email_override: str,
+        error_attr: str,
+        expected_error,
+    ):
+        """TC-56-PRF: Validace povinnosti jména/e-mailu a neplatného formátu e-mailu v profilu."""
+        # 1. ARRANGE: Otevření profilu a ověření výchozích předvyplněných hodnot
+        profile_page = ProfilePage(page)
+        profile_page.open()
+        expect(profile_page.form).to_be_visible()
+        expect(profile_page.name_input).to_have_value(test_user["name"])
+        expect(profile_page.email_input).to_have_value(test_user["email"])
+
+        target_name = test_user["name"] if name_override is None else name_override
+        target_email = test_user["email"] if email_override is None else email_override
+
+        # 2. ACT: Vyplnění testované neplatné kombinace (s platným IČO/telefonem pro izolaci validace) a odeslání
+        profile_page.update_profile(
+            name=target_name,
+            email=target_email,
+            ico=generate_valid_ico(),
+            phone="+420 777 999 888",
+        )
+
+        # 3. ASSERT: 3úrovňové ověření (Routing, Session, UI Feedback + zachování původních dat)
+        expect(page).to_have_url(profile_page.URL)
+        expect(profile_page.navbar.logout_button).to_be_visible()
+
+        error_locator = getattr(profile_page, error_attr)
+        expect(error_locator).to_be_visible()
+        expect(error_locator).to_have_text(expected_error)
+
+        # Ověření perzistence původních údajů uživatele na serveru
+        profile_page.open()
+        expect(profile_page.name_input).to_have_value(test_user["name"])
         expect(profile_page.email_input).to_have_value(test_user["email"])
 

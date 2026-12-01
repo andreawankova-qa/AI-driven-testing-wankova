@@ -61,6 +61,11 @@ class RegisterPage(BasePage):
         self.register_button.click()
         return self
 
+    def click_login_link(self):
+        """Klikne na odkaz pro přechod na přihlašovací stránku."""
+        self.login_link.click()
+        return self
+
     def register(self, name: str, email: str, password: str, password_again: str = None):
         """Provede kompletní proces registrace uživatele."""
         if password_again is None:

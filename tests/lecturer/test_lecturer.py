@@ -9,9 +9,11 @@ Pokrývá testovací případy:
 - TC-36-LEC: Validace povinných polí při vypsání termínu
 - TC-37-LEC: Zobrazení tabulky přihlášených účastníků pro lektora
 - TC-38-LEC: Zamezení přístupu k účastníkům pro zákazníka
+- TC-55-LEC: Prázdný stav seznamu účastníků bez zapsaných studentů (Empty State)
 """
 
 from pathlib import Path
+import random
 import pytest
 from playwright.sync_api import Page, expect
 from pages.courses_page import CoursesPage
@@ -208,3 +210,54 @@ class TestLecturerCourseManagement:
 
         # Zákazník nesmí mít přístup k lektorskému formuláři
         expect(create_page.form).not_to_be_visible()
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "BR-09 (US-15 AK-4): Aplikace nezobrazuje srozumitelnou informační zprávu "
+            "prázdného stavu pro běh bez přihlášených účastníků (vykreslí pouze prázdnou tabulku bez řádků)"
+        ),
+        strict=True,
+    )
+    def test_tc55_lec_empty_participants_list_state(self, page: Page):
+        """TC-55-LEC: Prázdný stav seznamu účastníků bez zapsaných studentů (Empty State)."""
+        # 1. ARRANGE: Přihlášení lektora a vypsání čerstvého běhu kurzu s 0 zapsanými studenty
+        courses_page = login_lecturer(page)
+        create_iter_page = CreateIterationPage(page)
+        course_detail_page = CourseDetailPage(page, course_id=1)
+        participants_page = ParticipantsPage(page)
+
+        year = random.randint(2035, 2095)
+        month = random.randint(1, 12)
+        day = random.randint(1, 28)
+        iso_date = f"{year}-{month:02d}-{day:02d}"
+        display_date = f"{month}/{day}/{year}"
+
+        create_iter_page.open(course_id=1)
+        expect(create_iter_page.form).to_be_visible()
+        create_iter_page.fill_iteration_form(
+            start_date=iso_date,
+            end_date=iso_date,
+            day="Úterý",
+            time="18:00",
+            location="Online (Empty State Test)",
+        )
+        create_iter_page.submit()
+
+        expect(page).to_have_url(course_detail_page.URL)
+        expect(course_detail_page.container).to_be_visible()
+
+        # 2. ACT: Vyhledání nově vypsaného prázdného běhu (0/12) a přechod na seznam účastníků
+        empty_iteration = course_detail_page.iterations.filter(has_text=display_date)
+        expect(empty_iteration).to_be_visible()
+        expect(empty_iteration).to_contain_text("Kapacita: 0/")
+        course_detail_page.click_iteration_participants(empty_iteration)
+
+        # 3. ASSERT: 3úrovňové ověření (Routing, Session, Data State / UI Feedback)
+        expect(page).to_have_url(participants_page.URL_PATTERN)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        expect(participants_page.section).to_be_visible()
+        expect(participants_page.header_title).to_have_text("Seznam přihlášených")
+        expect(participants_page.rows).to_have_count(0)
+        expect(participants_page.table_body_rows).to_have_count(0)
+        expect(participants_page.empty_state_message).to_be_visible()
