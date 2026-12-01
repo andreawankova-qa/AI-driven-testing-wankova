@@ -110,7 +110,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc01_auth_successful_registration_and_password_masking()` |
 | **Testovací třída** | `TestRegistration` |
-| **Zdrojový soubor** | [`tests/auth/test_register.py:27`](tests/auth/test_register.py#L27) |
+| **Zdrojový soubor** | [`tests/auth/test_register.py:27`](../tests/auth/test_register.py#L27) |
 | **Pytest Markery** | `@auth`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -145,7 +145,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc01_auth_registration_and_subsequent_login_with_enter_key()` |
 | **Testovací třída** | `TestRegistration` |
-| **Zdrojový soubor** | [`tests/auth/test_register.py:158`](tests/auth/test_register.py#L158) |
+| **Zdrojový soubor** | [`tests/auth/test_register.py:158`](../tests/auth/test_register.py#L158) |
 | **Pytest Markery** | `@auth`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -188,7 +188,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc02_auth_registration_duplicate_email()` |
 | **Testovací třída** | `TestRegistration` |
-| **Zdrojový soubor** | [`tests/auth/test_register.py:141`](tests/auth/test_register.py#L141) |
+| **Zdrojový soubor** | [`tests/auth/test_register.py:141`](../tests/auth/test_register.py#L141) |
 | **Pytest Markery** | `@auth`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -213,7 +213,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc03_auth_registration_password_mismatch_and_empty_confirmation()` |
 | **Testovací třída** | `TestRegistration` |
-| **Zdrojový soubor** | [`tests/auth/test_register.py:81`](tests/auth/test_register.py#L81) |
+| **Zdrojový soubor** | [`tests/auth/test_register.py:81`](../tests/auth/test_register.py#L81) |
 | **Pytest Markery** | `@auth`, `@regression`, `@parametrize` |
 | **Data-driven varianty** | Parametry: `'password_again_value, scenario_id'`, Scénáře: `['different-password', 'empty-password-again']` |
 
@@ -241,7 +241,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc04_auth_registration_required_fields_validation()` |
 | **Testovací třída** | `TestRegistration` |
-| **Zdrojový soubor** | [`tests/auth/test_register.py:56`](tests/auth/test_register.py#L56) |
+| **Zdrojový soubor** | [`tests/auth/test_register.py:56`](../tests/auth/test_register.py#L56) |
 | **Pytest Markery** | `@auth`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -274,7 +274,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc04_auth_registration_short_password()` |
 | **Testovací třída** | `TestRegistration` |
-| **Zdrojový soubor** | [`tests/auth/test_register.py:101`](tests/auth/test_register.py#L101) |
+| **Zdrojový soubor** | [`tests/auth/test_register.py:101`](../tests/auth/test_register.py#L101) |
 | **Pytest Markery** | `@auth`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -301,7 +301,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc04_auth_registration_invalid_email_format()` |
 | **Testovací třída** | `TestRegistration` |
-| **Zdrojový soubor** | [`tests/auth/test_register.py:119`](tests/auth/test_register.py#L119) |
+| **Zdrojový soubor** | [`tests/auth/test_register.py:119`](../tests/auth/test_register.py#L119) |
 | **Pytest Markery** | `@auth`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -330,7 +330,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc05_auth_email_normalization_on_registration()` |
 | **Testovací třída** | `TestRegistration` |
-| **Zdrojový soubor** | [`tests/auth/test_register.py:186`](tests/auth/test_register.py#L186) |
+| **Zdrojový soubor** | [`tests/auth/test_register.py:186`](../tests/auth/test_register.py#L186) |
 | **Pytest Markery** | `@auth`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -373,7 +373,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc06_auth_successful_login_variants()` |
 | **Testovací třída** | `TestLogin` |
-| **Zdrojový soubor** | [`tests/auth/test_login.py:41`](tests/auth/test_login.py#L41) |
+| **Zdrojový soubor** | [`tests/auth/test_login.py:41`](../tests/auth/test_login.py#L41) |
 | **Pytest Markery** | `@auth`, `@smoke`, `@parametrize` |
 | **Data-driven varianty** | Parametry: `'email_transformer, submit_method, test_id'`, Scénáře: `['standard-click', 'enter-key', 'uppercase-email', ...]` |
 
@@ -416,7 +416,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc06_auth_title_and_password_masking()` |
 | **Testovací třída** | `TestLogin` |
-| **Zdrojový soubor** | [`tests/auth/test_login.py:147`](tests/auth/test_login.py#L147) |
+| **Zdrojový soubor** | [`tests/auth/test_login.py:147`](../tests/auth/test_login.py#L147) |
 | **Pytest Markery** | `@auth`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -437,7 +437,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc06_auth_form_ui_elements_state()` |
 | **Testovací třída** | `TestLogin` |
-| **Zdrojový soubor** | [`tests/auth/test_login.py:156`](tests/auth/test_login.py#L156) |
+| **Zdrojový soubor** | [`tests/auth/test_login.py:156`](../tests/auth/test_login.py#L156) |
 | **Pytest Markery** | `@auth`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -464,7 +464,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc07_auth_invalid_and_incomplete_login_credentials()` |
 | **Testovací třída** | `TestLogin` |
-| **Zdrojový soubor** | [`tests/auth/test_login.py:106`](tests/auth/test_login.py#L106) |
+| **Zdrojový soubor** | [`tests/auth/test_login.py:106`](../tests/auth/test_login.py#L106) |
 | **Pytest Markery** | `@auth`, `@smoke`, `@parametrize` |
 | **Data-driven varianty** | Parametry: `'email, password, error_field, expected_error_text'`, Scénáře: `['invalid-password', 'non-existent-user', 'empty-password-required', ...]` |
 
@@ -496,7 +496,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc08_auth_invalid_email_format_validation()` |
 | **Testovací třída** | `TestLogin` |
-| **Zdrojový soubor** | [`tests/auth/test_login.py:128`](tests/auth/test_login.py#L128) |
+| **Zdrojový soubor** | [`tests/auth/test_login.py:128`](../tests/auth/test_login.py#L128) |
 | **Pytest Markery** | `@auth`, `@regression`, `@parametrize` |
 | **Data-driven varianty** | Parametry: `'item'`, Scénáře: `...` |
 
@@ -526,7 +526,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc09_auth_session_persists_after_page_reload()` |
 | **Testovací třída** | `TestLogoutAndSession` |
-| **Zdrojový soubor** | [`tests/auth/test_logout.py:33`](tests/auth/test_logout.py#L33) |
+| **Zdrojový soubor** | [`tests/auth/test_logout.py:33`](../tests/auth/test_logout.py#L33) |
 | **Pytest Markery** | `@auth`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -547,7 +547,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc10_auth_keyboard_navigation_tab_and_enter()` |
 | **Testovací třída** | `TestLogin` |
-| **Zdrojový soubor** | [`tests/auth/test_login.py:255`](tests/auth/test_login.py#L255) |
+| **Zdrojový soubor** | [`tests/auth/test_login.py:255`](../tests/auth/test_login.py#L255) |
 | **Pytest Markery** | `@auth`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -582,7 +582,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc11_auth_login_and_logout_lifecycle()` |
 | **Testovací třída** | `TestLogoutAndSession` |
-| **Zdrojový soubor** | [`tests/auth/test_logout.py:20`](tests/auth/test_logout.py#L20) |
+| **Zdrojový soubor** | [`tests/auth/test_logout.py:20`](../tests/auth/test_logout.py#L20) |
 | **Pytest Markery** | `@auth`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -603,7 +603,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc12_auth_forgot_password_request_submission()` |
 | **Testovací třída** | `TestPasswordReset` |
-| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:25`](tests/auth/test_password_reset.py#L25) |
+| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:25`](../tests/auth/test_password_reset.py#L25) |
 | **Pytest Markery** | `@auth`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -630,7 +630,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc13_auth_forgot_password_invalid_or_empty_email_validation()` |
 | **Testovací třída** | `TestPasswordReset` |
-| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:39`](tests/auth/test_password_reset.py#L39) |
+| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:39`](../tests/auth/test_password_reset.py#L39) |
 | **Pytest Markery** | `@auth`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -659,7 +659,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc14_auth_successful_password_reset_with_valid_token()` |
 | **Testovací třída** | `TestPasswordReset` |
-| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:63`](tests/auth/test_password_reset.py#L63) |
+| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:63`](../tests/auth/test_password_reset.py#L63) |
 | **Pytest Markery** | `@auth`, `@regression`, `@xfail` |
 | **⚠️ Evidovaný defekt (xfail)** | **BR-03: Chybějící klientské rozhraní formuláře pro nastavení nového hesla na /reset-password** |
 
@@ -689,7 +689,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc15_auth_password_reset_invalid_or_expired_token()` |
 | **Testovací třída** | `TestPasswordReset` |
-| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:83`](tests/auth/test_password_reset.py#L83) |
+| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:83`](../tests/auth/test_password_reset.py#L83) |
 | **Pytest Markery** | `@auth`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -710,7 +710,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc16_auth_password_reset_mismatched_confirmation()` |
 | **Testovací třída** | `TestPasswordReset` |
-| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:99`](tests/auth/test_password_reset.py#L99) |
+| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:99`](../tests/auth/test_password_reset.py#L99) |
 | **Pytest Markery** | `@auth`, `@regression`, `@xfail` |
 | **⚠️ Evidovaný defekt (xfail)** | **BR-03: Chybějící klientské rozhraní formuláře pro nastavení nového hesla na /reset-password** |
 
@@ -736,7 +736,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc16_auth_password_reset_short_password()` |
 | **Testovací třída** | `TestPasswordReset` |
-| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:115`](tests/auth/test_password_reset.py#L115) |
+| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:115`](../tests/auth/test_password_reset.py#L115) |
 | **Pytest Markery** | `@auth`, `@regression`, `@xfail` |
 | **⚠️ Evidovaný defekt (xfail)** | **BR-03: Chybějící klientské rozhraní formuláře pro nastavení nového hesla na /reset-password** |
 
@@ -762,7 +762,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc17_auth_email_verification_success()` |
 | **Testovací třída** | `TestPasswordReset` |
-| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:135`](tests/auth/test_password_reset.py#L135) |
+| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:135`](../tests/auth/test_password_reset.py#L135) |
 | **Pytest Markery** | `@auth`, `@regression`, `@xfail` |
 | **⚠️ Evidovaný defekt (xfail)** | **BR-05: Stránka /overeni-emailu vrací prázdný kontejner bez rozhraní pro potvrzení ověření e-mailu** |
 
@@ -784,7 +784,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc18_auth_email_verification_invalid_link()` |
 | **Testovací třída** | `TestPasswordReset` |
-| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:149`](tests/auth/test_password_reset.py#L149) |
+| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:149`](../tests/auth/test_password_reset.py#L149) |
 | **Pytest Markery** | `@auth`, `@regression`, `@xfail` |
 | **⚠️ Evidovaný defekt (xfail)** | **BR-05: Stránka /overeni-emailu vrací prázdný kontejner bez chybového hlášení pro neplatný token** |
 
@@ -806,7 +806,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc19_auth_resend_verification_email_rate_limit()` |
 | **Testovací třída** | `TestPasswordReset` |
-| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:163`](tests/auth/test_password_reset.py#L163) |
+| **Zdrojový soubor** | [`tests/auth/test_password_reset.py:163`](../tests/auth/test_password_reset.py#L163) |
 | **Pytest Markery** | `@auth`, `@regression`, `@xfail` |
 | **⚠️ Evidovaný defekt (xfail)** | **BR-05: Stránka /email/verify vrací prázdný kontejner bez UI pro znovuzaslání ověřovacího e-mailu** |
 
@@ -828,7 +828,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc20_auth_temporary_lockout_after_five_failed_logins()` |
 | **Testovací třída** | `TestLogin` |
-| **Zdrojový soubor** | [`tests/auth/test_login.py:172`](tests/auth/test_login.py#L172) |
+| **Zdrojový soubor** | [`tests/auth/test_login.py:172`](../tests/auth/test_login.py#L172) |
 | **Pytest Markery** | `@auth`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -867,7 +867,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc21_auth_reset_failed_login_counter_on_success()` |
 | **Testovací třída** | `TestLogin` |
-| **Zdrojový soubor** | [`tests/auth/test_login.py:207`](tests/auth/test_login.py#L207) |
+| **Zdrojový soubor** | [`tests/auth/test_login.py:207`](../tests/auth/test_login.py#L207) |
 | **Pytest Markery** | `@auth`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -929,7 +929,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc22_crs_catalog_display_for_guest()` |
 | **Testovací třída** | `TestCoursesCatalog` |
-| **Zdrojový soubor** | [`tests/courses/test_courses.py:26`](tests/courses/test_courses.py#L26) |
+| **Zdrojový soubor** | [`tests/courses/test_courses.py:26`](../tests/courses/test_courses.py#L26) |
 | **Pytest Markery** | `@courses`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -954,7 +954,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc23_crs_course_card_attributes()` |
 | **Testovací třída** | `TestCoursesCatalog` |
-| **Zdrojový soubor** | [`tests/courses/test_courses.py:40`](tests/courses/test_courses.py#L40) |
+| **Zdrojový soubor** | [`tests/courses/test_courses.py:40`](../tests/courses/test_courses.py#L40) |
 | **Pytest Markery** | `@courses`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -987,7 +987,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc24_crs_course_detail_and_iterations_display()` |
 | **Testovací třída** | `TestCoursesCatalog` |
-| **Zdrojový soubor** | [`tests/courses/test_courses.py:60`](tests/courses/test_courses.py#L60) |
+| **Zdrojový soubor** | [`tests/courses/test_courses.py:60`](../tests/courses/test_courses.py#L60) |
 | **Pytest Markery** | `@courses`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1028,7 +1028,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc25_crs_enrollment_button_for_available_capacity()` |
 | **Testovací třída** | `TestCoursesCatalog` |
-| **Zdrojový soubor** | [`tests/courses/test_courses.py:85`](tests/courses/test_courses.py#L85) |
+| **Zdrojový soubor** | [`tests/courses/test_courses.py:85`](../tests/courses/test_courses.py#L85) |
 | **Pytest Markery** | `@courses`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1059,7 +1059,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc26_crs_indication_when_capacity_full_or_unauthenticated()` |
 | **Testovací třída** | `TestCoursesCatalog` |
-| **Zdrojový soubor** | [`tests/courses/test_courses.py:104`](tests/courses/test_courses.py#L104) |
+| **Zdrojový soubor** | [`tests/courses/test_courses.py:104`](../tests/courses/test_courses.py#L104) |
 | **Pytest Markery** | `@courses`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1093,7 +1093,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc27_enr_successful_enrollment_with_ico_and_phone()` |
 | **Testovací třída** | `TestCourseEnrollment` |
-| **Zdrojový soubor** | [`tests/enrollment/test_enrollment.py:35`](tests/enrollment/test_enrollment.py#L35) |
+| **Zdrojový soubor** | [`tests/enrollment/test_enrollment.py:35`](../tests/enrollment/test_enrollment.py#L35) |
 | **Pytest Markery** | `@enrollment`, `@smoke` |
 | **Automatické předpoklady (Fixtures)** | `setup_logged_in_user` |
 
@@ -1147,7 +1147,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc28_enr_successful_enrollment_without_ico()` |
 | **Testovací třída** | `TestCourseEnrollment` |
-| **Zdrojový soubor** | [`tests/enrollment/test_enrollment.py:72`](tests/enrollment/test_enrollment.py#L72) |
+| **Zdrojový soubor** | [`tests/enrollment/test_enrollment.py:72`](../tests/enrollment/test_enrollment.py#L72) |
 | **Pytest Markery** | `@enrollment`, `@regression`, `@xfail` |
 | **⚠️ Evidovaný defekt (xfail)** | **Aplikace v rozporu s US-11 AK-3 vyžaduje IČO jako povinné a při prázdném poli hlásí Neplatné IČO** |
 | **Automatické předpoklady (Fixtures)** | `setup_logged_in_user` |
@@ -1190,7 +1190,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc29_enr_invalid_ico_validation()` |
 | **Testovací třída** | `TestCourseEnrollment` |
-| **Zdrojový soubor** | [`tests/enrollment/test_enrollment.py:97`](tests/enrollment/test_enrollment.py#L97) |
+| **Zdrojový soubor** | [`tests/enrollment/test_enrollment.py:97`](../tests/enrollment/test_enrollment.py#L97) |
 | **Pytest Markery** | `@enrollment`, `@regression` |
 | **Automatické předpoklady (Fixtures)** | `setup_logged_in_user` |
 
@@ -1222,7 +1222,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc30_enr_short_phone_validation()` |
 | **Testovací třída** | `TestCourseEnrollment` |
-| **Zdrojový soubor** | [`tests/enrollment/test_enrollment.py:114`](tests/enrollment/test_enrollment.py#L114) |
+| **Zdrojový soubor** | [`tests/enrollment/test_enrollment.py:114`](../tests/enrollment/test_enrollment.py#L114) |
 | **Pytest Markery** | `@enrollment`, `@regression` |
 | **Automatické předpoklady (Fixtures)** | `setup_logged_in_user` |
 
@@ -1252,7 +1252,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc31_enr_my_courses_overview_display()` |
 | **Testovací třída** | `TestCourseEnrollment` |
-| **Zdrojový soubor** | [`tests/enrollment/test_enrollment.py:130`](tests/enrollment/test_enrollment.py#L130) |
+| **Zdrojový soubor** | [`tests/enrollment/test_enrollment.py:130`](../tests/enrollment/test_enrollment.py#L130) |
 | **Pytest Markery** | `@enrollment`, `@smoke` |
 | **Automatické předpoklady (Fixtures)** | `setup_logged_in_user` |
 
@@ -1314,7 +1314,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc48_enr_empty_state_my_courses_without_enrollments()` |
 | **Testovací třída** | `TestMyCoursesOverview` |
-| **Zdrojový soubor** | [`tests/enrollment/test_enrollment.py:176`](tests/enrollment/test_enrollment.py#L176) |
+| **Zdrojový soubor** | [`tests/enrollment/test_enrollment.py:176`](../tests/enrollment/test_enrollment.py#L176) |
 | **Pytest Markery** | `@enrollment`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1350,7 +1350,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc32_lec_create_course_with_16_9_aspect_ratio_image()` |
 | **Testovací třída** | `TestLecturerCourseManagement` |
-| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:35`](tests/lecturer/test_lecturer.py#L35) |
+| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:35`](../tests/lecturer/test_lecturer.py#L35) |
 | **Pytest Markery** | `@lecturer`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1383,7 +1383,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc33_lec_reject_invalid_aspect_ratio_image()` |
 | **Testovací třída** | `TestLecturerCourseManagement` |
-| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:63`](tests/lecturer/test_lecturer.py#L63) |
+| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:63`](../tests/lecturer/test_lecturer.py#L63) |
 | **Pytest Markery** | `@lecturer`, `@regression`, `@xfail` |
 | **⚠️ Evidovaný defekt (xfail)** | **Aplikace v testovacím prostředí v rozporu s US-13 nekontroluje poměr stran obrázku na frontendu** |
 
@@ -1409,7 +1409,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc34_lec_validation_required_fields_and_numeric_values()` |
 | **Testovací třída** | `TestLecturerCourseManagement` |
-| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:87`](tests/lecturer/test_lecturer.py#L87) |
+| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:87`](../tests/lecturer/test_lecturer.py#L87) |
 | **Pytest Markery** | `@lecturer`, `@regression`, `@xfail` |
 | **⚠️ Evidovaný defekt (xfail)** | **Aplikace v testovacím prostředí postrádá validaci povinných polí a číselných hodnot** |
 
@@ -1441,7 +1441,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc35_lec_create_course_iteration_by_lecturer()` |
 | **Testovací třída** | `TestLecturerCourseManagement` |
-| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:105`](tests/lecturer/test_lecturer.py#L105) |
+| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:105`](../tests/lecturer/test_lecturer.py#L105) |
 | **Pytest Markery** | `@lecturer`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1476,7 +1476,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc36_lec_validation_iteration_required_fields()` |
 | **Testovací třída** | `TestLecturerCourseManagement` |
-| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:136`](tests/lecturer/test_lecturer.py#L136) |
+| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:136`](../tests/lecturer/test_lecturer.py#L136) |
 | **Pytest Markery** | `@lecturer`, `@regression`, `@xfail` |
 | **⚠️ Evidovaný defekt (xfail)** | **Aplikace v testovacím prostředí odesílá formulář termínu bez klientské validace povinných polí (US-14 AK-3)** |
 
@@ -1502,7 +1502,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc37_lec_lecturer_successful_login_and_rights()` |
 | **Testovací třída** | `TestLogin` |
-| **Zdrojový soubor** | [`tests/auth/test_login.py:67`](tests/auth/test_login.py#L67) |
+| **Zdrojový soubor** | [`tests/auth/test_login.py:67`](../tests/auth/test_login.py#L67) |
 | **Pytest Markery** | `@auth`, `@smoke`, `@lecturer` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1539,7 +1539,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc37_lec_lecturer_interface_and_navigation()` |
 | **Testovací třída** | `TestLecturerCourseManagement` |
-| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:152`](tests/lecturer/test_lecturer.py#L152) |
+| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:152`](../tests/lecturer/test_lecturer.py#L152) |
 | **Pytest Markery** | `@lecturer`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1602,7 +1602,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc38_lec_customer_cannot_access_lecturer_create_course()` |
 | **Testovací třída** | `TestLecturerCourseManagement` |
-| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:201`](tests/lecturer/test_lecturer.py#L201) |
+| **Zdrojový soubor** | [`tests/lecturer/test_lecturer.py:201`](../tests/lecturer/test_lecturer.py#L201) |
 | **Pytest Markery** | `@lecturer`, `@smoke`, `@xfail` |
 | **⚠️ Evidovaný defekt (xfail)** | **BR-01: Aplikace v rozporu s US-18 nezabezpečuje /courses/create před rolí Zákazník** |
 
@@ -1631,7 +1631,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc01_nav_login_from_courses_navigation()` |
 | **Testovací třída** | `TestNavigation` |
-| **Zdrojový soubor** | [`tests/navigation/test_navigation.py:23`](tests/navigation/test_navigation.py#L23) |
+| **Zdrojový soubor** | [`tests/navigation/test_navigation.py:23`](../tests/navigation/test_navigation.py#L23) |
 | **Pytest Markery** | `@navigation`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1660,7 +1660,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc02_nav_login_form_footer_links()` |
 | **Testovací třída** | `TestNavigation` |
-| **Zdrojový soubor** | [`tests/navigation/test_navigation.py:47`](tests/navigation/test_navigation.py#L47) |
+| **Zdrojový soubor** | [`tests/navigation/test_navigation.py:47`](../tests/navigation/test_navigation.py#L47) |
 | **Pytest Markery** | `@navigation`, `@regression`, `@parametrize` |
 | **Data-driven varianty** | Parametry: `'link_attr, expected_page_class'`, Scénáře: `['to-forgot-password', 'to-register']` |
 
@@ -1688,7 +1688,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc03_nav_register_page_login_link_returns_to_login()` |
 | **Testovací třída** | `TestNavigation` |
-| **Zdrojový soubor** | [`tests/navigation/test_navigation.py:60`](tests/navigation/test_navigation.py#L60) |
+| **Zdrojový soubor** | [`tests/navigation/test_navigation.py:60`](../tests/navigation/test_navigation.py#L60) |
 | **Pytest Markery** | `@navigation`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1720,7 +1720,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc39_prf_personalized_welcome_dashboard()` |
 | **Testovací třída** | `TestUserProfileAndDashboard` |
-| **Zdrojový soubor** | [`tests/profile/test_profile.py:29`](tests/profile/test_profile.py#L29) |
+| **Zdrojový soubor** | [`tests/profile/test_profile.py:29`](../tests/profile/test_profile.py#L29) |
 | **Pytest Markery** | `@profile`, `@smoke` |
 | **Automatické předpoklady (Fixtures)** | `setup_logged_in_user` |
 
@@ -1742,7 +1742,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc40_prf_display_and_update_profile()` |
 | **Testovací třída** | `TestUserProfileAndDashboard` |
-| **Zdrojový soubor** | [`tests/profile/test_profile.py:38`](tests/profile/test_profile.py#L38) |
+| **Zdrojový soubor** | [`tests/profile/test_profile.py:38`](../tests/profile/test_profile.py#L38) |
 | **Pytest Markery** | `@profile`, `@smoke` |
 | **Automatické předpoklady (Fixtures)** | `setup_logged_in_user` |
 
@@ -1788,7 +1788,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc41_prf_ico_and_phone_validation_in_profile()` |
 | **Testovací třída** | `TestUserProfileAndDashboard` |
-| **Zdrojový soubor** | [`tests/profile/test_profile.py:65`](tests/profile/test_profile.py#L65) |
+| **Zdrojový soubor** | [`tests/profile/test_profile.py:65`](../tests/profile/test_profile.py#L65) |
 | **Pytest Markery** | `@profile`, `@regression` |
 | **Automatické předpoklady (Fixtures)** | `setup_logged_in_user` |
 
@@ -1812,7 +1812,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc42_prf_duplicate_email_change_rejected()` |
 | **Testovací třída** | `TestUserProfileAndDashboard` |
-| **Zdrojový soubor** | [`tests/profile/test_profile.py:77`](tests/profile/test_profile.py#L77) |
+| **Zdrojový soubor** | [`tests/profile/test_profile.py:77`](../tests/profile/test_profile.py#L77) |
 | **Pytest Markery** | `@profile`, `@regression` |
 | **Automatické předpoklady (Fixtures)** | `setup_logged_in_user` |
 
@@ -1843,7 +1843,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc43_sec_unauthenticated_private_url_access_blocked()` |
 | **Testovací třída** | `TestSecurityAndAuthorization` |
-| **Zdrojový soubor** | [`tests/security/test_security.py:29`](tests/security/test_security.py#L29) |
+| **Zdrojový soubor** | [`tests/security/test_security.py:29`](../tests/security/test_security.py#L29) |
 | **Pytest Markery** | `@security`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1870,7 +1870,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc44_sec_customer_cannot_access_lecturer_operations()` |
 | **Testovací třída** | `TestSecurityAndAuthorization` |
-| **Zdrojový soubor** | [`tests/security/test_security.py:48`](tests/security/test_security.py#L48) |
+| **Zdrojový soubor** | [`tests/security/test_security.py:48`](../tests/security/test_security.py#L48) |
 | **Pytest Markery** | `@security`, `@smoke`, `@xfail` |
 | **⚠️ Evidovaný defekt (xfail)** | **BR-01: Aplikace v rozporu s US-18 nezabezpečuje /courses/create před rolí Zákazník** |
 
@@ -1894,7 +1894,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc45_sec_lecturer_cannot_enroll_as_customer()` |
 | **Testovací třída** | `TestSecurityAndAuthorization` |
-| **Zdrojový soubor** | [`tests/security/test_security.py:60`](tests/security/test_security.py#L60) |
+| **Zdrojový soubor** | [`tests/security/test_security.py:60`](../tests/security/test_security.py#L60) |
 | **Pytest Markery** | `@security`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1915,7 +1915,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc46_sec_csrf_cookie_present_for_stateful_forms()` |
 | **Testovací třída** | `TestSecurityAndAuthorization` |
-| **Zdrojový soubor** | [`tests/security/test_security.py:72`](tests/security/test_security.py#L72) |
+| **Zdrojový soubor** | [`tests/security/test_security.py:72`](../tests/security/test_security.py#L72) |
 | **Pytest Markery** | `@security`, `@smoke` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):
@@ -1942,7 +1942,7 @@
 | :--- | :--- |
 | **Kód funkce** | `test_tc47_sec_session_regeneration_on_login_and_logout()` |
 | **Testovací třída** | `TestSecurityAndAuthorization` |
-| **Zdrojový soubor** | [`tests/security/test_security.py:87`](tests/security/test_security.py#L87) |
+| **Zdrojový soubor** | [`tests/security/test_security.py:87`](../tests/security/test_security.py#L87) |
 | **Pytest Markery** | `@security`, `@regression` |
 
 ##### 👣 Postup testu (Kroky & Kontroly):

@@ -314,6 +314,10 @@
             font-size: 12px;
             color: var(--text-muted);
         }
+        tr.story-row.hash-highlight {
+            background: rgba(56, 189, 248, 0.16) !important;
+            outline: 2px solid var(--accent-blue, #38bdf8);
+        }
     </style>
 </head>
 <body>
@@ -390,7 +394,7 @@
                 </thead>
                 <tbody id="bugsTableBody">
                     
-            <tr class="story-row"
+            <tr id="BR-01" class="story-row"
                 data-status="open"
                 data-severity="critical"
                 data-module="SEC"
@@ -638,7 +642,7 @@ E        - unexpected value &quot;visible&quot;</code></pre><div class="evidence
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-02" class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="LEC"
@@ -908,7 +912,7 @@ E     Error: element(s) not found (Page redirected to /courses/)</code></pre><di
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-03" class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="AUTH"
@@ -1076,7 +1080,7 @@ E   - waiting for get_by_test_id(&quot;password_input&quot;)</code></pre><div cl
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-04" class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="ENR"
@@ -1260,7 +1264,7 @@ E     14 × unexpected value &quot;http://testovani.kitner.cz/courses/76/registe
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-05" class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="AUTH"
@@ -1454,7 +1458,7 @@ URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document,
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-06" class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="ENR"
@@ -1671,7 +1675,7 @@ Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt;
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-07" class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="ENR"
@@ -1892,7 +1896,7 @@ Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: &quot;Mé zapsan�
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-08" class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="ENR"
@@ -2107,7 +2111,7 @@ GET  /api/courses/my -&gt; 200 OK (length = 1):
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-09" class="story-row"
                 data-status="open"
                 data-severity="low"
                 data-module="LEC"
@@ -2319,7 +2323,7 @@ DOM: &lt;h1&gt;Seznam přihlášených&lt;/h1&gt; + &lt;table&gt;&lt;thead&gt;..
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-10" class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="PRF"
@@ -2528,7 +2532,7 @@ Final URL: http://testovani.kitner.cz/home (bez validační hlášky)</code></pr
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-11" class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="SEC"
@@ -2751,7 +2755,7 @@ GET /api/user -&gt; 200 OK (aktivní session, v navigaci viditelné &quot;Odhlá
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-12" class="story-row"
                 data-status="open"
                 data-severity="critical"
                 data-module="SEC"
@@ -2967,7 +2971,7 @@ GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)</code
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-13" class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="NAV"
@@ -3184,7 +3188,7 @@ Console: [issue] Page layout may be unexpected due to Quirks Mode</code></pre><d
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-14" class="story-row"
                 data-status="open"
                 data-severity="low"
                 data-module="NAV"
@@ -3406,7 +3410,7 @@ Aplikace nedodržuje požadavek `US-26` na jednotný a konzistentní titulek zá
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-15" class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="NAV"
@@ -3615,7 +3619,7 @@ Výsledek UI: &quot;Loading...&quot; zmizelo, seznam kurzů je prázdný, v DOM 
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-16" class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="NAV"
@@ -3837,7 +3841,7 @@ Výsledná URL: http://testovani.kitner.cz/my-courses (bez chybové zprávy)</co
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-17" class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="NAV"
@@ -4047,7 +4051,7 @@ DOM obsah: Pouze navigace + &quot;Vítej uživateli Test Tester!&quot; (žádný
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-18" class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="AUTH"
@@ -4245,7 +4249,7 @@ Final URL: http://testovani.kitner.cz/home (&quot;Vítej uživateli Verify TLD!&
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-19" class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="SEC"
@@ -4448,7 +4452,7 @@ Final URL in Tab A: http://testovani.kitner.cz/home (UI stále zobrazuje &quot;V
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-20" class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="AUTH"
@@ -4653,7 +4657,7 @@ Formulář obnovy hesla na `/forgot-password` vykazuje dvě závažné vady:
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-21" class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="CRS"
@@ -4854,7 +4858,7 @@ UI: Prázdná bílá stránka (RootWebArea bez obsahu)</code></pre><div class="e
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-22" class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="CRS"
@@ -5059,7 +5063,7 @@ Detail /courses/1 (iteration_id=3): Kapacita: 12/12 -&gt; 13/12 (a 1. běh vykaz
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-23" class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="ENR"
@@ -5263,7 +5267,7 @@ Test B (phone=256 digits): POST /api/courses/enroll/1577 -&gt; 500 SQLSTATE[2200
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-24" class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="LEC"
@@ -5456,7 +5460,7 @@ POST http://testovani.kitner.cz/api/courses -&gt; 201 Created (bez validace typu
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-25" class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="LEC"
@@ -5657,7 +5661,7 @@ Response: {&quot;time_from&quot;:&quot;2026-12-20&quot;,&quot;time_to&quot;:&quo
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-26" class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="PRF"
@@ -5861,7 +5865,7 @@ Validace formuláře uživatelského profilu na `/profile` má tři nesoulady v�
                 </td>
             </tr>
             
-            <tr class="story-row"
+            <tr id="BR-27" class="story-row"
                 data-status="open"
                 data-severity="low"
                 data-module="NAV"
@@ -6133,6 +6137,24 @@ Stav menu: navigation_links_div zůstává aktivní a viditelné přes obsah str
                 }, 1800);
             });
         }
+        function openBugFromHash() {
+            const hash = decodeURIComponent(window.location.hash || '').replace(/^#/, '').trim();
+            if (!hash) return;
+            const row = document.getElementById(hash);
+            if (!row || !row.classList.contains('story-row')) return;
+            document.querySelectorAll('tr.story-row.hash-highlight').forEach(r => r.classList.remove('hash-highlight'));
+            row.classList.add('hash-highlight');
+            const detailRow = row.nextElementSibling;
+            if (detailRow && detailRow.classList.contains('accordion-content')) {
+                detailRow.classList.add('show');
+                const btn = row.querySelector('.btn-toggle');
+                if (btn) btn.classList.add('open');
+            }
+            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        window.addEventListener('DOMContentLoaded', openBugFromHash);
+        window.addEventListener('hashchange', openBugFromHash);
     </script>
 </body>
 </html>

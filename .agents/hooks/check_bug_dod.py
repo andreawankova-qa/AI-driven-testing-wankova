@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Stop hook pro vynucení Definice hotovo (DoD) u reportování chyb.
 
+Zasahuje výhradně tehdy, pokud v dané konverzaci běžel skill `bug_reporting`
+(načtení `skills/bug_reporting/SKILL.md` nebo spuštění skriptu ze
+`skills/bug_reporting/scripts/` v `transcript.jsonl`). Běžnou práci mimo
+tento workflow bez dalšího propouští.
+
 Ověřuje, že:
 1. Existuje aktuální HTML přehled docs/bug_reports.html a obsahuje reporty z registru.
 2. Každý report v docs/JIRA_BUG_REPORTS.md má povinná pole ze zadání
@@ -41,6 +46,99 @@ TEMPLATE_PLACEHOLDERS = (
 LASTFAILED_MAX_AGE_SECONDS = 600
 # Okno pro pojistku proti zacyklení stejné blokace v jedné konverzaci (2 min)
 LOOP_GUARD_TTL_SECONDS = 120
+
+_SKILL_READ_TOOLS = frozenset({"read_file", "view_file"})
+_BUG_REPORTING_SKILL_RE = re.compile(r"(?:^|/)skills/bug_reporting/SKILL\.md$", flags=re.IGNORECASE)
+_BUG_REPORTING_SCRIPT_RE = re.compile(
+    r"(?:^|/|\s|['\"])(?:\.agents/)?skills/bug_reporting/scripts/",
+    flags=re.IGNORECASE,
+)
+
+
+def _resolve_transcript_path(payload: dict[str, Any]) -> Path | None:
+    """Najde cestu k souboru transcript.jsonl z payloadu Stop hooku."""
+    candidates: list[Path] = []
+    for key in ("transcriptPath", "transcript_path"):
+        raw = payload.get(key)
+        if isinstance(raw, str) and raw.strip():
+            candidates.append(Path(raw.strip()))
+
+    artifact_dir = payload.get("artifactDirectoryPath") or payload.get("artifact_directory_path")
+    if isinstance(artifact_dir, str) and artifact_dir.strip():
+        candidates.append(Path(artifact_dir.strip()) / ".system_generated" / "logs" / "transcript.jsonl")
+
+    conv_id = payload.get("conversationId") or payload.get("conversation_id")
+    if isinstance(conv_id, str) and conv_id.strip():
+        candidates.append(
+            Path.home()
+            / ".gemini"
+            / "antigravity"
+            / "brain"
+            / conv_id.strip()
+            / ".system_generated"
+            / "logs"
+            / "transcript.jsonl"
+        )
+
+    for candidate in candidates:
+        try:
+            if candidate.is_file():
+                return candidate
+        except OSError:
+            continue
+    return None
+
+
+def _clean_arg(value: Any) -> str:
+    """Normalizuje argument z tool_calls v transcript.jsonl."""
+    if not isinstance(value, str):
+        return ""
+    return value.strip().strip('"').strip("'").replace("\\", "/")
+
+
+def _was_bug_reporting_active(payload: dict[str, Any]) -> bool:
+    """Vrátí True výhradně tehdy, pokud v konverzaci běžel skill bug_reporting."""
+    transcript_path = _resolve_transcript_path(payload)
+    if transcript_path is None:
+        return False
+
+    try:
+        with transcript_path.open("r", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                if "bug_reporting" not in line:
+                    continue
+                try:
+                    entry = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if not isinstance(entry, dict):
+                    continue
+
+                tool_calls = entry.get("tool_calls") or entry.get("toolCalls")
+                if not isinstance(tool_calls, list):
+                    continue
+
+                for call in tool_calls:
+                    if not isinstance(call, dict):
+                        continue
+                    name = str(call.get("name") or "").lower()
+                    args = call.get("args")
+                    if not isinstance(args, dict):
+                        continue
+
+                    if name in _SKILL_READ_TOOLS:
+                        for key in ("Path", "path", "AbsolutePath", "file_path", "TargetFile"):
+                            target = _clean_arg(args.get(key))
+                            if target and _BUG_REPORTING_SKILL_RE.search(target):
+                                return True
+                    elif name == "run_command":
+                        cmd = _clean_arg(args.get("CommandLine") or args.get("command"))
+                        if cmd and _BUG_REPORTING_SCRIPT_RE.search(cmd):
+                            return True
+    except OSError:
+        return False
+
+    return False
 
 
 def _get_workspace_root(payload: dict[str, Any]) -> Path:
@@ -193,6 +291,10 @@ def main() -> int:
         or payload.get("stop_hook_active")
         or payload.get("terminationReason") in ("USER_CANCELED", "ERROR")
     ):
+        print(json.dumps({"decision": "allow"}))
+        return 0
+
+    if not _was_bug_reporting_active(payload):
         print(json.dumps({"decision": "allow"}))
         return 0
 
