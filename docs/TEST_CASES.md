@@ -1,20 +1,20 @@
 # Testovací případy (Test Cases) – Demo-login
 
 Tento dokument obsahuje ucelenou sadu testovacích případů navrženou na základě specifikace požadavků v [`docs/požadavky_ust_podle_src.md`](požadavky_ust_podle_src.md).  
-Testovací případy používají průběžné číslování ve formátu **`TC-01-MODUL`** až **`TC-72-MODUL`** a pokrývají 100 % všech 26 User Stories (US-01 až US-26) včetně pozitivních, negativních, validačních, hraničních, bezpečnostních i UX/navigačních scénářů.
+Testovací případy používají průběžné číslování ve formátu **`TC-01-MODUL`** až **`TC-120-MODUL`** a pokrývají 100 % všech 26 User Stories (US-01 až US-26) včetně pozitivních, negativních, validačních, hraničních (BVA/EP), idempotentních, bezpečnostních i UX/navigačních scénářů.
 
 > [!NOTE]
-> **Stav testovací sady po doplnění pokrytí (30. 11. 2026):**
-> * **Celkový počet testovacích případů v katalogu:** **72** (`TC-01` až `TC-72`)
-> * **Pokrytí požadavků:** **26/26 User Stories (100 %)** – všechna akceptační kritéria plně pokryta
+> **Stav testovací sady po rozšíření o BVA, duplicitní akce a neplatné formáty (01. 12. 2026):**
+> * **Celkový počet testovacích případů v katalogu:** **120** (`TC-01` až `TC-120`)
+> * **Pokrytí požadavků:** **26/26 User Stories (100 %)** – všechna akceptační kritéria a povinné kategorie vad plně pokryty
 > * **Rozpad testů podle modulů:**
->   * Modul 1 (AUTH): 24 testů (`TC-01` až `TC-21`, `TC-49` až `TC-51`)
->   * Modul 2 (CRS): 5 testů (`TC-22` až `TC-26`)
->   * Modul 3 (ENR): 9 testů (`TC-27` až `TC-31`, `TC-48`, `TC-52` až `TC-54`)
->   * Modul 4 (LEC): 8 testů (`TC-32` až `TC-38`, `TC-55`)
->   * Modul 5 (PRF): 5 testů (`TC-39` až `TC-42`, `TC-56`)
->   * Modul 6 (SEC): 7 testů (`TC-43` až `TC-47`, `TC-57`, `TC-58`)
->   * Modul 7 (NAV): 14 testů (`TC-59` až `TC-72`)
+>   * Modul 1 (AUTH): 40 testů (`TC-01` až `TC-21`, `TC-49` až `TC-51`, `TC-73` až `TC-88`)
+>   * Modul 2 (CRS): 8 testů (`TC-22` až `TC-26`, `TC-89` až `TC-91`)
+>   * Modul 3 (ENR): 15 testů (`TC-27` až `TC-31`, `TC-48`, `TC-52` až `TC-54`, `TC-92` až `TC-97`)
+>   * Modul 4 (LEC): 16 testů (`TC-32` až `TC-38`, `TC-55`, `TC-98` až `TC-105`)
+>   * Modul 5 (PRF): 10 testů (`TC-39` až `TC-42`, `TC-56`, `TC-106` až `TC-110`)
+>   * Modul 6 (SEC): 11 testů (`TC-43` až `TC-47`, `TC-57`, `TC-58`, `TC-111` až `TC-114`)
+>   * Modul 7 (NAV): 20 testů (`TC-59` až `TC-72`, `TC-115` až `TC-120`)
 
 ---
 
@@ -28,6 +28,9 @@ Testovací případy používají průběžné číslování ve formátu **`TC-0
 | | | `TC-04-AUTH` | AK-2, AK-3, AK-5, AK-6 | Validace povinných polí, neplatného e-mailu a krátkého hesla | Validační / P2 |
 | | | `TC-05-AUTH` | AK-4 | Normalizace e-mailu (ořezání mezer, case-insensitive) | Hraniční / P3 |
 | | | `TC-49-AUTH` | AK-9 | Vymazání validačních chyb při přechodu z přihlášení na registraci | Validační / P3 |
+| | | `TC-73-AUTH` | AK-2, AK-5, AK-6 | Hraniční délky vstupů a mezerníkové hodnoty při registraci | Hraniční (BVA) / P2 |
+| | | `TC-74-AUTH` | AK-3, AK-6 | Neplatné formáty e-mailu a speciální/HTML znaky ve jménu při registraci | Negativní / P2 |
+| | | `TC-75-AUTH` | AK-3, AK-7 | Idempotence registrace při rychlém dvojkliku na odesílací tlačítko | Negativní / P2 |
 | | **US-02** (Přihlášení) | `TC-06-AUTH` | AK-1, AK-5, AK-6 | Úspěšné přihlášení uživatele s platnými údaji | Smoke / P1 |
 | | | `TC-07-AUTH` | AK-4 | Přihlášení s neplatným heslem / neexistujícím e-mailem | Negativní / P1 |
 | | | `TC-08-AUTH` | AK-2 | Odeslání prázdného přihlašovacího formuláře | Validační / P2 |
@@ -35,63 +38,108 @@ Testovací případy používají průběžné číslování ve formátu **`TC-0
 | | | `TC-10-AUTH` | AK-7 | Navigace klávesnicí (Tab + Enter) ve formuláři | Přístupnost / P3 |
 | | | `TC-50-AUTH` | AK-8 | Přetrvání přihlášení po obnovení stránky (F5 / reload) | Funkční / P1 |
 | | | `TC-51-AUTH` | AK-9 | Vymazání validačních chyb při přechodu z registrace na přihlášení | Validační / P3 |
+| | | `TC-76-AUTH` | AK-2, AK-4 | Hraniční délky, mezery a neplatné formáty vstupů při přihlášení | Hraniční (BVA) / P2 |
+| | | `TC-77-AUTH` | AK-5, AK-6 | Idempotence přihlášení při rychlém dvojkliku na odesílací tlačítko | Negativní / P3 |
 | | **US-03** (Odhlášení) | `TC-11-AUTH` | AK-1, AK-2, AK-3, AK-4 | Bezpečné odhlášení z horní navigace | Smoke / P1 |
+| | | `TC-78-AUTH` | AK-2, AK-3, AK-4 | Duplicitní odhlášení (rychlý dvojklik a opakované odhlášení ve dvou záložkách) | Negativní / P2 |
 | | **US-04** (Žádost o reset) | `TC-12-AUTH` | AK-1, AK-4 | Odeslání platné žádosti o reset hesla | Funkční / P2 |
 | | | `TC-13-AUTH` | AK-2, AK-3 | Žádost o reset s neplatným / prázdným e-mailem | Validační / P3 |
+| | | `TC-79-AUTH` | AK-2, AK-3, AK-4 | Hraniční délky, neplatné formáty a normalizace e-mailu při žádosti o reset hesla | Hraniční (BVA) / P2 |
+| | | `TC-80-AUTH` | AK-4 | Žádost o obnovu hesla pro formálně platný neexistující e-mail | Negativní / P2 |
+| | | `TC-81-AUTH` | AK-4 | Duplicitní žádost o obnovu hesla (rychlý dvojklik a opakované odeslání) | Negativní / P3 |
 | | **US-05** (Změna hesla) | `TC-14-AUTH` | AK-2, AK-4 | Úspěšná změna hesla pomocí platného tokenu | Funkční / P2 |
 | | | `TC-15-AUTH` | AK-1, AK-5 | Pokus o změnu hesla s neplatným nebo expirovaným tokenem | Bezpečnostní / P2 |
 | | | `TC-16-AUTH` | AK-3 | Změna hesla s neshodným potvrzením nebo krátkým heslem | Validační / P3 |
+| | | `TC-82-AUTH` | AK-2, AK-3 | Hraniční délky, prázdné/mezerníkové vstupy a speciální znaky při změně hesla | Hraniční (BVA) / P2 |
+| | | `TC-83-AUTH` | AK-1, AK-4, AK-5 | Opakované použití spotřebovaného resetovacího tokenu a dvojklik při uložení | Bezpečnostní / P1 |
+| | | `TC-84-AUTH` | AK-1, AK-5 | Změna hesla s chybějícím nebo malformovaným tokenem v URL | Negativní / P2 |
 | | **US-06** (Ověření e-mailu) | `TC-17-AUTH` | AK-1, AK-2 | Úspěšné ověření e-mailu přes platný odkaz | Funkční / P2 |
 | | | `TC-18-AUTH` | AK-3 | Pokus o ověření e-mailu s neplatným odkazem | Negativní / P2 |
 | | | `TC-19-AUTH` | AK-4, AK-5 | Znovuzaslání ověřovacího e-mailu a časový limit | Funkční / P3 |
+| | | `TC-85-AUTH` | AK-2, AK-4 | Opakované otevření použitého ověřovacího odkazu a znovuzaslání pro ověřený účet | Negativní / P3 |
+| | | `TC-86-AUTH` | AK-3, AK-5 | Malformované parametry ověřovacího URL a hraniční časový limit znovuzaslání | Hraniční (BVA) / P2 |
 | | **US-07** (Rate Limiting) | `TC-20-AUTH` | AK-1, AK-2, AK-3 | Dočasná blokace po 5 neúspěšných pokusech o přihlášení | Bezpečnostní / P1 |
 | | | `TC-21-AUTH` | AK-4 | Vynulování počítadla neúspěchů po úspěšném přihlášení | Funkční / P2 |
+| | | `TC-87-AUTH` | AK-1, AK-2, AK-3 | Hraniční hodnoty rate limitingu (5. úspěšný pokus, blokace správného hesla a odblokování) | Hraniční (BVA) / P1 |
+| | | `TC-88-AUTH` | AK-1, AK-2, AK-3 | Odolnost rate limitingu proti obcházení normalizací e-mailu, reloadem a izolace účtů | Bezpečnostní / P2 |
 | **2. Katalog kurzů (CRS)**| **US-08** (Katalog) | `TC-22-CRS` | AK-1, AK-5 | Zobrazení katalogu kurzů pro nepřihlášeného návštěvníka | Smoke / P1 |
 | | | `TC-23-CRS` | AK-2, AK-3, AK-4 | Ověření zobrazení atributů kurzu (cena, kapacita, náhled) | Funkční / P2 |
+| | | `TC-89-CRS` | AK-1, AK-2, AK-5 | Skrytí výzvy k registraci pro přihlášeného uživatele a hraniční zobrazení ceny v katalogu | Negativní / P2 |
 | | **US-09** (Detail kurzu) | `TC-24-CRS` | AK-1, AK-2, AK-3, AK-4 | Zobrazení detailu kurzu a seznamu vypsaných termínů | Funkční / P1 |
+| | | `TC-90-CRS` | AK-1, AK-2, AK-4 | Hraniční a negativní stavy detailu kurzu (kurz bez termínů, skrytí CTA, neexistující ID) | Negativní / P2 |
 | | **US-10** (Kapacita) | `TC-25-CRS` | AK-1, AK-2 | Zobrazení tlačítka zápisu u termínu s volnou kapacitou | Funkční / P1 |
 | | | `TC-26-CRS` | AK-3 | Zamezení registrace a indikace plně obsazeného běhu | Hraniční / P2 |
+| | | `TC-91-CRS` | AK-1, AK-2, AK-3 | Hraniční kapacita (poslední volné místo) a zamezení přímého zápisu na plný běh přes URL | Hraniční (BVA) / P2 |
 | **3. Zápis na kurz (ENR)**| **US-11** (Zápis s IČO/tel) | `TC-27-ENR` | AK-1, AK-5, AK-7, AK-8 | Úspěšný zápis na kurz s platným telefonem a platným IČO | Smoke / P1 |
 | | | `TC-28-ENR` | AK-1, AK-3 | Úspěšný zápis na kurz bez vyplněného IČO | Funkční / P2 |
 | | | `TC-29-ENR` | AK-3, AK-4 | Zápis s neplatným IČO (chyba kontrolního součtu modulo 11) | Validační / P2 |
 | | | `TC-30-ENR` | AK-2, AK-4 | Zápis s neplatným telefonem (méně než 9 číslic) | Validační / P2 |
 | | | `TC-52-ENR` | AK-6 | Odmítnutí duplicitního zápisu na tentýž běh kurzu | Negativní / P2 |
+| | | `TC-92-ENR` | AK-2, AK-4 | Hraniční délky telefonního čísla (prázdný vstup, mezery, min-1, min, nadměrná délka) | Hraniční (BVA) / P2 |
+| | | `TC-93-ENR` | AK-3, AK-4 | Hraniční délky a okrajové případy validace IČO (7/9 číslic, mezery, úvodní nuly, modulo 11) | Hraniční (BVA) / P2 |
+| | | `TC-94-ENR` | AK-2, AK-3, AK-4 | Neplatné formáty, trimming a XSS/speciální znaky v polích telefon a IČO | Negativní / P2 |
+| | | `TC-95-ENR` | AK-6, AK-7, AK-8 | Idempotence odeslání registrace při rychlém dvojkliku a návratu tlačítkem Zpět | Negativní / P2 |
+| | | `TC-96-ENR` | AK-6, AK-7 | Souběžný zápis dvou zákazníků na poslední volné místo běhu (Race Condition) | Hraniční / P2 |
 | | **US-12** (Moje kurzy) | `TC-31-ENR` | AK-1, AK-2, AK-5 až AK-10 | Zobrazení přehledu mých zapsaných kurzů a detailu lekcí | Funkční / P1 |
 | | | `TC-48-ENR` | AK-1, AK-3 | Zobrazení sekce Moje kurzy bez aktivních zápisů (Empty State) | Negativní / P2 |
 | | | `TC-53-ENR` | AK-1 | Zamezení přístupu lektora k sekci „Moje kurzy“ | Bezpečnostní / P2 |
 | | | `TC-54-ENR` | AK-4 | Zobrazení všech zapsaných běhů téhož kurzu v „Moje kurzy“ | Hraniční / P2 |
+| | | `TC-97-ENR` | AK-1, AK-2 | Izolace dat zapsaných kurzů mezi různými zákazníky | Bezpečnostní / P2 |
 | **4. Správa lektorem (LEC)**| **US-13** (Tvorba kurzu) | `TC-32-LEC` | AK-1, AK-2, AK-4, AK-6 | Vytvoření nového kurzu s náhledem s poměrem stran 16:9 | Funkční / P2 |
 | | | `TC-33-LEC` | AK-5 | Odmítnutí náhledového obrázku s nevyhovujícím poměrem stran | Validační / P2 |
 | | | `TC-34-LEC` | AK-2, AK-3 | Validace povinných polí a číselné kapacity/ceny kurzu | Validační / P2 |
+| | | `TC-98-LEC` | AK-2, AK-3 | Hraniční délky, prázdné vstupy a limity kapacity/ceny kurzu | Hraniční (BVA) / P2 |
+| | | `TC-99-LEC` | AK-4, AK-5 | Hraniční tolerance poměru stran 16:9 a neplatný formát/velikost obrázku | Hraniční (BVA) / P2 |
+| | | `TC-100-LEC` | AK-2, AK-6 | Duplicitní odeslání formuláře kurzu při rychlém dvojkliku a návratu Zpět | Negativní / P2 |
+| | | `TC-101-LEC` | AK-2, AK-6 | Sanitizace speciálních znaků, trimming mezer a XSS v názvu a popisu kurzu | Bezpečnostní / P2 |
 | | **US-14** (Vypsání běhu) | `TC-35-LEC` | AK-1, AK-2, AK-4, AK-5 | Úspěšné vypsání nového termínu kurzu lektorem | Funkční / P2 |
 | | | `TC-36-LEC` | AK-3 | Validace povinných polí při vypsání termínu | Validační / P3 |
+| | | `TC-102-LEC` | AK-2, AK-3 | Neplatné formáty a logika dat a času při vypsání běhu kurzu | Validační / P2 |
+| | | `TC-103-LEC` | AK-2, AK-3, AK-5 | Hraniční délky, mezery a XSS sanitizace pole místo/forma výuky | Hraniční (BVA) / P3 |
+| | | `TC-104-LEC` | AK-4, AK-5 | Duplicitní vypsání běhu kurzu (dvojklik, reload, shodný termín) | Negativní / P2 |
 | | **US-15** (Účastníci) | `TC-37-LEC` | AK-1, AK-2, AK-3 | Zobrazení tabulky přihlášených účastníků pro lektora | Funkční / P2 |
 | | | `TC-38-LEC` | AK-5 | Zamezení přístupu k účastníkům pro zákazníka i nepřihlášeného návštěvníka | Bezpečnostní / P1 |
 | | | `TC-55-LEC` | AK-4 | Prázdný stav seznamu účastníků bez zapsaných studentů (Empty State) | Hraniční / P3 |
+| | | `TC-105-LEC` | AK-1, AK-2 | Neplatné/neexistující ID běhu a bezpečné zobrazení speciálních znaků v tabulce | Negativní / P3 |
 | **5. Profil a nástěnka (PRF)**| **US-16** (Nástěnka) | `TC-39-PRF` | AK-1, AK-2 | Zobrazení personalizovaného uvítání na domovské nástěnce | Smoke / P2 |
+| | | `TC-106-PRF` | AK-1, AK-2 | Hraniční dlouhé jméno a escapování speciálních/HTML znaků v uvítání na `/home` | Hraniční (BVA) / P2 |
 | | **US-17** (Úprava profilu) | `TC-40-PRF` | AK-1, AK-3, AK-6 | Úspěšná aktualizace údajů profilu (jméno, IČO, telefon) | Funkční / P2 |
 | | | `TC-41-PRF` | AK-4, AK-5 | Validace formátu IČO a telefonu v profilu | Validační / P2 |
 | | | `TC-42-PRF` | AK-2 | Pokus o změnu e-mailu na již obsazenou adresu | Negativní / P2 |
 | | | `TC-56-PRF` | AK-2 | Validace povinnosti jména/e-mailu a neplatného formátu e-mailu v profilu | Validační / P2 |
+| | | `TC-107-PRF` | AK-2, AK-3, AK-6 | Vymazání nepovinných polí (IČO, telefon) a uložení beze změny vlastního e-mailu | Hraniční / P2 |
+| | | `TC-108-PRF` | AK-2, AK-4, AK-5 | Hraniční délky a pouze mezery v polích uživatelského profilu | Hraniční (BVA) / P2 |
+| | | `TC-109-PRF` | AK-2, AK-4, AK-5 | Neplatné formáty e-mailu/telefonu/IČO, trimming a XSS v poli jména | Validační / P2 |
+| | | `TC-110-PRF` | AK-2, AK-6 | Duplicitní uložení profilu (dvojklik, Zpět) a obsazený e-mail v jiném case | Negativní / P2 |
 | **6. Bezpečnost (SEC)** | **US-18** (RBAC) | `TC-43-SEC` | AK-1, AK-2, AK-6 | Přesměrování nepřihlášeného z privátních, zápisových a lektorských URL | Bezpečnostní / P1 |
 | | | `TC-44-SEC` | AK-3, AK-4 | Zákaz lektorských operací pro uživatele v roli zákazníka | Bezpečnostní / P1 |
 | | | `TC-45-SEC` | AK-5 | Zákaz zápisu na kurz pro uživatele v roli lektora | Bezpečnostní / P2 |
 | | | `TC-57-SEC` | AK-7 | Přesměrování již přihlášeného uživatele z autentizačních stránek na `/home` | Bezpečnostní / P2 |
 | | | `TC-58-SEC` | AK-8 | Zabezpečení servisních a údržbových funkcí před neautorizovaným přístupem | Bezpečnostní / P1 |
+| | | `TC-111-SEC` | AK-2, AK-6 | Odmítnutí privátní operace po ukončení sezení v jiné záložce (souběh sezení) | Bezpečnostní / P1 |
+| | | `TC-112-SEC` | AK-7, AK-8 | Odolnost RBAC guardů vůči neplatným/dlouhým URL parametrům a zákaz servisních endpointů pro lektora | Bezpečnostní / P1 |
 | | **US-19** (CSRF/Sezení) | `TC-46-SEC` | AK-1, AK-2 | Ochrana formulářů CSRF tokenem a odmítnutí neplatného požadavku | Bezpečnostní / P1 |
 | | | `TC-47-SEC` | AK-3 | Regenerace session ID při přihlášení a odhlášení | Bezpečnostní / P2 |
+| | | `TC-113-SEC` | AK-1, AK-2, AK-3 | Odmítnutí znovupoužitého (zastaralého) CSRF tokenu po regeneraci sezení | Bezpečnostní / P1 |
+| | | `TC-114-SEC` | AK-2 | Odmítnutí prázdného, extrémně dlouhého a malformovaného CSRF tokenu | Bezpečnostní / P2 |
 | **7. Navigace a UX (NAV)** | **US-20** (Odkaz Kitner) | `TC-59-NAV` | AK-1, AK-2 | Zobrazení a přesměrování externího odkazu „Kitner“ v horní navigaci | Smoke / P2 |
 | | | `TC-60-NAV` | AK-1, AK-2 | Stabilita odkazu „Kitner“ v chybových a přechodových stavech sezení | Hraniční / P3 |
 | | **US-21** (Odkazy na přihlášení) | `TC-61-NAV` | AK-1, AK-2, AK-3 | Přímé odkazy na obnovu hesla a registraci z přihlašovací stránky | Smoke / P2 |
 | | | `TC-62-NAV` | AK-1, AK-2, AK-3 | Funkčnost odkazů na registraci a obnovu hesla po validační chybě přihlášení | Negativní / P3 |
 | | **US-22** (Indikátor načítání) | `TC-63-NAV` | AK-1, AK-2 | Zobrazení indikátoru „Loading…“ a jeho nahrazení obsahem na datových stránkách | Funkční / P2 |
 | | | `TC-64-NAV` | AK-1, AK-2 | Chování indikátoru „Loading…“ při prázdných datech a při chybě načtení | Hraniční / P3 |
+| | | `TC-115-NAV` | AK-1, AK-2 | Souběžná navigace mezi datovými stránkami během načítání (race condition u „Loading…“) | Hraniční / P2 |
 | | **US-23** (Stránka 404) | `TC-65-NAV` | AK-1, AK-2 | Ošetření neexistující adresy (404) a návrat zpět do aplikace | Negativní / P2 |
+| | | `TC-116-NAV` | AK-1, AK-2 | Ošetření extrémně dlouhé a mezerové neexistující URL cesty (404 – BVA) | Hraniční (BVA) / P3 |
+| | | `TC-117-NAV` | AK-1, AK-2 | Neplatný formát ID v URL a speciální znaky / XSS payload v neexistující adrese | Negativní / P2 |
 | | **US-24** (Mobilní navigace) | `TC-66-NAV` | AK-1, AK-2 | Dostupnost navigace a přechod mezi sekcemi na mobilních zařízeních | Funkční / P2 |
 | | | `TC-67-NAV` | AK-1, AK-2 | Hraniční šířky viewportu a zachování RBAC omezení v mobilní navigaci | Hraniční / P3 |
+| | | `TC-118-NAV` | AK-1, AK-2 | Opakované přepínání (dvojklik) mobilního menu a automatické zavření po navigaci | Hraniční / P3 |
 | | **US-25** (Chyby a zpětná vazba) | `TC-68-NAV` | AK-1 | Zobrazení srozumitelné chybové zprávy při selhání načtení obsahu (GET) | Negativní / P2 |
 | | | `TC-69-NAV` | AK-1, AK-2 | Ošetření chyby odeslání formuláře (POST) bez falešného úspěchu a přesměrování | Negativní / P1 |
 | | | `TC-70-NAV` | AK-3 | Jednotná uživatelská zpětná vazba v rozhraní po úspěšném odeslání formulářů | Funkční / P2 |
+| | | `TC-119-NAV` | AK-1, AK-2, AK-3 | Zotavení a opakované odeslání formuláře po chybě serveru (retry se zachováním dat) | Negativní / P1 |
+| | | `TC-120-NAV` | AK-1, AK-2 | Ošetření nevalidní (non-JSON / prázdné) chybové odpovědi serveru | Negativní / P2 |
 | | **US-26** (Titulek záložky) | `TC-71-NAV` | AK-1, AK-2 | Jednotný a konzistentní titulek záložky „Testování“ napříč stránkami | Funkční / P3 |
 | | | `TC-72-NAV` | AK-1, AK-2 | Konzistence titulku záložky „Testování“ po obnovení stránky a v chybových stavech | Hraniční / P3 |
 ---
@@ -393,6 +441,272 @@ Testovací případy používají průběžné číslování ve formátu **`TC-0
 * **Očekávaný výsledek:**
   - Úspěšným přihlášením se počítadlo neúspěchů vynulovalo, takže uživatel není zablokován po celkových 6 neúspěšných pokusech rozdělených úspěšným přihlášením.
 
+#### `TC-73-AUTH`: Hraniční délky vstupů a mezerníkové hodnoty při registraci
+* **Pokrytí:** US-01, AK-2, AK-5, AK-6
+* **Typ testu:** Hraniční (BVA) / Validační
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je nepřihlášen a nachází se na registrační stránce `/register`.
+* **Testovací data:**
+  - Pouze mezery: Jméno `"   "`, E-mail `"   "`, Heslo `"        "` (8 mezer).
+  - Přesné `min` hesla: `Heslo123` (8 znaků) + platné jméno a unikátní e-mail.
+  - Překročení `max + 1`: Jméno 256 znaků (`A` × 256), E-mail 260 znaků, Heslo 256 znaků.
+* **Kroky:**
+  1. Vyplňte pole Jméno, E-mail, Heslo a Potvrzení hesla řetězci složenými pouze z mezer a klikněte na „Zaregistrovat se“.
+  2. Vyplňte extrémně dlouhé hodnoty (`max + 1`, 256+ znaků) do polí Jméno, E-mail a Heslo/Potvrzení a odešlete formulář.
+  3. Zadejte platné jméno, unikátní e-mail a heslo přesně na spodní hranici (`min` = 8 znaků, `Heslo123`) do obou polí hesla a odešlete formulář.
+* **Očekávaný výsledek:**
+  - Řetězce složené pouze z mezer jsou odmítnuty validační hláškou povinného pole (formulář se neodešle).
+  - Při překročení maximální délky (`max + 1`) systém zobrazí srozumitelnou validační chybu, data potichu neořízne, nedojde k chybě serveru (HTTP 500) ani k rozbití layoutu UI.
+  - Heslo přesně o délce `min` (8 znaků) projde validací a registrace se úspěšně dokončí.
+
+#### `TC-74-AUTH`: Neplatné formáty e-mailu a speciální/HTML znaky ve jménu při registraci
+* **Pokrytí:** US-01, AK-3, AK-6
+* **Typ testu:** Negativní / Bezpečnostní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je nepřihlášen a nachází se na registrační stránce `/register`.
+* **Testovací data:**
+  - Neplatné e-maily: `jan@`, `jan novak@example.com`, `jan@@example.com`, `jan@example`.
+  - Jméno s diakritikou a HTML/XSS payloadem: `Jan <script>alert(1)</script> Dvořák`.
+* **Kroky:**
+  1. Postupně zadejte každý z neplatných formátů e-mailu spolu s platným jménem a hesly a odešlete formulář.
+  2. Zadejte platný unikátní e-mail, platná hesla a do pole Jméno vložte `Jan <script>alert(1)</script> Dvořák`, poté klikněte na „Zaregistrovat se“.
+  3. Pokud registrace proběhne, zkontrolujte zobrazení jména na domovské stránce a v navigaci.
+* **Očekávaný výsledek:**
+  - Všechny neplatné formáty e-mailu jsou odmítnuty s jasnou validační chybou u pole E-mail a uživatel zůstává na `/register`.
+  - U HTML/XSS vstupu v poli Jméno nedojde ke spuštění vloženého JavaScriptu (`alert` se nevyvolá); systém vstup buď odmítne validační chybou, nebo jej bezpečně escapuje jako prostý text.
+
+#### `TC-75-AUTH`: Idempotence registrace při rychlém dvojkliku na odesílací tlačítko
+* **Pokrytí:** US-01, AK-3, AK-7
+* **Typ testu:** Negativní / Idempotence
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je nepřihlášen na `/register` a má připravený dosud neexistující e-mail.
+* **Testovací data:**
+  - Jméno: `Karel Dvojklik`, E-mail: `karel.dvojklik@example.com` (unikátní), Heslo/Potvrzení: `BezpecneHeslo123`.
+* **Kroky:**
+  1. Vyplňte registrační formulář platnými unikátními údaji.
+  2. Proveďte rychlý dvojklik (2× kliknutí bezprostředně za sebou) na tlačítko „Zaregistrovat se“.
+  3. Ověřte přesměrování, stav sezení a následně přihlášení s novým účtem.
+* **Očekávaný výsledek:**
+  - V systému vznikne přesně jeden uživatelský účet pro daný e-mail (nevznikne duplicita ani chyba HTTP 500).
+  - Uživatel je korektně přihlášen a přesměrován na domovskou stránku `/home` bez chybového rozpadu UI.
+
+#### `TC-76-AUTH`: Hraniční délky, mezery a neplatné formáty vstupů při přihlášení
+* **Pokrytí:** US-02, AK-2, AK-4
+* **Typ testu:** Hraniční (BVA) / Negativní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je nepřihlášen na přihlašovací stránce `/login`.
+* **Testovací data:**
+  - Pouze mezery: E-mail `"   "`, Heslo `"   "`.
+  - Neplatný formát e-mailu: `neplatny-email`, `user @example.com`, `<script>@example.com`.
+  - Extrémně dlouhé vstupy: E-mail `a` × 300 + `@example.com`, Heslo `x` × 300.
+  - Platný e-mail `student@kitner.cz` s heslem obaleným mezerami `" heslo123 "`.
+* **Kroky:**
+  1. Zadejte do obou polí pouze mezery (`"   "`) a odešlete formulář.
+  2. Vyplňte pouze pole E-mail (heslo nechte prázdné) a odešlete; následně naopak.
+  3. Postupně zadejte neplatné formáty e-mailu a extrémně dlouhé řetězce (300+ znaků) do e-mailu i hesla a odešlete.
+  4. Zadejte platný e-mail a platné heslo s přidanou mezerou na začátku a konci a odešlete.
+* **Očekávaný výsledek:**
+  - Vstupy tvořené pouze mezerami či částečně prázdný formulář zobrazí validační chybu povinných polí.
+  - Neplatné formáty e-mailu a extrémně dlouhé vstupy jsou korektně odmítnuty bez chyby serveru (HTTP 500) a bez spuštění XSS.
+  - Heslo s přidanými mezerami je odmítnuto jednotnou chybou o neplatných údajích (heslo se neořezává).
+
+#### `TC-77-AUTH`: Idempotence přihlášení při rychlém dvojkliku na odesílací tlačítko
+* **Pokrytí:** US-02, AK-5, AK-6
+* **Typ testu:** Negativní / Idempotence
+* **Priorita:** P3
+* **Předpoklady:**
+  - Uživatel je nepřihlášen na `/login` a existuje aktivní účet zákazníka.
+* **Testovací data:**
+  - Platné údaje: `student@kitner.cz` / platné heslo.
+* **Kroky:**
+  1. Vyplňte platný e-mail a heslo na `/login`.
+  2. Proveďte rychlý dvojklik na tlačítko „Přihlásit se“.
+  3. Vyčkejte na dokončení požadavků a zkontrolujte URL, navigaci a stav sezení.
+* **Očekávaný výsledek:**
+  - Rychlý dvojklik nezpůsobí chybu CSRF/500 ani nekonzistentní stav přihlášení.
+  - Uživatel je řádně přihlášen, přesměrován na `/home` a horní navigace zobrazuje privátní sekce a tlačítko „Odhlásit se“.
+
+#### `TC-78-AUTH`: Duplicitní odhlášení (rychlý dvojklik a opakované odhlášení ve dvou záložkách)
+* **Pokrytí:** US-03, AK-2, AK-3, AK-4
+* **Typ testu:** Negativní / Idempotence
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je přihlášen a má aplikaci otevřenou ve dvou záložkách prohlížeče (Záložka A na `/home`, Záložka B na `/courses`).
+* **Testovací data:**
+  - Aktivní přihlášené sezení zákazníka.
+* **Kroky:**
+  1. V Záložce A klikněte rychle dvakrát na tlačítko „Odhlásit se“.
+  2. Přepněte se do Záložky B (kde je stále vykreslené staré UI s tlačítkem „Odhlásit se“) a klikněte na „Odhlásit se“.
+  3. Ověřte zobrazenou stránku a navigaci v obou záložkách.
+* **Očekávaný výsledek:**
+  - V Záložce A dojde k čistému odhlášení a přesměrování na veřejnou stránku bez chyby serveru (HTTP 500).
+  - V Záložce B aplikace korektně ošetří již ukončené sezení bez neošetřené chyby 500/419, přesměruje na veřejnou stránku a zobrazí volbu „Přihlásit se“.
+
+#### `TC-79-AUTH`: Hraniční délky, neplatné formáty a normalizace e-mailu při žádosti o reset hesla
+* **Pokrytí:** US-04, AK-2, AK-3, AK-4
+* **Typ testu:** Hraniční (BVA) / Validační
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je na stránce obnovy hesla `/forgot-password` (`/obnova-hesla`). V systému existuje účet `student@kitner.cz`.
+* **Testovací data:**
+  - Pouze mezery: `"   "`.
+  - Neplatné formáty: `student@`, `student kitner@example.com`, `<script>@example.com`.
+  - Extrémně dlouhý e-mail (`max + 1`): `a` × 250 + `@example.com`.
+  - Normalizovatelný platný e-mail: `"  STUDENT@KITNER.CZ  "`.
+* **Kroky:**
+  1. Postupně zadejte řetězec mezer, neplatné formáty e-mailu a extrémně dlouhý e-mail (> 255 znaků) a odešlete formulář.
+  2. Následně zadejte `"  STUDENT@KITNER.CZ  "` a klikněte na odesílací tlačítko.
+* **Očekávaný výsledek:**
+  - Mezery, neplatné formáty i extrémně dlouhý e-mail jsou odmítnuty validační chybou u pole E-mail bez chyby serveru (HTTP 500) a bez XSS.
+  - E-mail `"  STUDENT@KITNER.CZ  "` je normalizován (trim + case-insensitive) a žádost o reset hesla je úspěšně přijata se zobrazením potvrzení.
+
+#### `TC-80-AUTH`: Žádost o obnovu hesla pro formálně platný neexistující e-mail
+* **Pokrytí:** US-04, AK-4
+* **Typ testu:** Negativní / Bezpečnostní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je na stránce `/forgot-password`. E-mail `neexistujici.ucet@example.com` není v systému registrován.
+* **Testovací data:**
+  - Neexistující e-mail v platném formátu: `neexistujici.ucet@example.com`.
+* **Kroky:**
+  1. Do pole E-mail zadejte `neexistujici.ucet@example.com`.
+  2. Klikněte na odesílací tlačítko a zkontrolujte zobrazenou zprávu i odchozí e-maily (pokud jsou v testovacím prostředí dostupné).
+* **Očekávaný výsledek:**
+  - Aplikace nespadne do chyby 500 a zobrazí jednotnou (neutrální) zprávu nerozlišující existující a neexistující účty (OWASP ochrana proti enumeraci účtů).
+  - Pro neexistující účet není vygenerován žádný platný resetovací token.
+
+#### `TC-81-AUTH`: Duplicitní žádost o obnovu hesla (rychlý dvojklik a opakované odeslání)
+* **Pokrytí:** US-04, AK-4
+* **Typ testu:** Negativní / Idempotence
+* **Priorita:** P3
+* **Předpoklady:**
+  - Uživatel je na stránce `/forgot-password`. V systému existuje účet `student@kitner.cz`.
+* **Testovací data:**
+  - E-mail: `student@kitner.cz`.
+* **Kroky:**
+  1. Zadejte `student@kitner.cz` a proveďte rychlý dvojklik na tlačítko pro odeslání žádosti.
+  2. Ihned po dokončení prvního požadavku (v rámci 60s cooldownu) odešlete žádost pro tentýž e-mail podruhé.
+* **Očekávaný výsledek:**
+  - Rychlý dvojklik nezpůsobí chybu 500 ani odeslání nekonzistentních dat.
+  - Při opakovaném odeslání v rámci 60s časového limitu systém uplatní ochranu proti zahlcení (informuje uživatele o nutnosti vyčkat) a nevygeneruje nekonzistentní duplicitní požadavek.
+
+#### `TC-82-AUTH`: Hraniční délky, prázdné/mezerníkové vstupy a speciální znaky při změně hesla
+* **Pokrytí:** US-05, AK-2, AK-3
+* **Typ testu:** Hraniční (BVA) / Validační
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel otevřel stránku pro změnu hesla s platným resetovacím tokenem.
+* **Testovací data:**
+  - Prázdná pole a pouze mezery (`"        "`).
+  - Překročení `max + 1`: heslo o délce 256 znaků (`A` × 256).
+  - Přesné `min` (8 znaků se speciálními znaky a diakritikou): `Hěslo!12`.
+* **Kroky:**
+  1. Odešlete formulář s prázdnými poli nového hesla a potvrzení.
+  2. Zadejte do obou polí pouze 8 mezer (`"        "`) a odešlete.
+  3. Zadejte do obou polí extrémně dlouhé heslo (`max + 1`, 256 znaků) a odešlete.
+  4. Zadejte do obou polí platné heslo přesně na spodní hranici `Hěslo!12` (8 znaků), uložte a ověřte přihlášení tímto heslem.
+* **Očekávaný výsledek:**
+  - Prázdná pole, mezerníkové heslo i heslo nad `max + 1` jsou odmítnuta srozumitelnou validační chybou bez HTTP 500.
+  - Heslo přesně o délce `min` (8 znaků) se speciálními znaky projde validací, uloží se a uživatel se jím úspěšně přihlásí.
+
+#### `TC-83-AUTH`: Opakované použití spotřebovaného resetovacího tokenu a dvojklik při uložení
+* **Pokrytí:** US-05, AK-1, AK-4, AK-5
+* **Typ testu:** Bezpečnostní / Idempotence
+* **Priorita:** P1
+* **Předpoklady:**
+  - Uživatel má platný, dosud nepoužitý jednorázový resetovací odkaz s tokenem a zná původní heslo účtu.
+* **Testovací data:**
+  - Nové heslo: `NoveHeslo123!`, následný druhý pokus: `DalsiHeslo456!`.
+* **Kroky:**
+  1. Otevřete platný resetovací odkaz, vyplňte `NoveHeslo123!` do obou polí a proveďte rychlý dvojklik na „Uložit nové heslo“.
+  2. Ověřte, že přihlášení původním (starým) heslem je zamítnuto.
+  3. Znovu otevřete tentýž resetovací odkaz (nebo použijte tlačítko „Zpět“) a pokuste se změnit heslo na `DalsiHeslo456!`.
+* **Očekávaný výsledek:**
+  - Rychlý dvojklik uloží heslo bez chyby 500 a původní heslo přestane fungovat.
+  - Opakované použití již spotřebovaného tokenu je zamítnuto s chybovým hlášením o neplatnosti/expiraci odkazu a heslo zůstává `NoveHeslo123!`.
+
+#### `TC-84-AUTH`: Změna hesla s chybějícím nebo malformovaným tokenem v URL
+* **Pokrytí:** US-05, AK-1, AK-5
+* **Typ testu:** Negativní / Bezpečnostní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je nepřihlášen.
+* **Testovací data:**
+  - URL bez tokenu (`/password-reset/`), prázdný token, extrémně dlouhý token (500 znaků) a token se speciálními/XSS znaky (`<script>alert(1)</script>`).
+* **Kroky:**
+  1. Postupně otevřete každou z malformovaných URL pro reset hesla.
+  2. Pokud se formulář zobrazí, pokuste se jej odeslat s platným novým heslem.
+* **Očekávaný výsledek:**
+  - Systém bezpečně odmítne všechny malformované požadavky (chybová hláška o neplatném odkazu nebo stránka 404), nedojde k HTTP 500 ani ke spuštění XSS.
+
+#### `TC-85-AUTH`: Opakované otevření použitého ověřovacího odkazu a znovuzaslání pro ověřený účet
+* **Pokrytí:** US-06, AK-2, AK-4
+* **Typ testu:** Negativní / Idempotence
+* **Priorita:** P3
+* **Předpoklady:**
+  - Uživatel právě úspěšně ověřil svůj e-mail pomocí platného verifikačního odkazu.
+* **Testovací data:**
+  - Již použitý platný verifikační odkaz.
+* **Kroky:**
+  1. Znovu otevřete stejný verifikační odkaz v prohlížeči.
+  2. Zkontrolujte dostupnost akce pro znovuzaslání ověřovacího e-mailu (případně se pokuste o její vyvolání) pro již ověřený účet.
+* **Očekávaný výsledek:**
+  - Opakované otevření odkazu nezpůsobí chybu 500 ani nezneplatní ověřený stav účtu; uživatel je informován, že e-mail je již ověřen (nebo přesměrován na domovskou stránku).
+  - Pro již ověřený účet není zbytečně odesílán další ověřovací e-mail.
+
+#### `TC-86-AUTH`: Malformované parametry ověřovacího URL a hraniční časový limit znovuzaslání
+* **Pokrytí:** US-06, AK-3, AK-5
+* **Typ testu:** Hraniční (BVA) / Bezpečnostní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený uživatel s neověřeným e-mailem; časový limit (cooldown) pro znovuzaslání je 60 sekund.
+* **Testovací data:**
+  - Ověřovací URL s chybějícím podpisem (`signature`), poškozeným hashem nebo XSS řetězcem `<script>alert(1)</script>` v parametru.
+* **Kroky:**
+  1. Otevřete ověřovací URL s odstraněným parametrem podpisu a následně s vloženým řetězcem `<script>alert(1)</script>`.
+  2. Vyžádejte si znovuzaslání ověřovacího e-mailu, vyčkejte po uplynutí 60s časového limitu (cooldown) a vyžádejte si znovuzaslání znovu.
+* **Očekávaný výsledek:**
+  - Malformované ověřovací odkazy jsou zamítnuty bez chyby HTTP 500 a bez spuštění XSS; účet zůstává neověřený.
+  - Po uplynutí 60s časového limitu systém znovuzaslání opět povolí a odešle nový ověřovací e-mail.
+
+#### `TC-87-AUTH`: Hraniční hodnoty rate limitingu (5. úspěšný pokus, blokace správného hesla a odblokování)
+* **Pokrytí:** US-07, AK-1, AK-2, AK-3
+* **Typ testu:** Hraniční (BVA) / Bezpečnostní
+* **Priorita:** P1
+* **Předpoklady:**
+  - Uživatel je nepřihlášen na `/login`. Existuje účet `student@kitner.cz` s čistým počítadlem pokusů.
+* **Testovací data:**
+  - Existující účet `student@kitner.cz`, chybné heslo `Spatne123`, správné heslo účtu.
+* **Kroky:**
+  1. Proveďte přesně 4 neúspěšné pokusy o přihlášení se špatným heslem a na 5. pokus zadejte správné heslo (ověření hranice `max`).
+  2. Odhlaste se a proveďte 5 neúspěšných pokusů o přihlášení se špatným heslem, čímž spustíte dočasnou blokaci.
+  3. Během aktivní blokace se pokuste přihlásit se **správným** heslem.
+  4. Vyčkejte po dobu uvedeného počtu sekund blokace a poté se znovu přihlaste se správným heslem.
+* **Očekávaný výsledek:**
+  - 5. pokus se správným heslem (po 4 neúspěších) projde úspěšně bez blokace.
+  - Po 5 neúspěších je během aktivní blokace zamítnut i pokus se správným heslem a zobrazí se zbývající počet sekund.
+  - Po uplynutí blokace je přihlášení se správným heslem opět povoleno a úspěšné.
+
+#### `TC-88-AUTH`: Odolnost rate limitingu proti obcházení normalizací e-mailu, reloadem a izolace účtů
+* **Pokrytí:** US-07, AK-1, AK-2, AK-3
+* **Typ testu:** Bezpečnostní / Negativní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je nepřihlášen na `/login`. V systému existují dva účty: `student@kitner.cz` a `druhy@kitner.cz`.
+* **Testovací data:**
+  - Varianty e-mailu: `student@kitner.cz`, `STUDENT@KITNER.CZ`, `"  Student@Kitner.cz  "`.
+  - Druhý účet: `druhy@kitner.cz` + platné heslo.
+* **Kroky:**
+  1. Proveďte 3 neúspěšné pokusy pro `student@kitner.cz`, obnovte stránku (`F5`), proveďte 2 neúspěšné pokusy pro `STUDENT@KITNER.CZ` a 6. pokus pro `"  Student@Kitner.cz  "`.
+  2. Zatímco je `student@kitner.cz` zablokován, pokuste se ze stejného prohlížeče přihlásit jako `druhy@kitner.cz` se správným heslem.
+* **Očekávaný výsledek:**
+  - Změna velikosti písmen, přidání mezer ani obnovení stránky (`F5`) neobchází rate limit – 6. pokus je zablokován s uvedením počtu sekund (klíč = `normalizovaný e-mail + IP`).
+  - Účet `druhy@kitner.cz` není blokací prvního účtu dotčen a přihlášení proběhne úspěšně.
+
 ---
 
 ### Modul 2: Katalog a detail kurzů (CRS)
@@ -449,6 +763,59 @@ Testovací případy používají průběžné číslování ve formátu **`TC-0
 * **Očekávaný výsledek:**
   - Tlačítko pro registraci se nezobrazuje.
   - Běh je vizuálně označen jako „Plně obsazeno“ / „Kapacita naplněna“.
+
+#### `TC-89-CRS`: Skrytí výzvy k registraci pro přihlášeného uživatele a hraniční zobrazení ceny v katalogu
+* **Pokrytí:** US-08, AK-1, AK-2, AK-5
+* **Typ testu:** Negativní / Hraniční (BVA)
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je přihlášen v roli Zákazník (případně Lektor).
+  - V katalogu existuje kurz s cenou s desetinnou částí (např. `12500.60`) nebo `0 Kč`.
+* **Testovací data:**
+  - Přihlášený účet: `student@kitner.cz`.
+  - Kurz s cenou `12500.60` (očekávané matematické zaokrouhlení `12 501 Kč`) a kurz s cenou `0 Kč`.
+* **Kroky:**
+  1. Otevřete stránku katalogu kurzů `/kurzy` (`/courses`) jako přihlášený zákazník.
+  2. Zkontrolujte spodní část stránky pod nabídkou kurzů.
+  3. Zkontrolujte formát zobrazení ceny u karty kurzu s desetinnou cenou i u kurzu zdarma (`0 Kč`).
+* **Očekávaný výsledek:**
+  - Všechny aktivní kurzy jsou přehledně zobrazeny.
+  - Výzva k registraci s odkazem na registrační formulář se přihlášenému uživateli nezobrazuje.
+  - Cena kurzu je korektně matematicky zaokrouhlena na celé koruny bez desetinných míst a cena `0 Kč` se zobrazí bez chyby.
+
+#### `TC-90-CRS`: Hraniční a negativní stavy detailu kurzu (kurz bez termínů, skrytí CTA, neexistující ID)
+* **Pokrytí:** US-09, AK-1, AK-2, AK-4
+* **Typ testu:** Negativní / Hraniční
+* **Priorita:** P2
+* **Předpoklady:**
+  - V systému existuje kurz bez vypsaného termínu (0 běhů).
+* **Testovací data:**
+  - Platné ID kurzu bez vypsaných termínů.
+  - Neexistující ID kurzu: `/courses/999999`.
+* **Kroky:**
+  1. Jako přihlášený zákazník otevřete detail kurzu, který nemá vypsaný žádný termín.
+  2. Zkontrolujte sekci vypsaných termínů a spodní část stránky.
+  3. Do adresního řádku zadejte URL s neexistujícím číselným ID `/courses/999999`.
+* **Očekávaný výsledek:**
+  - U kurzu bez termínů se korektně zobrazí detail kurzu a prázdný stav sekce termínů (bez rozpadu UI); přihlášenému uživateli se nezobrazuje výzva k vytvoření účtu.
+  - Při neexistujícím ID kurzu aplikace nespadne na HTTP 500 a zobrazí srozumitelnou stránku 404 nebo chybové hlášení s návratem do katalogu.
+
+#### `TC-91-CRS`: Hraniční kapacita (poslední volné místo) a zamezení přímého zápisu na plný běh přes URL
+* **Pokrytí:** US-10, AK-1, AK-2, AK-3
+* **Typ testu:** Hraniční (BVA) / Negativní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je přihlášen v roli Zákazník.
+  - Kurz má běh A s posledním volným místem `(N-1)/N` (např. `11/12`) a běh B s plnou kapacitou `N/N` (`12/12`).
+* **Testovací data:**
+  - Běh A: obsazenost `11/12` (poslední volné místo).
+  - Běh B: obsazenost `12/12` (plně obsazeno), přímá URL objednávkového formuláře běhu B.
+* **Kroky:**
+  1. Na detailu kurzu zkontrolujte řádek běhu A (`11/12`) a ověřte dostupnost tlačítka registrace a přesměrování do formuláře.
+  2. Zadejte přímo do adresního řádku URL objednávkového formuláře plně obsazeného běhu B (`12/12`) a pokuste se formulář otevřít či odeslat.
+* **Očekávaný výsledek:**
+  - U běhu A (`11/12`) je tlačítko pro registraci stále zobrazeno a přesměruje do objednávkového formuláře.
+  - Přímý pokus o zápis na plně obsazený běh B (`12/12`) je backendem zamítnut, nevytvoří se zápis nad kapacitu (`13/12`) a uživatel je informován o naplněné kapacitě.
 
 ---
 
@@ -564,6 +931,112 @@ Testovací případy používají průběžné číslování ve formátu **`TC-0
   - V přehledu „Moje kurzy“ jsou zobrazeny oba zapsané běhy téhož kurzu – žádný z běhů není skryt ani přepsán druhým.
   - Každý zapsaný běh zobrazuje svá vlastní data první a poslední lekce, den, čas i místo/formu výuky.
 
+#### `TC-92-ENR`: Hraniční délky telefonního čísla (prázdný vstup, mezery, min-1, min, nadměrná délka)
+* **Pokrytí:** US-11, AK-2, AK-4
+* **Typ testu:** Hraniční (BVA) / Validační
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený zákazník se nachází na objednávkovém formuláři volného běhu kurzu.
+* **Testovací data:**
+  - Prázdný telefon: `""`; pouze bílé znaky: `"         "` (9 mezer).
+  - `min - 1` (8 číslic): `12345678`; `min` (9 číslic): `777123456`.
+  - Nadměrná délka (`max + 1`): řetězec 256 číslic (`"7"` × 256).
+  - Platné IČO: `25596641`.
+* **Kroky:**
+  1. Vyplňte platné IČO, pole Telefon ponechte prázdné (`""`) a odešlete formulář.
+  2. Postupně do pole Telefon zadejte `"         "` (9 mezer), `12345678` (8 číslic) a 256 číslic a po každé hodnotě odešlete formulář.
+  3. Nakonec zadejte přesně 9 číslic `777123456` a odešlete formulář.
+* **Očekávaný výsledek:**
+  - Pro prázdný vstup, pouze mezery, 8 číslic (`min - 1`) i nadměrně dlouhý řetězec se formulář neodešle, zobrazí se srozumitelná validační hláška u pole Telefon a nevznikne chyba serveru (HTTP 500) ani tiché oříznutí.
+  - Pro hodnotu přesně 9 číslic (`777123456`) validace projde a zápis se úspěšně dokončí.
+
+#### `TC-93-ENR`: Hraniční délky a okrajové případy validace IČO (7/9 číslic, mezery, úvodní nuly, modulo 11)
+* **Pokrytí:** US-11, AK-3, AK-4
+* **Typ testu:** Hraniční (BVA) / Validační
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený zákazník se nachází na objednávkovém formuláři volného běhu kurzu.
+* **Testovací data:**
+  - Platný telefon: `777123456`.
+  - `min - 1` (7 číslic): `2559664`; `max + 1` (9 číslic): `255966410`; extrémní délka: 256 číslic.
+  - Pouze mezery: `"        "` (ořezáno na prázdnou nepovinnou hodnotu).
+  - Platné IČO s úvodními nulami: `00216208`; platné IČO s okrajovým zbytkem modulo 11 = 1 (kontrolní číslice `0`): `27082440`.
+* **Kroky:**
+  1. Vyplňte platný telefon a do pole IČO postupně zadejte `2559664` (7 číslic), `255966410` (9 číslic) a 256 číslic; po každé hodnotě odešlete formulář.
+  2. Zadejte do pole IČO pouze mezery (`"        "`) a odešlete formulář.
+  3. Zadejte platné IČO s úvodními nulami `00216208` (a v dalším zápisu `27082440`) a odešlete formulář.
+* **Očekávaný výsledek:**
+  - Pro 7 číslic, 9 číslic i 256 znaků systém zobrazí validační chybu u pole IČO a formulář neodešle (žádné HTTP 500 ani tiché oříznutí).
+  - IČO složené jen z mezer se po oříznutí (`trim`) chová jako nevyplněné nepovinné pole.
+  - Platné IČO s úvodními nulami (`00216208`) i s okrajovým zbytkem modulo 11 (`27082440`) projde validací a uloží se do profilu včetně úvodních nul.
+
+#### `TC-94-ENR`: Neplatné formáty, trimming a XSS/speciální znaky v polích telefon a IČO
+* **Pokrytí:** US-11, AK-2, AK-3, AK-4
+* **Typ testu:** Negativní / Validační
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený zákazník se nachází na objednávkovém formuláři volného běhu kurzu.
+* **Testovací data:**
+  - Neplatné telefony: `777abcdef`, `++420777123456`, `<script>alert(1)</script>`.
+  - Neplatná IČO: `ABCDEFGH`, `255 966 41`, `<script>12345678</script>`.
+  - Hodnoty s úvodními/koncovými mezerami: Telefon `"  +420777123456  "`, IČO `"  25596641  "`.
+* **Kroky:**
+  1. Vyplňte platné IČO a do pole Telefon postupně zadejte `777abcdef`, `++420777123456` a `<script>alert(1)</script>`; vždy odešlete formulář.
+  2. Vyplňte platný telefon a do pole IČO postupně zadejte `ABCDEFGH`, `255 966 41` a `<script>12345678</script>`; vždy odešlete formulář.
+  3. Zadejte hodnoty s úvodními a koncovými mezerami (`"  +420777123456  "` a `"  25596641  "`) a odešlete formulář.
+* **Očekávaný výsledek:**
+  - Všechny neplatné formáty a XSS řetězce jsou odmítnuty validační chybou u konkrétního chybného pole; skript se nespustí a formulář se neodešle.
+  - Úvodní a koncové mezery u platných hodnot jsou oříznuty (`trim`), registrace proběhne úspěšně a do profilu se uloží čisté hodnoty.
+
+#### `TC-95-ENR`: Idempotence odeslání registrace při rychlém dvojkliku a návratu tlačítkem Zpět
+* **Pokrytí:** US-11, AK-6, AK-7, AK-8
+* **Typ testu:** Negativní / Hraniční
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený zákazník se nachází na objednávkovém formuláři volného běhu kurzu, na který ještě není zapsán.
+* **Testovací data:**
+  - Platný telefon: `777123456`, platné IČO: `25596641`.
+* **Kroky:**
+  1. Vyplňte platný telefon a platné IČO.
+  2. Proveďte rychlý dvojklik (double-click) na tlačítko „Potvrdit nezávaznou registraci“.
+  3. Po dokončení přesměrování do „Moje kurzy“ stiskněte v prohlížeči tlačítko „Zpět“ (případně obnovte stránku `F5`) a pokuste se formulář odeslat znovu.
+* **Očekávaný výsledek:**
+  - Vznikne právě jeden zápis zákazníka na daný běh kurzu (obsazenost vzroste pouze o 1, v „Moje kurzy“ není duplicita) a nedojde k chybě serveru (HTTP 500).
+  - Opakované odeslání po návratu tlačítkem Zpět je systémem korektně odmítnuto s informací o již existujícím zápisu.
+
+#### `TC-96-ENR`: Souběžný zápis dvou zákazníků na poslední volné místo běhu (Race Condition)
+* **Pokrytí:** US-11, AK-6, AK-7
+* **Typ testu:** Hraniční / Souběh
+* **Priorita:** P2
+* **Předpoklady:**
+  - Existuje běh kurzu s přesně jedním posledním volným místem `(N-1)/N` (např. `11/12`).
+  - Dva různí přihlášení zákazníci (Zákazník A a Zákazník B) mají současně otevřený objednávkový formulář tohoto běhu.
+* **Testovací data:**
+  - Zákazník A: platný telefon `777111222`, IČO `25596641`.
+  - Zákazník B: platný telefon `777333444`, IČO `27082440`.
+* **Kroky:**
+  1. V obou sezeních vyplňte platné údaje pro zápis na stejný běh kurzu s obsazeností `11/12`.
+  2. Odešlete oba registrační formuláře současně.
+  3. Zkontrolujte výslednou zprávu u obou zákazníků a výslednou obsazenost běhu na detailu kurzu.
+* **Očekávaný výsledek:**
+  - Úspěšně je zapsán právě jeden ze zákazníků a obsazenost běhu dosáhne přesně `12/12` (backend atomicky hlídá kapacitu a nikdy ji nepřekročí).
+  - Druhý zákazník obdrží srozumitelnou chybovou hlášku, že kapacita běhu byla již naplněna, a není zapsán.
+
+#### `TC-97-ENR`: Izolace dat zapsaných kurzů mezi různými zákazníky
+* **Pokrytí:** US-12, AK-1, AK-2
+* **Typ testu:** Bezpečnostní / Negativní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Zákazník A je zapsán pouze na Kurz 1; Zákazník B je zapsán pouze na Kurz 2.
+* **Testovací data:**
+  - Účet Zákazníka A (zapsán Kurz 1) a účet Zákazníka B (zapsán Kurz 2).
+* **Kroky:**
+  1. Přihlaste se jako Zákazník A a otevřete sekci „Moje kurzy“ (`/my-courses`).
+  2. Ověřte seznam zobrazených kurzů a porovnejte jej se zápisy Zákazníka B.
+* **Očekávaný výsledek:**
+  - Zákazník A vidí v sekci „Moje kurzy“ výhradně svůj zapsaný Kurz 1.
+  - Kurz 2 (patřící Zákazníkovi B) se v přehledu Zákazníka A nezobrazuje.
+
 ---
 
 ### Modul 4: Správa kurzů a výuky (Role: Lektor) (LEC)
@@ -662,6 +1135,149 @@ Testovací případy používají průběžné číslování ve formátu **`TC-0
   - Zobrazí se srozumitelný prázdný stav (informační zpráva, že na tento běh kurzu se zatím nepřihlásil žádný účastník).
   - Stránka neobsahuje prázdné/rozbité řádky tabulky, nezobrazuje technickou chybu serveru a zachovává korektní layout.
 
+#### `TC-98-LEC`: Hraniční délky, prázdné vstupy a limity kapacity/ceny kurzu
+* **Pokrytí:** US-13, AK-2, AK-3
+* **Typ testu:** Hraniční (BVA) / Validační
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je přihlášen v roli Lektor a nachází se na formuláři vytvoření kurzu (`/lektor/novy-kurz`).
+* **Testovací data:**
+  - Scénář A (prázdné a mezery): Název `""` a `"   "`, Popis `""` a `"   "`, Kapacita `""`, Cena `""`.
+  - Scénář B (BVA kapacity): `0` (neplatné), `1` (platné minimum), `10.5` (desetinné – neplatné).
+  - Scénář C (BVA ceny): `-1` (záporná – neplatné), `0` (kurz zdarma – platné), `1499.50` (desetinná).
+  - Scénář D (extrémní délka): Název s `max + 1` (256+ znaků), Popis s `max + 1` (10 000 znaků).
+* **Kroky:**
+  1. Odešlete prázdný formulář a poté formulář s názvem a popisem tvořeným pouze mezerami (`"   "`).
+  2. Vyplňte platný název a popis, do kapacity zadejte postupně `0` a `10.5`, do ceny `-1` a odešlete formulář.
+  3. Zadejte extrémně dlouhý název a popis (`max + 1`) s platnou kapacitou `1` a cenou `0` a odešlete formulář.
+* **Očekávaný výsledek:**
+  - Prázdná pole i řetězce složené pouze z mezer jsou odmítnuty se srozumitelnou validační hláškou u příslušných polí.
+  - Kapacita `0`, desetinná kapacita `10.5` a záporná cena `-1` jsou odmítnuty validační chybou.
+  - Extrémně dlouhé texty (`max + 1`) nezpůsobí chybu serveru (`500`), tiché oříznutí ani rozbití layoutu UI; systém zobrazí validační chybu délky.
+
+#### `TC-99-LEC`: Hraniční tolerance poměru stran 16:9 a neplatný formát/velikost obrázku
+* **Pokrytí:** US-13, AK-4, AK-5
+* **Typ testu:** Hraniční (BVA) / Negativní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený lektor je na formuláři vytvoření kurzu (`/lektor/novy-kurz`); povolené formáty jsou JPG/PNG/WebP a obrázek je volitelný.
+* **Testovací data:**
+  - Neobrazový soubor: `dokument.pdf` / `test.txt` / `xss.svg`.
+  - Obrázek těsně mimo 5 % toleranci 16:9: např. `1920x1150` (poměr ~1,67, odchylka > 5 %).
+  - Obrázek těsně uvnitř 5 % tolerance 16:9: např. `1920x1120` (poměr ~1,71, odchylka < 5 %).
+  - Nadměrný soubor: platný 16:9 obrázek překračující maximální povolenou velikost.
+* **Kroky:**
+  1. Vyplňte všechna povinná textová a číselná pole kurzu.
+  2. Pokuste se nahrát neobrazový soubor (`dokument.pdf` / `xss.svg`) a následně nadměrný soubor a odešlete formulář.
+  3. Nahrajte obrázek těsně mimo 5 % toleranci (`1920x1150`) a odešlete formulář.
+  4. Nahrajte obrázek těsně uvnitř 5 % tolerance (`1920x1120`) a odešlete formulář.
+* **Očekávaný výsledek:**
+  - Neobrazové a nadměrné soubory jsou odmítnuty s jasnou validační hláškou (bez chyby `500`).
+  - Obrázek těsně mimo 5 % toleranci je odmítnut s výzvou k výběru formátu přibližně 16:9.
+  - Obrázek v rámci povolené 5 % tolerance je přijat a kurz je úspěšně uložen.
+
+#### `TC-100-LEC`: Duplicitní odeslání formuláře kurzu při rychlém dvojkliku a návratu Zpět
+* **Pokrytí:** US-13, AK-2, AK-6
+* **Typ testu:** Negativní / Idempotence
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený lektor je na formuláři vytvoření kurzu (`/lektor/novy-kurz`).
+* **Testovací data:**
+  - Unikátní název kurzu: `Playwright Idempotence Test`, Popis: `Popis kurzu`, Kapacita: `10`, Cena: `5000`, Obrázek: `preview_16_9.jpg`.
+* **Kroky:**
+  1. Vyplňte formulář testovacími daty a proveďte rychlý dvojklik na tlačítko „Vytvořit kurz“.
+  2. Po přesměrování do katalogu spočítejte výskyty kurzu `Playwright Idempotence Test`.
+  3. Klikněte na tlačítko prohlížeče „Zpět“ a zkontrolujte stav formuláře a ochranu proti nechtěnému znovuposlání.
+* **Očekávaný výsledek:**
+  - Rychlý dvojklik nevytvoří duplicitní záznamy téhož kurzu v katalogu a nezpůsobí chybu serveru (`500`).
+  - V katalogu je zobrazen právě jeden nově založený kurz `Playwright Idempotence Test`.
+
+#### `TC-101-LEC`: Sanitizace speciálních znaků, trimming mezer a XSS v názvu a popisu kurzu
+* **Pokrytí:** US-13, AK-2, AK-6
+* **Typ testu:** Bezpečnostní / Validační
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený lektor je na formuláři vytvoření kurzu (`/lektor/novy-kurz`).
+* **Testovací data:**
+  - Název: `  Kurz "QA & AI" <script>alert(1)</script>  `.
+  - Popis: `  Popis s diakritikou ěščřžýáíé a <b>tagem</b>  `.
+  - Kapacita: `12`, Cena: `9900`, Obrázek: `preview_16_9.jpg`.
+* **Kroky:**
+  1. Vyplňte formulář testovacími daty obsahujícími úvodní/koncové mezery, diakritiku, uvozovky a HTML/script tagy.
+  2. Odešlete formulář a přejděte na katalog kurzů i na detail nově vytvořeného kurzu.
+* **Očekávaný výsledek:**
+  - Pokud systém vstup uloží, nesmí dojít ke spuštění vloženého JavaScriptu (`alert(1)`) ani k rozbití HTML struktury (znaky jsou buď odmítnuty validací, nebo bezpečně escapovány).
+  - Úvodní a koncové mezery jsou oříznuty (`trim`) a česká diakritika se zobrazuje korektně.
+
+#### `TC-102-LEC`: Neplatné formáty a logika dat a času při vypsání běhu kurzu
+* **Pokrytí:** US-14, AK-2, AK-3
+* **Typ testu:** Validační / Hraniční (BVA)
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený lektor otevřel formulář vypsání nového termínu existujícího kurzu (`/courses/:id/create-iteration`).
+* **Testovací data:**
+  - Scénář A (konec před začátkem): Začátek `20.12.2026`, Konec `01.12.2026`, Den `Úterý`, Čas `18:00`, Místo `Online`.
+  - Scénář B (neplatný formát data/času): Začátek `31.02.2026` / `abc`, Čas `25:99`.
+  - Scénář C (hraniční – jednodenní běh): Začátek `15.12.2026`, Konec `15.12.2026`, Den `Úterý`, Čas `09:00`, Místo `Praha`.
+* **Kroky:**
+  1. Vyplňte formulář daty ze Scénáře A (`datum_konec < datum_zacatek`) a klikněte na „Přidat iteraci“.
+  2. Vyplňte neplatné datum/čas ze Scénáře B a klikněte na „Přidat iteraci“.
+  3. Vyplňte hraniční jednodenní běh ze Scénáře C (`datum_konec == datum_zacatek`) a klikněte na „Přidat iteraci“.
+* **Očekávaný výsledek:**
+  - Ve Scénáři A a B formulář nepovolí uložení a zobrazí srozumitelnou validační chybu u chybného pole data/času.
+  - Ve Scénáři C (jednodenní běh) se termín korektně uloží a zobrazí na detailu kurzu.
+
+#### `TC-103-LEC`: Hraniční délky, mezery a XSS sanitizace pole místo/forma výuky
+* **Pokrytí:** US-14, AK-2, AK-3, AK-5
+* **Typ testu:** Hraniční (BVA) / Validační
+* **Priorita:** P3
+* **Předpoklady:**
+  - Přihlášený lektor je na formuláři vypsání nového termínu (`/courses/:id/create-iteration`).
+* **Testovací data:**
+  - Scénář A (mezery): Místo `"   "` (ostatní pole platná).
+  - Scénář B (extrémní délka): Místo o délce `max + 1` (256+ znaků).
+  - Scénář C (speciální znaky/XSS): Místo `  Učebna "A" <script>alert(1)</script>  `.
+* **Kroky:**
+  1. Zadejte do pole Místo pouze mezery (`"   "`) a odešlete formulář.
+  2. Zadejte text o délce `max + 1` (256+ znaků) a odešlete formulář.
+  3. Zadejte text se speciálními znaky a HTML tagem ze Scénáře C, odešlete formulář a zkontrolujte zobrazení na detailu kurzu.
+* **Očekávaný výsledek:**
+  - Hodnota složená pouze z mezer je odmítnuta jako prázdné povinné pole.
+  - Nadměrně dlouhý text nezpůsobí chybu `500` ani rozbití layoutu detailu kurzu (zobrazí se validační chyba délky).
+  - Speciální znaky a HTML tagy se na detailu kurzu nevykonají jako skript (odmítnutí nebo bezpečné escapování) a okrajové mezery jsou oříznuty.
+
+#### `TC-104-LEC`: Duplicitní vypsání běhu kurzu (dvojklik, reload, shodný termín)
+* **Pokrytí:** US-14, AK-4, AK-5
+* **Typ testu:** Negativní / Idempotence
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený lektor je na formuláři vypsání nového termínu existujícího kurzu (`/courses/:id/create-iteration`).
+* **Testovací data:**
+  - Datum začátku: `10.01.2027`, Datum konce: `31.01.2027`, Den: `Pondělí`, Čas: `17:00`, Místo: `Online (Meet)`.
+* **Kroky:**
+  1. Vyplňte všechna pole testovacími daty a proveďte rychlý dvojklik na tlačítko „Přidat iteraci“.
+  2. Na detailu kurzu ověřte počet nově přidaných běhů pro termín `10.01.2027–31.01.2027`.
+  3. Přejděte zpět tlačítkem prohlížeče (nebo znovu otevřete formulář) a pokuste se odeslat formulář se zcela totožnými údaji.
+* **Očekávaný výsledek:**
+  - Rychlý dvojklik nevytvoří dva duplicitní běhy (na detailu kurzu přibude právě jeden běh) a nezpůsobí chybu serveru (`500`).
+  - Opakované odeslání shodného termínu je ošetřeno bez vzniku nechtěné duplicity a s jasnou zpětnou vazbou.
+
+#### `TC-105-LEC`: Neplatné/neexistující ID běhu a bezpečné zobrazení speciálních znaků v tabulce
+* **Pokrytí:** US-15, AK-1, AK-2
+* **Typ testu:** Negativní / Bezpečnostní
+* **Priorita:** P3
+* **Předpoklady:**
+  - Uživatel je přihlášen v roli Lektor.
+  - Existuje běh kurzu se zapsaným studentem, jehož jméno obsahuje diakritiku a speciální znaky (např. `Jan "Tester" <img src=x>`).
+* **Testovací data:**
+  - Neexistující ID: `/lektor/beh/999999/ucastnici`, nečíselné ID: `/lektor/beh/abc/ucastnici`.
+* **Kroky:**
+  1. Jako přihlášený lektor otevřete přímo URL s neexistujícím ID (`999999`) a následně s nečíselným ID (`abc`).
+  2. Otevřete seznam účastníků platného běhu se studentem obsahujícím speciální znaky ve jméně.
+* **Očekávaný výsledek:**
+  - Při neexistujícím ani nečíselném ID běhu aplikace nespadne do technické chyby `500` a zobrazí srozumitelnou stránku 404 / chybový stav.
+  - V tabulce účastníků jsou speciální znaky a HTML tagy bezpečně escapovány jako prostý text (nedojde k XSS ani k rozpadu tabulky).
+
 ---
 
 ### Modul 5: Uživatelský profil a domovská nástěnka (PRF)
@@ -722,6 +1338,92 @@ Testovací případy používají průběžné číslování ve formátu **`TC-0
   - U prázdného jména se zobrazí validační chyba povinnosti pole jména.
   - U prázdného e-mailu se zobrazí validační chyba povinnosti pole e-mailu.
   - U chybně formátovaného e-mailu se zobrazí validační chyba neplatného formátu e-mailové adresy a původní údaje uživatele zůstávají nezměněny.
+
+#### `TC-106-PRF`: Hraniční dlouhé jméno a escapování speciálních/HTML znaků v uvítání na `/home`
+* **Pokrytí:** US-16, AK-1, AK-2
+* **Typ testu:** Hraniční (BVA) / Bezpečnostní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Existuje uživatelský účet s dlouhým jménem obsahujícím českou diakritiku, uvozovky a HTML tagy.
+* **Testovací data:**
+  - Uživatelské jméno: `Řehoř "Tester" <b>VelmiDlouhéPříjmeníProOvěřeníLayoutuNástěnky</b>` (příp. jméno na horní hranici povolené délky).
+* **Kroky:**
+  1. Přihlaste se účtem s dlouhým jménem a speciálními/HTML znaky a vyčkejte na přesměrování na `/home`.
+  2. Zkontrolujte vykreslení uvítací zprávy, rozložení stránky a navigaci „Domů“.
+* **Očekávaný výsledek:**
+  - Dlouhé jméno s diakritikou se v uvítání zobrazí čitelně bez horizontálního přetečení nebo rozpadu layoutu.
+  - HTML tagy a speciální znaky ve jménu jsou bezpečně escapovány jako prostý text (nedojde k XSS ani k nechtěnému formátování DOM).
+
+#### `TC-107-PRF`: Vymazání nepovinných polí (IČO, telefon) a uložení beze změny vlastního e-mailu
+* **Pokrytí:** US-17, AK-2, AK-3, AK-6
+* **Typ testu:** Hraniční / Pozitivní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený uživatel má v profilu dříve uložené platné IČO i telefon a nachází se na `/profil` (`/profile`).
+* **Testovací data:**
+  - Jméno: `Jan Novák`, E-mail: stávající vlastní e-mail uživatele (beze změny), IČO: `""`, Telefon: `""`.
+* **Kroky:**
+  1. Na stránce profilu ponechte stávající vlastní e-mail beze změny a vymažte obsah polí „IČO“ a „Telefon“.
+  2. Klikněte na „Uložit profil“.
+  3. Po přesměrování na `/home` se vraťte do `/profil` a zkontrolujte uložené hodnoty.
+* **Očekávaný výsledek:**
+  - Systém nevyhodnotí uživatelův vlastní nezměněný e-mail jako „již obsazený“.
+  - Profil se úspěšně uloží s prázdným IČO i telefonem, zobrazí se potvrzení a po návratu do profilu jsou obě pole prázdná.
+
+#### `TC-108-PRF`: Hraniční délky a pouze mezery v polích uživatelského profilu
+* **Pokrytí:** US-17, AK-2, AK-4, AK-5
+* **Typ testu:** Hraniční (BVA) / Validační
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený uživatel je na stránce úpravy profilu `/profil` (`/profile`).
+* **Testovací data:**
+  - Scénář A (pouze mezery): Jméno `"   "`, E-mail `"   "`, IČO `"   "`, Telefon `"   "`.
+  - Scénář B (BVA IČO): 7 číslic (`2559664`), 9 číslic (`255966410`), platné 8místné s úvodní nulou (`00216208`).
+  - Scénář C (BVA telefon): 8 číslic (`77712345` – `min - 1`), 9 číslic (`777123456` – `min`), extrémně dlouhé číslo (`max + 1`, 30 číslic).
+  - Scénář D (BVA jméno/e-mail): extrémně dlouhé jméno (`max + 1`, 256+ znaků).
+* **Kroky:**
+  1. Zadejte do polí Jméno a E-mail pouze mezery (`"   "`) a klikněte na „Uložit profil“.
+  2. Obnovte platné jméno a e-mail; otestujte hraniční délky IČO (7 a 9 číslic) a telefonu (8 číslic a 30 číslic) a odešlete formulář.
+  3. Zadejte extrémně dlouhé jméno (`max + 1`, 256+ znaků) a odešlete formulář.
+* **Očekávaný výsledek:**
+  - Pole Jméno a E-mail obsahující pouze mezery jsou odmítnuta jako prázdná povinná pole.
+  - Neplatné délky IČO (7/9 číslic) a telefonu (8 číslic, nadměrná délka) jsou odmítnuty validační chybou u konkrétního pole.
+  - Extrémně dlouhé jméno nezpůsobí chybu `500`, tiché oříznutí ani rozbití layoutu; platný 9místný telefon a IČO `00216208` projdou validací.
+
+#### `TC-109-PRF`: Neplatné formáty e-mailu/telefonu/IČO, trimming a XSS v poli jména
+* **Pokrytí:** US-17, AK-2, AK-4, AK-5
+* **Typ testu:** Validační / Bezpečnostní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený uživatel je na stránce úpravy profilu `/profil` (`/profile`).
+* **Testovací data:**
+  - Neplatné e-maily: `jan@`, `jan novak@example.com`, `@example.com`.
+  - Neplatný telefon: `+420 ABC 123 456` (obsahuje písmena); nečíselné IČO: `ABCDEFGH`.
+  - Sanitizace/trimming: Jméno `  Jan "Novák" <script>alert(1)</script>  `, E-mail `  platny.novy@example.com  `.
+* **Kroky:**
+  1. Postupně zadejte neplatné formáty e-mailu, telefon s písmeny a nečíselné IČO a pokuste se profil uložit.
+  2. Zadejte jméno s okrajovými mezerami a HTML/script tagem a e-mail s okrajovými mezerami; uložte profil a zkontrolujte zobrazení na `/home` i po návratu do `/profil`.
+* **Očekávaný výsledek:**
+  - Neplatné formáty e-mailu, telefonu s písmeny a nečíselného IČO formulář odmítne a jasně označí chybná pole.
+  - Okrajové mezery jsou oříznuty (`trim`) a HTML/script tag ve jménu se nikdy nespustí (odmítnutí validací nebo bezpečné escapování).
+
+#### `TC-110-PRF`: Duplicitní uložení profilu (dvojklik, Zpět) a obsazený e-mail v jiném case
+* **Pokrytí:** US-17, AK-2, AK-6
+* **Typ testu:** Negativní / Idempotence
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený uživatel je na `/profil` (`/profile`).
+  - V systému existuje jiný uživatel s e-mailem `druhy@example.com`.
+* **Testovací data:**
+  - Obsazený e-mail v jiném case: `DRUHY@EXAMPLE.COM`.
+  - Platná změna jména: `Jan Novák Updated`.
+* **Kroky:**
+  1. Změňte e-mail v profilu na `DRUHY@EXAMPLE.COM` a klikněte na „Uložit profil“.
+  2. Obnovte vlastní platný e-mail, změňte jméno na `Jan Novák Updated` a proveďte rychlý dvojklik na tlačítko „Uložit profil“.
+  3. Po přesměrování na `/home` klikněte na „Zpět“ v prohlížeči a odešlete formulář znovu.
+* **Očekávaný výsledek:**
+  - Změna e-mailu na `DRUHY@EXAMPLE.COM` je zamítnuta s chybovou zprávou o obsazeném e-mailu (case-insensitive unikátnost).
+  - Rychlý dvojklik ani opakované odeslání po návratu „Zpět“ nezpůsobí chybu serveru (`500`) ani nekonzistenci dat v profilu.
 
 ---
 
@@ -802,6 +1504,76 @@ Testovací případy používají průběžné číslování ve formátu **`TC-0
   3. Odhlaste se a porovnejte hodnotu session cookie.
 * **Očekávaný výsledek:**
   - Při každé změně autentizačního stavu (login i logout) systém vygeneruje zcela nové session ID (ochrana proti Session Fixation).
+
+#### `TC-111-SEC`: Odmítnutí privátní operace po ukončení sezení v jiné záložce (souběh sezení)
+* **Pokrytí:** US-18, AK-2, AK-6
+* **Typ testu:** Bezpečnostní / Negativní
+* **Priorita:** P1
+* **Předpoklady:**
+  - Uživatel v roli Zákazník je přihlášen a má otevřenou aplikaci ve dvou záložkách prohlížeče (Záložka A: `/profile`, Záložka B: `/home`).
+* **Testovací data:**
+  - Účet zákazníka s platným sezením; nový telefon v profilu: `+420 777 555 444`.
+* **Kroky:**
+  1. V Záložce A otevřete stránku úpravy profilu (`/profile`) a upravte pole telefonu na `+420 777 555 444` (formulář zatím neodesílejte).
+  2. V Záložce B klikněte v horní navigaci na tlačítko „Odhlásit se“ a vyčkejte na dokončení odhlášení.
+  3. Přepněte zpět do Záložky A a klikněte na tlačítko „Uložit profil“.
+  4. Ověřte odpověď serveru, chování UI a následně po novém přihlášení ověřte, zda se telefon v profilu nezměnil.
+* **Očekávaný výsledek:**
+  - Neautentizovaný požadavek ze Záložky A je serverem odmítnut (HTTP 401/403 nebo přesměrování na katalog kurzů).
+  - Privátní operace aktualizace profilu se neprovede a data účtu zůstanou nezměněna.
+  - Aplikace nezobrazí falešné potvrzení úspěšného uložení.
+
+#### `TC-112-SEC`: Odolnost RBAC guardů vůči neplatným/dlouhým URL parametrům a zákaz servisních endpointů pro lektora
+* **Pokrytí:** US-18, AK-7, AK-8
+* **Typ testu:** Bezpečnostní / Hraniční (BVA)
+* **Priorita:** P1
+* **Předpoklady:**
+  - Uživatel je přihlášen v roli Lektor.
+* **Testovací data:**
+  - Extrémně dlouhý resetovací token v URL: `/password-reset/` + řetězec o délce 512 znaků.
+  - Token se speciálními znaky: `/password-reset/..%2F..%2Fadmin` a `/password-reset/<script>alert(1)</script>`.
+  - Servisní endpointy: `/migrate`, `/clear-cache`, `/optimize-clear`.
+* **Kroky:**
+  1. Jako přihlášený uživatel otevřete URL `/password-reset/` s 512znakým tokenem a následně se speciálními znaky.
+  2. Ověřte přesměrování a stav přihlášení v navigaci.
+  3. Jako přihlášený Lektor odešlete `GET` i `POST` požadavky na servisní a údržbové endpointy aplikace.
+* **Očekávaný výsledek:**
+  - Přihlášený uživatel je i u extrémně dlouhého nebo speciálními znaky naplněného parametru `:token` bezpečně přesměrován na `/home` bez chyby serveru (HTTP 500).
+  - Požadavky Lektora na servisní/údržbové endpointy jsou odmítnuty (HTTP 401/403 nebo 404, nikdy 200/500) bez provedení údržbové akce a bez výpisu technické diagnostiky.
+
+#### `TC-113-SEC`: Odmítnutí znovupoužitého (zastaralého) CSRF tokenu po regeneraci sezení
+* **Pokrytí:** US-19, AK-1, AK-2, AK-3
+* **Typ testu:** Bezpečnostní / Negativní
+* **Priorita:** P1
+* **Předpoklady:**
+  - Přihlášený uživatel v roli Zákazník má otevřený formulář úpravy profilu (`/profile`).
+* **Testovací data:**
+  - Zachycený CSRF token `TOKEN_OLD` z předchozího sezení.
+* **Kroky:**
+  1. Zaznamenejte si platný CSRF token (`TOKEN_OLD`) z aktuálního sezení na stránce `/profile`.
+  2. Odhlaste se z aplikace a znovu se přihlaste (čímž dojde k regeneraci sezení).
+  3. Odešlete stavový požadavek aktualizace profilu (nebo odhlášení) s podvrženým zastaralým tokenem `TOKEN_OLD` z předchozího sezení.
+* **Očekávaný výsledek:**
+  - Po přihlášení a odhlášení bylo sezení regenerováno a starý CSRF token `TOKEN_OLD` je neplatný.
+  - Server požadavek se zastaralým tokenem neprodleně odmítne (HTTP 419 nebo 403, nikoli 500) a změnu neuloží.
+
+#### `TC-114-SEC`: Odmítnutí prázdného, extrémně dlouhého a malformovaného CSRF tokenu
+* **Pokrytí:** US-19, AK-2
+* **Typ testu:** Bezpečnostní / Hraniční (BVA)
+* **Priorita:** P2
+* **Předpoklady:**
+  - Uživatel je přihlášen a má připravený stavový formulářový požadavek (např. uložení profilu).
+* **Testovací data:**
+  - Prázdný token: `""` a pouze mezery: `"   "`.
+  - Extrémně dlouhý token: 4096 znaků (`"A"` × 4096).
+  - Malformovaný token se speciálními znaky / HTML: `<script>alert(1)</script>"';--`.
+* **Kroky:**
+  1. Odešlete stavový formulářový požadavek s prázdným CSRF tokenem `""` a poté s tokenem složeným pouze z mezer `"   "`.
+  2. Odešlete tentýž požadavek s CSRF tokenem o délce 4096 znaků.
+  3. Odešlete tentýž požadavek s malformovaným tokenem `<script>alert(1)</script>"';--`.
+* **Očekávaný výsledek:**
+  - Všechny čtyři požadavky jsou serverem neprodleně odmítnuty stavovým kódem HTTP 419 nebo 403.
+  - Server nespadne do chyby HTTP 500, nezapíše data a nezrcadlí obsah podvrženého tokenu v odpovědi.
 
 ---
 
@@ -987,3 +1759,104 @@ Testovací případy používají průběžné číslování ve formátu **`TC-0
 * **Očekávaný výsledek:**
   - Titulek záložky prohlížeče zůstává `Testování` i po obnovení stránky (F5), po validační chybě i v chybovém stavu 404.
   - Nikdy se nezobrazí prázdný titulek, neplatný řetězec ani výchozí šablonový titulek frameworku (např. `Vite + React` nebo `React App`).
+
+#### `TC-115-NAV`: Souběžná navigace mezi datovými stránkami během načítání (race condition u „Loading…“)
+* **Pokrytí:** US-22, AK-1, AK-2
+* **Typ testu:** Hraniční / Negativní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený zákazník; v prohlížeči je nastaveno zpomalení `GET` požadavků (např. 1,5 s pro `/courses` a 0,5 s pro `/profile`).
+* **Testovací data:**
+  - Datové stránky: `/courses`, `/my-courses`, `/profile`.
+* **Kroky:**
+  1. Klikněte v navigaci na „Kurzy“ (`/courses`) a ověřte zobrazení indikátoru „Loading…“.
+  2. Ještě před dokončením načítání katalogu klikněte rychle v navigaci na „Moje kurzy“ (`/my-courses`) a vzápětí na „Profil“ (`/profile`).
+  3. Vyčkejte na dokončení všech síťových požadavků a zkontrolujte zobrazený obsah i přítomnost indikátoru „Loading…“.
+* **Očekávaný výsledek:**
+  - Po dokončení načítání cílové stránky `/profile` indikátor „Loading…“ zcela zmizí a nezůstane zaseknutý.
+  - Stránka zobrazuje výhradně obsah profilu (nedojde k přepsání obsahu opožděnou odpovědí z `/courses`).
+
+#### `TC-116-NAV`: Ošetření extrémně dlouhé a mezerové neexistující URL cesty (404 – BVA)
+* **Pokrytí:** US-23, AK-1, AK-2
+* **Typ testu:** Hraniční (BVA) / Negativní
+* **Priorita:** P3
+* **Předpoklady:**
+  - Aplikace běží; test se provádí jako nepřihlášený návštěvník.
+* **Testovací data:**
+  - Extrémně dlouhá cesta: `/` + 1000 znaků (`a` opakováno 1000×).
+  - Cesta ze samých enkódovaných mezer: `/%20%20%20`.
+* **Kroky:**
+  1. Zadejte do adresního řádku URL složenou z enkódovaných mezer `/%20%20%20` a vyčkejte na načtení.
+  2. Zadejte do adresního řádku extrémně dlouhou neexistující URL cestu o délce 1000 znaků.
+  3. Zkontrolujte zobrazení stránky 404, celistvost layoutu (bez horizontálního přetečení) a klikněte na odkaz pro návrat do katalogu.
+* **Očekávaný výsledek:**
+  - V obou případech aplikace nezobrazí prázdnou obrazovku ani chybu serveru HTTP 500, ale korektní stránku 404.
+  - Layout stránky není rozbitý a návratový odkaz spolehlivě přesměruje zpět do katalogu kurzů / na hlavní rozcestník.
+
+#### `TC-117-NAV`: Neplatný formát ID v URL a speciální znaky / XSS payload v neexistující adrese
+* **Pokrytí:** US-23, AK-1, AK-2
+* **Typ testu:** Negativní / Bezpečnostní
+* **Priorita:** P2
+* **Předpoklady:**
+  - Aplikace běží; test se provádí pro nepřihlášeného návštěvníka.
+* **Testovací data:**
+  - Neplatné formáty ID: `/courses/abc`, `/courses/-1`, `/courses/0`.
+  - Speciální znaky a XSS pokus v URL: `/%3Cscript%3Ealert(1)%3C/script%3E`, `/kurzy/%22%3E%3Cimg%20src=x%20onerror=alert(1)%3E`.
+* **Kroky:**
+  1. Otevřete postupně adresy `/courses/abc`, `/courses/-1` a `/courses/0` a ověřte reakci aplikace.
+  2. Otevřete adresy s enkódovaným XSS payloadem `/%3Cscript%3Ealert(1)%3C/script%3E` a `/kurzy/%22%3E%3Cimg%20src=x%20onerror=alert(1)%3E`.
+  3. Ověřte, že nedošlo ke spuštění skriptu, zkontrolujte zobrazení stránky 404 a klikněte na návratový odkaz.
+* **Očekávaný výsledek:**
+  - Aplikace zobrazí srozumitelnou stránku 404 (nikoli prázdnou stránku ani HTTP 500) s funkčním návratovým odkazem.
+  - Žádný vložený JavaScript ani HTML tag z URL se nevykoná ani nevykreslí jako aktivní DOM prvek (ochrana proti reflected XSS).
+
+#### `TC-118-NAV`: Opakované přepínání (dvojklik) mobilního menu a automatické zavření po navigaci
+* **Pokrytí:** US-24, AK-1, AK-2
+* **Typ testu:** Hraniční / Funkční
+* **Priorita:** P3
+* **Předpoklady:**
+  - Přihlášený zákazník v mobilním rozlišení `375×667` px (pod breakpointem `768px`).
+* **Testovací data:**
+  - Viewport `375×667` px; cílové sekce: `/my-courses`, `/profile`.
+* **Kroky:**
+  1. V mobilním zobrazení rychle dvakrát po sobě klikněte na tlačítko pro otevření mobilního menu (dvojklik) a ověřte konzistentní stav menu (otevřeno/zavřeno bez zablokování).
+  2. Otevřete mobilní menu a klikněte na položku „Moje kurzy“.
+  3. Ověřte přechod na `/my-courses` a zkontrolujte, zda se mobilní menu automaticky zavřelo a nepřekrývá obsah stránky.
+* **Očekávaný výsledek:**
+  - Rychlý dvojklik na ovládací prvek mobilního menu nezasekne rozhraní ani nerozbije přepínání.
+  - Po kliknutí na položku navigace přejde uživatel na cílovou stránku a rozbalovací menu se automaticky zavře, aby neblokovalo obsah.
+
+#### `TC-119-NAV`: Zotavení a opakované odeslání formuláře po chybě serveru (retry se zachováním dat)
+* **Pokrytí:** US-25, AK-1, AK-2, AK-3
+* **Typ testu:** Negativní / Funkční
+* **Priorita:** P1
+* **Předpoklady:**
+  - Přihlášený zákazník na formuláři úpravy profilu (`/profile`); k dispozici simulace selhání a následného úspěchu `POST`/`PUT` požadavku.
+* **Testovací data:**
+  - Nové jméno: `Jan Novák Upravený`, telefon: `+420 777 111 222`.
+  - 1. pokus: simulovaná chyba HTTP `500`; 2. pokus: standardní úspěšná odpověď serveru (`200`).
+* **Kroky:**
+  1. Vyplňte upravená data v profilu, nastavte pro 1. odeslání chybu HTTP `500` a klikněte na „Uložit profil“.
+  2. Ověřte zobrazení srozumitelné chybové zprávy, setrvání na `/profile`, zachování vyplněných hodnot ve formuláři a aktivní stav odesílacího tlačítka.
+  3. Zrušte simulaci chyby a odešlete formulář podruhé (retry).
+  4. Vyčkejte na dokončení a zkontrolujte zobrazenou zpětnou vazbu a uložený stav profilu.
+* **Očekávaný výsledek:**
+  - Po 1. neúspěšném odeslání se zobrazí chybová zpráva, data zůstanou ve formuláři zachována a tlačítko odeslání nezůstane trvale zablokované.
+  - Po 2. pokusu (retry) se formulář úspěšně uloží, původní chybová zpráva zmizí a zobrazí se jednotné potvrzení úspěchu přímo v rozhraní (bez nativního `window.alert()`).
+
+#### `TC-120-NAV`: Ošetření nevalidní (non-JSON / prázdné) chybové odpovědi serveru
+* **Pokrytí:** US-25, AK-1, AK-2
+* **Typ testu:** Negativní / Hraniční
+* **Priorita:** P2
+* **Předpoklady:**
+  - Přihlášený uživatel na formuláři `/profile` a na datové stránce `/courses`; nástroj pro zachycení a úpravu síťové odpovědi.
+* **Testovací data:**
+  - Simulovaná odpověď `502 Bad Gateway` s tělem `<html><body><h1>502 Bad Gateway</h1></body></html>` (`Content-Type: text/html`).
+  - Simulovaná odpověď `500 Internal Server Error` s prázdným tělem `""`.
+* **Kroky:**
+  1. Nastavte pro `GET` požadavek na `/courses` návratovou odpověď HTTP `502` s HTML tělem (`text/html`) a otevřete katalog kurzů.
+  2. Zkontrolujte chování rozhraní a konzoli prohlížeče (zda nedošlo k neošetřenému pádu parsování JSON).
+  3. Na stránce `/profile` vyplňte platné změny, nastavte pro odeslání odpověď HTTP `500` s prázdným tělem `""` a formulář odešlete.
+* **Očekávaný výsledek:**
+  - Aplikace v obou případech zobrazí srozumitelnou obecnou chybovou zprávu v rozhraní (bez výpisu surového HTML či technického stack trace).
+  - U formuláře `/profile` nedojde k falešnému potvrzení úspěchu ani tichému přesměrování a aplikace nespadne na neošetřené výjimce.

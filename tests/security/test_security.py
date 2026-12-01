@@ -9,8 +9,13 @@ Pokrývá testovací případy:
 - TC-47-SEC: Regenerace session ID při přihlášení a odhlášení
 - TC-57-SEC: Přesměrování již přihlášeného uživatele z autentizačních stránek na /home
 - TC-58-SEC: Zabezpečení servisních a údržbových funkcí před neautorizovaným přístupem
+- TC-111-SEC: Odmítnutí privátní operace po ukončení sezení v jiné záložce (souběh sezení)
+- TC-112-SEC: Odolnost RBAC guardů vůči neplatným/dlouhým URL parametrům a zákaz servisních endpointů pro lektora
+- TC-113-SEC: Odmítnutí znovupoužitého (zastaralého) CSRF tokenu po regeneraci sezení
+- TC-114-SEC: Odmítnutí prázdného, extrémně dlouhého a malformovaného CSRF tokenu
 """
 
+from urllib.parse import unquote
 import pytest
 from playwright.sync_api import Page, BrowserContext, expect
 from pages.profile_page import ProfilePage
@@ -23,7 +28,8 @@ from pages.login_page import LoginPage
 from pages.register_page import RegisterPage
 from pages.forgot_password_page import ForgotPasswordPage
 from pages.reset_password_page import ResetPasswordPage
-from helpers.auth_helpers import login_user, login_lecturer, logout_user
+from helpers.auth_helpers import login_user, login_lecturer, logout_user, register_and_login_user
+from utils.data_generator import generate_valid_ico
 from config.settings import settings
 
 
@@ -214,3 +220,267 @@ class TestSecurityAndAuthorization:
             f"[{role}] Servisní endpoint {endpoint} vrátil citlivý/údržbový výstup "
             f"({matched_indicators})."
         )
+
+    @pytest.mark.smoke
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (US-18/AK-2, AK-6): Po odhlášení v jiné záložce server správně odmítne "
+            "POST /api/users/edit (HTTP 419 CSRF token mismatch) a data nezmění, ale frontend "
+            "chybu ignoruje, tiše přesměruje Záložku A na /home (falešné potvrzení uložení) "
+            "a nadále zobrazuje přihlášený stav (logout_button)."
+        ),
+        strict=True,
+    )
+    def test_tc111_sec_private_operation_rejected_after_logout_in_other_tab(
+        self, page: Page, context: BrowserContext
+    ):
+        """TC-111-SEC: Odmítnutí privátní operace po ukončení sezení v jiné záložce (souběh sezení)."""
+        # Arrange: Registrace unikátního zákazníka a nastavení výchozího validního profilu
+        user = register_and_login_user(page)
+        profile_page_a = ProfilePage(page)
+        home_page_a = HomePage(page)
+
+        initial_phone = "+420 600 111 222"
+        attempted_phone = "+420 777 555 444"
+        valid_ico = generate_valid_ico()
+
+        profile_page_a.open()
+        expect(profile_page_a.form).to_be_visible()
+        with page.expect_response(
+            lambda r: "/api/users/edit" in r.url and r.request.method == "POST"
+        ):
+            profile_page_a.update_profile(ico=valid_ico, phone=initial_phone)
+        expect(page).to_have_url(home_page_a.URL, timeout=10000)
+        page.wait_for_load_state("networkidle")
+
+        # Záložka A: otevření /profile a úprava telefonu bez odeslání
+        profile_page_a.open()
+        expect(profile_page_a.phone_input).to_have_value(initial_phone)
+        profile_page_a.phone_input.fill(attempted_phone)
+
+        # Záložka B: otevření /home ve stejném kontextu prohlížeče
+        page_b = context.new_page()
+        home_page_b = HomePage(page_b)
+        home_page_b.open()
+        expect(home_page_b.navbar.logout_button).to_be_visible()
+
+        # Act: Odhlášení v Záložce B a následný pokus o uložení profilu v Záložce A
+        logout_user(page_b)
+        expect(home_page_b.navbar.login_link).to_be_visible()
+        page_b.close()
+
+        page.bring_to_front()
+        with page.expect_response(
+            lambda r: "/api/users/edit" in r.url and r.request.method == "POST"
+        ) as response_info:
+            profile_page_a.save_button.click()
+        save_response = response_info.value
+        page.wait_for_load_state("networkidle")
+
+        # Assert: 1. Server požadavek odmítl (401/403/419)
+        assert save_response.status in (401, 403, 419), (
+            f"Očekáváno odmítnutí neautentizovaného požadavku (401/403/419), "
+            f"server vrátil HTTP {save_response.status}."
+        )
+        # Assert: 2. UI nesmí zobrazit falešné potvrzení uložení (/home) ani aktivní sezení
+        expect(page).not_to_have_url(home_page_a.URL)
+        expect(profile_page_a.navbar.login_link).to_be_visible()
+
+        # Assert: 3. Data State – po novém přihlášení zůstává původní telefon nezměněn
+        login_user(page, user["email"], user["password"])
+        profile_page_a.open()
+        expect(profile_page_a.form).to_be_visible()
+        expect(profile_page_a.phone_input).to_have_value(initial_phone)
+
+    @pytest.mark.smoke
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (US-18/AK-7, AK-8 – rozšíření BR-11 a BR-12 pro roli Lektor): "
+            "Přihlášený lektor není z /password-reset/:token (512 znaků, path traversal, XSS) "
+            "přesměrován na /home (vrací 200 na /password-reset nebo 400); servisní endpointy "
+            "pro lektora nejsou chráněny (GET /clear-cache -> 200 'Cache cleared successfully', "
+            "GET /migrate -> 500 Sfdump, GET /optimize-clear -> 200, POST -> 405 s debug výstupem)."
+        ),
+        strict=True,
+    )
+    def test_tc112_sec_rbac_url_resilience_and_lecturer_maintenance_blocked(
+        self, page: Page, context: BrowserContext
+    ):
+        """TC-112-SEC: Odolnost RBAC guardů vůči neplatným/dlouhým URL parametrům a zákaz servisních endpointů pro lektora."""
+        # Arrange: Přihlášení uživatele v roli Lektor
+        login_lecturer(page)
+        home_page = HomePage(page)
+
+        malicious_reset_paths = [
+            f"/password-reset/{'a' * 512}",
+            "/password-reset/..%2F..%2Fadmin",
+            "/password-reset/<script>alert(1)</script>",
+        ]
+        maintenance_endpoints = ["/migrate", "/clear-cache", "/optimize-clear"]
+        sensitive_indicators = (
+            "sfdump",
+            "cache cleared",
+            "migrating:",
+            "migrated:",
+            "sqlstate",
+            "stack trace",
+            "methodnotallowedhttpexception",
+        )
+
+        # Act & Assert (Část 1 – AK-7): Bezpečné přesměrování přihlášeného lektora na /home bez HTTP 500
+        for reset_path in malicious_reset_paths:
+            nav_response = page.goto(f"{settings.BASE_URL}{reset_path}")
+            page.wait_for_load_state("networkidle")
+
+            assert nav_response is not None and nav_response.status < 500, (
+                f"URL {reset_path[:60]} způsobila chybu serveru HTTP "
+                f"{nav_response.status if nav_response else 'None'}."
+            )
+            expect(page).to_have_url(home_page.URL, timeout=5000)
+            expect(home_page.navbar.logout_button).to_be_visible()
+
+        # Act & Assert (Část 2 – AK-8): Odmítnutí GET i POST požadavků lektora na servisní endpointy
+        for endpoint in maintenance_endpoints:
+            for method in ("GET", "POST"):
+                response = context.request.fetch(f"{settings.BASE_URL}{endpoint}", method=method)
+                response_body = response.text()
+                body_lower = response_body.lower()
+
+                assert response.status in (401, 403, 404), (
+                    f"[lecturer] {method} {endpoint} vrátil HTTP {response.status} "
+                    f"místo 401/403/404. Ukázka těla: {response_body[:160]!r}"
+                )
+                matched = [ind for ind in sensitive_indicators if ind in body_lower]
+                assert not matched, (
+                    f"[lecturer] {method} {endpoint} vrátil technickou diagnostiku "
+                    f"nebo údržbový výstup ({matched})."
+                )
+
+    @pytest.mark.smoke
+    def test_tc113_sec_stale_csrf_token_rejected_after_session_regeneration(
+        self, page: Page, context: BrowserContext
+    ):
+        """TC-113-SEC: Odmítnutí znovupoužitého (zastaralého) CSRF tokenu po regeneraci sezení."""
+        # Arrange: Registrace zákazníka, otevření /profile a zachycení původního CSRF tokenu
+        user = register_and_login_user(page)
+        profile_page = ProfilePage(page)
+
+        tampered_phone = "+420 777 888 999"
+        valid_ico = generate_valid_ico()
+
+        profile_page.open()
+        expect(profile_page.form).to_be_visible()
+        expect(profile_page.phone_input).to_have_value("")
+        page.wait_for_load_state("networkidle")
+
+        cookies_before = {c["name"]: c["value"] for c in context.cookies()}
+        token_old = unquote(cookies_before.get("XSRF-TOKEN", ""))
+        session_old = cookies_before.get("laravel_session")
+
+        # Regenerace sezení odhlášením a novým přihlášením
+        logout_user(page)
+        login_user(page, user["email"], user["password"])
+        page.wait_for_load_state("networkidle")
+
+        cookies_after = {c["name"]: c["value"] for c in context.cookies()}
+        token_new = unquote(cookies_after.get("XSRF-TOKEN", ""))
+        session_new = cookies_after.get("laravel_session")
+
+        # Act: Odeslání stavového požadavku aktualizace profilu se zastaralým TOKEN_OLD
+        response = context.request.post(
+            f"{settings.BASE_URL}/api/users/edit",
+            headers={
+                "Accept": "application/json",
+                "X-Requested-With": "XMLHttpRequest",
+                "Origin": settings.BASE_URL,
+                "Referer": profile_page.URL,
+                "X-XSRF-TOKEN": token_old,
+            },
+            multipart={
+                "name": user["name"],
+                "email": user["email"],
+                "phone": tampered_phone,
+                "ico": valid_ico,
+            },
+        )
+
+        # Assert: 1. Regenerace sezení a CSRF tokenu
+        assert token_old and token_new, "Chybí XSRF-TOKEN cookie před nebo po regeneraci sezení."
+        assert token_new != token_old, "CSRF token musí být po odhlášení a přihlášení regenerován."
+        assert session_old and session_new and session_new != session_old, (
+            "Session ID (laravel_session) musí být při novém přihlášení regenerováno."
+        )
+
+        # Assert: 2. Odmítnutí zastaralého tokenu (419/403, nikoli 500)
+        assert response.status in (419, 403), (
+            f"Očekáváno odmítnutí zastaralého CSRF tokenu (HTTP 419/403), "
+            f"server vrátil HTTP {response.status}."
+        )
+        assert response.status != 500, "Server nesmí při neplatném CSRF tokenu spadnout do HTTP 500."
+
+        # Assert: 3. Routing, Session & Data State – změna profilu se neuložila
+        profile_page.open()
+        expect(page).to_have_url(profile_page.URL)
+        expect(profile_page.navbar.logout_button).to_be_visible()
+        expect(profile_page.phone_input).to_have_value("")
+
+    @pytest.mark.regression
+    @pytest.mark.parametrize(
+        "invalid_token",
+        [
+            "",
+            "   ",
+            "A" * 4096,
+            '<script>alert(1)</script>"\';--',
+        ],
+        ids=["empty", "whitespace-only", "long-4096", "malformed-xss-sqli"],
+    )
+    def test_tc114_sec_invalid_and_boundary_csrf_tokens_rejected(
+        self, page: Page, context: BrowserContext, invalid_token: str
+    ):
+        """TC-114-SEC: Odmítnutí prázdného, extrémně dlouhého a malformovaného CSRF tokenu."""
+        # Arrange: Registrace a přihlášení unikátního zákazníka
+        user = register_and_login_user(page)
+        profile_page = ProfilePage(page)
+        tampered_phone = "+420 777 999 000"
+        valid_ico = generate_valid_ico()
+
+        # Act: Odeslání stavového požadavku aktualizace profilu s neplatným CSRF tokenem
+        response = context.request.post(
+            f"{settings.BASE_URL}/api/users/edit",
+            headers={
+                "Accept": "application/json",
+                "X-Requested-With": "XMLHttpRequest",
+                "Origin": settings.BASE_URL,
+                "Referer": profile_page.URL,
+                "X-XSRF-TOKEN": invalid_token,
+            },
+            multipart={
+                "name": user["name"],
+                "email": user["email"],
+                "phone": tampered_phone,
+                "ico": valid_ico,
+            },
+        )
+        response_body = response.text()
+
+        # Assert: 1. Neprodlené odmítnutí (419 nebo 403, nikoli 500)
+        assert response.status in (419, 403), (
+            f"Očekáváno odmítnutí neplatného CSRF tokenu (HTTP 419/403), "
+            f"server vrátil HTTP {response.status}."
+        )
+        assert response.status != 500, "Server nesmí spadnout do chyby HTTP 500."
+
+        # Assert: 2. Nezrcadlení podvrženého tokenu v odpovědi serveru
+        assert "<script>alert(1)</script>" not in response_body, (
+            "Server nesmí zrcadlit malformovaný CSRF token v těle odpovědi."
+        )
+        assert "A" * 64 not in response_body, (
+            "Server nesmí zrcadlit extrémně dlouhý CSRF token v těle odpovědi."
+        )
+
+        # Assert: 3. Routing, Session & Data State – data profilu nebyla zapsána
+        profile_page.open()
+        expect(page).to_have_url(profile_page.URL)
+        expect(profile_page.navbar.logout_button).to_be_visible()
+        expect(profile_page.phone_input).to_have_value("")

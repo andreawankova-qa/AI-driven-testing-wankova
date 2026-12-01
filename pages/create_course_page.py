@@ -1,3 +1,4 @@
+import re
 from playwright.sync_api import Page, Locator
 from pages.base_page import BasePage
 from config.settings import settings
@@ -18,6 +19,12 @@ class CreateCoursePage(BasePage):
         self.price_input: Locator = page.get_by_test_id("course_price_input")
         self.file_input: Locator = page.get_by_test_id("course_file_input")
         self.submit_button: Locator = page.get_by_test_id("registration_link")
+        self.validation_message: Locator = self.form.get_by_text(
+            re.compile(
+                r"povinn|chyba|neplatn|valid|poměr|16:9|formát|velikost|délk|záporn|kladn",
+                re.IGNORECASE,
+            )
+        )
 
     def open(self):
         """Otevře stránku vytvoření kurzu."""
@@ -34,7 +41,17 @@ class CreateCoursePage(BasePage):
             self.file_input.set_input_files(file_path)
         return self
 
+    def upload_file(self, file_path: str):
+        """Nahraje soubor do pole pro náhledový obrázek kurzu."""
+        self.file_input.set_input_files(file_path)
+        return self
+
     def submit(self):
         """Odešle formulář nového kurzu."""
         self.submit_button.click()
+        return self
+
+    def double_click_submit(self):
+        """Provede rychlý dvojklik na tlačítko odeslání formuláře kurzu."""
+        self.submit_button.dblclick()
         return self

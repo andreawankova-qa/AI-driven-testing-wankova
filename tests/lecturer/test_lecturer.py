@@ -10,10 +10,21 @@ Pokrývá testovací případy:
 - TC-37-LEC: Zobrazení tabulky přihlášených účastníků pro lektora
 - TC-38-LEC: Zamezení přístupu k účastníkům pro zákazníka
 - TC-55-LEC: Prázdný stav seznamu účastníků bez zapsaných studentů (Empty State)
+- TC-98-LEC: Hraniční délky, prázdné vstupy a limity kapacity/ceny kurzu
+- TC-99-LEC: Hraniční tolerance poměru stran 16:9 a neplatný formát/velikost obrázku
+- TC-100-LEC: Duplicitní odeslání formuláře kurzu při rychlém dvojkliku a návratu Zpět
+- TC-101-LEC: Sanitizace speciálních znaků, trimming mezer a XSS v názvu a popisu kurzu
+- TC-102-LEC: Neplatné formáty a logika dat a času při vypsání běhu kurzu
+- TC-103-LEC: Hraniční délky, mezery a XSS sanitizace pole místo/forma výuky
+- TC-104-LEC: Duplicitní vypsání běhu kurzu (dvojklik, reload, shodný termín)
+- TC-105-LEC: Neplatné/neexistující ID běhu a bezpečné zobrazení speciálních znaků v tabulce
 """
 
 from pathlib import Path
 import random
+import re
+import struct
+import uuid
 import pytest
 from playwright.sync_api import Page, expect
 from pages.courses_page import CoursesPage
@@ -27,6 +38,19 @@ from config.settings import settings
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 IMAGE_16_9 = str(PROJECT_ROOT / "data" / "test_image_16_9.bmp")
 IMAGE_1_1 = str(PROJECT_ROOT / "data" / "test_image_1_1.bmp")
+
+
+def _create_bmp_image(file_path: Path, width: int, height: int) -> Path:
+    """Vygeneruje validní monochromatický BMP obrázek o zadaných rozměrech pro BVA testy poměru stran."""
+    row_size = ((width + 31) // 32) * 4
+    img_size = row_size * height
+    pixel_offset = 14 + 40 + 8
+    file_size = pixel_offset + img_size
+    header = struct.pack("<2sIHHI", b"BM", file_size, 0, 0, pixel_offset)
+    dib = struct.pack("<IiiHHIIiiII", 40, width, height, 1, 1, 0, img_size, 2835, 2835, 2, 0)
+    palette = b"\x00\x00\x00\x00\xff\xff\xff\x00"
+    file_path.write_bytes(header + dib + palette + b"\x00" * img_size)
+    return file_path
 
 
 @pytest.mark.lecturer
@@ -261,3 +285,450 @@ class TestLecturerCourseManagement:
         expect(participants_page.rows).to_have_count(0)
         expect(participants_page.table_body_rows).to_have_count(0)
         expect(participants_page.empty_state_message).to_be_visible()
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (US-13 AK-2/AK-3): Formulář vytvoření kurzu nezobrazuje validační hlášky "
+            "pro prázdné/mezerové vstupy, kapacitu 0/10.5 ani zápornou cenu -1 a přesměruje na /courses/; "
+            "při extrémní délce textu (256+ / 10000 znaků) navíc API vrací HTTP 500."
+        ),
+        strict=True,
+    )
+    def test_tc98_lec_course_boundary_lengths_and_numeric_limits(self, page: Page):
+        """TC-98-LEC: Hraniční délky, prázdné vstupy a limity kapacity/ceny kurzu."""
+        # 1. ARRANGE: Přihlášení lektora a otevření formuláře pro vytvoření kurzu
+        courses_page = login_lecturer(page)
+        create_page = CreateCoursePage(page)
+        server_errors: list[tuple[int, str]] = []
+        page.on(
+            "response",
+            lambda r: server_errors.append((r.status, r.url)) if r.status >= 500 else None,
+        )
+
+        # 2. ACT & ASSERT – Scénář A: Prázdné vstupy a vstupy složené pouze z mezer
+        create_page.open()
+        expect(create_page.form).to_be_visible()
+        create_page.fill_course_form(name="   ", description="   ", capacity="", price="")
+        create_page.submit()
+
+        expect(page).to_have_url(create_page.URL)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        expect(create_page.form).to_be_visible()
+        expect(create_page.validation_message).to_be_visible()
+
+        # Scénář B & C: BVA kapacity (0, 10.5) a záporné ceny (-1)
+        create_page.fill_course_form(
+            name="BVA Test Kurz",
+            description="Validní popis kurzu",
+            capacity="0",
+            price="-1",
+        )
+        create_page.submit()
+        expect(page).to_have_url(create_page.URL)
+        expect(create_page.validation_message).to_be_visible()
+
+        create_page.fill_course_form(
+            name="BVA Test Kurz",
+            description="Validní popis kurzu",
+            capacity="10.5",
+            price="0",
+        )
+        create_page.submit()
+        expect(page).to_have_url(create_page.URL)
+        expect(create_page.validation_message).to_be_visible()
+
+        # Scénář D: Extrémní délky (název 260 znaků, popis 10 000 znaků) s platnou kapacitou 1 a cenou 0
+        create_page.fill_course_form(
+            name="A" * 260,
+            description="B" * 10000,
+            capacity="1",
+            price="0",
+        )
+        create_page.submit()
+        expect(page).to_have_url(create_page.URL)
+        expect(create_page.validation_message).to_be_visible()
+        assert not server_errors, f"Server vrátil chybu 500 při extrémní délce textu: {server_errors}"
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (US-13 AK-4/AK-5): Aplikace při vytváření kurzu nevaliduje formát souboru "
+            "(.txt/.svg) ani 5% toleranci poměru stran 16:9 (1920x1150 přijme s HTTP 201 bez chyby)."
+        ),
+        strict=True,
+    )
+    def test_tc99_lec_image_aspect_ratio_tolerance_and_invalid_format(self, page: Page, tmp_path: Path):
+        """TC-99-LEC: Hraniční tolerance poměru stran 16:9 a neplatný formát/velikost obrázku."""
+        # 1. ARRANGE: Přihlášení lektora a příprava testovacích souborů v dočasném adresáři
+        courses_page = login_lecturer(page)
+        create_page = CreateCoursePage(page)
+        uid = uuid.uuid4().hex[:6]
+
+        invalid_txt = tmp_path / "dokument.txt"
+        invalid_txt.write_text("Neobrazový obsah pro negativní test", encoding="utf-8")
+        out_of_tolerance_img = _create_bmp_image(tmp_path / "ratio_out_1920x1150.bmp", 1920, 1150)
+        within_tolerance_img = _create_bmp_image(tmp_path / "ratio_in_1920x1120.bmp", 1920, 1120)
+
+        server_errors: list[tuple[int, str]] = []
+        page.on(
+            "response",
+            lambda r: server_errors.append((r.status, r.url)) if r.status >= 500 else None,
+        )
+
+        # 2. ACT & ASSERT – Neobrazový soubor musí být odmítnut s validační hláškou
+        create_page.open()
+        expect(create_page.form).to_be_visible()
+        create_page.fill_course_form(
+            name=f"TC99 Neplatný Soubor {uid}",
+            description="Test validace typu souboru",
+            capacity="10",
+            price="5000",
+            file_path=str(invalid_txt),
+        )
+        create_page.submit()
+
+        expect(page).to_have_url(create_page.URL)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        expect(create_page.form).to_be_visible()
+        expect(create_page.validation_message).to_be_visible()
+
+        # Obrázek těsně mimo 5% toleranci 16:9 (1920x1150) musí být odmítnut
+        create_page.upload_file(str(out_of_tolerance_img))
+        create_page.submit()
+        expect(page).to_have_url(create_page.URL)
+        expect(create_page.validation_message).to_be_visible()
+
+        # Obrázek těsně uvnitř 5% tolerance 16:9 (1920x1120) musí být přijat a kurz uložen
+        create_page.upload_file(str(within_tolerance_img))
+        create_page.submit()
+        expect(page).to_have_url(re.compile(r".*/courses/?$"))
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        assert not server_errors, f"Server vrátil chybu 500: {server_errors}"
+
+    @pytest.mark.regression
+    def test_tc100_lec_duplicate_course_submit_double_click_and_back(self, page: Page):
+        """TC-100-LEC: Duplicitní odeslání formuláře kurzu při rychlém dvojkliku a návratu Zpět."""
+        # 1. ARRANGE: Přihlášení lektora a příprava unikátního názvu kurzu
+        courses_page = login_lecturer(page)
+        create_page = CreateCoursePage(page)
+        unique_name = f"Playwright Idempotence Test {uuid.uuid4().hex[:8]}"
+
+        post_statuses: list[int] = []
+        page.on(
+            "response",
+            lambda r: post_statuses.append(r.status)
+            if r.request.method == "POST" and r.url.rstrip("/").endswith("/api/courses")
+            else None,
+        )
+
+        # 2. ACT: Vyplnění formuláře a rychlý dvojklik na tlačítko 'Vytvořit kurz'
+        create_page.open()
+        expect(create_page.form).to_be_visible()
+        create_page.fill_course_form(
+            name=unique_name,
+            description="Popis kurzu pro ověření idempotence dvojkliku",
+            capacity="10",
+            price="5000",
+            file_path=IMAGE_16_9,
+        )
+        with page.expect_response(
+            lambda r: r.request.method == "POST" and r.url.rstrip("/").endswith("/api/courses")
+        ) as response_info:
+            create_page.double_click_submit()
+
+        # 3. ASSERT: 3úrovňové ověření (Routing, Session, Data State – právě 1 kurz bez chyby 500)
+        assert response_info.value.status == 201, f"Očekáván HTTP 201, vráceno: {response_info.value.status}"
+        expect(page).to_have_url(re.compile(r".*/courses/?$"))
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        courses_page.open()
+        expect(courses_page.course_names.filter(has_text=unique_name)).to_have_count(1)
+        assert all(status < 500 for status in post_statuses), f"Server vrátil 500: {post_statuses}"
+        assert len(post_statuses) == 1, f"Dvojklik vyvolal více než jeden POST /api/courses: {post_statuses}"
+
+        # Návrat tlačítkem Zpět v prohlížeči nesmí vyvolat nechtěné znovuposlání
+        create_page.open()
+        expect(create_page.form).to_be_visible()
+        page.go_back()
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        assert len(post_statuses) == 1, f"Návrat Zpět vyvolal duplicitní POST /api/courses: {post_statuses}"
+
+        # Zpětná kontrola v katalogu: stále právě jeden záznam kurzu
+        courses_page.open()
+        expect(courses_page.course_names.filter(has_text=unique_name)).to_have_count(1)
+
+    @pytest.mark.regression
+    def test_tc101_lec_course_special_chars_trimming_and_xss_sanitization(self, page: Page):
+        """TC-101-LEC: Sanitizace speciálních znaků, trimming mezer a XSS v názvu a popisu kurzu."""
+        # 1. ARRANGE: Přihlášení lektora a příprava XSS/diakritických dat s okrajovými mezerami
+        courses_page = login_lecturer(page)
+        create_page = CreateCoursePage(page)
+
+        uid = uuid.uuid4().hex[:6]
+        raw_name = f'  Kurz {uid} "QA & AI" <script>alert(1)</script>  '
+        expected_name = raw_name.strip()
+        raw_desc = f"  Popis {uid} s diakritikou ěščřžýáíé a <b>tagem</b>  "
+        expected_desc = raw_desc.strip()
+
+        triggered_dialogs: list[str] = []
+        page.on("dialog", lambda d: (triggered_dialogs.append(d.message), d.dismiss()))
+
+        # 2. ACT: Odeslání formuláře se speciálními znaky a přechod na katalog i detail kurzu
+        create_page.open()
+        expect(create_page.form).to_be_visible()
+        create_page.fill_course_form(
+            name=raw_name,
+            description=raw_desc,
+            capacity="12",
+            price="9900",
+            file_path=IMAGE_16_9,
+        )
+        with page.expect_response(
+            lambda r: r.request.method == "POST" and r.url.rstrip("/").endswith("/api/courses")
+        ) as response_info:
+            create_page.submit()
+
+        # 3. ASSERT: 3úrovňové ověření v katalogu (Routing, Session, trimming + bezpečné escapování)
+        assert response_info.value.status == 201, f"Očekáván HTTP 201, vráceno: {response_info.value.status}"
+        created_id = response_info.value.json().get("id")
+        assert created_id is not None, "Odpověď POST /api/courses neobsahovala ID vytvořeného kurzu."
+
+        expect(page).to_have_url(re.compile(r".*/courses/?$"))
+        expect(courses_page.navbar.logout_button).to_be_visible()
+
+        courses_page.open()
+        expect(courses_page.course_names.filter(has_text=uid)).to_have_count(1)
+        expect(courses_page.course_names.filter(has_text=uid)).to_have_text(expected_name)
+        expect(courses_page.course_descriptions.filter(has_text=uid)).to_have_text(expected_desc)
+
+        # Ověření na detailu nově vytvořeného kurzu
+        course_detail_page = CourseDetailPage(page, course_id=created_id)
+        course_detail_page.open()
+        expect(page).to_have_url(course_detail_page.URL)
+        expect(course_detail_page.container).to_be_visible()
+        expect(course_detail_page.heading).to_have_text(expected_name)
+        expect(course_detail_page.description).to_have_text(expected_desc)
+        assert not triggered_dialogs, f"Byl spuštěn XSS JavaScript dialog: {triggered_dialogs}"
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (US-14 AK-2/AK-3): Formulář vypsání termínu přijme logicky neplatný rozsah "
+            "(datum_konec < datum_zacatek) s HTTP 201 bez validační chyby."
+        ),
+        strict=True,
+    )
+    def test_tc102_lec_iteration_invalid_dates_and_single_day_boundary(self, page: Page):
+        """TC-102-LEC: Neplatné formáty a logika dat a času při vypsání běhu kurzu."""
+        # 1. ARRANGE: Přihlášení lektora a otevření formuláře vypsání termínu
+        courses_page = login_lecturer(page)
+        create_iter_page = CreateIterationPage(page)
+        course_detail_page = CourseDetailPage(page, course_id=1)
+
+        # 2. ACT & ASSERT – Scénář A: Konec před začátkem (2026-12-20 -> 2026-12-01) musí být odmítnut
+        create_iter_page.open(course_id=1)
+        expect(create_iter_page.form).to_be_visible()
+        create_iter_page.fill_iteration_form(
+            start_date="2026-12-20",
+            end_date="2026-12-01",
+            day="Úterý",
+            time="18:00",
+            location="Online",
+        )
+        create_iter_page.submit()
+
+        expect(page).to_have_url(create_iter_page.URL_PATTERN)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        expect(create_iter_page.form).to_be_visible()
+        expect(create_iter_page.validation_message).to_be_visible()
+
+        # Scénář C: Hraniční jednodenní běh (datum_konec == datum_zacatek) musí být uložen
+        create_iter_page.fill_iteration_form(
+            start_date="2026-12-15",
+            end_date="2026-12-15",
+            day="Úterý",
+            time="09:00",
+            location="Praha",
+        )
+        create_iter_page.submit()
+        expect(page).to_have_url(course_detail_page.URL)
+        expect(course_detail_page.container).to_be_visible()
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (US-14 AK-2/AK-3): Formulář vypsání termínu při zadání pouze mezer do pole "
+            "Místo nezobrazí validační chybu a přesměruje na detail kurzu (API vrátí 422 bez UI feedbacku)."
+        ),
+        strict=True,
+    )
+    def test_tc103_lec_iteration_location_boundary_spaces_and_xss(self, page: Page):
+        """TC-103-LEC: Hraniční délky, mezery a XSS sanitizace pole místo/forma výuky."""
+        # 1. ARRANGE: Přihlášení lektora a otevření formuláře vypsání termínu
+        courses_page = login_lecturer(page)
+        create_iter_page = CreateIterationPage(page)
+        course_detail_page = CourseDetailPage(page, course_id=1)
+
+        server_errors: list[tuple[int, str]] = []
+        triggered_dialogs: list[str] = []
+        page.on(
+            "response",
+            lambda r: server_errors.append((r.status, r.url)) if r.status >= 500 else None,
+        )
+        page.on("dialog", lambda d: (triggered_dialogs.append(d.message), d.dismiss()))
+
+        # 2. ACT & ASSERT – Scénář A: Pole Místo složené pouze z mezer musí být odmítnuto
+        create_iter_page.open(course_id=1)
+        expect(create_iter_page.form).to_be_visible()
+        create_iter_page.fill_iteration_form(
+            start_date="2026-12-15",
+            end_date="2026-12-20",
+            day="Úterý",
+            time="18:00",
+            location="   ",
+        )
+        create_iter_page.submit()
+
+        expect(page).to_have_url(create_iter_page.URL_PATTERN)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        expect(create_iter_page.form).to_be_visible()
+        expect(create_iter_page.validation_message).to_be_visible()
+
+        # Scénář B: Extrémní délka pole Místo (260 znaků) bez chyby 500
+        create_iter_page.fill_iteration_form(location="M" * 260)
+        create_iter_page.submit()
+        expect(page).to_have_url(create_iter_page.URL_PATTERN)
+        expect(create_iter_page.validation_message).to_be_visible()
+        assert not server_errors, f"Server vrátil chybu 500 při dlouhém poli Místo: {server_errors}"
+
+        # Scénář C: Speciální znaky a XSS tag s okrajovými mezerami
+        create_iter_page.fill_iteration_form(location='  Učebna "A" <script>alert(1)</script>  ')
+        create_iter_page.submit()
+        expect(page).to_have_url(course_detail_page.URL)
+        expect(course_detail_page.container).to_be_visible()
+        assert not triggered_dialogs, f"Byl spuštěn XSS JavaScript dialog: {triggered_dialogs}"
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (US-14 AK-4/AK-5): Opakované odeslání zcela totožného termínu kurzu "
+            "není ošetřeno – aplikace vytvoří duplicitní běh a přesměruje na /courses/1 bez varování."
+        ),
+        strict=True,
+    )
+    def test_tc104_lec_duplicate_iteration_double_click_and_resubmit(self, page: Page):
+        """TC-104-LEC: Duplicitní vypsání běhu kurzu (dvojklik, reload, shodný termín)."""
+        # 1. ARRANGE: Přihlášení lektora a vygenerování unikátního budoucího termínu
+        courses_page = login_lecturer(page)
+        create_iter_page = CreateIterationPage(page)
+        course_detail_page = CourseDetailPage(page, course_id=1)
+
+        year = random.randint(2035, 2095)
+        month = random.randint(1, 12)
+        day = random.randint(1, 20)
+        start_iso = f"{year}-{month:02d}-{day:02d}"
+        end_iso = f"{year}-{month:02d}-{day + 5:02d}"
+        display_start = f"Zahájení: {month}/{day}/{year}"
+        display_end = f"Ukončení: {month}/{day + 5}/{year}"
+        unique_location = f"Online Meet {uuid.uuid4().hex[:8]}"
+
+        post_statuses: list[int] = []
+        page.on(
+            "response",
+            lambda r: post_statuses.append(r.status)
+            if r.request.method == "POST" and "/iterations" in r.url
+            else None,
+        )
+
+        # 2. ACT – Krok 1 & 2: Rychlý dvojklik při vypsání nového termínu
+        create_iter_page.open(course_id=1)
+        expect(create_iter_page.form).to_be_visible()
+        create_iter_page.fill_iteration_form(
+            start_date=start_iso,
+            end_date=end_iso,
+            day="Pondělí",
+            time="17:00",
+            location=unique_location,
+        )
+        with page.expect_response(
+            lambda r: r.request.method == "POST" and "/iterations" in r.url
+        ) as iter_response_info:
+            create_iter_page.double_click_submit()
+
+        # 3. ASSERT – Dvojklik vytvoří právě jeden běh bez chyby 500
+        assert iter_response_info.value.status == 201, (
+            f"Očekáván HTTP 201, vráceno: {iter_response_info.value.status}"
+        )
+        expect(page).to_have_url(course_detail_page.URL)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        course_detail_page.open(course_id=1)
+        matching_iterations = course_detail_page.iterations.filter(has_text=display_start).filter(
+            has_text=display_end
+        )
+        expect(matching_iterations).to_have_count(1)
+        assert all(status < 500 for status in post_statuses), f"Server vrátil 500: {post_statuses}"
+
+        # Krok 3: Opakované odeslání zcela totožného termínu musí zabránit vzniku duplicity
+        create_iter_page.open(course_id=1)
+        expect(create_iter_page.form).to_be_visible()
+        create_iter_page.fill_iteration_form(
+            start_date=start_iso,
+            end_date=end_iso,
+            day="Pondělí",
+            time="17:00",
+            location=unique_location,
+        )
+        create_iter_page.submit()
+
+        expect(page).to_have_url(create_iter_page.URL_PATTERN)
+        expect(create_iter_page.validation_message).to_be_visible()
+        course_detail_page.open(course_id=1)
+        expect(matching_iterations).to_have_count(1)
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (US-15 AK-1): Neexistující/nečíselné ID běhu (/courses/999999/participants, "
+            "/courses/abc/participants) způsobí pád React aplikace "
+            "(TypeError: Cannot read properties of null (reading 'map')) a prázdnou bílou stránku "
+            "místo srozumitelné 404/chybové stránky."
+        ),
+        strict=True,
+    )
+    def test_tc105_lec_invalid_iteration_id_and_special_chars_in_participants(self, page: Page):
+        """TC-105-LEC: Neplatné/neexistující ID běhu a bezpečné zobrazení speciálních znaků v tabulce."""
+        # 1. ARRANGE: Přihlášení lektora a zachytávání JS chyb, XSS dialogů a HTTP 500
+        courses_page = login_lecturer(page)
+        participants_page = ParticipantsPage(page)
+
+        page_errors: list[str] = []
+        server_errors: list[tuple[int, str]] = []
+        triggered_dialogs: list[str] = []
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+        page.on(
+            "response",
+            lambda r: server_errors.append((r.status, r.url)) if r.status >= 500 else None,
+        )
+        page.on("dialog", lambda d: (triggered_dialogs.append(d.message), d.dismiss()))
+
+        # 2. ACT & ASSERT – Neexistující ID běhu (999999) musí zobrazit srozumitelnou 404 / chybu
+        participants_page.open_by_id("999999")
+        page.wait_for_load_state("networkidle")
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        expect(participants_page.error_or_not_found_message).to_be_visible()
+        assert not page_errors, f"Aplikace spadla s JS chybou pro ID 999999: {page_errors}"
+        assert not server_errors, f"Server vrátil chybu 500 pro ID 999999: {server_errors}"
+
+        # Nečíselné ID běhu (abc) musí zobrazit srozumitelnou 404 / chybu bez pádu aplikace
+        participants_page.open_by_id("abc")
+        page.wait_for_load_state("networkidle")
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        expect(participants_page.error_or_not_found_message).to_be_visible()
+        assert not page_errors, f"Aplikace spadla s JS chybou pro ID abc: {page_errors}"
+        assert not server_errors, f"Server vrátil chybu 500 pro ID abc: {server_errors}"
+
+        # Platný běh: bezpečné vykreslení tabulky účastníků bez XSS
+        participants_page.open(course_id=1)
+        expect(page).to_have_url(participants_page.URL_PATTERN)
+        expect(participants_page.table).to_be_visible()
+        assert not triggered_dialogs, f"Byl spuštěn XSS dialog v tabulce účastníků: {triggered_dialogs}"

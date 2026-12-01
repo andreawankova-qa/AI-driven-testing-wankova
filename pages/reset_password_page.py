@@ -7,10 +7,13 @@ class ResetPasswordPage(BasePage):
     """Page Object reprezentující stránku pro nastavení nového hesla (/reset-password)."""
 
     URL = f"{settings.BASE_URL}/reset-password"
+    TOKEN_URL = f"{settings.BASE_URL}/password-reset"
 
     def __init__(self, page: Page):
         super().__init__(page)
         # Nativní Playwright lokátory s prioritou get_by_test_id
+        self.page_container: Locator = page.get_by_test_id("page_container")
+        self.section: Locator = page.get_by_test_id("reset_password_section")
         self.form: Locator = page.get_by_test_id("reset_password_form")
         self.email_input: Locator = page.get_by_test_id("email_input")
         self.password_input: Locator = page.get_by_test_id("password_input")
@@ -45,4 +48,17 @@ class ResetPasswordPage(BasePage):
         self.password_input.fill(password)
         self.password_again_input.fill(password_again)
         self.submit_button.click()
+        return self
+
+    def open_with_path_token(self, token: str = "", email: str = None):
+        """Otevře stránku pro nastavení nového hesla s tokenem v cestě (/password-reset/<token>)."""
+        url = f"{self.TOKEN_URL}/{token}"
+        if email:
+            url += f"?email={email}"
+        self.navigate_to(url)
+        return self
+
+    def double_click_submit(self):
+        """Provede rychlý dvojklik na tlačítko pro uložení nového hesla."""
+        self.submit_button.dblclick()
         return self

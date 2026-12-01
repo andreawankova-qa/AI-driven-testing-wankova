@@ -3,6 +3,7 @@ Page Object reprezentující chybovou stránku 404 (nenalezená URL adresa).
 """
 
 import re
+from typing import Optional
 from playwright.sync_api import Page, Locator
 from pages.base_page import BasePage
 from config.settings import settings
@@ -30,6 +31,34 @@ class NotFoundPage(BasePage):
         normalized_path = path if path.startswith("/") else f"/{path}"
         self.navigate_to(f"{settings.BASE_URL}{normalized_path}")
         return self
+
+    def open_with_status(self, path: str) -> Optional[int]:
+        """Otevře zadanou URL cestu a vrátí HTTP stavový kód hlavní odpovědi."""
+        normalized_path = path if path.startswith("/") else f"/{path}"
+        response = self.page.goto(f"{settings.BASE_URL}{normalized_path}", wait_until="networkidle")
+        return response.status if response is not None else None
+
+    def has_horizontal_overflow(self) -> bool:
+        """Ověří, zda obsah stránky nepřetéká horizontálně za šířku viewportu."""
+        return bool(
+            self.page.evaluate(
+                "() => document.documentElement.scrollWidth > window.innerWidth + 1"
+            )
+        )
+
+    def has_injected_xss_elements(self) -> bool:
+        """Zkontroluje, zda DOM obsahuje aktivní injektovaný XSS prvek z URL payloadu."""
+        return bool(
+            self.page.evaluate(
+                """() => {
+                    const hasOnerrorImg = Boolean(document.querySelector('img[onerror]'));
+                    const hasAlertScript = Array.from(document.querySelectorAll('script')).some(
+                        (el) => (el.textContent || '').includes('alert(1)')
+                    );
+                    return hasOnerrorImg || hasAlertScript;
+                }"""
+            )
+        )
 
     def click_return_link(self):
         """Klikne na návratový odkaz zpět do aplikace."""

@@ -9,7 +9,9 @@ Architektura testů:
 
 import pytest
 from playwright.sync_api import Page, expect
-from helpers.auth_helpers import login_user
+from helpers.auth_helpers import login_user, register_and_login_user
+from pages.courses_page import CoursesPage
+from pages.home_page import HomePage
 from pages.profile_page import ProfilePage
 
 
@@ -69,4 +71,67 @@ class TestLogoutAndSession:
         expect(profile_page.navbar.login_link).not_to_be_visible()
         expect(profile_page.heading).to_be_visible()
         expect(profile_page.email_input).to_have_value(test_user["email"])
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason="Product Bug: Opakované odhlášení v druhé záložce po ukončení relace vrací HTTP 401, které frontend neošetří a ponechá zobrazené tlačítko 'Odhlásit se'.",
+        strict=True,
+    )
+    def test_tc78_auth_duplicate_logout_double_click_and_two_tabs(self, page: Page):
+        """TC-78-AUTH: Duplicitní odhlášení (rychlý dvojklik a opakované odhlášení ve dvou záložkách)."""
+        # =====================================================================
+        # 1. ARRANGE (Přihlášený izolovaný uživatel v Záložce A na /home a Záložce B na /courses)
+        # =====================================================================
+        register_and_login_user(page)
+        home_page_a = HomePage(page)
+        expect(page).to_have_url(home_page_a.URL, timeout=10000)
+        expect(home_page_a.navbar.logout_button).to_be_visible()
+
+        statuses_a: list[int] = []
+        page.on(
+            "response",
+            lambda r: statuses_a.append(r.status)
+            if "/logout" in r.url and r.request.method == "POST"
+            else None,
+        )
+
+        tab_b = page.context.new_page()
+        try:
+            courses_page_b = CoursesPage(tab_b)
+            courses_page_b.open()
+            expect(courses_page_b.navbar.logout_button).to_be_visible()
+
+            statuses_b: list[int] = []
+            tab_b.on(
+                "response",
+                lambda r: statuses_b.append(r.status)
+                if "/logout" in r.url and r.request.method == "POST"
+                else None,
+            )
+
+            # =================================================================
+            # 2. ACT – Krok 1: Rychlý dvojklik na Odhlásit se v Záložce A
+            # =================================================================
+            home_page_a.navbar.logout_button.dblclick()
+
+            expect(home_page_a.navbar.login_link).to_be_visible()
+            expect(home_page_a.navbar.logout_button).not_to_be_visible()
+            assert all(status < 500 for status in statuses_a), (
+                f"Dvojklik na odhlášení v Záložce A způsobil HTTP 5xx: {statuses_a}"
+            )
+
+            # =================================================================
+            # 2. ACT & 3. ASSERT – Krok 2: Odhlášení v Záložce B s již ukončenou relací
+            # =================================================================
+            with tab_b.expect_response(lambda r: "/logout" in r.url and r.request.method == "POST"):
+                courses_page_b.logout()
+
+            assert all(status < 500 and status != 419 for status in statuses_b), (
+                f"Opakované odhlášení v Záložce B vrátilo chybu 500/419: {statuses_b}"
+            )
+            expect(courses_page_b.navbar.login_link).to_be_visible()
+            expect(courses_page_b.navbar.logout_button).not_to_be_visible()
+        finally:
+            tab_b.close()
+
 

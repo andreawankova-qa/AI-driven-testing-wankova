@@ -38,6 +38,11 @@ class MobileNavbarComponent(NavbarComponent):
         self.hamburger_menu.click()
         return self
 
+    def double_toggle_menu(self):
+        """Provede rychlý dvojklik na tlačítko hamburger menu pro test stability přepínání."""
+        self.hamburger_menu.dblclick()
+        return self
+
     def open_menu(self):
         """Otevře mobilní navigaci, pokud je zobrazen hamburger a seznam odkazů je skrytý."""
         if self.hamburger_menu.is_visible() and not self.links_container.is_visible():

@@ -328,3 +328,91 @@ class TestNavigation:
         # Act & Assert 3 – chybový stav 404
         not_found_page.open("/neexistujici-titulek-404")
         expect(page).to_have_title(expected_title)
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "BR-13 – Product Bug (US-23/TC-116-NAV): Na mezerové (/%20%20%20) i extrémně dlouhé (1000 znaků) "
+            "neexistující URL zobrazuje aplikace prázdnou stránku bez hlášky 404 a bez návratového odkazu."
+        ),
+    )
+    def test_tc116_nav_not_found_404_on_whitespace_and_extreme_long_url(self, page: Page):
+        """TC-116-NAV: Ošetření extrémně dlouhé a mezerové neexistující URL cesty (404 – BVA)."""
+        # Arrange
+        not_found_page = NotFoundPage(page)
+        courses_page = CoursesPage(page)
+        whitespace_path = "/%20%20%20"
+        long_path = "/" + ("a" * 1000)
+
+        # Act & Assert 1 – cesta z enkódovaných mezer /%20%20%20
+        status_whitespace = not_found_page.open_with_status(whitespace_path)
+        assert status_whitespace is not None and status_whitespace < 500, (
+            f"Aplikace vrátila neočekávaný HTTP status {status_whitespace} pro cestu '{whitespace_path}'."
+        )
+        expect(not_found_page.not_found_message).to_be_visible()
+        expect(not_found_page.return_link).to_be_visible()
+
+        # Act & Assert 2 – extrémně dlouhá cesta (1000 znaků), layout bez přetečení a návrat do katalogu
+        status_long = not_found_page.open_with_status(long_path)
+        assert status_long is not None and status_long < 500, (
+            f"Aplikace vrátila neočekávaný HTTP status {status_long} pro extrémně dlouhou URL cestu."
+        )
+        expect(not_found_page.not_found_message).to_be_visible()
+        expect(not_found_page.return_link).to_be_visible()
+        assert not not_found_page.has_horizontal_overflow(), (
+            "Layout stránky 404 způsobuje horizontální přetečení při extrémně dlouhé URL cestě."
+        )
+
+        not_found_page.click_return_link()
+        expect(page).to_have_url(re.compile(r".*/(courses|home)/?$"))
+        expect(courses_page.navbar.container).to_be_visible()
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "BR-13 – Product Bug (US-23/TC-117-NAV): Na neplatných ID (/courses/abc, -1, 0) i neexistujících "
+            "URL s XSS payloadem zobrazuje aplikace prázdnou stránku bez hlášky 404 a bez návratového odkazu."
+        ),
+    )
+    def test_tc117_nav_invalid_course_id_and_xss_payload_in_url_404(self, page: Page):
+        """TC-117-NAV: Neplatný formát ID v URL a speciální znaky / XSS payload v neexistující adrese."""
+        # Arrange
+        not_found_page = NotFoundPage(page)
+        courses_page = CoursesPage(page)
+        dialogs: list[tuple[str, str]] = []
+        page.on("dialog", lambda d: (dialogs.append((d.type, d.message)), d.accept()))
+
+        invalid_id_paths = ("/courses/abc", "/courses/-1", "/courses/0")
+        xss_paths = (
+            "/%3Cscript%3Ealert(1)%3C/script%3E",
+            "/kurzy/%22%3E%3Cimg%20src=x%20onerror=alert(1)%3E",
+        )
+
+        # Act & Assert 1 – neplatné formáty ID kurzu (/courses/abc, /courses/-1, /courses/0)
+        for path in invalid_id_paths:
+            status = not_found_page.open_with_status(path)
+            assert status is not None and status < 500, (
+                f"Aplikace vrátila chybu serveru HTTP {status} pro neplatné ID v URL '{path}'."
+            )
+            expect(not_found_page.not_found_message).to_be_visible()
+            expect(not_found_page.return_link).to_be_visible()
+
+        # Act & Assert 2 – enkódované XSS payloady v URL bez spuštění JS a s korektní 404
+        for xss_path in xss_paths:
+            status = not_found_page.open_with_status(xss_path)
+            assert status is not None and status < 500, (
+                f"Aplikace vrátila chybu serveru HTTP {status} pro XSS URL '{xss_path}'."
+            )
+            assert not dialogs, f"Reflected XSS! Spustil se nativní dialog pro '{xss_path}': {dialogs}"
+            assert not not_found_page.has_injected_xss_elements(), (
+                f"V DOM byl nalezen aktivní XSS prvek po otevření '{xss_path}'."
+            )
+            expect(not_found_page.not_found_message).to_be_visible()
+            expect(not_found_page.return_link).to_be_visible()
+
+        # Act & Assert 3 – návrat zpět do aplikace z 404
+        not_found_page.click_return_link()
+        expect(page).to_have_url(re.compile(r".*/(courses|home)/?$"))
+        expect(courses_page.navbar.container).to_be_visible()

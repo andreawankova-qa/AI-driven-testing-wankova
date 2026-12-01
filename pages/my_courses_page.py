@@ -40,6 +40,10 @@ class MyCoursesPage(BasePage):
         self.navigate_to(self.URL)
         return self
 
+    def get_course_card(self, course_id: int) -> Locator:
+        """Vrátí lokátor karty zapsaného kurzu podle jeho ID."""
+        return self.page.get_by_test_id(f"course_{course_id}")
+
     def click_course_detail(self, card: Locator = None):
         """Rozklikne detail zapsaného kurzu kliknutím na tlačítko 'Chci vidět více'."""
         target_card = card or self.primary_course_card

@@ -318,5 +318,217 @@ class TestLogin:
         expect(login_page.email_error).not_to_be_visible()
         expect(login_page.password_error).not_to_be_visible()
 
+    @pytest.mark.regression
+    def test_tc76_auth_login_boundary_lengths_whitespace_and_invalid_formats(
+        self, page: Page, test_user: dict
+    ):
+        """TC-76-AUTH: Hraniční délky, mezery a neplatné formáty vstupů při přihlášení."""
+        # =====================================================================
+        # 1. ARRANGE
+        # =====================================================================
+        login_page = LoginPage(page)
+        dialogs: list[str] = []
+        page.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
+        login_page.open()
+
+        # =====================================================================
+        # 2. ACT & ASSERT – Krok 1: Pouze mezery v obou polích
+        # =====================================================================
+        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST") as ws_resp:
+            login_page.login("   ", "   ")
+        assert ws_resp.value.status == 422, f"Očekáván HTTP 422 pro mezery, získán {ws_resp.value.status}"
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.email_error).to_be_visible()
+        expect(login_page.email_error).to_have_text("The email field is required.")
+        expect(login_page.password_error).to_be_visible()
+        expect(login_page.password_error).to_have_text("The password field is required.")
+
+        # =====================================================================
+        # 2. ACT & ASSERT – Krok 2: Částečně prázdný formulář
+        # =====================================================================
+        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST"):
+            login_page.login(test_user["email"], "")
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.password_error).to_be_visible()
+        expect(login_page.password_error).to_have_text("The password field is required.")
+
+        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST"):
+            login_page.login("", test_user["password"])
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.email_error).to_be_visible()
+        expect(login_page.email_error).to_have_text("The email field is required.")
+
+        # =====================================================================
+        # 2. ACT & ASSERT – Krok 3: Neplatné formáty e-mailu a extrémně dlouhé vstupy
+        # =====================================================================
+        for invalid_email in ["neplatny-email", "user @example.com", "<script>@example.com"]:
+            login_page.login(invalid_email, "PlatneHeslo123")
+            expect(page).to_have_url(login_page.URL)
+            expect(login_page.login_button).to_be_visible()
+            assert login_page.is_email_valid_html5() is False, (
+                f"HTML5 validace měla odmítnout neplatný e-mail '{invalid_email}'"
+            )
+        assert dialogs == [], f"Neplatný e-mail s XSS spustil dialog: {dialogs}"
+
+        long_email = f"{'a' * 300}@example.com"
+        long_password = "x" * 300
+        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST") as long_resp:
+            login_page.login(long_email, long_password)
+        assert long_resp.value.status < 500, f"Extrémně dlouhý vstup způsobil HTTP {long_resp.value.status}"
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.email_error).to_be_visible()
+
+        # =====================================================================
+        # 2. ACT & 3. ASSERT – Krok 4: Heslo obalené mezerami se neořezává
+        # =====================================================================
+        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST") as padded_resp:
+            login_page.login(test_user["email"], f" {test_user['password']} ")
+        assert padded_resp.value.status == 422, (
+            f"Očekáván HTTP 422 pro heslo s mezerami, získán {padded_resp.value.status}"
+        )
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.email_error).to_be_visible()
+        expect(login_page.email_error).to_contain_text(re.compile(r"credentials|match", re.IGNORECASE))
+
+    @pytest.mark.regression
+    def test_tc77_auth_login_double_click_idempotence(self, page: Page, test_user: dict):
+        """TC-77-AUTH: Idempotence přihlášení při rychlém dvojkliku na odesílací tlačítko."""
+        # =====================================================================
+        # 1. ARRANGE
+        # =====================================================================
+        login_page = LoginPage(page)
+        courses_page = CoursesPage(page)
+        login_statuses: list[int] = []
+        page.on(
+            "response",
+            lambda r: login_statuses.append(r.status)
+            if "/login" in r.url and r.request.method == "POST"
+            else None,
+        )
+        login_page.open()
+
+        # =====================================================================
+        # 2. ACT – Vyplnění platných údajů a rychlý dvojklik na Přihlásit
+        # =====================================================================
+        login_page.fill_email(test_user["email"])
+        login_page.fill_password(test_user["password"])
+        login_page.double_click_login()
+
+        # =====================================================================
+        # 3. ASSERT – Routing + Session + Privátní navigace bez CSRF/500 chyby
+        # =====================================================================
+        expect(page).to_have_url(courses_page.URL, timeout=10000)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        expect(courses_page.navbar.my_courses_link).to_be_visible()
+        expect(courses_page.navbar.profile_link).to_be_visible()
+        assert all(status < 500 and status != 419 for status in login_statuses), (
+            f"Rychlý dvojklik při přihlášení vrátil chybový status: {login_statuses}"
+        )
+
+    @pytest.mark.smoke
+    def test_tc87_auth_rate_limiting_boundary_fifth_attempt_and_lockout_blocks_valid_password(self, page: Page):
+        """TC-87-AUTH: Hraniční hodnoty rate limitingu (5. úspěšný pokus a blokace správného hesla)."""
+        # =====================================================================
+        # 1. ARRANGE (Izolovaný nově registrovaný účet s čistým počítadlem)
+        # =====================================================================
+        login_page = LoginPage(page)
+        courses_page = CoursesPage(page)
+        user = generate_random_user(name_prefix="RateBVA P1")
+        invalid_password = "Spatne123"
+
+        register_and_login_user(page, user)
+        logout_user(page)
+
+        # =====================================================================
+        # 2. ACT & ASSERT – Krok 1: 4 neúspěchy + 5. pokus se správným heslem (hranice max)
+        # =====================================================================
+        login_page.open()
+        for _ in range(4):
+            with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST"):
+                login_page.login(user["email"], invalid_password)
+            expect(login_page.email_error).to_be_visible()
+
+        login_page.login(user["email"], user["password"])
+        expect(page).to_have_url(courses_page.URL, timeout=10000)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+
+        # =====================================================================
+        # 2. ACT – Krok 2: Odhlášení a 5 neúspěšných pokusů pro aktivaci blokace
+        # =====================================================================
+        logout_user(page)
+        login_page.open()
+        for _ in range(5):
+            with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST"):
+                login_page.login(user["email"], invalid_password)
+            expect(login_page.email_error).to_be_visible()
+
+        # =====================================================================
+        # 2. ACT & 3. ASSERT – Krok 3: Pokus se SPRÁVNÝM heslem během aktivní blokace
+        # =====================================================================
+        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST") as blocked_resp:
+            login_page.login(user["email"], user["password"])
+        assert blocked_resp.value.status == 422, (
+            f"Očekáván HTTP 422 při aktivní blokaci, získán {blocked_resp.value.status}"
+        )
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.email_error).to_be_visible()
+        expect(login_page.email_error).to_contain_text(
+            re.compile(r"Too many login attempts.*\d+\s*seconds", re.IGNORECASE)
+        )
+        expect(login_page.navbar.login_link).to_be_visible()
+
+    @pytest.mark.regression
+    def test_tc88_auth_rate_limiting_resilience_normalization_reload_and_account_isolation(self, page: Page):
+        """TC-88-AUTH: Odolnost rate limitingu proti obcházení normalizací e-mailu, reloadem a izolace účtů."""
+        # =====================================================================
+        # 1. ARRANGE (Dva nezávislé izolované účty)
+        # =====================================================================
+        login_page = LoginPage(page)
+        courses_page = CoursesPage(page)
+        user_a = generate_random_user(name_prefix="RateIso A")
+        user_b = generate_random_user(name_prefix="RateIso B")
+        invalid_password = "Spatne123"
+
+        register_and_login_user(page, user_a)
+        logout_user(page)
+        register_and_login_user(page, user_b)
+        logout_user(page)
+
+        # =====================================================================
+        # 2. ACT – Krok 1: 3 pokusy (lowercase) + reload (F5) + 2 pokusy (UPPER) + 6. pokus (padded)
+        # =====================================================================
+        login_page.open()
+        for _ in range(3):
+            with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST"):
+                login_page.login(user_a["email"], invalid_password)
+            expect(login_page.email_error).to_be_visible()
+
+        page.reload(wait_until="networkidle")
+
+        for _ in range(2):
+            with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST"):
+                login_page.login(user_a["email"].upper(), invalid_password)
+            expect(login_page.email_error).to_be_visible()
+
+        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST"):
+            login_page.login(f"  {user_a['email'].capitalize()}  ", invalid_password)
+
+        # =====================================================================
+        # 3. ASSERT – Krok 1: Rate limit nelze obejít velikostí písmen, mezerami ani reloadem
+        # =====================================================================
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.email_error).to_be_visible()
+        expect(login_page.email_error).to_contain_text(
+            re.compile(r"Too many login attempts.*\d+\s*seconds", re.IGNORECASE)
+        )
+
+        # =====================================================================
+        # 2. ACT & 3. ASSERT – Krok 2: Izolace účtů (druhý účet není zablokován)
+        # =====================================================================
+        login_page.login(user_b["email"], user_b["password"])
+        expect(page).to_have_url(courses_page.URL, timeout=10000)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+
+
 
 

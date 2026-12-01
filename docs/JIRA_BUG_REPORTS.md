@@ -26,6 +26,16 @@ Každá zaznamenaná chyba má přiděleno unikátní identifikační číslo (`
 | [**BR-15**](#br-15-nav-chybějící-chybová-zpráva-při-selhání-načítání-obsahu-z-api-get-http-500-síťová-chyba) | `NAV` | Chybějící chybová zpráva při selhání načítání obsahu z API (GET HTTP 500 / síťová chyba) | **High** | **Medium** | US-25, US-22 | 🔴 Otevřeno |
 | [**BR-16**](#br-16-nav-falešný-úspěch-proběhla-úspěšná-registrace-při-chybě-post-apicoursesenroll-a-tiché-přesměrování-formulářů-při-http-500) | `NAV` | Falešný úspěch „proběhla úspěšná registrace“ při chybě POST /api/courses/enroll a tiché přesměrování formulářů při HTTP 500 | **High** | **High** | US-25, US-11 | 🔴 Otevřeno |
 | [**BR-17**](#br-17-nav-chybějící-jednotná-potvrzovací-zpětná-vazba-v-dom-po-úspěšném-uložení-profilu-a-odeslání-formulářů) | `NAV` | Chybějící jednotná potvrzovací zpětná vazba v DOM po úspěšném uložení profilu a odeslání formulářů | **Medium** | **Low** | US-25, US-17 | 🔴 Otevřeno |
+| [**BR-18**](#br-18-auth-registrace-přijme-neplatný-e-mail-bez-tld-např-janexample-a-založí-účet) | `AUTH` | Registrace přijme neplatný e-mail bez TLD (např. `jan@example`) a založí účet | **Medium** | **Medium** | US-01 | 🔴 Otevřeno |
+| [**BR-19**](#br-19-auth-neošetřený-http-401419-ve-druhé-záložce-po-odhlášení--tiché-přesměrování-na-home-a-přihlášené-ui) | `AUTH / SEC` | Neošetřený HTTP 401/419 ve druhé záložce po odhlášení – tiché přesměrování na `/home` a přihlášené UI | **High** | **Medium** | US-03, US-18 | 🔴 Otevřeno |
+| [**BR-20**](#br-20-auth-obnova-hesla-forgot-password-umožňuje-owasp-enumeraci-účtů-422-a-pro-existující-e-mail-padá-na-smtp-http-500) | `AUTH` | Obnova hesla `/forgot-password` umožňuje OWASP enumeraci účtů (422) a pro existující e-mail padá na SMTP HTTP 500 | **High** | **High** | US-04 | 🔴 Otevřeno |
+| [**BR-21**](#br-21-crs-neexistující-id-kurzu-courses999999-a-běhu-účastníků-způsobí-pád-reactu-typeerror-a-bílou-stránku) | `CRS / LEC` | Neexistující ID kurzu (`/courses/999999`) a běhu účastníků způsobí pád Reactu (`TypeError`) a bílou stránku | **Medium** | **Medium** | US-09, US-15 | 🔴 Otevřeno |
+| [**BR-22**](#br-22-enr-přímý-zápis-přes-url-na-plný-běh-i-souběžný-zápis-na-poslední-místo-překročí-maximální-kapacitu-kurzu) | `ENR / CRS` | Přímý zápis přes URL na plný běh i souběžný zápis na poslední místo překročí maximální kapacitu kurzu | **High** | **High** | US-10, US-11 | 🔴 Otevřeno |
+| [**BR-23**](#br-23-enr-chyby-validace-telefonu-a-ičo-při-zápisu--256znakový-telefon-shodí-db-http-500-a-ičo-s-úvodní-nulou-vrací-http-422) | `ENR` | Chyby validace telefonu a IČO při zápisu – 256znakový telefon shodí DB (HTTP 500) a IČO s úvodní nulou vrací HTTP 422 | **High** | **High** | US-11 | 🔴 Otevřeno |
+| [**BR-24**](#br-24-lec-formulář-tvorby-kurzu-coursescreate-nevaliduje-typ-souboru-ani-5-toleranci-poměru-stran-169) | `LEC` | Formulář tvorby kurzu (`/courses/create`) nevaliduje typ souboru ani 5% toleranci poměru stran 16:9 | **Medium** | **Medium** | US-13 | 🔴 Otevřeno |
+| [**BR-25**](#br-25-lec-vypsání-běhu-kurzu-přijme-datum_konec--datum_zacatek-http-201-povolí-duplicitní-běh-a-ignoruje-422-u-mezerového-místa) | `LEC` | Vypsání běhu kurzu přijme `datum_konec < datum_zacatek` (HTTP 201), povolí duplicitní běh a ignoruje 422 u mezerového místa | **Medium** | **Medium** | US-14 | 🔴 Otevřeno |
+| [**BR-26**](#br-26-prf-chybná-validace-profilu--nelze-vymazat-nepovinné-ičotelefon-telefon-akceptuje-písmena-a-e-mail-se-neořezává) | `PRF` | Chybná validace profilu – nelze vymazat nepovinné IČO/telefon, telefon akceptuje písmena a e-mail se neořezává | **Medium** | **Medium** | US-17 | 🔴 Otevřeno |
+| [**BR-27**](#br-27-nav-mobilní-navigační-menu-se-po-kliknutí-na-položku-automaticky-nezavře-a-překrývá-obsah-stránky) | `NAV` | Mobilní navigační menu se po kliknutí na položku automaticky nezavře a překrývá obsah stránky | **Low** | **Low** | US-24 | 🔴 Otevřeno |
 
 > [!NOTE]
 > **Životní cyklus stavů incidentu:** `🔴 Otevřeno (Open)` ➔ `🟡 V řešení (In Progress)` ➔ `🟢 Vyřešeno (Closed / Verified)`  
@@ -1512,6 +1522,818 @@ DOM obsah: Pouze navigace + "Vítej uživateli Test Tester!" (žádný toast / b
 #### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
 1. **Frontend (globální notifikační komponenta):**  
    Zavést jednotný toast/banner systém (např. v root layoutu s `role="status"` / `data-testid="toast_success"`), který nahradí `window.alert()` u zápisu a zobrazí potvrzení po uložení profilu i odeslání obnovy hesla.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+
+---
+
+### 🐞 BR-18 [AUTH]: Registrace přijme neplatný e-mail bez TLD (např. jan@example) a založí účet
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[AUTH/Validace] Registrační formulář přijme neplatný e-mail bez domény nejvyšší úrovně (TLD) a vytvoří účet`
+* **Komponenta:** Frontend / Backend API / Registrace
+* **Závažnost (Severity):** Medium (Umožňuje registraci účtů s nedoručitelnou e-mailovou adresou bez TLD)
+* **Priorita (Priority):** Medium (Porušení validačních pravidel formátu e-mailu v US-01)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-01: Registrace zákaznického účtu s automatickým přihlášením`](požadavky_ust_podle_src.md#us-01-registrace-zákaznického-účtu-s-automatickým-přihlášením)
+* **Související Test Casy:**
+  - `TC-74-AUTH` (v [`tests/auth/test_register.py`](../tests/auth/test_register.py), `test_tc74_auth_registration_invalid_email_formats_and_xss_name`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Registrační formulář na `/register` i backendový endpoint `POST /register` akceptují formálně neplatnou e-mailovou adresu bez domény nejvyšší úrovně (TLD), např. `verify.tld.20261201.1804@example`. Místo zobrazení validační chyby u pole E-mail dojde k založení účtu (`HTTP 204`) a automatickému přihlášení uživatele na `/home`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Uživatel je nepřihlášen (Guest) na stránce `http://testovani.kitner.cz/register`.
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Otevři `http://testovani.kitner.cz/register`.
+2. Vyplň Jméno `Verify TLD`, E-mail `verify.tld.20261201.1804@example`, Heslo i Potvrzení hesla `BezpecneHeslo123`.
+3. Klikni na tlačítko „Zaregistrovat se“.
+4. Sleduj síťovou odpověď `POST /register` a výslednou stránku.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Klientská i serverová validace odmítne e-mail bez TLD (`HTTP 422`), uživatel zůstane na `/register` a u pole E-mail se zobrazí validační chybová hláška.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `POST http://testovani.kitner.cz/register` vrátí `HTTP 204`, následné `GET /api/user` vrátí `HTTP 200` a uživatel je přihlášen a přesměrován na `/home` (`Vítej uživateli Verify TLD!`).
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Vznikají účty s nedoručitelnou e-mailovou adresou (nemožnost obnovy hesla ani doručení organizačních informací ke kurzům).
+* **Dopad na testování:** Blokuje průchod `TC-74-AUTH` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-18_20261201_1811.png`
+* **Síťový log z prohlížeče:**
+
+```text
+POST http://testovani.kitner.cz/register -> 204 No Content (email: "verify.tld.20261201.1804@example")
+GET http://testovani.kitner.cz/api/user -> 200 OK
+Final URL: http://testovani.kitner.cz/home ("Vítej uživateli Verify TLD!")
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend (Laravel Validation):** Zpřísnit pravidlo validace e-mailu z `email` na `email:rfc,dns` nebo explicitně vyžadovat platnou TLD část domény (regex s tečkou a min. 2 znaky TLD).
+2. **Frontend:** Sjednotit klientskou validaci pole E-mail s backendovým pravidlem.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-19 [AUTH]: Neošetřený HTTP 401/419 ve druhé záložce po odhlášení – tiché přesměrování na /home a přihlášené UI
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[AUTH/SEC] Po odhlášení v jiné záložce frontend ignoruje HTTP 401/419, tiše přesměruje na /home a ponechá přihlášené UI`
+* **Komponenta:** Frontend / Správa sezení / Autentizace
+* **Závažnost (Severity):** High (Zavádějící stav autentizace a falešný dojem úspěšného uložení privátní operace po zániku relace)
+* **Priorita (Priority):** Medium (Problém při práci ve více záložkách prohlížeče)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-03: Bezpečné odhlášení ze systému`](požadavky_ust_podle_src.md#us-03-bezpečné-odhlášení-ze-systému)
+  - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
+* **Související Test Casy:**
+  - `TC-78-AUTH` (v [`tests/auth/test_logout.py`](../tests/auth/test_logout.py))
+  - `TC-111-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py))
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Pokud má přihlášený uživatel otevřenou aplikaci ve dvou záložkách (Záložka A na `/profile`, Záložka B na `/home`) a v Záložce B se odhlásí, následné kliknutí na „Uložit“ v Záložce A (nebo na „Odhlásit se“) obdrží ze serveru zamítnutí `HTTP 401 Unauthorized` (příp. `HTTP 419 CSRF token mismatch`). Frontend však tuto chybu vůbec nezpracuje: nevymaže lokální auth stav, nezobrazí informaci o vypršelém sezení, bez upozornění přesměruje Záložku A na `/home` a nadále zobrazuje přihlášené rozhraní (`Odhlásit se`, `Můj Profil`, `Vítej uživateli Test Tester!`).
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Přihlášený zákazník (`tester@kitner.cz` / `TajneHeslo123`) se dvěma otevřenými záložkami: Záložka A na `/profile`, Záložka B na `/home`.
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se jako zákazník (`tester@kitner.cz` / `TajneHeslo123`) a otevři `http://testovani.kitner.cz/profile` (Záložka A) a `http://testovani.kitner.cz/home` (Záložka B).
+2. V Záložce B klikni na „Odhlásit se“ a vyčkej na dokončení odhlášení.
+3. Přepni zpět do Záložky A a klikni na tlačítko „Uložit“ (příp. „Odhlásit se“).
+4. Sleduj síťovou odpověď v DevTools a výsledný stav UI v Záložce A.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Při odpovědi `HTTP 401`/`419` frontend okamžitě vyčistí lokální stav přihlášení, zobrazí informaci o ukončení sezení (neuloží změnu) a přesměruje uživatele na veřejnou stránku `/courses` nebo `/login` se zobrazením tlačítka „Přihlásit se“.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `POST http://testovani.kitner.cz/api/users/edit` vrátí `HTTP 401 Unauthorized` (resp. `HTTP 419` dle stavu tokenu), ale frontend chybu ignoruje, tiše přesměruje na `/home` a ponechá v navigaci `Odhlásit se` a `Můj Profil`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Uživatel se mylně domnívá, že změny profilu byly uloženy a že je stále přihlášen.
+* **Dopad na testování:** Blokuje průchod `TC-78-AUTH` a `TC-111-SEC` (označeny `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-19_20261201_1820.png`
+* **Síťový log z prohlížeče:**
+
+```text
+POST http://testovani.kitner.cz/api/users/edit -> 401 Unauthorized
+Console: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+Final URL in Tab A: http://testovani.kitner.cz/home (UI stále zobrazuje "Vítej uživateli Test Tester!" a "Odhlásit se")
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (Axios / Fetch interceptor):** Přidat globální response interceptor pro `HTTP 401` a `HTTP 419`, který vynuluje uživatelský stav (auth store), zruší tiché přesměrování na `/home` a přesměruje na `/login` nebo `/courses` s hláškou o vypršení relace.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-20 [AUTH]: Obnova hesla /forgot-password umožňuje OWASP enumeraci účtů (422) a pro existující e-mail padá na SMTP HTTP 500
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[AUTH/Security] /forgot-password prozrazuje neexistující účty (HTTP 422) a pro existující účet padá na SMTP HTTP 500`
+* **Komponenta:** Backend API / Autentizace / Obnova hesla
+* **Závažnost (Severity):** High (Nefunkční obnova hesla pro existující účty + bezpečnostní zranitelnost enumerace účtů)
+* **Priorita (Priority):** High (Blokuje kompletní proces obnovy zapomenutého hesla v US-04)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-04: Žádost o obnovu zapomenutého hesla`](požadavky_ust_podle_src.md#us-04-žádost-o-obnovu-zapomenutého-hesla)
+* **Související Test Casy:**
+  - `TC-79-AUTH`, `TC-80-AUTH`, `TC-81-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Formulář obnovy hesla na `/forgot-password` vykazuje dvě závažné vady:
+1. Při zadání formálně platného, ale **neregistrovaného** e-mailu vrátí backend `HTTP 422` a UI zobrazí anglickou zprávu `We can't find a user with that email address.`, čímž útočníkovi umožňuje spolehlivě ověřovat existenci registrovaných e-mailů (OWASP User Enumeration).
+2. Při zadání **existujícího** e-mailu (např. `tester@kitner.cz`) spadne `POST /forgot-password` s `HTTP 500 Internal Server Error` (selhání autentizace na SMTP serveru) a uživatel neobdrží žádné potvrzení ani chybovou zprávu.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Nepřihlášený uživatel na `http://testovani.kitner.cz/forgot-password`.
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Otevři `http://testovani.kitner.cz/forgot-password`.
+2. Zadej neregistrovaný e-mail `neexistujici.verify.20261201@example.com` a odešli formulář; zkontroluj zprávu v UI a HTTP status.
+3. Následně zadej existující e-mail `tester@kitner.cz` a odešli formulář; zkontroluj síťovou odpověď `POST /forgot-password`.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Pro existující i neexistující formálně platný e-mail vrátí aplikace jednotnou neutrální zprávu (ochrana proti enumeraci účtů) a pro existující e-mail spolehlivě odešle resetovací odkaz bez chyby `HTTP 500`.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Neexistující e-mail: `HTTP 422` + zobrazení `We can't find a user with that email address.`
+* Existující e-mail: `HTTP 500 Internal Server Error` (chyba SMTP autentizace na backendu) bez uživatelské zpětné vazby.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Bezpečnostní klasifikace:** OWASP Identification and Authentication Failures (Account Enumeration).
+* **Byznysový dopad:** Žádný uživatel si nemůže obnovit zapomenuté heslo.
+* **Dopad na testování:** Blokuje průchod `TC-79-AUTH`, `TC-80-AUTH` a `TC-81-AUTH` (označeny `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-20_20261201_1811.png`
+* **Síťový log z prohlížeče:**
+
+```text
+1) POST http://testovani.kitner.cz/forgot-password (neexistujici.verify.20261201@example.com) -> 422 Unprocessable Content
+   UI text: "We can't find a user with that email address."
+2) POST http://testovani.kitner.cz/forgot-password (tester@kitner.cz) -> 500 Internal Server Error (SMTP auth failure)
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend (SMTP konfigurace):** Opravit přihlašovací údaje SMTP serveru (příp. přepnout testovací prostředí na Mailpit/Log mailer).
+2. **Backend (Anti-enumeration):** Při `Password::INVALID_USER` i `Password::RESET_LINK_SENT` vracet jednotnou úspěšnou odpověď a jednotný český text v UI.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-21 [CRS]: Neexistující ID kurzu (/courses/999999) a běhu účastníků způsobí pád Reactu (TypeError) a bílou stránku
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[CRS/LEC] Neexistující ID kurzu (/courses/999999) i běhu účastníků shodí React komponentu (TypeError) na bílou stránku`
+* **Komponenta:** Frontend / Detail kurzu / Seznam účastníků
+* **Závažnost (Severity):** Medium (Neošetřená runtime výjimka v Reactu způsobí pád celého UI na bílou obrazovku)
+* **Priorita (Priority):** Medium (Závažná UX chyba při neplatném/zastaralém odkazu na kurz nebo běh)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-09: Zobrazení detailu kurzu a vypsaných termínů`](požadavky_ust_podle_src.md#us-09-zobrazení-detailu-kurzu-a-vypsaných-termínů)
+  - [`US-15: Zobrazení seznamu přihlášených účastníků pro lektora`](požadavky_ust_podle_src.md#us-15-zobrazení-seznamu-přihlášených-účastníků-pro-lektora)
+* **Související Test Casy:**
+  - `TC-90-CRS` (v [`tests/courses/test_courses.py`](../tests/courses/test_courses.py))
+  - `TC-105-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py))
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Při otevření detailu neexistujícího kurzu (`/courses/999999`) nebo neexistujícího/nečíselného ID běhu v seznamu účastníků (`/courses/999999/participants`, `/courses/abc/participants`) vrátí backend korektně `HTTP 404 Not Found`. Frontendová React komponenta však předpokládá nenulový datový objekt a bez kontroly přistupuje k vlastnostem (`null.uploaded_file` resp. `null.map`), což vyvolá neošetřenou výjimku `Uncaught TypeError` a kompletně zbourá celý DOM na bílou prázdnou stránku.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Testovací prostředí `http://testovani.kitner.cz` je dostupné (pro `/courses/999999/participants` přihlášený lektor).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Otevři v prohlížeči URL `http://testovani.kitner.cz/courses/999999`.
+2. Zkontroluj zobrazený obsah stránky, záložku Network a Console v Chrome DevTools.
+3. *(Obdobně jako lektor otevři `http://testovani.kitner.cz/courses/999999/participants`.)*
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Aplikace bezpečně zpracuje odpověď `HTTP 404` z API, zobrazí srozumitelnou stránku 404 / chybovou hlášku (*„Kurz nebyl nalezen“*) s odkazem pro návrat do katalogu a nevyhodí neošetřený `TypeError`.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `GET /api/courses/999999/iterations` vrátí `HTTP 404`, v konzoli se vypíše `Uncaught TypeError: Cannot read properties of null (reading 'uploaded_file')` (u účastníků `reading 'map'`) a zobrazí se čistá bílá stránka bez navigace i obsahu.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Uživatel s neplatným nebo starým odkazem na kurz zůstane na prázdné bílé obrazovce bez možnosti návratu do aplikace.
+* **Dopad na testování:** Blokuje průchod `TC-90-CRS` a `TC-105-LEC` (označeny `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-21_20261201_1811.png`
+* **Konzole a síť v prohlížeči:**
+
+```text
+GET http://testovani.kitner.cz/api/courses/999999/iterations -> 404 Not Found
+Console: Uncaught TypeError: Cannot read properties of null (reading 'uploaded_file')
+UI: Prázdná bílá stránka (RootWebArea bez obsahu)
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (Error Boundary & Null Guards):** Přidat kontrolu `!course` / `error === 404` před vykreslením detailu kurzu a seznamu účastníků, a obalit router React `ErrorBoundary` komponentou s fallbackem na stránku 404.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-22 [ENR]: Přímý zápis přes URL na plný běh i souběžný zápis na poslední místo překročí maximální kapacitu kurzu
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[ENR/CRS] Backend nekontroluje maximální kapacitu běhu – přímý zápis přes URL i souběh překročí kapacitu (např. 13/12)`
+* **Komponenta:** Backend API / Zápis na kurz (Enrollment)
+* **Závažnost (Severity):** High (Porušení klíčového byznys pravidla kapacity kurzů – overbooking bez ochrany na serveru)
+* **Priorita (Priority):** High (Přímý dopad na kapacitu výuky a integritu objednávek)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-10: Vizuální indikace a zamezení zápisu při naplněné kapacitě`](požadavky_ust_podle_src.md#us-10-vizuální-indikace-a-zamezení-zápisu-při-naplněné-kapacitě)
+  - [`US-11: Nezávazná registrace na běh kurzu s validací IČO a telefonu`](požadavky_ust_podle_src.md#us-11-nezávazná-registrace-na-běh-kurzu-s-validací-ičo-a-telefonu)
+* **Související Test Casy:**
+  - `TC-91-CRS` (v [`tests/courses/test_courses.py`](../tests/courses/test_courses.py))
+  - `TC-96-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py))
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Omezení kapacity běhu kurzu je řešeno pouze skrytím tlačítka registrace na frontendu. Pokud zákazník otevře přímo URL objednávkového formuláře plně obsazeného běhu (`/courses/<iteration_id>/register`, např. při `12/12`), nebo pokud dva zákazníci odešlou zápis současně na poslední volné místo `(N-1)/N`, backendový endpoint `POST /api/courses/enroll/<iteration_id>` neověřuje volnou kapacitu (ani atomicky v transakci), vrátí `HTTP 200 OK` (`{"message":"Successfully enrolled"}`) a zvýší obsazenost nad maximální limit (např. `13/12`, `2/1`, na `/courses/1` dokonce `206/12`).
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Přihlášený zákazník (`tester@kitner.cz` / `TajneHeslo123`).
+2. Na `/courses/1` existuje plně obsazený běh (`iteration_id = 3`, výchozí `Kapacita: 12/12`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se jako zákazník (`tester@kitner.cz` / `TajneHeslo123`).
+2. Zadej přímo do adresního řádku URL objednávkového formuláře plně obsazeného běhu: `http://testovani.kitner.cz/courses/3/register`.
+3. Vyplň platný telefon `777123456` a IČO `25596641` a klikni na „Nezávazná registrace“.
+4. Zkontroluj odpověď `POST /api/courses/enroll/3` a výslednou obsazenost běhu na `http://testovani.kitner.cz/courses/1`.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Backend atomicky ověří volnou kapacitu běhu, přímý zápis na plný běh odmítne (`HTTP 409 Conflict` / `422`) s hláškou o naplněné kapacitě a obsazenost nikdy nepřekročí maximum (`12/12`).
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `POST http://testovani.kitner.cz/api/courses/enroll/3` vrátí `HTTP 200 OK` (`{"message":"Successfully enrolled"}`), zobrazí se `alert: proběhla úspěšná registrace.` a na `/courses/1` vzroste kapacita běhu na **`13/12`**.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Overbooking kurzů nad fyzickou/organizační kapacitu učeben a lektorů.
+* **Bezpečnostní klasifikace:** Business Logic Flaw / Race Condition (chybějící server-side enforcement).
+* **Dopad na testování:** Blokuje průchod `TC-91-CRS` a `TC-96-ENR` (označeny `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-22_20261201_1820.png`
+* **Síťový log z prohlížeče:**
+
+```text
+POST http://testovani.kitner.cz/api/courses/enroll/3 -> 200 OK {"message":"Successfully enrolled"}
+Detail /courses/1 (iteration_id=3): Kapacita: 12/12 -> 13/12 (a 1. běh vykazuje 206/12)
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend API:** Zápis obalit do DB transakce s pesimistickým zámkem (`SELECT ... FOR UPDATE` na řádku iterace), zkontrolovat `enrolled_count < course.capacity` a při naplnění vrátit `HTTP 409 Conflict`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-23 [ENR]: Chyby validace telefonu a IČO při zápisu – 256znakový telefon shodí DB (HTTP 500) a IČO s úvodní nulou vrací HTTP 422
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[ENR/Validace] Zápis na kurz: 256znakový telefon shodí DB (HTTP 500 SQLSTATE 22001), IČO s úvodní nulou vrací HTTP 422 a FE hlásí falešný úspěch`
+* **Komponenta:** Backend API / Frontend / Zápis na kurz (Enrollment)
+* **Závažnost (Severity):** High (Pád DB s únikem stack trace při dlouhém telefonu + odmítání reálných českých IČO s úvodní nulou)
+* **Priorita (Priority):** High (Blokuje firmy/organizace s IČO začínajícím nulou, např. UK `00216208`, a způsobuje SQL 500 chyby)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-11: Nezávazná registrace na běh kurzu s validací IČO a telefonu`](požadavky_ust_podle_src.md#us-11-nezávazná-registrace-na-běh-kurzu-s-validací-ičo-a-telefonu)
+* **Související Test Casy:**
+  - `TC-92-ENR`, `TC-93-ENR`, `TC-94-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py))
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Validace polí Telefon a IČO na formuláři zápisu `/courses/<id>/register` a endpointu `POST /api/courses/enroll/<id>` obsahuje tři závažné chyby:
+1. **Chybějící max. délka telefonu:** Telefon o délce 256 číslic projde na server, kde databáze spadne s `HTTP 500` (`SQLSTATE[22001]: Data too long for column 'phone'`) včetně výpisu plného Laravel stack trace.
+2. **Platné IČO s úvodní nulou (`00216208`):** Klientská validace jej správně přijme, ale backend jej odmítne s `HTTP 422` (`The ico field must be an integer.`), protože IČO chybně validuje jako integer místo 8znakového řetězce.
+3. **Chybějící `trim` a falešný úspěch:** Hodnoty s okrajovými mezerami (`"  25596641  "`) nejsou oříznuty a při obou chybách (`422` i `500`) frontend zobrazí falešné `alert: proběhla úspěšná registrace.` a přesměruje na `/my-courses`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Přihlášený zákazník (`tester@kitner.cz` / `TajneHeslo123`) na objednávkovém formuláři volného běhu (např. `http://testovani.kitner.cz/courses/1577/register`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Otevři `http://testovani.kitner.cz/courses/1577/register`, zadej IČO `00216208` a telefon `777123456` a formulář odešli; zkontroluj odpověď `POST /api/courses/enroll/1577`.
+2. Znovu otevři tentýž formulář, zadej IČO `25596641` a telefon délky 256 číslic (`7` × 256) a formulář odešli; zkontroluj odpověď `POST /api/courses/enroll/1577`.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Platné 8místné IČO s úvodními nulami (`00216208`) je přijato a uloženo jako řetězec včetně úvodních nul.
+* Nadměrně dlouhý telefon (256 číslic) je odmítnut validační chybou (`HTTP 422`) bez pádu DB (`HTTP 500`) a bez falešného potvrzení registrace.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Pro `00216208`: `HTTP 422 {"message":"The ico field must be an integer."}`, UI přesto hlásí úspěšnou registraci.
+* Pro 256znakový telefon: `HTTP 500 SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'phone'`, UI přesto hlásí úspěšnou registraci.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Veřejné instituce a starší subjekty s IČO začínajícím `0` (např. univerzity, obce) nemohou dokončit zápis se svým IČO.
+* **Bezpečnostní dopad:** Únik detailů databázového schématu a stack trace v `HTTP 500` odpovědi.
+* **Dopad na testování:** Blokuje průchod `TC-92-ENR`, `TC-93-ENR` a `TC-94-ENR` (označeny `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-23_20261201_1820.png`
+* **Síťový log z prohlížeče:**
+
+```text
+Test A (ico="00216208"): POST /api/courses/enroll/1577 -> 422 {"message":"The ico field must be an integer."}
+Test B (phone=256 digits): POST /api/courses/enroll/1577 -> 500 SQLSTATE[22001]: Data too long for column 'phone'
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend:** Změnit validaci `ico` z `integer` na `nullable|string|regex:/^\d{8}$/` + modulo 11; přidat `max:20` na pole `phone`; aplikovat `trim` na oba vstupy.
+2. **Frontend:** Zpracovat chybové stavy `422`/`500` a nezobrazovat falešné potvrzení úspěchu.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-24 [LEC]: Formulář tvorby kurzu (/courses/create) nevaliduje typ souboru ani 5% toleranci poměru stran 16:9
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[LEC/Validace] Vytvoření kurzu (/courses/create) přijme neobrazový soubor (.txt) i obrázek mimo 5% toleranci 16:9 (HTTP 201)`
+* **Komponenta:** Frontend / Backend API / Správa kurzů (Lektor)
+* **Závažnost (Severity):** Medium (Porušení validace nahrávaných souborů a poměru stran náhledu v US-13)
+* **Priorita (Priority):** Medium (Riziko nahrání neplatných souborů a rozbitých náhledů v katalogu)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-13: Vytvoření nového kurzu s kontrolou poměru stran obrázku`](požadavky_ust_podle_src.md#us-13-vytvoření-nového-kurzu-s-kontrolou-poměru-stran-obrázku)
+* **Související Test Casy:**
+  - `TC-99-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py))
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools & Playwright
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Formulář pro založení nového kurzu na `/courses/create` ani backendový endpoint `POST /api/courses` neprovádějí validaci MIME typu/přípony souboru ani požadované 5% tolerance poměru stran 16:9. Nahrání textového souboru (`.txt`) i obrázku mimo toleranci (`1920x1150`, odchylka > 5 %) projde s `HTTP 201 Created` bez jakékoliv validační chyby a uloží se do katalogu.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Přihlášený uživatel v roli Lektor (`lector@lector.com` / `lector@lector.com`) na `http://testovani.kitner.cz/courses/create`.
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se jako lektor a otevři `http://testovani.kitner.cz/courses/create`.
+2. Vyplň platný název, popis, kapacitu (`10`) a cenu (`1000`).
+3. Do pole pro náhledový obrázek nahraj neobrazový soubor (`.txt`) nebo obrázek mimo 5% toleranci 16:9 (`1920x1150`) a odešli formulář.
+4. Sleduj odpověď `POST /api/courses` a nově vytvořený kurz v katalogu `/courses`.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Neobrazový soubor (`.txt`) i obrázek mimo 5% toleranci poměru 16:9 jsou odmítnuty s jasnou validační hláškou a kurz se neuloží.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* File input nemá omezení povolených typů ani kontrolu rozměrů; `POST /api/courses` vrátí `HTTP 201` pro `.txt` i `1920x1150` a v katalogu vzniknou kurzy s rozbitými/neplatnými náhledy.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Bezpečnostní dopad:** Chybějící validace typu nahrávaných souborů (Unrestricted File Upload riziko).
+* **Dopad na testování:** Blokuje průchod `TC-99-LEC` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-24_20261201_1820.png`
+* **Síťový log:**
+
+```text
+POST http://testovani.kitner.cz/api/courses -> 201 Created (bez validace typu souboru .txt a tolerance 16:9 ±5 %)
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend:** Přidat `accept="image/jpeg,image/png,image/webp"` a před odesláním ověřit poměr `width / height` vůči `16/9` (±5 %).
+2. **Backend:** Přidat validaci `mimes:jpg,jpeg,png,webp|max:5120` a serverovou kontrolu rozměrů obrázku (`getimagesize`).
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-25 [LEC]: Vypsání běhu kurzu přijme datum_konec < datum_zacatek (HTTP 201), povolí duplicitní běh a ignoruje 422 u mezerového místa
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[LEC/Validace] Formulář vypsání běhu kurzu přijme konec před začátkem (HTTP 201), duplicitní termín a ignoruje 422 u prázdných mezer`
+* **Komponenta:** Backend API / Frontend / Vypsání běhu kurzu
+* **Závažnost (Severity):** Medium (Ukládání logicky nesmyslných a duplicitních termínů do veřejné nabídky kurzů)
+* **Priorita (Priority):** Medium (Znehodnocení dat termínů zobrazovaných studentům)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-14: Vypsání nového běhu (termínu) kurzu`](požadavky_ust_podle_src.md#us-14-vypsání-nového-běhu-termínu-kurzu)
+* **Související Test Casy:**
+  - `TC-102-LEC`, `TC-103-LEC`, `TC-104-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py))
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Formulář pro vypsání nového termínu kurzu (`/courses/:id/create-iteration`) a API `POST /api/courses/:id/iterations` vykazují tři validační nedostatky:
+1. **Obrácená data (`datum_konec < datum_zacatek`):** Zadání `2026-12-20` až `2026-12-01` projde s `HTTP 201` a zobrazí se na detailu kurzu jako nesmyslný termín `Zahájení: 20. 12. 2026, Ukončení: 1. 12. 2026`.
+2. **Duplicitní běh:** Opakované odeslání zcela shodného termínu založí duplicitní běh bez varování.
+3. **Mezerové pole „Místo“ (`"   "`):** Backend vrátí `HTTP 422`, ale frontend chybu nezobrazí a tiše přesměruje na detail kurzu.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Přihlášený uživatel v roli Lektor (`lector@lector.com` / `lector@lector.com`) na `http://testovani.kitner.cz/courses/1/create-iteration`.
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se jako lektor a otevři `http://testovani.kitner.cz/courses/1/create-iteration`.
+2. Vyplň Zahájení `2026-12-20`, Ukončení `2026-12-01`, Den `Úterý`, Čas `18:00`, Místo `Online Verify` a klikni na „Přidat iteraci“.
+3. Zkontroluj odpověď `POST /api/courses/1/iterations` a detail kurzu `/courses/1`.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Formulář i backend odmítnou `datum_konec < datum_zacatek` (`HTTP 422`) s validační hláškou u pole Ukončení, zabrání uložení duplicitního termínu a při `HTTP 422` (např. mezerové Místo) zobrazí chybu přímo ve formuláři bez přesměrování.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* `POST http://testovani.kitner.cz/api/courses/1/iterations` vrátí `HTTP 201` (`"time_from":"2026-12-20","time_to":"2026-12-01"`) a neplatný termín se ihned zobrazí v seznamu běhů na `/courses/1`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Studenti vidí nesmyslné nebo duplicitní termíny výuky.
+* **Dopad na testování:** Blokuje průchod `TC-102-LEC`, `TC-103-LEC` a `TC-104-LEC` (označeny `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-25_20261201_1820.png`
+* **Síťový log z prohlížeče:**
+
+```text
+POST http://testovani.kitner.cz/api/courses/1/iterations -> 201 Created
+Response: {"time_from":"2026-12-20","time_to":"2026-12-01","day_of_week":"Úterý","time":"18:00","location":"Online Verify","course_id":"1","id":1579}
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend:** Přidat validační pravidlo `time_to => 'required|date|after_or_equal:time_from'` a kontrolu unikátnosti shodného termínu v rámci kurzu.
+2. **Frontend:** Zobrazit validační chyby při `HTTP 422` a nepřesměrovávat z formuláře.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-26 [PRF]: Chybná validace profilu – nelze vymazat nepovinné IČO/telefon, telefon akceptuje písmena a e-mail se neořezává
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[PRF/Validace] Profil neumožňuje vymazat nepovinné IČO/telefon, akceptuje písmena v telefonu (HTTP 200) a neořezává mezery v e-mailu`
+* **Komponenta:** Frontend / Backend API / Uživatelský profil
+* **Závažnost (Severity):** Medium (Uživatel nemůže odstranit doplňkové fakturační údaje a do telefonu lze uložit neplatný text s písmeny)
+* **Priorita (Priority):** Medium (Narušení datové kvality kontaktů v profilu dle US-17)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-17: Zobrazení a aktualizace uživatelského profilu`](požadavky_ust_podle_src.md#us-17-zobrazení-a-aktualizace-uživatelského-profilu)
+* **Související Test Casy:**
+  - `TC-107-PRF`, `TC-108-PRF`, `TC-109-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py))
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Validace formuláře uživatelského profilu na `/profile` má tři nesoulady vůči `US-17`:
+1. **Nelze vymazat nepovinná pole:** Vymazání dříve uloženého IČO a telefonu na prázdný řetězec je blokováno klientskými chybami `Neplatné IČO` a `Neplatné telefonní číslo`.
+2. **Nevalidovaný formát telefonu:** Pole Telefon akceptuje text s písmeny (`+420 ABC 123 456`) i neplatné délky (8 nebo 30 číslic) a uloží jej přes `POST /api/users/edit` s `HTTP 200`.
+3. **Chybějící trimming e-mailu:** Platný e-mail s okrajovými mezerami (`"  platny@example.com  "`) se neořízne a je odmítnut chybou `Neplatný email`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Přihlášený uživatel (`tester@kitner.cz` / `TajneHeslo123`) na stránce `http://testovani.kitner.cz/profile`.
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Otevři `http://testovani.kitner.cz/profile`.
+2. Vymaž obsah polí `IČO` a `Telefon` a klikni na „Uložit“ — ověř blokující validační chyby.
+3. Vyplň platné IČO `25596641` a do pole `Telefon` zadej `+420 ABC 123 456` a klikni na „Uložit“ — ověř `HTTP 200` a perzistenci po návratu na `/profile`.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Prázdná nepovinná pole IČO a Telefon lze v profilu uložit (vymazat).
+* Telefon s písmeny či mimo platný rozsah číslic je odmítnut validační chybou.
+* Okrajové mezery u e-mailu jsou před validací automaticky oříznuty (`trim`).
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Prázdné IČO a Telefon zablokují uložení chybami `Neplatné IČO` a `Neplatné telefonní číslo`.
+* Telefon `+420 ABC 123 456` projde a uloží se s `HTTP 200` (`{"message":"Profile updated successfully."}`).
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Uživatel nemůže odstranit staré firemní IČO z profilu a v databázi vznikají nevalidní telefonní čísla s písmeny.
+* **Dopad na testování:** Blokuje průchod `TC-107-PRF`, `TC-108-PRF` a `TC-109-PRF` (označeny `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-26_20261201_1811.png`
+* **Pozorování v Chrome DevTools:**
+
+```text
+1) Prázdné IČO & Telefon -> UI blokuje uložení ("Neplatné IČO", "Neplatné telefonní číslo")
+2) Telefon "+420 ABC 123 456" -> POST /api/users/edit -> 200 OK {"message":"Profile updated successfully."}
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend & Backend:** Validovat IČO a Telefon pouze pokud jsou po `trim()` neprázdné; u telefonu vynutit regex povolující pouze volitelné `+`, číslice a mezery (9–20 znaků); ořezat okrajové mezery u pole E-mail.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-27 [NAV]: Mobilní navigační menu se po kliknutí na položku automaticky nezavře a překrývá obsah stránky
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[NAV/Mobile] Rozbalené mobilní menu (< 768px) zůstává po kliknutí na položku otevřené a zakrývá obsah cílové stránky`
+* **Komponenta:** Frontend / Mobilní navigace (UX)
+* **Závažnost (Severity):** Low (UX komplikace na mobilních zařízeních – uživatel musí menu ručně zavřít po každém přechodu)
+* **Priorita (Priority):** Low (Existuje workaround ručním kliknutím na ikonu zavření)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (01. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-24: Dostupnost navigace na mobilních zařízeních`](požadavky_ust_podle_src.md#us-24-dostupnost-navigace-na-mobilních-zařízeních)
+* **Související Test Casy:**
+  - `TC-118-NAV` (v [`tests/navigation/test_mobile_navigation.py`](../tests/navigation/test_mobile_navigation.py))
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome (mobilní emulace `375×667` px)
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 01. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+V mobilním zobrazení (viewport `375×667` px, pod breakpointem `768px`) po rozbalení hamburger menu (`☰`) a kliknutí na libovolnou navigační položku (např. „Moje kurzy“) sice proběhne navigace na cílovou trasu (`/my-courses`), ale rozbalené navigační menu (`navigation_links_div`) se automaticky nezavře a nadále překrývá obsah načtené stránky.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Přihlášený zákazník (`tester@kitner.cz` / `TajneHeslo123`) v mobilním viewportu `375×667` px.
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Nastav rozlišení prohlížeče na `375×667` px a přihlas se jako zákazník.
+2. Klikni na tlačítko mobilního hamburger menu (`☰`).
+3. Klikni v rozbaleném menu na položku „Moje kurzy“.
+4. Zkontroluj URL a viditelnost rozbaleného menu na cílové stránce.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Prohlížeč přejde na `/my-courses` a mobilní menu se ihned automaticky zavře, aby nezakrývalo obsah stránky.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* URL se změní na `http://testovani.kitner.cz/my-courses`, ale panel mobilního menu zůstane rozbalený přes obsah stránky.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Zhoršená použitelnost aplikace na mobilních telefonech.
+* **Dopad na testování:** Blokuje průchod `TC-118-NAV` (označen `@pytest.mark.xfail(strict=True)`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-27_20261201_1811.png`
+* **Pozorování v Chrome DevTools:**
+
+```text
+Viewport: 375x667 px (mobile)
+Akce: Otevření hamburger menu -> kliknutí na "Moje kurzy"
+Výsledná URL: http://testovani.kitner.cz/my-courses
+Stav menu: navigation_links_div zůstává aktivní a viditelné přes obsah stránky.
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (Navbar komponenta):** Přidat `onClick={() => setIsMenuOpen(false)}` na navigační odkazy (příp. zavírat menu v `useEffect` při změně `location.pathname`).
 
 ---
 

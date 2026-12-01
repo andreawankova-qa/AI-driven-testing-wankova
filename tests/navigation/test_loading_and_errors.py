@@ -5,7 +5,7 @@ Architektura testů:
 - Framework: Pytest + Playwright
 - Vzor: Page Object Model (POM)
 - Markery: @pytest.mark.navigation, @pytest.mark.smoke, @pytest.mark.regression
-- Pokrytí: TC-63-NAV, TC-64-NAV, TC-68-NAV, TC-69-NAV, TC-70-NAV
+- Pokrytí: TC-63-NAV, TC-64-NAV, TC-68-NAV, TC-69-NAV, TC-70-NAV, TC-115-NAV, TC-119-NAV, TC-120-NAV
 """
 
 import pytest
@@ -483,3 +483,189 @@ class TestLoadingAndErrors:
         expect(page).to_have_url(forgot_password_page.URL)
         expect(forgot_password_page.success_feedback).to_be_visible()
         assert not dialogs, f"Obnova hesla použila nativní blokující dialog: {dialogs}"
+
+    @pytest.mark.regression
+    def test_tc115_nav_concurrent_navigation_during_loading_no_stale_overwrite(
+        self, page: Page, test_user: dict
+    ):
+        """TC-115-NAV: Souběžná navigace mezi datovými stránkami během načítání (race condition u 'Loading...')."""
+        # Arrange – přihlášený zákazník startuje na /home, aby klik na Kurzy spustil nový GET /api/courses
+        login_user(page, test_user["email"], test_user["password"])
+        home_page = HomePage(page)
+        courses_page = CoursesPage(page)
+        my_courses_page = MyCoursesPage(page)
+        profile_page = ProfilePage(page)
+
+        home_page.open()
+        expect(home_page.welcome_section).to_be_visible()
+
+        with _DeferredRouteGate(page, "**/api/courses") as courses_gate, _DeferredRouteGate(
+            page, "**/api/courses/my"
+        ) as my_courses_gate:
+            # Act 1 – klik na Přehled kurzů a ověření stavu Loading... před dokončením odpovědi
+            with page.expect_request("**/api/courses"):
+                home_page.navbar.click_courses()
+
+            expect(page).to_have_url(courses_page.URL)
+            expect(courses_page.loading_indicator).to_be_visible()
+
+            # Act 2 – rychlé přepnutí na Moje kurzy a vzápětí na Profil ještě během načítání katalogu
+            courses_page.navbar.click_my_courses()
+            my_courses_page.navbar.click_profile()
+
+            # Vyčkání na načtení cílové stránky Profil před opožděným doručením odpovědi z /courses
+            expect(page).to_have_url(profile_page.URL)
+            expect(profile_page.heading).to_be_visible()
+            expect(profile_page.form).to_be_visible()
+
+            # Act 3 – opožděné uvolnění zadržených požadavků z /courses a /my-courses
+            courses_gate.release()
+            my_courses_gate.release()
+            page.wait_for_load_state("networkidle")
+
+            # Assert – Routing, Session i Data State patří výhradně profilu a Loading... nezůstane zaseknutý
+            expect(page).to_have_url(profile_page.URL)
+            expect(profile_page.navbar.logout_button).to_be_visible()
+            expect(profile_page.heading).to_be_visible()
+            expect(profile_page.form).to_be_visible()
+            expect(profile_page.email_input).to_have_value(test_user["email"])
+            expect(profile_page.loading_indicator).not_to_be_visible()
+            expect(courses_page.courses_header).not_to_be_visible()
+
+    @pytest.mark.smoke
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "BR-16 / BR-10 – Product Bug (US-25/TC-119-NAV): Při HTTP 500 na POST /api/users/edit "
+            "aplikace tiše přesměruje z /profile na /home bez chybové zprávy a ztratí vyplněná data (retry není možný)."
+        ),
+    )
+    def test_tc119_nav_profile_form_retry_after_server_500_preserves_data(self, page: Page):
+        """TC-119-NAV: Zotavení a opakované odeslání formuláře po chybě serveru (retry se zachováním dat)."""
+        # Arrange – nový zákazník na /profile + simulace HTTP 500 pro 1. odeslání formuláře
+        register_and_login_user(page)
+        profile_page = ProfilePage(page)
+        profile_page.open()
+        expect(profile_page.form).to_be_visible()
+
+        updated_name = "Jan Novák Upravený"
+        updated_phone = "+420 777 111 222"
+        valid_ico = generate_valid_ico()
+
+        dialogs: list[tuple[str, str]] = []
+        page.on("dialog", lambda d: (dialogs.append((d.type, d.message)), d.accept()))
+
+        def fail_profile_edit(route: Route):
+            if route.request.method in ("POST", "PUT", "PATCH"):
+                route.fulfill(
+                    status=500,
+                    content_type="application/json",
+                    body='{"message": "Internal Server Error"}',
+                )
+            else:
+                route.continue_()
+
+        page.route("**/api/users/edit", fail_profile_edit)
+        route_active = True
+
+        try:
+            # Act 1 – 1. pokus o uložení profilu při chybě HTTP 500 (včetně platného IČO pro klientskou validaci)
+            profile_page.update_profile(name=updated_name, phone=updated_phone, ico=valid_ico)
+
+            # Assert 1 – setrvání na /profile, chyba zobrazena, data zachována a tlačítko zůstává aktivní
+            expect(page).to_have_url(profile_page.URL)
+            expect(profile_page.form).to_be_visible()
+            expect(profile_page.error_feedback).to_be_visible()
+            expect(profile_page.name_input).to_have_value(updated_name)
+            expect(profile_page.phone_input).to_have_value(updated_phone)
+            expect(profile_page.ico_input).to_have_value(valid_ico)
+            expect(profile_page.save_button).to_be_enabled()
+            assert not dialogs, f"Neočekávaný nativní dialog při chybě HTTP 500: {dialogs}"
+
+            # Act 2 – zrušení simulace chyby a opakované odeslání (retry)
+            page.unroute("**/api/users/edit", fail_profile_edit)
+            route_active = False
+            profile_page.save_button.click()
+
+            # Assert 2 – původní chyba zmizí, zobrazí se potvrzení v DOM bez window.alert() a data jsou uložena
+            expect(profile_page.error_feedback).not_to_be_visible()
+            expect(profile_page.success_feedback).to_be_visible()
+            assert not dialogs, f"Neočekávaný nativní dialog po úspěšném retry profilu: {dialogs}"
+
+            profile_page.open()
+            expect(profile_page.form).to_be_visible()
+            expect(profile_page.name_input).to_have_value(updated_name)
+            expect(profile_page.phone_input).to_have_value(updated_phone)
+        finally:
+            if route_active:
+                page.unroute("**/api/users/edit", fail_profile_edit)
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "BR-15 / BR-16 – Product Bug (US-25/TC-120-NAV): Při HTTP 502 s text/html tělem na GET /api/courses "
+            "aplikace nezobrazí chybovou zprávu (jen prázdný katalog); při prázdném HTTP 500 na POST /api/users/edit "
+            "tiše přesměruje bez zobrazení chyby."
+        ),
+    )
+    def test_tc120_nav_non_json_and_empty_server_error_responses_handled_gracefully(
+        self, page: Page
+    ):
+        """TC-120-NAV: Ošetření nevalidní (non-JSON HTML 502 a prázdné 500) chybové odpovědi serveru."""
+        # Arrange – přihlášený uživatel + zachytávání neošetřených JS výjimek a nativních dialogů
+        register_and_login_user(page)
+        courses_page = CoursesPage(page)
+        profile_page = ProfilePage(page)
+
+        page_errors: list[str] = []
+        page.on("pageerror", lambda exc: page_errors.append(str(exc)))
+        dialogs: list[tuple[str, str]] = []
+        page.on("dialog", lambda d: (dialogs.append((d.type, d.message)), d.accept()))
+
+        def fail_courses_html_502(route: Route):
+            if route.request.method == "GET":
+                route.fulfill(
+                    status=502,
+                    content_type="text/html",
+                    body="<html><body><h1>502 Bad Gateway</h1></body></html>",
+                )
+            else:
+                route.continue_()
+
+        def fail_profile_empty_500(route: Route):
+            if route.request.method in ("POST", "PUT", "PATCH"):
+                route.fulfill(
+                    status=500,
+                    content_type="text/plain",
+                    body="",
+                )
+            else:
+                route.continue_()
+
+        # Act & Assert 1 – GET /api/courses vrací HTTP 502 s HTML tělem
+        page.route("**/api/courses", fail_courses_html_502)
+        try:
+            courses_page.open()
+            expect(page).to_have_url(courses_page.URL)
+            expect(courses_page.loading_indicator).not_to_be_visible()
+            expect(courses_page.error_feedback).to_be_visible()
+            assert not page_errors, f"Neošetřená JS výjimka při 502 HTML odpovědi: {page_errors}"
+        finally:
+            page.unroute("**/api/courses", fail_courses_html_502)
+
+        # Act & Assert 2 – POST /api/users/edit vrací HTTP 500 s prázdným tělem
+        profile_page.open()
+        expect(profile_page.form).to_be_visible()
+
+        page.route("**/api/users/edit", fail_profile_empty_500)
+        try:
+            profile_page.update_profile(phone="777222333", ico=generate_valid_ico())
+            expect(page).to_have_url(profile_page.URL)
+            expect(profile_page.form).to_be_visible()
+            expect(profile_page.error_feedback).to_be_visible()
+            expect(profile_page.success_feedback).not_to_be_visible()
+            assert not dialogs, f"Neočekávaný nativní dialog při prázdné 500 odpovědi: {dialogs}"
+            assert not page_errors, f"Neošetřená JS výjimka při prázdné 500 odpovědi: {page_errors}"
+        finally:
+            page.unroute("**/api/users/edit", fail_profile_empty_500)

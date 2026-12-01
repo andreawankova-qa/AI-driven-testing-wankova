@@ -41,6 +41,15 @@ class LoginPage(BasePage):
         self.login_button.click()
         return self
 
+    def double_click_login(self):
+        """Provede rychlý dvojklik na tlačítko Přihlásit."""
+        self.login_button.dblclick()
+        return self
+
+    def is_email_valid_html5(self) -> bool:
+        """Vrátí výsledek nativní HTML5 validace pole e-mailu."""
+        return bool(self.email_input.evaluate("el => el.checkValidity()"))
+
     def click_register_link(self):
         """Klikne na odkaz pro přechod na registrační stránku."""
         self.register_link.click()

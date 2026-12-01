@@ -21,6 +21,12 @@ class EmailVerificationPage(BasePage):
         self.navigate_to(url)
         return self
 
+    def open_verification_with_query(self, query: str = ""):
+        """Otevře verifikační odkaz se zadaným query řetězcem."""
+        url = f"{self.VERIFY_URL}?{query}" if query else self.VERIFY_URL
+        self.navigate_to(url)
+        return self
+
     def open_prompt(self):
         """Otevře stránku s výzvou k ověření e-mailu."""
         self.navigate_to(self.PROMPT_URL)

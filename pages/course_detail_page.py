@@ -40,6 +40,33 @@ class CourseDetailPage(BasePage):
         """Vrátí lokátor tlačítka zápisu pro konkrétní vypsaný termín."""
         return self.page.get_by_test_id(iteration_testid).get_by_test_id("registration_link")
 
+    def get_iteration(self, iteration_number: int) -> Locator:
+        """Vrátí lokátor kontejneru vypsaného termínu podle jeho test_id čísla (např. iteration_1)."""
+        return self.page.get_by_test_id(f"iteration_{iteration_number}")
+
+    def get_iteration_enroll_button(self, iteration: Locator) -> Locator:
+        """Vrátí lokátor tlačítka nezávazné registrace uvnitř daného termínu."""
+        return iteration.get_by_test_id("registration_link")
+
+    def get_iterations(self) -> list[dict]:
+        """Vrátí seznam všech vypsaných termínů (iterací) aktuálního kurzu z API."""
+        response = self.page.request.get(f"{settings.BASE_URL}/api/courses/{self.course_id}")
+        course_data = response.json()
+        return course_data.get("iterations", [])
+
+    def find_course_without_iterations(self) -> int:
+        """Najde platné ID kurzu v katalogu, který nemá vypsaný žádný termín (0 běhů)."""
+        courses_resp = self.page.request.get(f"{settings.BASE_URL}/api/courses")
+        courses = courses_resp.json()
+        for course in reversed(courses[-30:]):
+            cid = course.get("id")
+            detail_resp = self.page.request.get(f"{settings.BASE_URL}/api/courses/{cid}")
+            if detail_resp.ok:
+                detail = detail_resp.json()
+                if len(detail.get("iterations", [])) == 0:
+                    return int(cid)
+        raise ValueError("V katalogu nebyl nalezen žádný kurz bez vypsaných termínů.")
+
     def click_first_enroll_button(self):
         """Klikne na dostupné tlačítko pro nezávaznou registraci."""
         self.available_run_enroll_button.click()

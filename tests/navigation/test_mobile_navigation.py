@@ -371,3 +371,62 @@ class TestMobileNavigation:
             "Mobilní menu lektora 768px",
         )
         expect(mobile_navbar.my_courses_link).not_to_be_visible()
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Product Bug (US-24/TC-118-NAV): Po kliknutí na položku mobilního menu ('Moje kurzy') a přechodu "
+            "na /my-courses se rozbalené mobilní menu (navigation_links_div) automaticky nezavře a zůstává viditelné."
+        ),
+    )
+    def test_tc118_nav_mobile_menu_double_click_and_auto_close_after_navigation(
+        self,
+        page: Page,
+        test_user: dict,
+    ):
+        """TC-118-NAV: Opakované přepínání (dvojklik) mobilního menu a automatické zavření po navigaci."""
+        # Arrange – přihlášený zákazník v mobilním rozlišení 375×667 px
+        mobile_navbar = MobileNavbarComponent(page)
+        login_page = LoginPage(page)
+        courses_page = CoursesPage(page)
+        my_courses_page = MyCoursesPage(page)
+        profile_page = ProfilePage(page)
+
+        mobile_navbar.set_viewport(
+            MobileNavbarComponent.MOBILE_VIEWPORT["width"],
+            MobileNavbarComponent.MOBILE_VIEWPORT["height"],
+        )
+        login_page.open()
+        login_page.login(test_user["email"], test_user["password"])
+
+        expect(page).to_have_url(courses_page.URL, timeout=10000)
+        expect(courses_page.courses_header).to_be_visible()
+        expect(mobile_navbar.hamburger_menu).to_be_visible()
+        expect(mobile_navbar.links_container).not_to_be_visible()
+
+        # Act & Assert 1 – rychlý dvojklik na hamburger menu nezablokuje přepínání
+        mobile_navbar.double_toggle_menu()
+        expect(mobile_navbar.links_container).not_to_be_visible()
+
+        mobile_navbar.toggle_menu()
+        expect(mobile_navbar.links_container).to_be_visible()
+        expect(mobile_navbar.my_courses_link).to_be_visible()
+        expect(mobile_navbar.profile_link).to_be_visible()
+        expect(mobile_navbar.logout_button).to_be_visible()
+
+        # Act & Assert 2 – kliknutí na 'Moje kurzy' přejde na /my-courses a automaticky zavře menu
+        mobile_navbar.click_my_courses()
+        expect(page).to_have_url(my_courses_page.URL)
+        expect(my_courses_page.title).to_be_visible()
+        expect(my_courses_page.title).to_have_text("Mé zapsané kurzy")
+        expect(mobile_navbar.links_container).not_to_be_visible()
+
+        # Act & Assert 3 – otevření menu, přechod na 'Profil' (/profile) a automatické zavření menu
+        mobile_navbar.toggle_menu()
+        expect(mobile_navbar.links_container).to_be_visible()
+        mobile_navbar.click_profile()
+        expect(page).to_have_url(profile_page.URL)
+        expect(profile_page.heading).to_be_visible()
+        expect(profile_page.email_input).to_have_value(test_user["email"])
+        expect(mobile_navbar.links_container).not_to_be_visible()

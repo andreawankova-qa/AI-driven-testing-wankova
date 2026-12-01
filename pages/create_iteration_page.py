@@ -18,6 +18,12 @@ class CreateIterationPage(BasePage):
         self.time_input: Locator = page.get_by_test_id("course_time_input")
         self.location_input: Locator = page.get_by_test_id("course_location_input")
         self.submit_button: Locator = self.form.get_by_test_id("registration_link")
+        self.validation_message: Locator = self.form.get_by_text(
+            re.compile(
+                r"povinn|chyba|neplatn|valid|datum|čas|délk|duplicit|existuj",
+                re.IGNORECASE,
+            )
+        )
 
     def open(self, course_id: int = 1):
         """Otevře stránku vytvoření termínu pro daný kurz."""
@@ -33,19 +39,24 @@ class CreateIterationPage(BasePage):
         location: str = None
     ):
         """Vyplní formulář pro vypsání nového termínu kurzu."""
-        if start_date:
+        if start_date is not None:
             self.start_input.fill(start_date)
-        if end_date:
+        if end_date is not None:
             self.end_input.fill(end_date)
-        if day:
+        if day is not None:
             self.day_select.select_option(day)
-        if time:
+        if time is not None:
             self.time_input.fill(time)
-        if location:
+        if location is not None:
             self.location_input.fill(location)
         return self
 
     def submit(self):
         """Odešle formulář pro vypsání nového termínu."""
         self.submit_button.click()
+        return self
+
+    def double_click_submit(self):
+        """Provede rychlý dvojklik na tlačítko odeslání formuláře nového termínu."""
+        self.submit_button.dblclick()
         return self

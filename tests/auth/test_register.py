@@ -9,6 +9,7 @@ Architektura testů:
 - Markery: @pytest.mark.auth, @pytest.mark.smoke, @pytest.mark.regression
 """
 
+import re
 import pytest
 from playwright.sync_api import Page, expect
 from pages.register_page import RegisterPage
@@ -257,5 +258,184 @@ class TestRegistration:
         expect(register_page.name_error).not_to_be_visible()
         expect(register_page.email_error).not_to_be_visible()
         expect(register_page.password_error).not_to_be_visible()
+
+    @pytest.mark.regression
+    def test_tc73_auth_registration_boundary_lengths_and_whitespace(self, page: Page):
+        """TC-73-AUTH: Hraniční délky vstupů a mezerníkové hodnoty při registraci."""
+        # =====================================================================
+        # 1. ARRANGE
+        # =====================================================================
+        register_page = RegisterPage(page)
+        home_page = HomePage(page)
+        new_user = generate_random_user(name_prefix="BVA Student")
+        register_page.open()
+
+        # =====================================================================
+        # 2. ACT & ASSERT – Krok 1: Řetězce složené pouze z mezer
+        # =====================================================================
+        with page.expect_response(lambda r: "/register" in r.url and r.request.method == "POST") as ws_resp:
+            register_page.register(
+                name="   ",
+                email="   ",
+                password="        ",
+                password_again="        ",
+            )
+        assert ws_resp.value.status == 422, f"Očekáván HTTP 422 pro mezerníkové vstupy, získán {ws_resp.value.status}"
+        expect(page).to_have_url(register_page.URL)
+        expect(register_page.name_error).to_be_visible()
+        expect(register_page.name_error).to_have_text("The name field is required.")
+        expect(register_page.email_error).to_be_visible()
+        expect(register_page.email_error).to_have_text("The email field is required.")
+        expect(register_page.password_error).to_be_visible()
+        expect(register_page.password_error).to_have_text("The password field is required.")
+
+        # =====================================================================
+        # 2. ACT & ASSERT – Krok 2: Překročení maximální délky (max + 1, 256+ znaků)
+        # =====================================================================
+        long_name = "A" * 256
+        long_email = f"{'a' * 250}@example.com"
+        long_password = "P" * 256
+
+        with page.expect_response(lambda r: "/register" in r.url and r.request.method == "POST") as max_resp:
+            register_page.register(
+                name=long_name,
+                email=long_email,
+                password=long_password,
+                password_again=long_password,
+            )
+        assert max_resp.value.status < 500, f"Registrace nad max+1 způsobila chybu serveru HTTP {max_resp.value.status}"
+        expect(page).to_have_url(register_page.URL)
+        expect(register_page.name_error).to_be_visible()
+        expect(register_page.name_error).to_contain_text(re.compile(r"255|greater", re.IGNORECASE))
+        expect(register_page.email_error).to_be_visible()
+        expect(register_page.email_error).to_contain_text(re.compile(r"255|greater", re.IGNORECASE))
+        expect(register_page.register_form).to_be_visible()
+
+        # =====================================================================
+        # 2. ACT & 3. ASSERT – Krok 3: Přesné min hesla (8 znaků, Heslo123)
+        # =====================================================================
+        register_page.register(
+            name=new_user["name"],
+            email=new_user["email"],
+            password="Heslo123",
+            password_again="Heslo123",
+        )
+        expect(page).to_have_url(home_page.URL, timeout=10000)
+        expect(home_page.navbar.logout_button).to_be_visible()
+        expect(home_page.welcome_section).to_contain_text(new_user["name"])
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason="Product Bug: Registrace přijímá neplatný e-mail bez TLD (např. 'jan@example') s HTTP 204 místo validační chyby.",
+        strict=True,
+    )
+    def test_tc74_auth_registration_invalid_email_formats_and_xss_name(self, page: Page):
+        """TC-74-AUTH: Neplatné formáty e-mailu a speciální/HTML znaky ve jménu při registraci."""
+        # =====================================================================
+        # 1. ARRANGE
+        # =====================================================================
+        register_page = RegisterPage(page)
+        home_page = HomePage(page)
+        dialogs: list[str] = []
+        page.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
+        register_page.open()
+
+        # =====================================================================
+        # 2. ACT & ASSERT – Krok 1a: Klientsky neplatné formáty e-mailu
+        # =====================================================================
+        for invalid_email in ["jan@", "jan novak@example.com", "jan@@example.com"]:
+            register_page.register(
+                name="Jan Novák",
+                email=invalid_email,
+                password="PlatneHeslo123",
+                password_again="PlatneHeslo123",
+            )
+            expect(page).to_have_url(register_page.URL)
+            expect(register_page.register_button).to_be_visible()
+            assert register_page.is_email_valid_html5() is False, (
+                f"HTML5 validace měla odmítnout neplatný e-mail '{invalid_email}'"
+            )
+
+        # =====================================================================
+        # 2. ACT & ASSERT – Krok 2: XSS/HTML payload a diakritika ve jménu
+        # =====================================================================
+        xss_name = "Jan <script>alert(1)</script> Dvořák"
+        xss_email = generate_random_email(prefix="xss_name")
+        register_page.register(
+            name=xss_name,
+            email=xss_email,
+            password="PlatneHeslo123",
+            password_again="PlatneHeslo123",
+        )
+        expect(page).to_have_url(home_page.URL, timeout=10000)
+        expect(home_page.navbar.logout_button).to_be_visible()
+        expect(home_page.welcome_section).to_contain_text(xss_name)
+        assert dialogs == [], f"XSS payload spustil JavaScript dialog: {dialogs}"
+
+        logout_user(page)
+
+        # =====================================================================
+        # 2. ACT & ASSERT – Krok 1b: Neplatný formát e-mailu bez TLD (jan@example)
+        # =====================================================================
+        register_page.open()
+        email_without_tld = generate_random_email(prefix="jan").split("@")[0] + "@example"
+        register_page.register(
+            name="Jan Novák",
+            email=email_without_tld,
+            password="PlatneHeslo123",
+            password_again="PlatneHeslo123",
+        )
+        expect(page).to_have_url(register_page.URL)
+        expect(register_page.email_error).to_be_visible()
+
+    @pytest.mark.regression
+    def test_tc75_auth_registration_double_click_idempotence(self, page: Page):
+        """TC-75-AUTH: Idempotence registrace při rychlém dvojkliku na odesílací tlačítko."""
+        # =====================================================================
+        # 1. ARRANGE
+        # =====================================================================
+        register_page = RegisterPage(page)
+        home_page = HomePage(page)
+        login_page = LoginPage(page)
+        courses_page = CoursesPage(page)
+
+        new_user = generate_random_user(name_prefix="Karel Dvojklik")
+        register_statuses: list[int] = []
+        page.on(
+            "response",
+            lambda r: register_statuses.append(r.status)
+            if "/register" in r.url and r.request.method == "POST"
+            else None,
+        )
+
+        register_page.open()
+
+        # =====================================================================
+        # 2. ACT – Vyplnění formuláře a rychlý dvojklik na tlačítko registrace
+        # =====================================================================
+        register_page.fill_name(new_user["name"])
+        register_page.fill_email(new_user["email"])
+        register_page.fill_password(new_user["password"])
+        register_page.fill_password_again(new_user["password"])
+        register_page.double_click_register()
+
+        # =====================================================================
+        # 3. ASSERT – Přesměrování, sezení, bez HTTP 500 a následné přihlášení
+        # =====================================================================
+        expect(page).to_have_url(home_page.URL, timeout=10000)
+        expect(home_page.navbar.logout_button).to_be_visible()
+        expect(home_page.welcome_section).to_contain_text(new_user["name"])
+        assert all(status < 500 for status in register_statuses), (
+            f"Rychlý dvojklik při registraci způsobil HTTP 5xx: {register_statuses}"
+        )
+
+        # Ověření, že novým účtem se lze po odhlášení korektně přihlásit
+        logout_user(page)
+        login_page.open()
+        login_page.login(new_user["email"], new_user["password"])
+
+        expect(page).to_have_url(courses_page.URL, timeout=10000)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+
 
 

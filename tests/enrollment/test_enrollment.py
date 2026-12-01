@@ -11,11 +11,17 @@ Pokrývá testovací případy:
 - TC-52-ENR: Odmítnutí duplicitního zápisu na tentýž běh kurzu
 - TC-53-ENR: Zamezení přístupu lektora k sekci „Moje kurzy“
 - TC-54-ENR: Zobrazení všech zapsaných běhů téhož kurzu v „Moje kurzy“
+- TC-92-ENR: Hraniční délky telefonního čísla (prázdný vstup, mezery, min-1, min, nadměrná délka)
+- TC-93-ENR: Hraniční délky a okrajové případy validace IČO (7/9 číslic, mezery, úvodní nuly, modulo 11)
+- TC-94-ENR: Neplatné formáty, trimming a XSS/speciální znaky v polích telefon a IČO
+- TC-95-ENR: Idempotence odeslání registrace při rychlém dvojkliku a návratu tlačítkem Zpět
+- TC-96-ENR: Souběžný zápis dvou zákazníků na poslední volné místo běhu (Race Condition)
+- TC-97-ENR: Izolace dat zapsaných kurzů mezi různými zákazníky
 """
 
 import re
 import pytest
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Browser, Page, expect
 from pages.courses_page import CoursesPage
 from pages.course_detail_page import CourseDetailPage
 from pages.enrollment_page import EnrollmentPage
@@ -340,4 +346,419 @@ class TestMyCoursesOverview:
         expect(my_courses_page.date_time_to).to_have_count(2)
         expect(my_courses_page.day_information).to_have_count(2)
         expect(my_courses_page.place_information).to_have_count(2)
+
+
+@pytest.mark.enrollment
+class TestCourseEnrollmentBoundaries:
+    """Hraniční, validační, souběhové a izolační testy pro zápis na kurz a Moje kurzy."""
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (US-11 AK-2, AK-4 / BR-16): Pole Telefon nemá validaci maximální délky — "
+            "256 číslic projde na backend, POST /api/courses/enroll vrací HTTP 500 "
+            "(SQLSTATE[22001]: Data too long for column 'phone') a frontend chybu ignoruje "
+            "a přesměruje na /my-courses."
+        ),
+        strict=True,
+    )
+    def test_tc92_enr_phone_boundary_lengths(self, page: Page):
+        """TC-92-ENR: Hraniční délky telefonního čísla (prázdný vstup, mezery, min-1, min, nadměrná délka)."""
+        # 1. ARRANGE: Registrace izolovaného zákazníka a otevření formuláře volného běhu kurzu
+        register_and_login_user(page)
+
+        course_detail = CourseDetailPage(page, course_id=1)
+        available_iterations = course_detail.get_available_iterations(min_free_slots=1)
+        assert available_iterations, "Kurz 1 nemá žádný volný běh pro TC-92-ENR."
+        iteration_id = available_iterations[0]["id"]
+
+        enroll_server_errors: list[int] = []
+        page.on(
+            "response",
+            lambda r: enroll_server_errors.append(r.status)
+            if "/api/courses/enroll" in r.url and r.status >= 500
+            else None,
+        )
+
+        enrollment_page = EnrollmentPage(page)
+        enrollment_page.open(iteration_id)
+        expect(enrollment_page.form).to_be_visible()
+
+        valid_ico = "25596641"
+        invalid_phones = [
+            "",
+            "         ",
+            "12345678",
+            "7" * 256,
+        ]
+
+        # 2. ACT & ASSERT (Negativní hraniční hodnoty): Neplatné délky musí být odmítnuty bez HTTP 500
+        for phone_value in invalid_phones:
+            enrollment_page.fill_enrollment_form(phone=phone_value, ico=valid_ico)
+            enrollment_page.submit()
+
+            expect(page).to_have_url(enrollment_page.get_url(iteration_id))
+            expect(enrollment_page.navbar.logout_button).to_be_visible()
+            expect(enrollment_page.form).to_be_visible()
+            expect(enrollment_page.phone_error).to_be_visible()
+            assert not enroll_server_errors, (
+                f"Backend vrátil chybu serveru HTTP {enroll_server_errors} pro telefon délky {len(phone_value)}."
+            )
+
+        # 3. ACT & ASSERT (Hraniční min = 9 číslic): Platný 9místný telefon projde a dokončí zápis
+        valid_min_phone = "777123456"
+        enrollment_page.fill_enrollment_form(phone=valid_min_phone, ico=valid_ico)
+        expect(enrollment_page.phone_input).to_have_value(valid_min_phone)
+        enrollment_page.submit()
+
+        my_courses_page = MyCoursesPage(page)
+        expect(page).to_have_url(my_courses_page.URL)
+        expect(my_courses_page.navbar.logout_button).to_be_visible()
+        expect(my_courses_page.section).to_be_visible()
+        expect(my_courses_page.title).to_have_text("Mé zapsané kurzy")
+        expect(my_courses_page.get_course_card(1)).to_be_visible()
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (BR-04 + US-11 AK-3, AK-4): IČO tvořené pouze mezerami ('        ') není "
+            "oříznuto jako nepovinné prázdné pole a selhává s 'Neplatné IČO'; platné IČO s úvodními "
+            "nulami ('00216208') backend odmítá s HTTP 422 ('The ico field must be an integer.') "
+            "a neuloží jej do profilu."
+        ),
+        strict=True,
+    )
+    def test_tc93_enr_ico_boundary_lengths_and_edge_cases(self, page: Page):
+        """TC-93-ENR: Hraniční délky a okrajové případy validace IČO (7/9 číslic, mezery, úvodní nuly, modulo 11)."""
+        # 1. ARRANGE: Registrace izolovaného zákazníka a výběr volných běhů kurzu
+        register_and_login_user(page)
+
+        course_detail = CourseDetailPage(page, course_id=1)
+        available_iterations = course_detail.get_available_iterations(min_free_slots=1)
+        assert len(available_iterations) >= 3, "Kurz 1 nemá alespoň 3 volné běhy pro TC-93-ENR."
+
+        enroll_server_errors: list[int] = []
+        page.on(
+            "response",
+            lambda r: enroll_server_errors.append(r.status)
+            if "/api/courses/enroll" in r.url and r.status >= 500
+            else None,
+        )
+
+        enrollment_page = EnrollmentPage(page)
+        my_courses_page = MyCoursesPage(page)
+        profile_page = ProfilePage(page)
+        valid_phone = "777123456"
+
+        first_iter_id = available_iterations[0]["id"]
+        enrollment_page.open(first_iter_id)
+        expect(enrollment_page.form).to_be_visible()
+
+        # 2. ACT & ASSERT (7 číslic, 9 číslic, 256 číslic): Odmítnutí validační chybou u IČO
+        for invalid_ico in ("2559664", "255966410", "2" * 256):
+            enrollment_page.fill_enrollment_form(phone=valid_phone, ico=invalid_ico)
+            enrollment_page.submit()
+
+            expect(page).to_have_url(enrollment_page.get_url(first_iter_id))
+            expect(enrollment_page.navbar.logout_button).to_be_visible()
+            expect(enrollment_page.form).to_be_visible()
+            expect(enrollment_page.ico_error).to_be_visible()
+            expect(enrollment_page.ico_error).to_have_text("Neplatné IČO")
+            assert not enroll_server_errors, f"Backend vrátil HTTP {enroll_server_errors} pro IČO délky {len(invalid_ico)}."
+
+        # 3. ACT & ASSERT (Pouze mezery): Po oříznutí se chová jako nepovinné prázdné pole
+        enrollment_page.fill_enrollment_form(phone=valid_phone, ico="        ")
+        enrollment_page.submit()
+        expect(page).to_have_url(my_courses_page.URL)
+        expect(my_courses_page.navbar.logout_button).to_be_visible()
+        expect(my_courses_page.section).to_be_visible()
+
+        # 4. ACT & ASSERT (Platné IČO s úvodními nulami 00216208): Projde a uloží se včetně nul
+        second_iter_id = available_iterations[1]["id"]
+        enrollment_page.open(second_iter_id)
+        expect(enrollment_page.form).to_be_visible()
+        enrollment_page.fill_enrollment_form(phone=valid_phone, ico="00216208")
+        enrollment_page.submit()
+
+        expect(page).to_have_url(my_courses_page.URL)
+        expect(my_courses_page.navbar.logout_button).to_be_visible()
+        profile_page.open()
+        expect(profile_page.ico_input).to_have_value("00216208")
+
+        # 5. ACT & ASSERT (Platné IČO s modulo 11 = 1 -> kontrolní číslice 0: 27082440)
+        third_iter_id = available_iterations[2]["id"]
+        enrollment_page.open(third_iter_id)
+        expect(enrollment_page.form).to_be_visible()
+        enrollment_page.fill_enrollment_form(phone=valid_phone, ico="27082440")
+        enrollment_page.submit()
+
+        expect(page).to_have_url(my_courses_page.URL)
+        expect(my_courses_page.navbar.logout_button).to_be_visible()
+        profile_page.open()
+        expect(profile_page.ico_input).to_have_value("27082440")
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (US-11 AK-2, AK-3, AK-4): Neplatné IČO s vnitřními mezerami ('255 966 41') "
+            "projde klientskou validací, backend vrátí HTTP 422, ale frontend chybu ignoruje "
+            "a přesměruje na /my-courses; hodnoty s úvodními/koncovými mezerami navíc nejsou oříznuty (trim)."
+        ),
+        strict=True,
+    )
+    def test_tc94_enr_invalid_formats_trimming_and_xss_inputs(self, page: Page):
+        """TC-94-ENR: Neplatné formáty, trimming a XSS/speciální znaky v polích telefon a IČO."""
+        # 1. ARRANGE: Registrace izolovaného zákazníka, sledování JS dialogů a otevření formuláře
+        register_and_login_user(page)
+
+        course_detail = CourseDetailPage(page, course_id=1)
+        available_iterations = course_detail.get_available_iterations(min_free_slots=1)
+        assert available_iterations, "Kurz 1 nemá žádný volný běh pro TC-94-ENR."
+        iteration_id = available_iterations[0]["id"]
+
+        triggered_dialogs: list[str] = []
+        page.on("dialog", lambda d: (triggered_dialogs.append(d.message), d.dismiss()))
+
+        enrollment_page = EnrollmentPage(page)
+        enrollment_page.open(iteration_id)
+        expect(enrollment_page.form).to_be_visible()
+
+        # 2. ACT & ASSERT (Neplatné formáty a XSS v poli Telefon)
+        for bad_phone in ("777abcdef", "++420777123456", "<script>alert(1)</script>"):
+            enrollment_page.fill_enrollment_form(phone=bad_phone, ico="25596641")
+            enrollment_page.submit()
+
+            expect(page).to_have_url(enrollment_page.get_url(iteration_id))
+            expect(enrollment_page.navbar.logout_button).to_be_visible()
+            expect(enrollment_page.form).to_be_visible()
+            expect(enrollment_page.phone_error).to_be_visible()
+            assert not triggered_dialogs, f"Spustil se neočekávaný XSS dialog: {triggered_dialogs}"
+
+        # 3. ACT & ASSERT (Neplatné formáty a XSS v poli IČO)
+        for bad_ico in ("ABCDEFGH", "255 966 41", "<script>12345678</script>"):
+            enrollment_page.fill_enrollment_form(phone="777123456", ico=bad_ico)
+            enrollment_page.submit()
+
+            expect(page).to_have_url(enrollment_page.get_url(iteration_id))
+            expect(enrollment_page.navbar.logout_button).to_be_visible()
+            expect(enrollment_page.form).to_be_visible()
+            expect(enrollment_page.ico_error).to_be_visible()
+            assert not triggered_dialogs, f"Spustil se neočekávaný XSS dialog: {triggered_dialogs}"
+
+        # 4. ACT & ASSERT (Trimming úvodních/koncových mezer u platných hodnot)
+        enrollment_page.fill_enrollment_form(phone="  +420777123456  ", ico="  25596641  ")
+        enrollment_page.submit()
+
+        my_courses_page = MyCoursesPage(page)
+        expect(page).to_have_url(my_courses_page.URL)
+        expect(my_courses_page.navbar.logout_button).to_be_visible()
+        expect(my_courses_page.section).to_be_visible()
+
+        profile_page = ProfilePage(page)
+        profile_page.open()
+        expect(profile_page.phone_input).to_have_value("+420777123456")
+        expect(profile_page.ico_input).to_have_value("25596641")
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (US-11 AK-6, AK-7, AK-8 / BR-06): Rychlý dvojklik na tlačítko odeslání "
+            "odešle dva souběžné požadavky POST /api/courses/enroll (oba HTTP 200) a zvýší "
+            "obsazenost běhu o +2 místo +1; navíc opakované odeslání není odmítnuto."
+        ),
+        strict=True,
+    )
+    def test_tc95_enr_submit_idempotency_on_double_click_and_back(self, page: Page):
+        """TC-95-ENR: Idempotence odeslání registrace při rychlém dvojkliku a návratu tlačítkem Zpět."""
+        # 1. ARRANGE: Registrace izolovaného zákazníka a příprava volného běhu kurzu
+        register_and_login_user(page)
+
+        course_detail = CourseDetailPage(page, course_id=1)
+        available_iterations = course_detail.get_available_iterations(min_free_slots=3)
+        assert available_iterations, "Kurz 1 nemá žádný volný běh s alespoň 3 místy pro TC-95-ENR."
+        iteration_id = available_iterations[0]["id"]
+        count_before = course_detail.get_iteration_users_count(iteration_id)
+
+        enroll_statuses: list[int] = []
+        page.on(
+            "response",
+            lambda r: enroll_statuses.append(r.status) if "/api/courses/enroll" in r.url else None,
+        )
+
+        enrollment_page = EnrollmentPage(page)
+        enrollment_page.open(iteration_id)
+        expect(enrollment_page.form).to_be_visible()
+
+        # 2. ACT: Vyplnění platných údajů a rychlý dvojklik na tlačítko odeslání
+        enrollment_page.fill_enrollment_form(phone="777123456", ico="25596641")
+        enrollment_page.double_submit()
+
+        # 3. ASSERT: Právě jeden zápis, žádné HTTP 500 a obsazenost +1
+        my_courses_page = MyCoursesPage(page)
+        expect(page).to_have_url(my_courses_page.URL)
+        expect(my_courses_page.navbar.logout_button).to_be_visible()
+        expect(my_courses_page.section).to_be_visible()
+        expect(my_courses_page.course_cards).to_have_count(1)
+        page.wait_for_load_state("networkidle")
+
+        assert all(status < 500 for status in enroll_statuses), (
+            f"Odeslání registrace skončilo chybou serveru: {enroll_statuses}"
+        )
+        count_after_dblclick = course_detail.get_iteration_users_count(iteration_id)
+        assert count_after_dblclick == count_before + 1, (
+            f"Po dvojkliku vzrostla obsazenost běhu {iteration_id} z {count_before} na "
+            f"{count_after_dblclick} (očekáváno přesně {count_before + 1})."
+        )
+
+        # 4. ACT & ASSERT (Návrat zpět a pokus o opakované odeslání): Duplicitní zápis musí být odmítnut
+        page.go_back()
+        enrollment_page.open(iteration_id)
+        expect(enrollment_page.form).to_be_visible()
+        enrollment_page.fill_enrollment_form(phone="777123456", ico="25596641")
+        enrollment_page.submit()
+
+        expect(page).to_have_url(enrollment_page.get_url(iteration_id))
+        expect(enrollment_page.form).to_be_visible()
+        expect(enrollment_page.form).to_contain_text(
+            re.compile(r"již|přihlášen|zapsán|duplicit", re.IGNORECASE)
+        )
+        count_after_resubmit = course_detail.get_iteration_users_count(iteration_id)
+        assert count_after_resubmit == count_before + 1, (
+            f"Opakované odeslání po návratu zvýšilo obsazenost na {count_after_resubmit}."
+        )
+
+    @pytest.mark.regression
+    @pytest.mark.xfail(
+        reason=(
+            "Product Bug (US-11 AK-6, AK-7): Backend atomicky nehlídá kapacitu běhu — "
+            "souběžný zápis dvou zákazníků na poslední volné místo (N-1)/N zapíše oba zákazníky "
+            "(oba POST /api/courses/enroll vrátí HTTP 200) a překročí kapacitu na (N+1)/N."
+        ),
+        strict=True,
+    )
+    def test_tc96_enr_concurrent_enrollment_last_slot_race_condition(self, browser: Browser):
+        """TC-96-ENR: Souběžný zápis dvou zákazníků na poslední volné místo běhu (Race Condition)."""
+        context_a = browser.new_context()
+        context_b = browser.new_context()
+        try:
+            page_a = context_a.new_page()
+            page_b = context_b.new_page()
+
+            statuses_a: list[int] = []
+            statuses_b: list[int] = []
+            page_a.on(
+                "response",
+                lambda r: statuses_a.append(r.status) if "/api/courses/enroll" in r.url else None,
+            )
+            page_b.on(
+                "response",
+                lambda r: statuses_b.append(r.status) if "/api/courses/enroll" in r.url else None,
+            )
+
+            # 1. ARRANGE: Dva nezávislí zákazníci na stejném běhu s přesně 1 posledním volným místem
+            register_and_login_user(page_a)
+            register_and_login_user(page_b)
+
+            enrollment_a = EnrollmentPage(page_a)
+            enrollment_b = EnrollmentPage(page_b)
+            course_id, iteration_id, capacity = enrollment_a.find_single_slot_iteration(preferred_course_id=1)
+
+            enrollment_a.open(iteration_id)
+            expect(enrollment_a.form).to_be_visible()
+            enrollment_a.fill_enrollment_form(phone="777111222", ico="25596641")
+
+            enrollment_b.open(iteration_id)
+            expect(enrollment_b.form).to_be_visible()
+            enrollment_b.fill_enrollment_form(phone="777333444", ico="27082440")
+
+            # 2. ACT: Souběžné odeslání obou registračních formulářů na poslední volné místo
+            with page_a.expect_response(lambda r: "/api/courses/enroll" in r.url), page_b.expect_response(
+                lambda r: "/api/courses/enroll" in r.url
+            ):
+                enrollment_a.submit()
+                enrollment_b.submit()
+
+            page_a.wait_for_load_state("networkidle")
+            page_b.wait_for_load_state("networkidle")
+
+            # 3. ASSERT: Kapacita nesmí být překročena — právě jeden zápis uspěje a druhý je odmítnut
+            course_detail = CourseDetailPage(page_a, course_id=course_id)
+            final_count = course_detail.get_iteration_users_count(iteration_id)
+            assert final_count == capacity, (
+                f"Kapacita běhu {iteration_id} byla překročena: obsazenost je {final_count}/{capacity} "
+                f"(API statusy A={statuses_a}, B={statuses_b})."
+            )
+
+            success_count = sum(1 for s in (statuses_a + statuses_b) if s == 200)
+            assert success_count == 1, (
+                f"Očekáván právě 1 úspěšný zápis (HTTP 200), ale uspělo {success_count} "
+                f"(A={statuses_a}, B={statuses_b})."
+            )
+        finally:
+            context_a.close()
+            context_b.close()
+
+    @pytest.mark.regression
+    def test_tc97_enr_my_courses_data_isolation_between_customers(self, browser: Browser):
+        """TC-97-ENR: Izolace dat zapsaných kurzů mezi různými zákazníky."""
+        context_a = browser.new_context()
+        context_b = browser.new_context()
+        try:
+            page_a = context_a.new_page()
+            page_b = context_b.new_page()
+
+            # 1. ARRANGE: Zákazník A se zapíše pouze na Kurz 1, Zákazník B pouze na Kurz 2
+            register_and_login_user(page_a)
+            course_1_detail = CourseDetailPage(page_a, course_id=1)
+            course_1_iterations = course_1_detail.get_available_iterations(min_free_slots=1)
+            assert course_1_iterations, "Kurz 1 nemá žádný volný běh pro TC-97-ENR."
+
+            enrollment_a = EnrollmentPage(page_a)
+            enrollment_a.open(course_1_iterations[0]["id"])
+            expect(enrollment_a.form).to_be_visible()
+            enrollment_a.fill_enrollment_form(phone="777111222", ico="25596641")
+            enrollment_a.submit()
+
+            my_courses_a = MyCoursesPage(page_a)
+            expect(page_a).to_have_url(my_courses_a.URL)
+
+            register_and_login_user(page_b)
+            course_2_detail = CourseDetailPage(page_b, course_id=2)
+            course_2_iterations = course_2_detail.get_available_iterations(min_free_slots=1)
+            assert course_2_iterations, "Kurz 2 nemá žádný volný běh pro TC-97-ENR."
+
+            enrollment_b = EnrollmentPage(page_b)
+            enrollment_b.open(course_2_iterations[0]["id"])
+            expect(enrollment_b.form).to_be_visible()
+            enrollment_b.fill_enrollment_form(phone="777333444", ico="27082440")
+            enrollment_b.submit()
+
+            my_courses_b = MyCoursesPage(page_b)
+            expect(page_b).to_have_url(my_courses_b.URL)
+
+            # 2. ACT: Oba zákazníci otevřou sekci Moje kurzy přes horní navigaci
+            my_courses_a.navbar.click_my_courses()
+            my_courses_b.navbar.click_my_courses()
+
+            # 3. ASSERT: 3úrovňové ověření přísné izolace zapsaných kurzů pro oba zákazníky
+            # Zákazník A vidí výhradně Kurz 1 (nikoli Kurz 2)
+            expect(page_a).to_have_url(my_courses_a.URL)
+            expect(my_courses_a.navbar.logout_button).to_be_visible()
+            expect(my_courses_a.section).to_be_visible()
+            expect(my_courses_a.title).to_have_text("Mé zapsané kurzy")
+            expect(my_courses_a.course_cards).to_have_count(1)
+            expect(my_courses_a.get_course_card(1)).to_be_visible()
+            expect(my_courses_a.get_course_card(2)).not_to_be_visible()
+
+            # Zákazník B vidí výhradně Kurz 2 (nikoli Kurz 1)
+            expect(page_b).to_have_url(my_courses_b.URL)
+            expect(my_courses_b.navbar.logout_button).to_be_visible()
+            expect(my_courses_b.section).to_be_visible()
+            expect(my_courses_b.title).to_have_text("Mé zapsané kurzy")
+            expect(my_courses_b.course_cards).to_have_count(1)
+            expect(my_courses_b.get_course_card(2)).to_be_visible()
+            expect(my_courses_b.get_course_card(1)).not_to_be_visible()
+        finally:
+            context_a.close()
+            context_b.close()
 

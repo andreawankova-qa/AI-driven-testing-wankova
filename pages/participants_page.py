@@ -24,6 +24,9 @@ class ParticipantsPage(BasePage):
         self.empty_state_message: Locator = self.section.get_by_text(
             re.compile(r"žádn[ýí]|nepřihlásil|prázdn", re.IGNORECASE)
         )
+        self.error_or_not_found_message: Locator = page.get_by_text(
+            re.compile(r"404|nenalezen|neexistuj|chyba", re.IGNORECASE)
+        )
         self.name_cells: Locator = page.get_by_test_id(re.compile(r"^participant_name_"))
         self.email_cells: Locator = page.get_by_test_id(re.compile(r"^participant_email_"))
         self.phone_cells: Locator = page.get_by_test_id(re.compile(r"^participant_phone_"))
@@ -40,6 +43,15 @@ class ParticipantsPage(BasePage):
         """Otevře stránku účastníků kurzu přímo podle ID kurzu."""
         self.navigate_to(f"{settings.BASE_URL}/courses/{course_id}/participants")
         return self
+
+    def open_by_id(self, iteration_id: str):
+        """Otevře stránku účastníků pro libovolné (i neplatné/nečíselné) ID běhu."""
+        self.navigate_to(f"{settings.BASE_URL}/courses/{iteration_id}/participants")
+        return self
+
+    def get_row_by_text(self, text: str) -> Locator:
+        """Vrátí lokátor řádku účastníka obsahujícího zadaný text (bez použití indexů)."""
+        return self.rows.filter(has_text=text)
 
     def get_row(self, index: int = 0) -> Locator:
         """Vrátí lokátor konkrétního řádku účastníka podle indexu."""
