@@ -320,19 +320,19 @@
     <div class="container">
         <header>
             <h1>🐞 Centrální registr chyb (JIRA Bug Reports)</h1>
-            <p class="subtitle">Přehled evidovaných defektů aplikace testovani.kitner.cz | Zdroj: <code>docs/JIRA_BUG_REPORTS.md</code> | Vygenerováno: 07. 12. 2026 09:25</p>
+            <p class="subtitle">Přehled evidovaných defektů aplikace testovani.kitner.cz | Zdroj: <code>docs/JIRA_BUG_REPORTS.md</code> | Vygenerováno: 07. 12. 2026 09:35</p>
         </header>
 
         <div class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-title">Celkem defektů</div>
-                <div class="kpi-value">32</div>
-                <div class="kpi-sub">Otevřeno: 32 | V řešení: 0 | Vyřešeno: 0</div>
+                <div class="kpi-value">33</div>
+                <div class="kpi-sub">Otevřeno: 33 | V řešení: 0 | Vyřešeno: 0</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">Critical &amp; High</div>
-                <div class="kpi-value" style="color: var(--danger);">15</div>
-                <div class="kpi-sub">Critical: 2 | High: 13 | Medium: 14 | Low: 3</div>
+                <div class="kpi-value" style="color: var(--danger);">16</div>
+                <div class="kpi-sub">Critical: 2 | High: 14 | Medium: 14 | Low: 3</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">Zasažené moduly</div>
@@ -7294,7 +7294,9 @@ Klientský router `App.jsx` (ř. 44 a 46) zpřístupňuje všechny routy uvnitř
 #### 🔄 Záznam o verifikaci opravy (Verification Log)
 * **Datum re-testu:** *(vyplní se po nasazení opravy)*
 * **Verifikoval:** *(jméno testera po re-testu)*
-* **Výsledek re-testu:** *(zatím neproveden)*</textarea>
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---</textarea>
                         </div>
                         <div class="detail-section">
                             <h4>📋 JIRA Ticket Metadata</h4>
@@ -7387,6 +7389,244 @@ Klientský router `App.jsx` (ř. 44 a 46) zpřístupňuje všechny routy uvnitř
 <li><strong>Backend API:</strong></li>
 </ol>
 <p>Ověřit, že všechny odpovídající <code>POST</code>/<code>GET</code> endpointy (<code>/api/courses/:id/iterations</code>, <code>/api/courses/enroll/:id</code>) striktně vrací HTTP 403 pro neoprávněnou roli.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Datum re-testu:</strong> <em>(vyplní se po nasazení opravy)</em></li>
+<li><strong>Verifikoval:</strong> <em>(jméno testera po re-testu)</em></li>
+<li><strong>Výsledek re-testu:</strong> <em>(zatím neproveden)</em></li>
+</ul></div>
+                </div>
+                
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            
+            <tr class="story-row"
+                data-status="open"
+                data-severity="high"
+                data-module="SEC"
+                data-search="br-33 sec `post /api/courses` ukládá `uploaded_file` do veřejného úložiště `public/` bez backendové validace mime typu a přípony high high us-13 ### 🐞 br-33 [sec]: `post /api/courses` ukládá `uploaded_file` do veřejného úložiště `public/` bez backendové validace mime typu a přípony
+
+#### jira ticket metadata
+* **project:** demo login &amp; courses portal (`dlcp`)
+* **issue type:** 🐞 bug / defect
+* **summary (název):** `[sec/upload] post /api/courses ukládá libovolný soubor (např. .txt) do public/ bez backendové validace mime typu a přípony`
+* **komponenta:** backend / bezpečnost (upload) / validace
+* **závažnost (severity):** high (bezpečnostní zranitelnost unrestricted file upload – owasp a04/a03, chybějící serverová validace typu a velik"
+                onclick="toggleDetail('detail-32', this)">
+                <td><strong>BR-33</strong></td>
+                <td><span class="module-tag mod-sec">SEC</span></td>
+                <td class="col-title">`POST /api/courses` ukládá `uploaded_file` do veřejného úložiště `public/` bez backendové validace MIME typu a přípony</td>
+                <td class="text-center"><span class="badge badge-amber">High</span></td>
+                <td class="text-center"><span class="badge badge-amber">High</span></td>
+                <td>US-13</td>
+                <td class="text-center"><span class="badge badge-danger">🔴 Otevřeno</span></td>
+                <td class="text-center"><button class="btn-toggle" aria-label="Zobrazit detail">▼</button></td>
+            </tr>
+            <tr id="detail-32" class="accordion-content">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        <div class="detail-actions">
+                            <div class="detail-title-group">
+                                <span class="detail-id-label">📌 Detail hlášení BR-33</span>
+                                <span class="badge badge-danger" title="Ověření v prohlížeči">🌐 Reprodukováno (07. 12. 2026 – samostatný běh v Chromiu/Playwright na výjimku kvůli NFD/NFC chybě MCP `upload_file` na macOS)</span>
+                            </div>
+                            <button type="button" class="btn-copy" onclick="copyJiraMarkdown(event, 'raw-32', this)">
+                                📋 Kopírovat pro JIRA
+                            </button>
+                            <textarea id="raw-32" class="hidden-raw" readonly>### 🐞 BR-33 [SEC]: `POST /api/courses` ukládá `uploaded_file` do veřejného úložiště `public/` bez backendové validace MIME typu a přípony
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login &amp; Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[SEC/Upload] POST /api/courses ukládá libovolný soubor (např. .txt) do public/ bez backendové validace MIME typu a přípony`
+* **Komponenta:** Backend / Bezpečnost (Upload) / Validace
+* **Závažnost (Severity):** High (Bezpečnostní zranitelnost Unrestricted File Upload – OWASP A04/A03, chybějící serverová validace typu a velikosti souboru)
+* **Priorita (Priority):** High (Bezpečnostní riziko ukládání nevalidovaných souborů do veřejného adresáře `storage/app/public/`)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (07. 12. 2026 – samostatný běh v Chromiu/Playwright na výjimku kvůli NFD/NFC chybě MCP `upload_file` na macOS)
+* **Vázané User Stories:**
+  - [`US-13: Vytvoření nového kurzu lektorem`](požadavky_ust_podle_src.md#us-13-vytvoření-nového-kurzu-lektorem)
+* **Související Test Casy:**
+  - `TC-99-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py), testovací funkce `test_tc99_lec_image_aspect_ratio_tolerance_and_invalid_format`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright (nezávislá reprodukce mimo `pytest`)
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 07. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Endpoint `POST /api/courses` (`app_src/kitner/app/Http/Controllers/API/CourseController.php:67-71`) neobsahuje žádnou backendovou validaci pole `uploaded_file` (chybí pravidla `image`, `mimes:jpeg,png,webp`, `max:...` i kontrola rozměrů/poměru stran). Jakýkoliv soubor odeslaný v `multipart/form-data` (včetně prostého textu `.txt` s `Content-Type: text/plain` či potenciálně nebezpečných typů jako `.html`/`.svg`) je bez kontroly přijat, uložen metodou `$uploadedFile-&gt;store(&#x27;public&#x27;)` do veřejně servírované složky `storage/app/public/` a navázán na nově vytvořený kurz (`BR-24` pokrývá chybějící FE validaci; `BR-33` eviduje chybějící bezpečnostní validaci na backendu).
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Existuje přihlášený uživatel s rolí **Lektor** a připravený neobrazový soubor `br33_test.txt` (`text/plain`).
+   - **E-mail:** `lector@lector.com`
+   - **Heslo:** `lector@lector.com`
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se do aplikace jako Lektor na `http://testovani.kitner.cz/login`.
+2. Na stránce `http://testovani.kitner.cz/courses/create` vyplň platné údaje kurzu, nahraj neobrazový soubor `br33_test.txt` a odešli formulář (nebo odešli autentizovaný `multipart/form-data` požadavek `POST http://testovani.kitner.cz/api/courses` s polem `uploaded_file=@br33_test.txt;type=text/plain`).
+3. Zkontroluj HTTP status, JSON odpověď a pole `uploaded_file.file_link` na detailu nově založeného kurzu.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Backend `POST /api/courses` musí validovat typ, MIME, příponu i velikost nahraného souboru (povolit výhradně podporované rastrové obrázky, např. `image|mimes:jpeg,png,webp|max:2048`).
+* Pro neobrazový `.txt` soubor musí server vrátit **HTTP 422 Unprocessable Content** s validační chybou.
+* Soubor nesmí být uložen do `storage/app/public/` ani přiřazen ke kurzu.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Formulář `/courses/create` nezobrazil žádnou validační chybu a kurz byl založen (`HTTP 201`, `id: 1861`).
+* Přímý `multipart/form-data` požadavek `POST /api/courses` s `uploaded_file=br33_test.txt` (`text/plain`) vrátil **HTTP 201 Created** (`id: 1862`, `uploaded_file_id: 146`) a uložil neobrazový soubor přímo do veřejného úložiště jako `http://testovani.kitner.cz/storage/app/public/tww4NeBXMPVjIRY71klk9JUlRn8pm93pYHpYElA3.txt`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
+* **Byznysový dopad:** Umožňuje ukládat libovolný nevalidovaný obsah do veřejného úložiště portálu, rozbíjí náhledové obrázky kurzů a umožňuje zneužití úložiště (hosting cizího/škodlivého obsahu, Stored XSS při nahrání `.svg`/`.html`).
+* **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A04 (Insecure Design) / A03 (Injection – Unrestricted File Upload, CWE-434).
+* **Dopad na testování:** Souvisí s pádem testu `TC-99-LEC` (spolu s `BR-24`).
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-33_20261207_0934.png`
+* **Síťová odpověď (`POST /api/courses` s `uploaded_file=br33_test.txt` -&gt; HTTP 201 Created):**
+
+```json
+{
+  &quot;name&quot;: &quot;BR33 Verify Direct Upload TXT&quot;,
+  &quot;description&quot;: &quot;Direct multipart upload .txt bez MIME validace&quot;,
+  &quot;capacity&quot;: &quot;10&quot;,
+  &quot;price&quot;: &quot;1000&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-07T08:35:14.000000Z&quot;,
+  &quot;created_at&quot;: &quot;2026-12-07T08:35:14.000000Z&quot;,
+  &quot;id&quot;: 1862,
+  &quot;uploaded_file_id&quot;: 146,
+  &quot;uploaded_file&quot;: {
+    &quot;file_link&quot;: &quot;http://testovani.kitner.cz/storage/app/public/tww4NeBXMPVjIRY71klk9JUlRn8pm93pYHpYElA3.txt&quot;,
+    &quot;id&quot;: 146
+  }
+}
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend API (`CourseController.php:52-71`):**
+   Doplnit do `$request-&gt;validate([...])` striktní pravidlo pro soubor:
+   `&#x27;uploaded_file&#x27; =&gt; &#x27;nullable|file|image|mimes:jpeg,jpg,png,webp|max:2048&#x27;`
+   (plus případnou kontrolu poměru stran 16:9 v 5% toleranci). Nikdy neukládat libovolné soubory bez kontroly MIME/magic bytes.
+2. **Frontend (`CreateCourse.jsx`):**
+   Přidat `accept=&quot;image/jpeg,image/png,image/webp&quot;` a klientskou validaci typu/velikosti s korektním zobrazením HTTP 422 chyb (viz též `BR-24`).
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*</textarea>
+                        </div>
+                        <div class="detail-section">
+                            <h4>📋 JIRA Ticket Metadata</h4>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[SEC/Upload] POST /api/courses ukládá libovolný soubor (např. .txt) do public/ bez backendové validace MIME typu a přípony</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Backend / Bezpečnost (Upload) / Validace</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>High (Bezpečnostní zranitelnost Unrestricted File Upload – OWASP A04/A03, chybějící serverová validace typu a velikosti souboru)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>High (Bezpečnostní riziko ukládání nevalidovaných souborů do veřejného adresáře <code>storage/app/public/</code>)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (07. 12. 2026 – samostatný běh v Chromiu/Playwright na výjimku kvůli NFD/NFC chybě MCP <code>upload_file</code> na macOS)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-13: Vytvoření nového kurzu lektorem</code>](požadavky_ust_podle_src.md#us-13-vytvoření-nového-kurzu-lektorem)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-99-LEC</code> (v [<code>tests/lecturer/test_lecturer.py</code>](../tests/lecturer/test_lecturer.py), testovací funkce <code>test_tc99_lec_image_aspect_ratio_tolerance_and_invalid_format</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Playwright (nezávislá reprodukce mimo <code>pytest</code>)</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>07. 12. 2026</td></tr></table>
+                        </div>
+                        <div class="sections-grid">
+                            
+                <div class="detail-section">
+                    <h4>📝 Popis problému (Description)</h4>
+                    <div class="sec-body"><p>Endpoint <code>POST /api/courses</code> (<code>app_src/kitner/app/Http/Controllers/API/CourseController.php:67-71</code>) neobsahuje žádnou backendovou validaci pole <code>uploaded_file</code> (chybí pravidla <code>image</code>, <code>mimes:jpeg,png,webp</code>, <code>max:...</code> i kontrola rozměrů/poměru stran). Jakýkoliv soubor odeslaný v <code>multipart/form-data</code> (včetně prostého textu <code>.txt</code> s <code>Content-Type: text/plain</code> či potenciálně nebezpečných typů jako <code>.html</code>/<code>.svg</code>) je bez kontroly přijat, uložen metodou <code>$uploadedFile-&gt;store(&#x27;public&#x27;)</code> do veřejně servírované složky <code>storage/app/public/</code> a navázán na nově vytvořený kurz (<code>BR-24</code> pokrývá chybějící FE validaci; <code>BR-33</code> eviduje chybějící bezpečnostní validaci na backendu).</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>⚙️ Předpoklady (Preconditions)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Existuje přihlášený uživatel s rolí <strong>Lektor</strong> a připravený neobrazový soubor <code>br33_test.txt</code> (<code>text/plain</code>).</li>
+</ol>
+<ul class="md-list">
+<li><strong>E-mail:</strong> <code>lector@lector.com</code></li>
+<li><strong>Heslo:</strong> <code>lector@lector.com</code></li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>👣 Kroky k reprodukci (Steps to Reproduce)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Přihlas se do aplikace jako Lektor na <code>http://testovani.kitner.cz/login</code>.</li>
+<li>Na stránce <code>http://testovani.kitner.cz/courses/create</code> vyplň platné údaje kurzu, nahraj neobrazový soubor <code>br33_test.txt</code> a odešli formulář (nebo odešli autentizovaný <code>multipart/form-data</code> požadavek <code>POST http://testovani.kitner.cz/api/courses</code> s polem <code>uploaded_file=@br33_test.txt;type=text/plain</code>).</li>
+<li>Zkontroluj HTTP status, JSON odpověď a pole <code>uploaded_file.file_link</code> na detailu nově založeného kurzu.</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section sec-expected">
+                    <h4>✅ Očekávané chování (Expected Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Backend <code>POST /api/courses</code> musí validovat typ, MIME, příponu i velikost nahraného souboru (povolit výhradně podporované rastrové obrázky, např. <code>image|mimes:jpeg,png,webp|max:2048</code>).</li>
+<li>Pro neobrazový <code>.txt</code> soubor musí server vrátit <strong>HTTP 422 Unprocessable Content</strong> s validační chybou.</li>
+<li>Soubor nesmí být uložen do <code>storage/app/public/</code> ani přiřazen ke kurzu.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-actual">
+                    <h4>❌ Skutečné chování (Actual Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Formulář <code>/courses/create</code> nezobrazil žádnou validační chybu a kurz byl založen (<code>HTTP 201</code>, <code>id: 1861</code>).</li>
+<li>Přímý <code>multipart/form-data</code> požadavek <code>POST /api/courses</code> s <code>uploaded_file=br33_test.txt</code> (<code>text/plain</code>) vrátil <strong>HTTP 201 Created</strong> (<code>id: 1862</code>, <code>uploaded_file_id: 146</code>) a uložil neobrazový soubor přímo do veřejného úložiště jako <code>http://testovani.kitner.cz/storage/app/public/tww4NeBXMPVjIRY71klk9JUlRn8pm93pYHpYElA3.txt</code>.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-impact">
+                    <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Byznysový dopad:</strong> Umožňuje ukládat libovolný nevalidovaný obsah do veřejného úložiště portálu, rozbíjí náhledové obrázky kurzů a umožňuje zneužití úložiště (hosting cizího/škodlivého obsahu, Stored XSS při nahrání <code>.svg</code>/<code>.html</code>).</li>
+<li><strong>Bezpečnostní klasifikace:</strong> OWASP Top 10:2021 – A04 (Insecure Design) / A03 (Injection – Unrestricted File Upload, CWE-434).</li>
+<li><strong>Dopad na testování:</strong> Souvisí s pádem testu <code>TC-99-LEC</code> (spolu s <code>BR-24</code>).</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-33_20261207_0934.png</code></li>
+<li>**Síťová odpověď (<code>POST /api/courses</code> s <code>uploaded_file=br33_test.txt</code> -&gt; HTTP 201 Created):**</li>
+</ul>
+<pre class="code-block"><code>{
+  &quot;name&quot;: &quot;BR33 Verify Direct Upload TXT&quot;,
+  &quot;description&quot;: &quot;Direct multipart upload .txt bez MIME validace&quot;,
+  &quot;capacity&quot;: &quot;10&quot;,
+  &quot;price&quot;: &quot;1000&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-07T08:35:14.000000Z&quot;,
+  &quot;created_at&quot;: &quot;2026-12-07T08:35:14.000000Z&quot;,
+  &quot;id&quot;: 1862,
+  &quot;uploaded_file_id&quot;: 146,
+  &quot;uploaded_file&quot;: {
+    &quot;file_link&quot;: &quot;http://testovani.kitner.cz/storage/app/public/tww4NeBXMPVjIRY71klk9JUlRn8pm93pYHpYElA3.txt&quot;,
+    &quot;id&quot;: 146
+  }
+}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-33_20261207_0934.png" target="_blank" rel="noopener" title="Otevřít verify_BR-33_20261207_0934.png v novém okně"><img src="screenshots/verify_BR-33_20261207_0934.png" alt="verify_BR-33_20261207_0934.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-33_20261207_0934.png</span></a></div></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💡 Doporučené řešení pro vývojáře (Fix Recommendation)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>**Backend API (<code>CourseController.php:52-71</code>):**</li>
+</ol>
+<p>Doplnit do <code>$request-&gt;validate([...])</code> striktní pravidlo pro soubor:</p>
+<p><code>&#x27;uploaded_file&#x27; =&gt; &#x27;nullable|file|image|mimes:jpeg,jpg,png,webp|max:2048&#x27;</code></p>
+<p>(plus případnou kontrolu poměru stran 16:9 v 5% toleranci). Nikdy neukládat libovolné soubory bez kontroly MIME/magic bytes.</p>
+<ol class="md-list">
+<li>**Frontend (<code>CreateCourse.jsx</code>):**</li>
+</ol>
+<p>Přidat <code>accept=&quot;image/jpeg,image/png,image/webp&quot;</code> a klientskou validaci typu/velikosti s korektním zobrazením HTTP 422 chyb (viz též <code>BR-24</code>).</p></div>
                 </div>
                 
                 <div class="detail-section">

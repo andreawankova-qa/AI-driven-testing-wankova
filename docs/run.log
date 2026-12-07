@@ -43,3 +43,4 @@
 [2026-12-07 09:03:41] trigger=hook:.agents/skills/traceability/scripts/scan_traceability.py | tests=140 asserts=1115 us=25/26_full bugs=27 status=OK
 [2026-12-07 09:25:58] trigger=hook:tests/profile/test_profile.py | tests=140 asserts=1116 us=25/26_full bugs=32 status=OK
 [2026-12-07 09:26:49] trigger=subagent | tests=140 asserts=1116 us=25/26_full bugs=32 status=OK
+[2026-12-07 09:36:01] trigger=manual | tests=140 asserts=1116 us=25/26_full bugs=33 status=OK
