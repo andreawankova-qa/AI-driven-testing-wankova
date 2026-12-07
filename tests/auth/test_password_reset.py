@@ -359,7 +359,7 @@ class TestPasswordReset:
         reset_page.reset_password(password="Hěslo!12", password_again="Hěslo!12")
         expect(page).to_have_url(login_page.URL, timeout=10000)
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc83_auth_password_reset_consumed_token_reuse_and_double_click(
         self, page: Page, test_user: dict
     ):

@@ -36,15 +36,11 @@ from utils.data_generator import generate_valid_ico, generate_invalid_ico
 class TestCourseEnrollment:
     """Testovací sada pro nezávaznou registraci na běh kurzu a sekci Moje kurzy."""
 
-    @pytest.fixture(autouse=True)
-    def setup_logged_in_user(self, page: Page, test_user: dict):
-        """Před každým testem zajistí přihlášení testovacího zákazníka."""
-        login_user(page, test_user["email"], test_user["password"])
-
     @pytest.mark.smoke
     def test_tc27_enr_successful_enrollment_with_ico_and_phone(self, page: Page):
         """TC-27-ENR: Úspěšný zápis na kurz s platným telefonem a platným IČO."""
-        # 1. ARRANGE: Otevření detailu kurzu a přechod do formuláře zápisu
+        # 1. ARRANGE: Registrace izolovaného zákazníka (prevence datových kolizí při -n 4) a otevření formuláře zápisu
+        register_and_login_user(page)
         course_detail = CourseDetailPage(page, course_id=1)
         course_detail.open()
         course_detail.click_first_enroll_button()
@@ -77,7 +73,8 @@ class TestCourseEnrollment:
     @pytest.mark.regression
     def test_tc28_enr_successful_enrollment_without_ico(self, page: Page):
         """TC-28-ENR: Úspěšný zápis na kurz bez vyplněného IČO (IČO je nepovinné)."""
-        # 1. ARRANGE: Otevření detailu kurzu a přechod do formuláře zápisu
+        # 1. ARRANGE: Registrace izolovaného zákazníka a přechod do formuláře zápisu
+        register_and_login_user(page)
         course_detail = CourseDetailPage(page, course_id=1)
         course_detail.open()
         course_detail.click_first_enroll_button()
@@ -100,9 +97,10 @@ class TestCourseEnrollment:
         expect(my_courses_page.section).to_be_visible()
 
     @pytest.mark.regression
-    def test_tc29_enr_invalid_ico_validation(self, page: Page):
+    def test_tc29_enr_invalid_ico_validation(self, authenticated_customer_page: Page):
         """TC-29-ENR: Zápis s neplatným IČO (chyba kontrolního součtu modulo 11)."""
-        # 1. ARRANGE
+        # 1. ARRANGE: Předpřihlášený zákazník ze storage_state
+        page = authenticated_customer_page
         course_detail = CourseDetailPage(page, course_id=1)
         course_detail.open()
         course_detail.click_first_enroll_button()
@@ -129,9 +127,10 @@ class TestCourseEnrollment:
         expect(enrollment_page.ico_input).to_have_value(invalid_ico)
 
     @pytest.mark.regression
-    def test_tc30_enr_short_phone_validation(self, page: Page):
+    def test_tc30_enr_short_phone_validation(self, authenticated_customer_page: Page):
         """TC-30-ENR: Zápis s neplatným telefonem (méně než 9 číslic)."""
-        # 1. ARRANGE
+        # 1. ARRANGE: Předpřihlášený zákazník ze storage_state
+        page = authenticated_customer_page
         course_detail = CourseDetailPage(page, course_id=1)
         course_detail.open()
         course_detail.click_first_enroll_button()
@@ -158,9 +157,10 @@ class TestCourseEnrollment:
         expect(enrollment_page.ico_input).to_have_value(valid_ico)
 
     @pytest.mark.smoke
-    def test_tc31_enr_my_courses_overview_display(self, page: Page):
+    def test_tc31_enr_my_courses_overview_display(self, authenticated_customer_page: Page):
         """TC-31-ENR: Zobrazení přehledu mých zapsaných kurzů a detailu lekcí."""
-        # 1. ARRANGE: Otevření sekce Moje kurzy pro přihlášeného studenta
+        # 1. ARRANGE: Otevření sekce Moje kurzy pro předpřihlášeného studenta ze storage_state
+        page = authenticated_customer_page
         my_courses_page = MyCoursesPage(page)
         my_courses_page.open()
 
@@ -278,10 +278,12 @@ class TestMyCoursesOverview:
         )
 
     @pytest.mark.regression
-    def test_tc53_enr_lecturer_cannot_access_my_courses(self, page: Page):
+    def test_tc53_enr_lecturer_cannot_access_my_courses(self, authenticated_lecturer_page: Page):
         """TC-53-ENR: Zamezení přístupu lektora k sekci Moje kurzy."""
-        # 1. ARRANGE: Přihlášení lektora a ověření ustáleného stavu rozhraní
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Předpřihlášený lektor ze storage_state a ověření ustáleného stavu rozhraní
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
+        courses_page.open()
         expect(page).to_have_url(courses_page.URL)
         expect(courses_page.navbar.logout_button).to_be_visible()
         expect(courses_page.add_course_button).to_be_visible()

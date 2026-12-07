@@ -32,19 +32,18 @@ from utils.data_generator import (
 class TestUserProfileAndDashboard:
     """Testovací sada pro domovskou nástěnku a profil uživatele."""
 
-    @pytest.fixture
-    def setup_logged_in_user(self, page: Page, test_user: dict):
-        """Přihlásí sdíleného testovacího uživatele pro testy, které nemodifikují profil."""
-        login_user(page, test_user["email"], test_user["password"])
-
     @pytest.mark.smoke
     def test_tc39_prf_personalized_welcome_dashboard(
-        self, page: Page, test_user: dict, setup_logged_in_user
+        self, authenticated_customer_page: Page, test_user: dict
     ):
         """TC-39-PRF: Zobrazení personalizovaného uvítání na domovské nástěnce."""
-        home_page = HomePage(page)
+        # 1. ARRANGE & 2. ACT: Otevření domovské nástěnky s předpřihlášenou relací zákazníka
+        home_page = HomePage(authenticated_customer_page)
         home_page.open()
 
+        # 3. ASSERT: Ověření personalizovaného uvítání a aktivní relace
+        expect(authenticated_customer_page).to_have_url(home_page.URL)
+        expect(home_page.navbar.logout_button).to_be_visible()
         expect(home_page.welcome_section).to_be_visible()
         expect(home_page.welcome_section).to_contain_text(test_user["name"])
 
@@ -99,10 +98,11 @@ class TestUserProfileAndDashboard:
         ],
     )
     def test_tc41_prf_ico_and_phone_validation_in_profile(
-        self, page: Page, setup_logged_in_user, ico_val, phone_val: str, error_attr: str, expected_error
+        self, page: Page, ico_val, phone_val: str, error_attr: str, expected_error
     ):
         """TC-41-PRF: Validace formátu IČO a telefonu v profilu (izolované ověření obou polí)."""
-        # 1. ARRANGE
+        # 1. ARRANGE: Izolovaný zákazník pro bezpečný paralelní běh (-n 4)
+        register_and_login_user(page)
         profile_page = ProfilePage(page)
         profile_page.open()
         target_ico = generate_invalid_ico() if ico_val is None else ico_val
@@ -122,16 +122,20 @@ class TestUserProfileAndDashboard:
 
     @pytest.mark.regression
     def test_tc42_prf_duplicate_email_change_rejected(
-        self, page: Page, test_user: dict, lecturer_user: dict, setup_logged_in_user
+        self, page: Page, lecturer_user: dict
     ):
         """TC-42-PRF: Pokus o změnu e-mailu na již obsazenou adresu je odmítnut."""
-        # 1. ARRANGE
+        # 1. ARRANGE: Izolovaný zákazník pro bezpečný paralelní běh (-n 4)
+        isolated_user = register_and_login_user(page)
         profile_page = ProfilePage(page)
         profile_page.open()
 
-        # 2. ACT: Pokus o nastavení e-mailu existujícího lektora
-        profile_page.email_input.fill(lecturer_user["email"])
-        profile_page.save_button.click()
+        # 2. ACT: Pokus o nastavení e-mailu existujícího lektora (s platným IČO/telefonem pro izolaci validace)
+        profile_page.update_profile(
+            email=lecturer_user["email"],
+            ico=generate_valid_ico(),
+            phone="+420 777 999 888",
+        )
 
         # 3. ASSERT: Zůstává na /profile s chybou duplicitního e-mailu a e-mail nebyl přepsán
         expect(page).to_have_url(profile_page.URL)
@@ -144,7 +148,7 @@ class TestUserProfileAndDashboard:
 
         # Znovunačtení profilu ověří, že e-mail nebyl přepsán na cizí adresu
         profile_page.open()
-        expect(profile_page.email_input).to_have_value(test_user["email"])
+        expect(profile_page.email_input).to_have_value(isolated_user["email"])
 
     @pytest.mark.regression
     @pytest.mark.parametrize(
@@ -176,23 +180,22 @@ class TestUserProfileAndDashboard:
     def test_tc56_prf_required_name_email_and_email_format_validation(
         self,
         page: Page,
-        test_user: dict,
-        setup_logged_in_user,
         name_override: str,
         email_override: str,
         error_attr: str,
         expected_error,
     ):
         """TC-56-PRF: Validace povinnosti jména/e-mailu a neplatného formátu e-mailu v profilu."""
-        # 1. ARRANGE: Otevření profilu a ověření výchozích předvyplněných hodnot
+        # 1. ARRANGE: Izolovaný zákazník, otevření profilu a ověření výchozích předvyplněných hodnot
+        isolated_user = register_and_login_user(page)
         profile_page = ProfilePage(page)
         profile_page.open()
         expect(profile_page.form).to_be_visible()
-        expect(profile_page.name_input).to_have_value(test_user["name"])
-        expect(profile_page.email_input).to_have_value(test_user["email"])
+        expect(profile_page.name_input).to_have_value(isolated_user["name"])
+        expect(profile_page.email_input).to_have_value(isolated_user["email"])
 
-        target_name = test_user["name"] if name_override is None else name_override
-        target_email = test_user["email"] if email_override is None else email_override
+        target_name = isolated_user["name"] if name_override is None else name_override
+        target_email = isolated_user["email"] if email_override is None else email_override
 
         # 2. ACT: Vyplnění testované neplatné kombinace (s platným IČO/telefonem pro izolaci validace) a odeslání
         profile_page.update_profile(
@@ -212,8 +215,8 @@ class TestUserProfileAndDashboard:
 
         # Ověření perzistence původních údajů uživatele na serveru
         profile_page.open()
-        expect(profile_page.name_input).to_have_value(test_user["name"])
-        expect(profile_page.email_input).to_have_value(test_user["email"])
+        expect(profile_page.name_input).to_have_value(isolated_user["name"])
+        expect(profile_page.email_input).to_have_value(isolated_user["email"])
 
 
 @pytest.mark.profile

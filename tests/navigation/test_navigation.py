@@ -102,14 +102,19 @@ class TestNavigation:
         not_found_page.navbar.click_kitner()
         expect(page).to_have_url(expected_kitner_url, timeout=15000)
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     @pytest.mark.parametrize(
         "link_attr, expected_page_class, target_element_attr",
         [
-            ("forgot_password_link", ForgotPasswordPage, "submit_button"),
-            ("register_link", RegisterPage, "register_form"),
+            pytest.param(
+                "forgot_password_link",
+                ForgotPasswordPage,
+                "submit_button",
+                id="to-forgot-password",
+                marks=pytest.mark.smoke,
+            ),
+            pytest.param("register_link", RegisterPage, "register_form", id="to-register"),
         ],
-        ids=["to-forgot-password", "to-register"],
     )
     def test_tc61_nav_login_form_footer_links(
         self, page: Page, link_attr: str, expected_page_class, target_element_attr: str

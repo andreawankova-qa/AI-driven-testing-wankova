@@ -28,14 +28,13 @@ class TestLogin:
     # 1. POZITIVNÍ SCÉNÁŘE (HAPPY PATH & JEHO VARIANTY)
     # =========================================================================
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     @pytest.mark.parametrize(
         "submit_method, test_id",
         [
-            ("click", "standard_button_click"),
-            ("enter_key", "submit_with_enter_key"),
+            pytest.param("click", "standard_button_click", id="standard-click", marks=pytest.mark.smoke),
+            pytest.param("enter_key", "submit_with_enter_key", id="enter-key"),
         ],
-        ids=["standard-click", "enter-key"]
     )
     def test_tc06_auth_successful_login_variants(
         self, page: Page, test_user: dict, submit_method: str, test_id: str
@@ -115,7 +114,7 @@ class TestLogin:
     # 2. NEGATIVNÍ A VALIDAČNÍ SCÉNÁŘE
     # =========================================================================
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     @pytest.mark.parametrize(
         "email, password, error_field, expected_error_text",
         [
@@ -171,7 +170,7 @@ class TestLogin:
     # 3. UI A BEZPEČNOSTNÍ KONTROLY
     # =========================================================================
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc06_auth_title_and_password_masking(self, page: Page):
         """TC-06-AUTH: Kontrola metadat stránky (<title>) a bezpečnostního maskování hesla."""
         login_page = LoginPage(page)
@@ -180,7 +179,7 @@ class TestLogin:
         expect(page).to_have_title("Testování")
         expect(login_page.password_input).to_have_attribute("type", "password")
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc06_auth_form_ui_elements_state(self, page: Page):
         """TC-06-AUTH: Kontrola výchozího stavu UI prvků přihlašovacího formuláře."""
         login_page = LoginPage(page)
@@ -196,7 +195,7 @@ class TestLogin:
     # 4. OCHRANA PROTI ÚTOKŮM HRUBOU SILOU (RATE LIMITING - US-07)
     # =========================================================================
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc20_auth_temporary_lockout_after_five_failed_logins(self, page: Page):
         """TC-20-AUTH: Dočasná blokace po 5 neúspěšných pokusech o přihlášení."""
         # =====================================================================
@@ -463,7 +462,7 @@ class TestLogin:
             f"Rychlý dvojklik při přihlášení vrátil chybový status: {login_statuses}"
         )
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc87_auth_rate_limiting_boundary_fifth_attempt_and_lockout_blocks_valid_password(self, page: Page):
         """TC-87-AUTH: Hraniční hodnoty rate limitingu (5. úspěšný pokus a blokace správného hesla)."""
         # =====================================================================
