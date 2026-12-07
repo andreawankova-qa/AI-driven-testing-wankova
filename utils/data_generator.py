@@ -6,7 +6,7 @@ Nahrazuje ad-hoc skládání řetězců a time.time() hacky.
 import json
 import random
 import string
-import time
+import uuid
 from pathlib import Path
 
 # Cesta k adresáři s testovacími daty
@@ -21,16 +21,26 @@ def load_json_data(filename: str):
 
 
 def generate_random_email(prefix: str = "tester") -> str:
-    """Vygeneruje unikátní e-mailovou adresu na základě aktuálního časového razítka a náhodného čísla."""
-    timestamp = int(time.time())
-    rand_suffix = random.randint(1000, 9999)
-    return f"{prefix}_{timestamp}_{rand_suffix}@kitner-test.cz"
+    """Vygeneruje unikátní e-mailovou adresu pomocí UUID4 (odolné vůči paralelním běhům)."""
+    unique_suffix = uuid.uuid4().hex[:8]
+    return f"{prefix}_{unique_suffix}@kitner-test.cz"
 
 
 def generate_random_password(length: int = 12) -> str:
-    """Vygeneruje silné náhodné heslo obsahující velká i malá písmena a číslice."""
-    characters = string.ascii_letters + string.digits
-    return "".join(random.choice(characters) for _ in range(length))
+    """Vygeneruje silné náhodné heslo s garantovaným výskytem velkého písmene, malého písmene a číslice."""
+    if length < 3:
+        raise ValueError("Délka hesla musí být alespoň 3 znaky.")
+
+    required_chars = [
+        random.choice(string.ascii_uppercase),
+        random.choice(string.ascii_lowercase),
+        random.choice(string.digits),
+    ]
+    all_characters = string.ascii_letters + string.digits
+    remaining_chars = [random.choice(all_characters) for _ in range(length - len(required_chars))]
+    password_chars = required_chars + remaining_chars
+    random.shuffle(password_chars)
+    return "".join(password_chars)
 
 
 def generate_random_user(name_prefix: str = "Test Uživatel") -> dict:

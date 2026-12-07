@@ -49,7 +49,7 @@ class TestLogoutAndSession:
         expect(page).not_to_have_url(profile_page.URL)
         expect(profile_page.form).not_to_be_visible()
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc50_auth_session_persists_after_page_reload(self, page: Page, test_user: dict):
         """TC-50-AUTH: Přetrvání přihlášení po obnovení stránky (F5 / reload)."""
         # =====================================================================

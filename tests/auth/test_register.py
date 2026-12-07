@@ -54,7 +54,7 @@ class TestRegistration:
         # Ověření přihlášeného stavu přes sdílenou navbar komponentu
         expect(home_page.navbar.logout_button).to_be_visible()
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc01_auth_register_page_navigation_links(self, page: Page):
         """TC-01-AUTH: Přímé odkazy na přihlášení a obnovu hesla na registrační stránce (US-01 AK-8)."""
         # 1. ARRANGE
@@ -178,7 +178,7 @@ class TestRegistration:
         expect(register_page.email_error).to_be_visible()
         expect(register_page.email_error).to_have_text("The email has already been taken.")
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc01_auth_registration_and_subsequent_login_with_enter_key(self, page: Page):
         """TC-01-AUTH: Registrace nového uživatele, odhlášení a následné přihlášení klávesou Enter."""
         register_page = RegisterPage(page)

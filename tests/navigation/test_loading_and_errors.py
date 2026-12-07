@@ -127,10 +127,12 @@ class TestLoadingAndErrors:
             expect(course_detail_page.loading_indicator).not_to_be_visible()
 
     @pytest.mark.regression
-    def test_tc63_nav_loading_indicator_on_my_courses_and_profile(self, page: Page, test_user: dict):
+    def test_tc63_nav_loading_indicator_on_my_courses_and_profile(
+        self, authenticated_customer_page: Page, test_user: dict
+    ):
         """TC-63-NAV: Zobrazení indikátoru 'Loading...' a jeho nahrazení obsahem v Moje kurzy a na profilu."""
-        # Arrange – přihlášení zákazníka
-        login_user(page, test_user["email"], test_user["password"])
+        # Arrange – předpřihlášený zákazník ze storage_state
+        page = authenticated_customer_page
         my_courses_page = MyCoursesPage(page)
         profile_page = ProfilePage(page)
 
@@ -172,10 +174,10 @@ class TestLoadingAndErrors:
             expect(profile_page.loading_indicator).not_to_be_visible()
 
     @pytest.mark.regression
-    def test_tc63_nav_loading_indicator_on_lecturer_participants(self, page: Page):
+    def test_tc63_nav_loading_indicator_on_lecturer_participants(self, authenticated_lecturer_page: Page):
         """TC-63-NAV: Zobrazení indikátoru 'Loading...' a jeho nahrazení obsahem v seznamu účastníků (lektor)."""
-        # Arrange – přihlášení lektora
-        login_lecturer(page)
+        # Arrange – předpřihlášený lektor ze storage_state
+        page = authenticated_lecturer_page
         participants_page = ParticipantsPage(page)
         participants_url = f"{settings.BASE_URL}/courses/1/participants"
 
@@ -297,10 +299,10 @@ class TestLoadingAndErrors:
             page.unroute("**/api/courses/1/iterations", abort_detail_api)
 
     @pytest.mark.regression
-    def test_tc68_nav_error_message_on_profile_get_500(self, page: Page, test_user: dict):
+    def test_tc68_nav_error_message_on_profile_get_500(self, authenticated_customer_page: Page):
         """TC-68-NAV: Zobrazení srozumitelné chybové zprávy při selhání načtení uživatelského profilu (GET HTTP 500)."""
-        # Arrange
-        login_user(page, test_user["email"], test_user["password"])
+        # Arrange – předpřihlášený zákazník ze storage_state
+        page = authenticated_customer_page
         profile_page = ProfilePage(page)
 
         def fail_user_api(route: Route):
@@ -325,7 +327,7 @@ class TestLoadingAndErrors:
         finally:
             page.unroute("**/api/user", fail_user_api)
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc69_nav_profile_post_error_stays_on_form_with_error_message(self, page: Page):
         """TC-69-NAV: Ošetření chyby HTTP 500 při uložení profilu (POST) bez tichého přesměrování a falešného úspěchu."""
         # Arrange – čerstvý zákazník na /profile + simulace HTTP 500 pro POST /api/users/edit
@@ -362,7 +364,7 @@ class TestLoadingAndErrors:
         finally:
             page.unroute("**/api/users/edit", fail_profile_edit)
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     @pytest.mark.parametrize(
         "failure_mode",
         ["http-429", "network-abort"],
@@ -481,11 +483,11 @@ class TestLoadingAndErrors:
 
     @pytest.mark.regression
     def test_tc115_nav_concurrent_navigation_during_loading_no_stale_overwrite(
-        self, page: Page, test_user: dict
+        self, authenticated_customer_page: Page, test_user: dict
     ):
         """TC-115-NAV: Souběžná navigace mezi datovými stránkami během načítání (race condition u 'Loading...')."""
-        # Arrange – přihlášený zákazník startuje na /home, aby klik na Kurzy spustil nový GET /api/courses
-        login_user(page, test_user["email"], test_user["password"])
+        # Arrange – předpřihlášený zákazník ze storage_state startuje na /home, aby klik na Kurzy spustil nový GET /api/courses
+        page = authenticated_customer_page
         home_page = HomePage(page)
         courses_page = CoursesPage(page)
         my_courses_page = MyCoursesPage(page)
@@ -527,7 +529,7 @@ class TestLoadingAndErrors:
             expect(profile_page.loading_indicator).not_to_be_visible()
             expect(courses_page.courses_header).not_to_be_visible()
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc119_nav_profile_form_retry_after_server_500_preserves_data(self, page: Page):
         """TC-119-NAV: Zotavení a opakované odeslání formuláře po chybě serveru (retry se zachováním dat)."""
         # Arrange – nový zákazník na /profile + simulace HTTP 500 pro 1. odeslání formuláře
