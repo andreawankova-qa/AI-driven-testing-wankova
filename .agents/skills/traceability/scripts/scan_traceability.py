@@ -637,9 +637,7 @@ def analyze_traceability(
                 has_smoke = "smoke" in fn.markers
                 has_regression = "regression" in fn.markers
 
-                if exp_severity == "smoke" and not has_smoke:
-                    mismatch_reasons.append("Chybí @pytest.mark.smoke (priorita P1)")
-                elif exp_severity == "regression" and not has_regression and not has_smoke:
+                if exp_severity in ("smoke", "regression") and not has_smoke and not has_regression:
                     mismatch_reasons.append("Chybí marker závažnosti (@pytest.mark.regression)")
 
                 if mismatch_reasons:

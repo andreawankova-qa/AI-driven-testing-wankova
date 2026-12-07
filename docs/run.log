@@ -52,3 +52,8 @@
 [2026-12-07 10:17:36] trigger=manual | tests=152 asserts=1137 us=26/26_full bugs=33 status=OK
 [2026-12-07 10:36:14] trigger=manual | tests=152 asserts=1137 us=26/26_full bugs=34 status=OK
 [2026-12-07 11:02:16] trigger=manual | tests=155 asserts=1177 us=26/26_full bugs=34 status=OK
+[2026-12-07 11:32:46] trigger=hook:tests/conftest.py | tests=155 asserts=1177 us=26/26_full bugs=35 status=OK
+[2026-12-07 11:33:25] trigger=hook:tests/lecturer/test_lecturer.py | tests=155 asserts=1177 us=26/26_full bugs=35 status=OK
+[2026-12-07 11:33:25] trigger=hook:.agents/skills/traceability/scripts/scan_traceability.py | tests=155 asserts=1177 us=26/26_full bugs=35 status=OK
+[2026-12-07 11:38:49] trigger=manual | tests=155 asserts=1177 us=26/26_full bugs=35 status=OK
+[2026-12-07 11:51:11] trigger=manual | tests=155 asserts=1177 us=26/26_full bugs=35 status=OK

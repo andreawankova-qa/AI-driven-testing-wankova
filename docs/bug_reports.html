@@ -320,19 +320,19 @@
     <div class="container">
         <header>
             <h1>🐞 Centrální registr chyb (JIRA Bug Reports)</h1>
-            <p class="subtitle">Přehled evidovaných defektů aplikace testovani.kitner.cz | Zdroj: <code>docs/JIRA_BUG_REPORTS.md</code> | Vygenerováno: 07. 12. 2026 10:36</p>
+            <p class="subtitle">Přehled evidovaných defektů aplikace testovani.kitner.cz | Zdroj: <code>docs/JIRA_BUG_REPORTS.md</code> | Vygenerováno: 07. 12. 2026 11:27</p>
         </header>
 
         <div class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-title">Celkem defektů</div>
-                <div class="kpi-value">34</div>
-                <div class="kpi-sub">Otevřeno: 34 | V řešení: 0 | Vyřešeno: 0</div>
+                <div class="kpi-value">35</div>
+                <div class="kpi-sub">Otevřeno: 35 | V řešení: 0 | Vyřešeno: 0</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">Critical &amp; High</div>
                 <div class="kpi-value" style="color: var(--danger);">16</div>
-                <div class="kpi-sub">Critical: 2 | High: 14 | Medium: 15 | Low: 3</div>
+                <div class="kpi-sub">Critical: 2 | High: 14 | Medium: 16 | Low: 3</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">Zasažené moduly</div>
@@ -7878,7 +7878,9 @@ Result: Redirect na /home; po návratu na /profile je v poli Telefon uloženo &q
 #### 🔄 Záznam o verifikaci opravy (Verification Log)
 * **Datum re-testu:** *(vyplní se po nasazení opravy)*
 * **Verifikoval:** *(jméno testera po re-testu)*
-* **Výsledek re-testu:** *(zatím neproveden)*</textarea>
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---</textarea>
                         </div>
                         <div class="detail-section">
                             <h4>📋 JIRA Ticket Metadata</h4>
@@ -7961,6 +7963,274 @@ Result: Redirect na /home; po návratu na /profile je v poli Telefon uloženo &q
 <li>**Frontend (<code>Profile.jsx</code>):** Zpřesnit klientskou validaci pole Telefon — pokud není prázdné, vyžadovat platný telefonní formát (např. volitelné <code>+</code>, číslice a mezery, min. 9 číslic) a při chybě zobrazit <code>phone_error</code> bez odeslání požadavku.</li>
 <li>**Backend API (<code>POST /api/users/edit</code>):** Doplnit odpovídající serverovou validaci (<code>nullable|regex:/^\+?[0-9\s]{9,20}$/</code>) vracející <code>HTTP 422</code> při neplatném formátu (sjednotit společně s opravou <code>BR-26</code>).</li>
 </ol></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Datum re-testu:</strong> <em>(vyplní se po nasazení opravy)</em></li>
+<li><strong>Verifikoval:</strong> <em>(jméno testera po re-testu)</em></li>
+<li><strong>Výsledek re-testu:</strong> <em>(zatím neproveden)</em></li>
+</ul></div>
+                </div>
+                
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            
+            <tr class="story-row"
+                data-status="open"
+                data-severity="medium"
+                data-module="SEC"
+                data-search="br-35 sec chybějící přesměrování url pro nepřihlášeného uživatele (guest) na chráněných trasách v `app.jsx` medium medium us-18, us-03 ### 🐞 br-35 [sec]: chybějící přesměrování url pro nepřihlášeného uživatele (guest) na chráněných trasách v `app.jsx`
+
+#### jira ticket metadata
+* **project:** demo login &amp; courses portal (`dlcp`)
+* **issue type:** 🐞 bug / defect
+* **summary (název):** `[sec/routing] nepřihlášený uživatel (guest) při přímém přístupu na chráněné url (/profile, /my-courses, /home, /courses/create, /courses/:id/create-iteration, /courses/:id/participants, /courses/:id/register) není přesměrován na /courses ani /login`
+* **komponenta:** frontend / routing / autorizace (`app.jsx`, react router)
+* **závažnost (severi"
+                onclick="toggleDetail('detail-34', this)">
+                <td><strong>BR-35</strong></td>
+                <td><span class="module-tag mod-sec">SEC</span></td>
+                <td class="col-title">Chybějící přesměrování URL pro nepřihlášeného uživatele (Guest) na chráněných trasách v `App.jsx`</td>
+                <td class="text-center"><span class="badge badge-warning">Medium</span></td>
+                <td class="text-center"><span class="badge badge-warning">Medium</span></td>
+                <td>US-18, US-03</td>
+                <td class="text-center"><span class="badge badge-danger">🔴 Otevřeno</span></td>
+                <td class="text-center"><button class="btn-toggle" aria-label="Zobrazit detail">▼</button></td>
+            </tr>
+            <tr id="detail-34" class="accordion-content">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        <div class="detail-actions">
+                            <div class="detail-title-group">
+                                <span class="detail-id-label">📌 Detail hlášení BR-35</span>
+                                <span class="badge badge-danger" title="Ověření v prohlížeči">🌐 Reprodukováno (07. 12. 2026)</span>
+                            </div>
+                            <button type="button" class="btn-copy" onclick="copyJiraMarkdown(event, 'raw-34', this)">
+                                📋 Kopírovat pro JIRA
+                            </button>
+                            <textarea id="raw-34" class="hidden-raw" readonly>### 🐞 BR-35 [SEC]: Chybějící přesměrování URL pro nepřihlášeného uživatele (Guest) na chráněných trasách v `App.jsx`
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login &amp; Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[SEC/Routing] Nepřihlášený uživatel (Guest) při přímém přístupu na chráněné URL (/profile, /my-courses, /home, /courses/create, /courses/:id/create-iteration, /courses/:id/participants, /courses/:id/register) není přesměrován na /courses ani /login`
+* **Komponenta:** Frontend / Routing / Autorizace (`App.jsx`, React Router)
+* **Závažnost (Severity):** Medium (Chybné klientské směrování v SPA bez aktualizace URL + neošetřený `GET /api/user [401]` a `Uncaught (in promise)` v konzoli; citlivá data ani privátní formuláře se nepřihlášenému uživateli nevykreslí)
+* **Priorita (Priority):** Medium (Plánovaná oprava v následujícím sprintu – porušení požadavků `US-18` a `US-03`, nekonzistentní URL a historie prohlížeče)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (07. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
+  - [`US-03: Odhlášení uživatele`](požadavky_ust_podle_src.md#us-03-odhlášení-uživatele)
+* **Související Test Casy:**
+  - `TC-43-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc43_sec_unauthenticated_private_url_access_blocked` – všech 7 parametrizovaných tras)
+  - `TC-11-AUTH` (v [`tests/auth/test_logout.py`](../tests/auth/test_logout.py), testovací funkce `test_tc11_auth_login_and_logout_lifecycle`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools &amp; Chromium / Playwright
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 07. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Klientský směrovač aplikace (`App.jsx`) při přímém přístupu nepřihlášeného uživatele (**Guest**) na chráněné privátní, zápisové nebo lektorské URL adresy neprovádí skutečné přesměrování (`&lt;Navigate to=&quot;/courses&quot; replace /&gt;` resp. `/login`).
+
+Místo přesměrování zůstane původní chráněná URL v adresním řádku prohlížeče a aplikace pod ní pouze vykreslí náhradní komponentu (veřejný katalog kurzů u 6 tras, u `/courses/1/register` dokonce formulář registrace nového účtu). Současně na pozadí pokaždé selže požadavek `GET /api/user` s `HTTP 401 Unauthorized` a v konzoli prohlížeče se zaloguje neošetřená výjimka `Uncaught (in promise) I`.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Uživatel není přihlášen (role **Návštěvník / Guest** – čistá relace bez aktivního přihlášení, v horní navigaci je vidět odkaz `Přihlásit se`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Otevři prohlížeč v odhlášeném stavu (Guest) a ověř na `http://testovani.kitner.cz/courses`, že v navigaci je tlačítko `Přihlásit se`.
+2. Zadej přímo do adresního řádku prohlížeče kteroukoli z chráněných URL:
+   - `http://testovani.kitner.cz/profile`
+   - `http://testovani.kitner.cz/my-courses`
+   - `http://testovani.kitner.cz/home`
+   - `http://testovani.kitner.cz/courses/create`
+   - `http://testovani.kitner.cz/courses/1/create-iteration`
+   - `http://testovani.kitner.cz/courses/1/participants`
+   - `http://testovani.kitner.cz/courses/1/register`
+3. Vyčkej na dokončení načítání stránky (`networkidle`).
+4. Zkontroluj výslednou URL v adresním řádku prohlížeče, vykreslený obsah a výpis v DevTools Console / Network.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Nepřihlášený uživatel (Guest) je při pokusu o přímý přístup na jakoukoli chráněnou trasu automaticky a deterministicky přesměrován na veřejný katalog kurzů (`http://testovani.kitner.cz/courses`, případně `/login`), takže se změní i URL v adresním řádku prohlížeče.
+* Chráněné formuláře, uživatelská data a tabulky účastníků zůstávají skryté.
+* V konzoli prohlížeče se nezobrazují neošetřené JavaScriptové výjimky (`Uncaught (in promise)`).
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Ani u jedné ze 7 testovaných chráněných tras **nedojde ke změně URL** v adresním řádku – původní chráněná cesta zůstává v URL (např. `http://testovani.kitner.cz/profile`).
+* U 6 tras (`/profile`, `/my-courses`, `/home`, `/courses/create`, `/courses/1/create-iteration`, `/courses/1/participants`) se pod původní chráněnou URL vykreslí veřejný katalog kurzů (`Seznam kurzů`).
+* U 7. trasy (`/courses/1/register`) se pod původní URL vykreslí registrační formulář nového uživatelského účtu (`Jméno`, `Email`, `Heslo`, `Heslo znovu`, `Registrovat`).
+* U všech 7 tras končí na pozadí `GET /api/user` stavem `HTTP 401 Unauthorized` a v konzoli prohlížeče vzniká neošetřená chyba `Uncaught (in promise) I`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
+* **Byznysový dopad:** Uživatel vidí v adresním řádku nesoulad mezi URL a obsahem stránky (např. katalog kurzů na `/profile` nebo registraci účtu na `/courses/1/register`), rozbíjí se sdílení odkazů, historie prohlížeče i orientace po odhlášení.
+* **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A01 (Broken Access Control – nekonzistentní frontendový route guard) &amp; chybějící error handling autentizačního dotazu (`GET /api/user`).
+* **Dopad na testování:** Blokuje průchod všech 7 parametrizovaných variant `TC-43-SEC` v `tests/security/test_security.py` i `TC-11-AUTH` v `tests/auth/test_logout.py`, které na defektu poctivě padají URL asercí.
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-35_20261207_1120.png`
+
+![Screenshot BR-35 (verify_BR-35_20261207_1120.png)](screenshots/verify_BR-35_20261207_1120.png)
+* **Chybový výpis z automatizovaného testu (`TC-43-SEC`):**
+
+```text
+tests/security/test_security.py:74: in test_tc43_sec_unauthenticated_private_url_access_blocked
+    expect(page).to_have_url(courses_page.URL)
+E   AssertionError: Page URL expected to be &#x27;http://testovani.kitner.cz/courses&#x27;
+E   Actual value: http://testovani.kitner.cz/profile
+E   Call log:
+E     - Expect &quot;to_have_url&quot; with timeout 5000ms
+E       11 × unexpected value &quot;http://testovani.kitner.cz/profile&quot;
+```
+
+* **Pozorování v Chrome DevTools (živé ověření):**
+
+```text
+GET http://testovani.kitner.cz/profile -&gt; 200 OK (URL zůstala /profile, vykreslen katalog kurzů)
+GET http://testovani.kitner.cz/api/user -&gt; 401 Unauthorized
+Console: Uncaught (in promise) I
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (`App.jsx` / React Router):**
+   V chráněných trasách (wrapper `ProtectedRoute` / `RequireAuth`) při chybějící autentizaci namísto pouhého podmíněného vykreslení komponenty `&lt;Courses /&gt;` nebo `&lt;Register /&gt;` použít deklarativní přesměrování `&lt;Navigate to=&quot;/courses&quot; replace /&gt;` (případně `&lt;Navigate to=&quot;/login&quot; replace /&gt;`), aby se správně aktualizovala URL i historie prohlížeče.
+2. **Frontend (AuthContext / `GET /api/user`):**
+   Ošetřit odpověď `HTTP 401` z `GET /api/user` v bloku `try/catch` jako validní odhlášený stav (`user = null`), aby v konzoli nevznikaly neošetřené výjimky `Uncaught (in promise)`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*</textarea>
+                        </div>
+                        <div class="detail-section">
+                            <h4>📋 JIRA Ticket Metadata</h4>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[SEC/Routing] Nepřihlášený uživatel (Guest) při přímém přístupu na chráněné URL (/profile, /my-courses, /home, /courses/create, /courses/:id/create-iteration, /courses/:id/participants, /courses/:id/register) není přesměrován na /courses ani /login</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Routing / Autorizace (<code>App.jsx</code>, React Router)</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Medium (Chybné klientské směrování v SPA bez aktualizace URL + neošetřený <code>GET /api/user [401]</code> a <code>Uncaught (in promise)</code> v konzoli; citlivá data ani privátní formuláře se nepřihlášenému uživateli nevykreslí)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Medium (Plánovaná oprava v následujícím sprintu – porušení požadavků <code>US-18</code> a <code>US-03</code>, nekonzistentní URL a historie prohlížeče)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (07. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'><ul class="md-list">
+<li>[<code>US-18: Řízení přístupu na základě rolí (RBAC)</code>](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)</li>
+<li>[<code>US-03: Odhlášení uživatele</code>](požadavky_ust_podle_src.md#us-03-odhlášení-uživatele)</li>
+</ul></td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'><ul class="md-list">
+<li><code>TC-43-SEC</code> (v [<code>tests/security/test_security.py</code>](../tests/security/test_security.py), testovací funkce <code>test_tc43_sec_unauthenticated_private_url_access_blocked</code> – všech 7 parametrizovaných tras)</li>
+<li><code>TC-11-AUTH</code> (v [<code>tests/auth/test_logout.py</code>](../tests/auth/test_logout.py), testovací funkce <code>test_tc11_auth_login_and_logout_lifecycle</code>)</li>
+</ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Google Chrome / Chrome DevTools &amp; Chromium / Playwright</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>07. 12. 2026</td></tr></table>
+                        </div>
+                        <div class="sections-grid">
+                            
+                <div class="detail-section">
+                    <h4>📝 Popis problému (Description)</h4>
+                    <div class="sec-body"><p>Klientský směrovač aplikace (<code>App.jsx</code>) při přímém přístupu nepřihlášeného uživatele (<strong>Guest</strong>) na chráněné privátní, zápisové nebo lektorské URL adresy neprovádí skutečné přesměrování (<code>&lt;Navigate to=&quot;/courses&quot; replace /&gt;</code> resp. <code>/login</code>).</p>
+<p>Místo přesměrování zůstane původní chráněná URL v adresním řádku prohlížeče a aplikace pod ní pouze vykreslí náhradní komponentu (veřejný katalog kurzů u 6 tras, u <code>/courses/1/register</code> dokonce formulář registrace nového účtu). Současně na pozadí pokaždé selže požadavek <code>GET /api/user</code> s <code>HTTP 401 Unauthorized</code> a v konzoli prohlížeče se zaloguje neošetřená výjimka <code>Uncaught (in promise) I</code>.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>⚙️ Předpoklady (Preconditions)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Uživatel není přihlášen (role <strong>Návštěvník / Guest</strong> – čistá relace bez aktivního přihlášení, v horní navigaci je vidět odkaz <code>Přihlásit se</code>).</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>👣 Kroky k reprodukci (Steps to Reproduce)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Otevři prohlížeč v odhlášeném stavu (Guest) a ověř na <code>http://testovani.kitner.cz/courses</code>, že v navigaci je tlačítko <code>Přihlásit se</code>.</li>
+<li>Zadej přímo do adresního řádku prohlížeče kteroukoli z chráněných URL:</li>
+</ol>
+<ul class="md-list">
+<li><code>http://testovani.kitner.cz/profile</code></li>
+<li><code>http://testovani.kitner.cz/my-courses</code></li>
+<li><code>http://testovani.kitner.cz/home</code></li>
+<li><code>http://testovani.kitner.cz/courses/create</code></li>
+<li><code>http://testovani.kitner.cz/courses/1/create-iteration</code></li>
+<li><code>http://testovani.kitner.cz/courses/1/participants</code></li>
+<li><code>http://testovani.kitner.cz/courses/1/register</code></li>
+</ul>
+<ol class="md-list">
+<li>Vyčkej na dokončení načítání stránky (<code>networkidle</code>).</li>
+<li>Zkontroluj výslednou URL v adresním řádku prohlížeče, vykreslený obsah a výpis v DevTools Console / Network.</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section sec-expected">
+                    <h4>✅ Očekávané chování (Expected Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Nepřihlášený uživatel (Guest) je při pokusu o přímý přístup na jakoukoli chráněnou trasu automaticky a deterministicky přesměrován na veřejný katalog kurzů (<code>http://testovani.kitner.cz/courses</code>, případně <code>/login</code>), takže se změní i URL v adresním řádku prohlížeče.</li>
+<li>Chráněné formuláře, uživatelská data a tabulky účastníků zůstávají skryté.</li>
+<li>V konzoli prohlížeče se nezobrazují neošetřené JavaScriptové výjimky (<code>Uncaught (in promise)</code>).</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-actual">
+                    <h4>❌ Skutečné chování (Actual Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Ani u jedné ze 7 testovaných chráněných tras <strong>nedojde ke změně URL</strong> v adresním řádku – původní chráněná cesta zůstává v URL (např. <code>http://testovani.kitner.cz/profile</code>).</li>
+<li>U 6 tras (<code>/profile</code>, <code>/my-courses</code>, <code>/home</code>, <code>/courses/create</code>, <code>/courses/1/create-iteration</code>, <code>/courses/1/participants</code>) se pod původní chráněnou URL vykreslí veřejný katalog kurzů (<code>Seznam kurzů</code>).</li>
+<li>U 7. trasy (<code>/courses/1/register</code>) se pod původní URL vykreslí registrační formulář nového uživatelského účtu (<code>Jméno</code>, <code>Email</code>, <code>Heslo</code>, <code>Heslo znovu</code>, <code>Registrovat</code>).</li>
+<li>U všech 7 tras končí na pozadí <code>GET /api/user</code> stavem <code>HTTP 401 Unauthorized</code> a v konzoli prohlížeče vzniká neošetřená chyba <code>Uncaught (in promise) I</code>.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-impact">
+                    <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Byznysový dopad:</strong> Uživatel vidí v adresním řádku nesoulad mezi URL a obsahem stránky (např. katalog kurzů na <code>/profile</code> nebo registraci účtu na <code>/courses/1/register</code>), rozbíjí se sdílení odkazů, historie prohlížeče i orientace po odhlášení.</li>
+<li><strong>Bezpečnostní klasifikace:</strong> OWASP Top 10:2021 – A01 (Broken Access Control – nekonzistentní frontendový route guard) &amp; chybějící error handling autentizačního dotazu (<code>GET /api/user</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod všech 7 parametrizovaných variant <code>TC-43-SEC</code> v <code>tests/security/test_security.py</code> i <code>TC-11-AUTH</code> v <code>tests/auth/test_logout.py</code>, které na defektu poctivě padají URL asercí.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-35_20261207_1120.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-35_20261207_1120.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-35_20261207_1120.png" alt="Screenshot BR-35 (verify_BR-35_20261207_1120.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
+<li>**Chybový výpis z automatizovaného testu (<code>TC-43-SEC</code>):**</li>
+</ul>
+<pre class="code-block"><code>tests/security/test_security.py:74: in test_tc43_sec_unauthenticated_private_url_access_blocked
+    expect(page).to_have_url(courses_page.URL)
+E   AssertionError: Page URL expected to be &#x27;http://testovani.kitner.cz/courses&#x27;
+E   Actual value: http://testovani.kitner.cz/profile
+E   Call log:
+E     - Expect &quot;to_have_url&quot; with timeout 5000ms
+E       11 × unexpected value &quot;http://testovani.kitner.cz/profile&quot;</code></pre>
+<ul class="md-list">
+<li><strong>Pozorování v Chrome DevTools (živé ověření):</strong></li>
+</ul>
+<pre class="code-block"><code>GET http://testovani.kitner.cz/profile -&gt; 200 OK (URL zůstala /profile, vykreslen katalog kurzů)
+GET http://testovani.kitner.cz/api/user -&gt; 401 Unauthorized
+Console: Uncaught (in promise) I</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-35_20261207_1120.png" target="_blank" rel="noopener" title="Otevřít verify_BR-35_20261207_1120.png v novém okně"><img src="screenshots/verify_BR-35_20261207_1120.png" alt="verify_BR-35_20261207_1120.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-35_20261207_1120.png</span></a><a class="evidence-card" href="screenshots/verify_BR-35_20261207_1120.png" target="_blank" rel="noopener" title="Otevřít verify_BR-35_20261207_1120.png v novém okně"><img src="screenshots/verify_BR-35_20261207_1120.png" alt="verify_BR-35_20261207_1120.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-35_20261207_1120.png</span></a></div></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💡 Doporučené řešení pro vývojáře (Fix Recommendation)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>**Frontend (<code>App.jsx</code> / React Router):**</li>
+</ol>
+<p>V chráněných trasách (wrapper <code>ProtectedRoute</code> / <code>RequireAuth</code>) při chybějící autentizaci namísto pouhého podmíněného vykreslení komponenty <code>&lt;Courses /&gt;</code> nebo <code>&lt;Register /&gt;</code> použít deklarativní přesměrování <code>&lt;Navigate to=&quot;/courses&quot; replace /&gt;</code> (případně <code>&lt;Navigate to=&quot;/login&quot; replace /&gt;</code>), aby se správně aktualizovala URL i historie prohlížeče.</p>
+<ol class="md-list">
+<li>**Frontend (AuthContext / <code>GET /api/user</code>):**</li>
+</ol>
+<p>Ošetřit odpověď <code>HTTP 401</code> z <code>GET /api/user</code> v bloku <code>try/catch</code> jako validní odhlášený stav (<code>user = null</code>), aby v konzoli nevznikaly neošetřené výjimky <code>Uncaught (in promise)</code>.</p></div>
                 </div>
                 
                 <div class="detail-section">

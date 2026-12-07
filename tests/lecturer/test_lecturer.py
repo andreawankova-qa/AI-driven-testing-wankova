@@ -33,7 +33,7 @@ from pages.create_course_page import CreateCoursePage
 from pages.create_iteration_page import CreateIterationPage
 from pages.course_detail_page import CourseDetailPage
 from pages.participants_page import ParticipantsPage
-from helpers.auth_helpers import login_lecturer, login_user
+from helpers.auth_helpers import login_user
 from utils.data_generator import generate_random_password
 from config.settings import settings
 
@@ -60,10 +60,11 @@ class TestLecturerCourseManagement:
     """Testovací sada pro lektorské operace a správu kurzů."""
 
     @pytest.mark.smoke
-    def test_tc32_lec_create_course_with_16_9_aspect_ratio_image(self, page: Page):
+    def test_tc32_lec_create_course_with_16_9_aspect_ratio_image(self, authenticated_lecturer_page: Page):
         """TC-32-LEC: Vytvoření nového kurzu s náhledem s poměrem stran 16:9."""
-        # 1. ARRANGE: Přihlášení lektora a příprava unikátního názvu kurzu
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor (sdílený storage_state) a příprava unikátního názvu kurzu
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
         create_page = CreateCoursePage(page)
         unique_course_name = f"Playwright Testování Pokročilý {generate_random_password(8)}"
         course_description = "Detailní kurz automatizace"
@@ -104,10 +105,10 @@ class TestLecturerCourseManagement:
         expect(courses_page.get_card_description(created_course_card)).to_have_text(course_description)
 
     @pytest.mark.regression
-    def test_tc33_lec_reject_invalid_aspect_ratio_image(self, page: Page):
+    def test_tc33_lec_reject_invalid_aspect_ratio_image(self, authenticated_lecturer_page: Page):
         """TC-33-LEC: Odmítnutí náhledového obrázku s nevyhovujícím poměrem stran."""
         # 1. ARRANGE
-        login_lecturer(page)
+        page = authenticated_lecturer_page
         create_page = CreateCoursePage(page)
         create_page.open()
 
@@ -131,10 +132,10 @@ class TestLecturerCourseManagement:
         )
 
     @pytest.mark.regression
-    def test_tc34_lec_validation_required_fields_and_numeric_values(self, page: Page):
+    def test_tc34_lec_validation_required_fields_and_numeric_values(self, authenticated_lecturer_page: Page):
         """TC-34-LEC: Validace povinných polí a číselné kapacity/ceny kurzu."""
         # 1. ARRANGE
-        login_lecturer(page)
+        page = authenticated_lecturer_page
         create_page = CreateCoursePage(page)
         create_page.open()
 
@@ -160,10 +161,12 @@ class TestLecturerCourseManagement:
         )
 
     @pytest.mark.smoke
-    def test_tc35_lec_create_course_iteration_by_lecturer(self, page: Page):
+    def test_tc35_lec_create_course_iteration_by_lecturer(self, authenticated_lecturer_page: Page):
         """TC-35-LEC: Úspěšné vypsání nového termínu kurzu lektorem."""
-        # 1. ARRANGE: Přihlášení lektora, ověření tlačítka 'Přidat iteraci' u karty (US-14 AK-1) a otevření formuláře
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor, ověření tlačítka 'Přidat iteraci' u karty (US-14 AK-1) a otevření formuláře
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
+        courses_page.open()
         expect(courses_page.primary_course_card).to_be_visible()
         expect(courses_page.primary_course_card).to_contain_text("Přidat iteraci")
 
@@ -210,10 +213,10 @@ class TestLecturerCourseManagement:
         expect(courses_page.primary_course_card).not_to_contain_text("Přidat iteraci")
 
     @pytest.mark.regression
-    def test_tc36_lec_validation_iteration_required_fields(self, page: Page):
+    def test_tc36_lec_validation_iteration_required_fields(self, authenticated_lecturer_page: Page):
         """TC-36-LEC: Validace povinných polí při vypsání termínu."""
         # 1. ARRANGE
-        login_lecturer(page)
+        page = authenticated_lecturer_page
         create_iter_page = CreateIterationPage(page)
         create_iter_page.open(course_id=1)
 
@@ -233,10 +236,12 @@ class TestLecturerCourseManagement:
 
 
     @pytest.mark.smoke
-    def test_tc37_lec_lecturer_interface_and_navigation(self, page: Page):
+    def test_tc37_lec_lecturer_interface_and_navigation(self, authenticated_lecturer_page: Page):
         """TC-37-LEC: Zobrazení detailu kurzu a ověření tabulky účastníků se sloupci Jméno, Email, Telefon a IČO."""
-        # 1. ARRANGE: Přihlášení lektora a příprava Page Objectů
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor a příprava Page Objectů
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
+        courses_page.open()
         course_detail_page = CourseDetailPage(page)
         participants_page = ParticipantsPage(page)
 
@@ -278,10 +283,11 @@ class TestLecturerCourseManagement:
         expect(participants_page.primary_ico).to_be_visible()
 
     @pytest.mark.regression
-    def test_tc37_lec_participant_without_ico_displays_neuvedeno(self, page: Page):
+    def test_tc37_lec_participant_without_ico_displays_neuvedeno(self, authenticated_lecturer_page: Page):
         """TC-37-LEC: Zobrazení zástupné hodnoty 'Neuvedeno' v tabulce účastníků u studenta bez IČO (US-15 AK-3)."""
-        # 1. ARRANGE: Přihlášení lektora a deterministická odpověď API se studentem s IČO i bez IČO
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor a deterministická odpověď API se studentem s IČO i bez IČO
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
         participants_page = ParticipantsPage(page)
 
         mock_participants = [
@@ -388,10 +394,11 @@ class TestLecturerCourseManagement:
         expect(participants_page.rows).to_have_count(0)
 
     @pytest.mark.regression
-    def test_tc55_lec_empty_participants_list_state(self, page: Page):
+    def test_tc55_lec_empty_participants_list_state(self, authenticated_lecturer_page: Page):
         """TC-55-LEC: Prázdný stav seznamu účastníků bez zapsaných studentů (Empty State)."""
-        # 1. ARRANGE: Přihlášení lektora a vypsání čerstvého běhu kurzu s 0 zapsanými studenty
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor a vypsání čerstvého běhu kurzu s 0 zapsanými studenty
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
         create_iter_page = CreateIterationPage(page)
         course_detail_page = CourseDetailPage(page, course_id=1)
         participants_page = ParticipantsPage(page)
@@ -441,11 +448,12 @@ class TestLecturerCourseManagement:
         ],
     )
     def test_tc98_lec_course_boundary_lengths_and_numeric_limits(
-        self, page: Page, name: str, description: str, capacity: str, price: str
+        self, authenticated_lecturer_page: Page, name: str, description: str, capacity: str, price: str
     ):
         """TC-98-LEC: Hraniční délky, prázdné vstupy a limity kapacity/ceny kurzu."""
-        # 1. ARRANGE: Přihlášení lektora a otevření formuláře pro vytvoření kurzu
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor a otevření formuláře pro vytvoření kurzu
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
         create_page = CreateCoursePage(page)
         server_errors: list[tuple[int, str]] = []
         page.on(
@@ -472,10 +480,11 @@ class TestLecturerCourseManagement:
         assert not server_errors, f"Server vrátil chybu 500 při hraničním vstupu kurzu: {server_errors}"
 
     @pytest.mark.regression
-    def test_tc99_lec_image_aspect_ratio_tolerance_and_invalid_format(self, page: Page, tmp_path: Path):
+    def test_tc99_lec_image_aspect_ratio_tolerance_and_invalid_format(self, authenticated_lecturer_page: Page, tmp_path: Path):
         """TC-99-LEC: Hraniční tolerance poměru stran 16:9 a neplatný formát/velikost obrázku."""
-        # 1. ARRANGE: Přihlášení lektora a příprava testovacích souborů v dočasném adresáři
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor a příprava testovacích souborů v dočasném adresáři
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
         create_page = CreateCoursePage(page)
         uid = uuid.uuid4().hex[:6]
 
@@ -521,10 +530,11 @@ class TestLecturerCourseManagement:
         assert not server_errors, f"Server vrátil chybu 500: {server_errors}"
 
     @pytest.mark.regression
-    def test_tc100_lec_duplicate_course_submit_double_click_and_back(self, page: Page):
+    def test_tc100_lec_duplicate_course_submit_double_click_and_back(self, authenticated_lecturer_page: Page):
         """TC-100-LEC: Duplicitní odeslání formuláře kurzu při rychlém dvojkliku a návratu Zpět."""
-        # 1. ARRANGE: Přihlášení lektora a příprava unikátního názvu kurzu
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor a příprava unikátního názvu kurzu
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
         create_page = CreateCoursePage(page)
         unique_name = f"Playwright Idempotence Test {uuid.uuid4().hex[:8]}"
 
@@ -572,10 +582,11 @@ class TestLecturerCourseManagement:
         expect(courses_page.course_names.filter(has_text=unique_name)).to_have_count(1)
 
     @pytest.mark.regression
-    def test_tc101_lec_course_special_chars_trimming_and_xss_sanitization(self, page: Page):
+    def test_tc101_lec_course_special_chars_trimming_and_xss_sanitization(self, authenticated_lecturer_page: Page):
         """TC-101-LEC: Sanitizace speciálních znaků, trimming mezer a XSS v názvu a popisu kurzu."""
-        # 1. ARRANGE: Přihlášení lektora a příprava XSS/diakritických dat s okrajovými mezerami
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor a příprava XSS/diakritických dat s okrajovými mezerami
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
         create_page = CreateCoursePage(page)
 
         uid = uuid.uuid4().hex[:6]
@@ -625,10 +636,11 @@ class TestLecturerCourseManagement:
         assert not triggered_dialogs, f"Byl spuštěn XSS JavaScript dialog: {triggered_dialogs}"
 
     @pytest.mark.regression
-    def test_tc102_lec_iteration_invalid_dates_and_single_day_boundary(self, page: Page):
+    def test_tc102_lec_iteration_invalid_dates_and_single_day_boundary(self, authenticated_lecturer_page: Page):
         """TC-102-LEC: Neplatné formáty a logika dat a času při vypsání běhu kurzu."""
-        # 1. ARRANGE: Přihlášení lektora a otevření formuláře vypsání termínu
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor a otevření formuláře vypsání termínu
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
         create_iter_page = CreateIterationPage(page)
         course_detail_page = CourseDetailPage(page, course_id=1)
 
@@ -662,10 +674,11 @@ class TestLecturerCourseManagement:
         expect(course_detail_page.container).to_be_visible()
 
     @pytest.mark.regression
-    def test_tc103_lec_iteration_location_boundary_spaces_and_xss(self, page: Page):
+    def test_tc103_lec_iteration_location_boundary_spaces_and_xss(self, authenticated_lecturer_page: Page):
         """TC-103-LEC: Hraniční délky, mezery a XSS sanitizace pole místo/forma výuky."""
-        # 1. ARRANGE: Přihlášení lektora a otevření formuláře vypsání termínu
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor a otevření formuláře vypsání termínu
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
         create_iter_page = CreateIterationPage(page)
         course_detail_page = CourseDetailPage(page, course_id=1)
 
@@ -709,10 +722,11 @@ class TestLecturerCourseManagement:
         assert not triggered_dialogs, f"Byl spuštěn XSS JavaScript dialog: {triggered_dialogs}"
 
     @pytest.mark.regression
-    def test_tc104_lec_duplicate_iteration_double_click_and_resubmit(self, page: Page):
+    def test_tc104_lec_duplicate_iteration_double_click_and_resubmit(self, authenticated_lecturer_page: Page):
         """TC-104-LEC: Duplicitní vypsání běhu kurzu (dvojklik, reload, shodný termín)."""
-        # 1. ARRANGE: Přihlášení lektora a vygenerování unikátního budoucího termínu
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor a vygenerování unikátního budoucího termínu
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
         create_iter_page = CreateIterationPage(page)
         course_detail_page = CourseDetailPage(page, course_id=1)
 
@@ -779,10 +793,11 @@ class TestLecturerCourseManagement:
         expect(matching_iterations).to_have_count(1)
 
     @pytest.mark.regression
-    def test_tc105_lec_invalid_iteration_id_and_special_chars_in_participants(self, page: Page):
+    def test_tc105_lec_invalid_iteration_id_and_special_chars_in_participants(self, authenticated_lecturer_page: Page):
         """TC-105-LEC: Neplatné/neexistující ID běhu a bezpečné zobrazení speciálních znaků v tabulce."""
-        # 1. ARRANGE: Přihlášení lektora a zachytávání JS chyb, XSS dialogů a HTTP 500
-        courses_page = login_lecturer(page)
+        # 1. ARRANGE: Přihlášený lektor a zachytávání JS chyb, XSS dialogů a HTTP 500
+        page = authenticated_lecturer_page
+        courses_page = CoursesPage(page)
         participants_page = ParticipantsPage(page)
 
         page_errors: list[str] = []
