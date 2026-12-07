@@ -12,7 +12,7 @@ standardů kvality assertů a detekci známých anti-patternů:
 6. Zákaz prázdných textových matcherů (to_contain_text(""))
 7. Detekce potenciálně rizikových negativních kontrol (not_to_be_visible) bez ustálení stavu
 8. Zákaz podmíněných if asercí v testech (maskování selhání)
-9. Povinný parametr strict=True u @pytest.mark.xfail
+9. Zákaz @pytest.mark.xfail pro maskování defektů aplikace (test musí poctivě padat asercí)
 
 Podporuje volitelný přepínač --fix pro automatickou opravu bezpečných případů.
 """
@@ -115,7 +115,7 @@ def _extract_expect_info(node: ast.AST) -> Tuple[str, str]:
 
 
 def _analyze_ast_test_rules(file_path: str, lines: List[str]) -> List[AssertionViolation]:
-    """AST kontroly pro testy: zákaz podmíněných `if` asercí a povinný `strict=True` u `xfail`."""
+    """AST kontroly pro testy: zákaz podmíněných `if` asercí, zákaz `xfail` a detekce mělkých testů."""
     violations: List[AssertionViolation] = []
     source = "".join(lines)
     try:
@@ -141,7 +141,7 @@ def _analyze_ast_test_rules(file_path: str, lines: List[str]) -> List[AssertionV
                     )
                 )
 
-        # 7. Povinný strict=True u @pytest.mark.xfail
+        # 7. Zákaz @pytest.mark.xfail pro maskování defektů
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             for dec in node.decorator_list:
                 is_bare_xfail = _is_pytest_xfail_attr(dec)
@@ -149,28 +149,39 @@ def _analyze_ast_test_rules(file_path: str, lines: List[str]) -> List[AssertionV
                 if not (is_bare_xfail or is_call_xfail):
                     continue
 
-                has_strict_true = (
-                    is_call_xfail
-                    and any(
-                        kw.arg == "strict"
-                        and isinstance(kw.value, ast.Constant)
-                        and kw.value.value is True
-                        for kw in dec.keywords
+                line_text = lines[dec.lineno - 1] if 0 < dec.lineno <= len(lines) else ""
+                violations.append(
+                    AssertionViolation(
+                        file_path=file_path,
+                        line_no=dec.lineno,
+                        line_text=line_text,
+                        rule_id="RULE-07-NO-XFAIL",
+                        message="Značka @pytest.mark.xfail je zakázána — test musí na chybě aplikace poctivě padat asercí a chyba musí být evidována v docs/JIRA_BUG_REPORTS.md.",
+                        suggested_fix="Odstraňte @pytest.mark.xfail a zajistěte záznam BR-XX v docs/JIRA_BUG_REPORTS.md.",
+                        fix_available=False,
                     )
                 )
-                if not has_strict_true:
-                    line_text = lines[dec.lineno - 1] if 0 < dec.lineno <= len(lines) else ""
-                    violations.append(
-                        AssertionViolation(
-                            file_path=file_path,
-                            line_no=dec.lineno,
-                            line_text=line_text,
-                            rule_id="RULE-07-XFAIL-STRICT",
-                            message="Dekorátor @pytest.mark.xfail musí obsahovat explicitní strict=True.",
-                            suggested_fix="@pytest.mark.xfail(reason=\"...\", strict=True)",
-                            fix_available=False,
-                        )
+
+        if isinstance(node, ast.Call):
+            for kw in node.keywords:
+                if kw.arg == "marks":
+                    val = kw.value
+                    is_xfail_mark = _is_pytest_xfail_attr(val) or (
+                        isinstance(val, ast.Call) and _is_pytest_xfail_attr(val.func)
                     )
+                    if is_xfail_mark:
+                        line_text = lines[kw.lineno - 1] if 0 < kw.lineno <= len(lines) else ""
+                        violations.append(
+                            AssertionViolation(
+                                file_path=file_path,
+                                line_no=kw.lineno,
+                                line_text=line_text,
+                                rule_id="RULE-07-NO-XFAIL",
+                                message="Parametr marks=pytest.mark.xfail(...) je zakázán — test musí na chybě aplikace poctivě padat asercí a chyba musí být evidována v docs/JIRA_BUG_REPORTS.md.",
+                                suggested_fix="Odstraňte marks=pytest.mark.xfail(...) a zajistěte záznam BR-XX v docs/JIRA_BUG_REPORTS.md.",
+                                fix_available=False,
+                            )
+                        )
 
         # 8. Detekce mělkých testů (pouze to_have_url nebo jediná viditelnost obecného kontejneru)
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test_"):

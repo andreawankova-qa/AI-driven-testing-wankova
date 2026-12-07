@@ -18,7 +18,7 @@ Tento skill slouží k vygenerování opakovatelného a přehledného HTML repor
 Skript analyzuje 4 klíčové zdroje v projektu:
 1. **Byznysové požadavky:** `docs/požadavky_ust_podle_src.md` (User Stories `US-01` až `US-19` a jejich akceptační kritéria).
 2. **Katalog testovacích případů:** `docs/TEST_CASES.md` (Přiřazení Test Casů k User Stories a pokrytá AK).
-3. **Kód automatizovaných testů:** `tests/**/*.py` (Reálně implementované testy, markery a `@pytest.mark.xfail`).
+3. **Kód automatizovaných testů:** `tests/**/*.py` (Reálně implementované testy a markery).
 4. **Centrální registr defektů:** `docs/JIRA_BUG_REPORTS.md` (Evidované chyby `BR-xx` v aplikaci).
 
 ---
@@ -45,7 +45,7 @@ Do chatu nevypisujte celý obsah souboru. Předložte pouze **stručné exekutiv
 - **Celkem User Stories:** X (Z toho plně pokryto: Y, částečně: Z, nepokryto: W)
 - **Celková míra pokrytí požadavků:** XX.X %
 - **Celkem Test Casů:** XX | **Zautomatizováno:** YY (ZZ.Z %)
-- **Aktivní evidované defekty (XFAIL):** N
+- **Aktivní evidované defekty (`BR-XX`):** N
 
 HTML report byl úspěšně vygenerován: [story_coverage.html](file:///cesta/k/docs/story_coverage.html)
 ```

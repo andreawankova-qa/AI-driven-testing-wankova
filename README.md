@@ -10,8 +10,8 @@ Testovací sada pokrývá **100 % všech specifikovaných požadavků** (19/19 U
 
 * **Pokrytí byznysových požadavků:** 19 / 19 User Stories (100.0 %)
 * **Katalog testovacích případů:** 48 / 48 Test Cases v kódu (100.0 %)
-* **Výsledek celkové regrese:** **`62 passed, 9 xfailed`** (100% stabilní, 0 neočekávaných selhání)
-* **Evidované defekty aplikace:** 9 legitimních defektů se statusem `xfail` zdokumentovaných v [`docs/JIRA_BUG_REPORTS.md`](docs/JIRA_BUG_REPORTS.md)
+* **Chování u defektů aplikace:** Testy nepoužívají `@pytest.mark.xfail` — při chybě aplikace poctivě padají asercí
+* **Evidované defekty aplikace:** Zdokumentovány a živě ověřeny v [`docs/JIRA_BUG_REPORTS.md`](docs/JIRA_BUG_REPORTS.md) (přehled v [`docs/bug_reports.html`](docs/bug_reports.html))
 * **Kvalita lokátorů (`scan_locators.py`):** **0 nalezených neshod** (100% `get_by_test_id` a Locator Chaining bez křehkých indexů)
 * **Kvalita kontrol (`scan_assertions.py`):** **0 nalezených neshod** (100% Web-First Assertions `expect(...)` s auto-waitingem)
 * **Soulad markerů a trasovatelnost (`scan_traceability.py`):** **0 neshod**, plně generovaná matice trasovatelnosti

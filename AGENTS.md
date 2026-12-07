@@ -89,12 +89,13 @@ Veškerý kód musí striktně patřit do jedné z 9 definovaných vrstev (žád
    ```
    Chybu v testu (*Test Bug*) oprav. Při chybě v aplikaci (*Product Bug*) postupuj dle sekce 10.
 4. **Ochrana kódu:** Nemazat ani nepřepisovat existující funkční testy bez výslovného souhlasu.
+5. **Aktualizace QA přehledu (Sub-agent):** Po každé dokončené změně ve složce `tests/` nebo `pages/` spusť sub-agenta `test-assertions-tracker` pro aktualizaci přehledu [docs/test_assertions_dashboard.html](docs/test_assertions_dashboard.html) a ověření zápisu v [docs/run.log](docs/run.log).
 
 ---
 
 ## 10. 🛡️ Právo eskalovat a zákaz falešných oprav (Permission to Escalate)
 1. **Zákaz ohýbání testů (No Fake Passes):** Přísný zákaz upravovat očekávané výsledky, oslabovat či mazat aserce jen proto, aby test násilně prošel na zelenou.
 2. **Defekt aplikace (*Product Bug*):**
-   - Pokud test odpovídá specifikaci, ale aplikace selhává, **agent nesmí test upravovat tak, aby vadu maskoval**.
-   - Agent zastaví práci, nahlásí blokátor a postupuje dle skillu [bug_reporting](.agents/skills/bug_reporting/SKILL.md) (navrhne `@pytest.mark.xfail` a zápis do [docs/JIRA_BUG_REPORTS.md](docs/JIRA_BUG_REPORTS.md)).
+   - Pokud test odpovídá specifikaci, ale aplikace selhává, **agent nesmí test upravovat ani maskovat přes `@pytest.mark.xfail`**. Test musí na chybě aplikace **poctivě padat asercí**.
+   - Agent zastaví práci, nahlásí blokátor a postupuje dle skillů [bug_verification](.agents/skills/bug_verification/SKILL.md) a [bug_reporting](.agents/skills/bug_reporting/SKILL.md) (živé ověření v prohlížeči a zápis do [docs/JIRA_BUG_REPORTS.md](docs/JIRA_BUG_REPORTS.md); DoD kontrola přijme pád zdokumentovaný v registru chyb).
 3. **Fail-Fast přístup:** Pokud zadání obsahuje nejasnosti nebo prvek v UI neexistuje, agent nesmí hádat ani obcházet systém. Má povinnost práci pozastavit a položit upřesňující dotaz testerovi.

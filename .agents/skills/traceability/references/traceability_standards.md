@@ -66,7 +66,7 @@ Každá testovací metoda musí mít **přesně dva povinné typy markerů**:
 
 3. **Speciální doplňkové markery:**
    * `@pytest.mark.parametrize(...)` – Pro data-driven testování variant.
-   * `@pytest.mark.xfail(reason="BR-xx: ...")` – Pro známé reportované aplikační defekty.
+   * *Poznámka:* `@pytest.mark.xfail` se nepoužívá — testy u známých aplikačních defektů poctivě padají asercí a jsou navázány na záznam `BR-XX` v `docs/JIRA_BUG_REPORTS.md`.
 
 ---
 

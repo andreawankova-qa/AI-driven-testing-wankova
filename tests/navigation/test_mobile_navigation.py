@@ -292,13 +292,6 @@ class TestMobileNavigation:
         expect(login_page.login_button).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "BR-07 – Product Bug (US-24 / US-12 AK-1): Mobilní navigace pro roli Lektor na hraničních šířkách "
-            "320×568 px i 768×1024 px zobrazuje neoprávněnou zákaznickou položku 'Moje kurzy' (/my-courses)."
-        ),
-    )
     def test_tc67_nav_lecturer_boundary_viewports_rbac_hides_my_courses(
         self,
         page: Page,
@@ -373,13 +366,6 @@ class TestMobileNavigation:
         expect(mobile_navbar.my_courses_link).not_to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "Product Bug (US-24/TC-118-NAV): Po kliknutí na položku mobilního menu ('Moje kurzy') a přechodu "
-            "na /my-courses se rozbalené mobilní menu (navigation_links_div) automaticky nezavře a zůstává viditelné."
-        ),
-    )
     def test_tc118_nav_mobile_menu_double_click_and_auto_close_after_navigation(
         self,
         page: Page,

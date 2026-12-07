@@ -844,7 +844,7 @@ Testovací případy používají průběžné číslování ve formátu **`TC-0
   2. Klikněte na „Potvrdit nezávaznou registraci“.
 * **Očekávaný výsledek:**
   - Protože IČO je nepovinné, registrace proběhne úspěšně a uživatel je zapsán.
-* **Poznámka / Defekt:** V testovacím prostředí aplikace chybně vyžaduje IČO jako povinné a hlásí „Neplatné IČO“ (evidováno jako BR-04, test v kódu označen @pytest.mark.xfail).
+* **Poznámka / Defekt:** V testovacím prostředí aplikace chybně vyžaduje IČO jako povinné a hlásí „Neplatné IČO“ (evidováno jako BR-04; automatizovaný test na defektu padá asercí).
 
 #### `TC-29-ENR`: Zápis s neplatným IČO (chyba kontrolního součtu modulo 11)
 * **Pokrytí:** US-11, AK-3, AK-4
@@ -1096,7 +1096,7 @@ Testovací případy používají průběžné číslování ve formátu **`TC-0
   2. Klikněte na tlačítko „Přidat iteraci“.
 * **Očekávaný výsledek:**
   - Systém zobrazí validační chyby u nevyplněných povinných polí a formulář zůstane zobrazen.
-* **Poznámka / Defekt:** Aplikace v testovacím prostředí odesílá formulář termínu bez klientské validace povinných polí (test v kódu označen @pytest.mark.xfail).
+* **Poznámka / Defekt:** Aplikace v testovacím prostředí odesílá formulář termínu bez klientské validace povinných polí (evidovaný defekt aplikace; automatizovaný test na defektu padá asercí).
 
 #### `TC-37-LEC`: Zobrazení tabulky přihlášených účastníků pro lektora
 * **Pokrytí:** US-15, AK-1, AK-2, AK-3

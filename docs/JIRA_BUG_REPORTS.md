@@ -36,6 +36,11 @@ Každá zaznamenaná chyba má přiděleno unikátní identifikační číslo (`
 | [**BR-25**](#br-25-lec-vypsání-běhu-kurzu-přijme-datum_konec--datum_zacatek-http-201-povolí-duplicitní-běh-a-ignoruje-422-u-mezerového-místa) | `LEC` | Vypsání běhu kurzu přijme `datum_konec < datum_zacatek` (HTTP 201), povolí duplicitní běh a ignoruje 422 u mezerového místa | **Medium** | **Medium** | US-14 | 🔴 Otevřeno |
 | [**BR-26**](#br-26-prf-chybná-validace-profilu--nelze-vymazat-nepovinné-ičotelefon-telefon-akceptuje-písmena-a-e-mail-se-neořezává) | `PRF` | Chybná validace profilu – nelze vymazat nepovinné IČO/telefon, telefon akceptuje písmena a e-mail se neořezává | **Medium** | **Medium** | US-17 | 🔴 Otevřeno |
 | [**BR-27**](#br-27-nav-mobilní-navigační-menu-se-po-kliknutí-na-položku-automaticky-nezavře-a-překrývá-obsah-stránky) | `NAV` | Mobilní navigační menu se po kliknutí na položku automaticky nezavře a překrývá obsah stránky | **Low** | **Low** | US-24 | 🔴 Otevřeno |
+| [**BR-28**](#br-28-lec-chybějící-klientská-validace-vypsání-běhu-coursesidcreate-iteration-a-tiché-přesměrování-při-http-422) | `LEC` | Chybějící klientská validace vypsání běhu (`/courses/:id/create-iteration`) a tiché přesměrování při HTTP 422 | **Medium** | **Medium** | US-14 | 🔴 Otevřeno |
+| [**BR-29**](#br-29-prf-race-condition-při-uložení-profilu-postdata-bez-await-před-navigatehome) | `PRF` | Race condition při uložení profilu – `postData()` bez `await` před `navigate('/home')` | **High** | **High** | US-17 | 🔴 Otevřeno |
+| [**BR-30**](#br-30-lec-backend-post-apicourses-přijímá-nulovouzápornou-kapacitu-i-cenu-a-neomezuje-délku-textů) | `LEC` | Backend `POST /api/courses` přijímá nulovou/zápornou kapacitu i cenu a neomezuje délku textů | **Medium** | **Medium** | US-13 | 🔴 Otevřeno |
+| [**BR-31**](#br-31-sec-chybějící-frontendová-ochrana-coursesidparticipants-pro-zákazníka-pád-reactu-typeerror-po-api-http-403) | `SEC` | Chybějící frontendová ochrana `/courses/:id/participants` pro Zákazníka → pád Reactu (`TypeError`) po API HTTP 403 | **Medium** | **Medium** | US-15, US-18 | 🔴 Otevřeno |
+| [**BR-32**](#br-32-sec-chybějící-frontendová-ochrana-coursesidcreate-iteration-pro-zákazníka-a-coursesidregister-pro-lektora) | `SEC` | Chybějící frontendová ochrana `/courses/:id/create-iteration` pro Zákazníka a `/courses/:id/register` pro Lektora | **High** | **Medium** | US-11, US-14, US-18 | 🔴 Otevřeno |
 
 > [!NOTE]
 > **Životní cyklus stavů incidentu:** `🔴 Otevřeno (Open)` ➔ `🟡 V řešení (In Progress)` ➔ `🟢 Vyřešeno (Closed / Verified)`  
@@ -2407,6 +2412,481 @@ Stav menu: navigation_links_div zůstává aktivní a viditelné přes obsah str
 
 #### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
 1. **Frontend (Navbar komponenta):** Přidat `onClick={() => setIsMenuOpen(false)}` na navigační odkazy (příp. zavírat menu v `useEffect` při změně `location.pathname`).
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-28 [LEC]: Chybějící klientská validace vypsání běhu (`/courses/:id/create-iteration`) a tiché přesměrování při HTTP 422
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[LEC/Validace] Chybějící klientská validace formuláře /courses/:id/create-iteration a tiché přesměrování na detail kurzu při HTTP 422`
+* **Komponenta:** Frontend / Validace / Routing
+* **Závažnost (Severity):** Medium (Chybějící validace formuláře a klamavé tiché přesměrování bez chybové zpětné vazby; s workaroundem vyplnění všech polí)
+* **Priorita (Priority):** Medium (Plánovaná oprava v následujícím sprintu – zhoršuje UX pro lektory při vypisování termínů)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (07. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-14: Vytvoření nového termínu / běhu kurzu lektorem`](požadavky_ust_podle_src.md#us-14-vytvoření-nového-termínu--běhu-kurzu-lektorem)
+* **Související Test Casy:**
+  - `TC-36-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py), testovací funkce `test_tc36_lec_validation_iteration_required_fields`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright & Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 07. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Formulář pro vypsání nového termínu (běhu) kurzu na trase `/courses/:id/create-iteration` neprovádí žádnou klientskou validaci povinných polí. Při odeslání prázdného formuláře odešle frontend požadavek `POST /api/courses/:id/iterations` (včetně rozbité hodnoty `time: ":undefined"`), backend korektně vrátí **HTTP 422 Unprocessable Content** s výpisem 5 validačních chyb, ale SPA tyto chyby ignoruje a uživatele okamžitě tiše přesměruje na detail kurzu `/courses/:id`, čímž vyvolá klamný dojem, že byl termín uložen.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Existuje přihlášený uživatel s rolí **Lektor** a v katalogu existuje kurz s ID `1`.
+   - **E-mail:** `lector@lector.com`
+   - **Heslo:** `lector@lector.com`
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se do aplikace jako Lektor na `http://testovani.kitner.cz/login`.
+2. Otevři v prohlížeči URL: `http://testovani.kitner.cz/courses/1/create-iteration`.
+3. Nevyplňuj žádná pole formuláře a klikni na tlačítko odeslání („Přidat iteraci“).
+4. Zkontroluj výslednou URL, UI zpětnou vazbu a odpověď požadavku `POST /api/courses/1/iterations` v DevTools Network.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Dle `US-14 AK-3` má systém zůstat na stránce `/courses/1/create-iteration`.
+* Zobrazí se srozumitelná validační hláška označující chybějící povinná pole (`timeFrom`, `timeTo`, `dayOfWeek`, `time`, `location`).
+* Nesmí dojít k tichému přesměrování na `/courses/1`.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Frontend odešle `POST /api/courses/1/iterations` s prázdnými hodnotami a `time: ":undefined"`.
+* Backend vrátí **HTTP 422 Unprocessable Content** s JSON chybami pro všechna 5 polí.
+* SPA chybu 422 nezpracuje, nezobrazí žádnou validační hlášku a okamžitě přesměruje prohlížeč na `http://testovani.kitner.cz/courses/1`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Lektor nemá žádnou zpětnou vazbu o tom, že termín nebyl uložen ani která pole chybí, což vede ke zmatení a chybně nevypsaným kurzům.
+* **Bezpečnostní klasifikace:** Není přímá bezpečnostní zranitelnost (chyba validace a řízení stavu formuláře).
+* **Dopad na testování:** Blokuje průchod regresního testu `TC-36-LEC`.
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-28_20261207_0923.png`
+* **Síťová odpověď (`POST /api/courses/1/iterations` -> HTTP 422):**
+
+```json
+{
+  "message": "The time from field is required. (and 4 more errors)",
+  "errors": {
+    "timeFrom": ["The time from field is required."],
+    "timeTo": ["The time to field is required."],
+    "dayOfWeek": ["The day of week field is required."],
+    "time": ["The time field must match the format H:i."],
+    "location": ["The location field is required."]
+  }
+}
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (komponenta tvorby iterace):**
+   Doplnit klientskou validaci povinných polí před odesláním, ošetřit skládání hodnoty `time` (zamezit `":undefined"`), vyčkat přes `await` na odpověď `POST /api/courses/:id/iterations` a přesměrovat na `/courses/:id` výhradně při HTTP 201; při HTTP 422 vykreslit validační chyby u jednotlivých polí.
+2. **Backend API:**
+   Backend již správně vrací HTTP 422 s mapou `errors` – stačí jej ponechat beze změny a napojit na něj UI.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-29 [PRF]: Race condition při uložení profilu – `postData()` bez `await` před `navigate('/home')`
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[PRF/Frontend] Formulář profilu volá postData() bez await před navigate('/home') (race condition a ztráta chyb)`
+* **Komponenta:** Frontend / Datová konzistence / Routing
+* **Závažnost (Severity):** High (Závažné riziko ztráty uložených dat a tichého zahození chyb uložení profilu při latenci nebo souběhu)
+* **Priorita (Priority):** High (Ovlivňuje základní uživatelskou správu profilu a způsobuje nestabilitu smoke testu `TC-40-PRF`)
+* **Reprodukovatelnost:** Vždy (100 %) – fire-and-forget přesměrování před dokončením `POST` nastává při každém odeslání; projevení starých dat závisí na latenci/souběhu
+* **Ověření v prohlížeči:** Reprodukováno (07. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-17: Úprava osobních údajů v uživatelském profilu`](požadavky_ust_podle_src.md#us-17-úprava-osobních-údajů-v-uživatelském-profilu)
+* **Související Test Casy:**
+  - `TC-40-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py), testovací funkce `test_tc40_prf_display_and_update_profile`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright & Chrome DevTools (ověřeno i pod `Slow 3G`)
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 07. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+V komponentě `Profile.jsx` (ř. 91–97) volá obsluha odeslání formuláře `handleSubmit` asynchronní funkci `postData()` bez klíčového slova `await` a bezprostředně poté provede `navigate('/home')`. Aplikace tak přesměruje uživatele na domovskou stránku ještě v době, kdy je požadavek `POST /api/users/edit` ve stavu `pending`. Při pomalejším připojení, rychlém návratu na `/profile`, souběžných požadavcích nebo chybě serveru (HTTP 422/500) uživatel vidí staré neaktualizované údaje (v běhu `TC-40-PRF` zůstalo IČO `'19429410'` místo `'75909448'`) a případná chyba uložení je zcela tiše zahozena.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Existuje přihlášený uživatel s rolí **Zákazník**.
+   - **E-mail:** `tester@kitner.cz`
+   - **Heslo:** `TajneHeslo123`
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se do aplikace jako Zákazník na `http://testovani.kitner.cz/login`.
+2. Otevři v prohlížeči URL: `http://testovani.kitner.cz/profile` a otevři DevTools -> Network (volitelně nastav throttling `Slow 3G`).
+3. Změň hodnotu IČO na jiné platné IČO (např. `25596641`) a telefon na `+420 777 888 999`.
+4. Klikni na tlačítko „Uložit“ a okamžitě sleduj adresní řádek a stav požadavku `POST /api/users/edit` v Network panelu.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Aplikace vyčká (`await`) na dokončení požadavku `POST /api/users/edit`.
+* Teprve po potvrzení úspěšného uložení (HTTP 200) aktualizuje stav uživatele a přesměruje na `/home`.
+* Při chybě serveru zůstane na `/profile` a zobrazí chybovou hlášku; po následném otevření `/profile` musí být vždy zobrazena nově uložená data.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Ihned po kliknutí na „Uložit“ dojde k přesměrování URL na `http://testovani.kitner.cz/home`, zatímco požadavek `POST http://testovani.kitner.cz/api/users/edit` je v síťovém panelu stále ve stavu **`[pending]`**.
+* Přesměrování probíhá stylem fire-and-forget bez ověření, zda server data skutečně uložil, což vytváří race condition vůči následnému `GET /api/user` a může způsobit zobrazení starých dat nebo tiché zahození chyby.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Uživatel se domnívá, že změny profilu (IČO, telefon, e-mail) byly uloženy, přestože požadavek ještě nedoběhl nebo selhal. Vede to k nekonzistentním fakturačním/kontaktním údajům.
+* **Bezpečnostní klasifikace:** Spolehlivost a integrita dat (Race Condition v klientovi).
+* **Dopad na testování:** Způsobuje flakiness a pády smoke testu `TC-40-PRF`.
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-29_20261207_0923.png`
+* **Zdrojový kód (`app_src/kitner/resources/js/pages/Profile.jsx:91-97`):**
+
+```javascript
+const handleSubmit = (e) => {
+    e.preventDefault();
+    if (validateInputs()) {
+        postData();
+        navigate(`/home`);
+    }
+};
+```
+
+* **Pozorování ze sítě (DevTools `Slow 3G`):** Po kliknutí na „Uložit“ se URL okamžitě změnila na `/home`, přičemž `POST /api/users/edit` byl stále ve stavu `[pending]`.
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (`Profile.jsx`):**
+   Změnit `handleSubmit` na `async`, zavolat `await postData()`, ověřit úspěšný návratový stav (HTTP 2xx), aktualizovat kontext uživatele (`getUser()`) a teprve poté zavolat `navigate('/home')`. Během ukládání deaktivovat tlačítko „Uložit“ (ochrana proti dvojkliku).
+2. **Backend API:**
+   Ponechat `POST /api/users/edit` s návratem aktualizovaného objektu uživatele v JSON odpovědi.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-30 [LEC]: Backend `POST /api/courses` přijímá nulovou/zápornou kapacitu i cenu a neomezuje délku textů
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[LEC/Validace] POST /api/courses přijímá nulovou kapacitu (0), zápornou cenu (-1) a neomezuje délku textových polí`
+* **Komponenta:** Backend / Frontend / Validace
+* **Závažnost (Severity):** Medium (Chybějící validační omezení číselných a textových polí umožňuje uložit byznysově nesmyslné kurzy)
+* **Priorita (Priority):** Medium (Plánovaná oprava v následujícím sprintu – integrita katalogu kurzů)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (07. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-13: Vytvoření nového kurzu lektorem`](požadavky_ust_podle_src.md#us-13-vytvoření-nového-kurzu-lektorem)
+* **Související Test Casy:**
+  - `TC-98-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py), testovací funkce `test_tc98_lec_course_boundary_values_and_whitespace`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright & Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 07. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Endpoint `POST /api/courses` (`CourseController.php:52-57`) validuje pole `capacity` pouze jako `required|integer` a pole `price` jako `required|numeric` bez minimálních limitů (`min:1`, resp. `min:0`), a pro `name` a `description` neobsahuje žádné omezení maximální délky (`max:255`). Ani frontend tyto hodnoty neblokuje. Lektor tak může uložit kurz s kapacitou `0` a zápornou cenou `-1 Kč`, který se okamžitě zobrazí ve veřejném katalogu kurzů.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Existuje přihlášený uživatel s rolí **Lektor**.
+   - **E-mail:** `lector@lector.com`
+   - **Heslo:** `lector@lector.com`
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se do aplikace jako Lektor na `http://testovani.kitner.cz/login`.
+2. Otevři v prohlížeči URL: `http://testovani.kitner.cz/courses/create`.
+3. Vyplň pole:
+   - Název kurzu: `BR30 Verify BVA Kurz`
+   - Popis: `Test nulove kapacity a zaporne ceny`
+   - Kapacita: `0`
+   - Cena: `-1`
+4. Klikni na tlačítko „Vytvořit kurz“ a zkontroluj odpověď `POST /api/courses` i katalog na `/courses`.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Formulář i backend API odmítnou kapacitu menší než `1` (např. `0`, záporná či desetinná čísla) a zápornou cenu (`-1`), případně extrémně dlouhý název (>255 znaků).
+* Backend vrátí **HTTP 422 Unprocessable Content** s validačními chybami a uživatel zůstane na `/courses/create`.
+* Kurz s nulovou kapacitou a zápornou cenou nesmí být uložen do databáze ani zobrazen v katalogu.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Požadavek `POST http://testovani.kitner.cz/api/courses` vrátil **HTTP 201 Created** (`id: 1854`).
+* Uživatel byl přesměrován na `/courses/` a v katalogu se veřejně zobrazuje kurz `BR30 Verify BVA Kurz` s hodnotami `Kapacita: 0` a `Cena: -1 Kč`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Zveřejnění kurzů se zápornou cenou a nulovou kapacitou poškozuje důvěryhodnost portálu a může způsobit chyby v následném zápisu nebo fakturaci.
+* **Bezpečnostní klasifikace:** Nedostatečná validace vstupů (CWE-20: Improper Input Validation).
+* **Dopad na testování:** Blokuje průchod regresního BVA testu `TC-98-LEC`.
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-30_20261207_0923.png`
+* **Síťová odpověď (`POST /api/courses` -> HTTP 201 Created):**
+
+```json
+{
+  "name": "BR30 Verify BVA Kurz",
+  "description": "Test nulove kapacity a zaporne ceny",
+  "capacity": "0",
+  "price": "-1",
+  "updated_at": "2026-12-07T08:17:36.000000Z",
+  "created_at": "2026-12-07T08:17:36.000000Z",
+  "id": 1854
+}
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Backend API (`CourseController.php:52-57`):**
+   Zpřísnit pravidla validace na:
+   `'name' => 'required|string|max:255'`, `'description' => 'required|string|max:5000'`, `'capacity' => 'required|integer|min:1'`, `'price' => 'required|numeric|min:0'`.
+2. **Frontend (`CreateCourse.jsx`):**
+   Doplnit odpovídající klientskou validaci (`min="1"` pro kapacitu, `min="0"` pro cenu) a zobrazovat validační chyby z HTTP 422.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-31 [SEC]: Chybějící frontendová ochrana `/courses/:id/participants` pro Zákazníka → pád Reactu (`TypeError`) po API HTTP 403
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[SEC/RBAC] Chybějící SPA role guard na /courses/:id/participants způsobí u Zákazníka pád Reactu (TypeError) na bílou obrazovku po HTTP 403`
+* **Komponenta:** Frontend / Autorizace (RBAC) / Routing
+* **Závažnost (Severity):** Medium (Pád celé SPA na bílou obrazovku bez navigace při neoprávněném přístupu; backend PII chrání přes HTTP 403)
+* **Priorita (Priority):** Medium (Plánovaná oprava v následujícím sprintu – narušuje RBAC UX i stabilitu frontendu)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (07. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-15: Zobrazení seznamu přihlášených účastníků kurzu`](požadavky_ust_podle_src.md#us-15-zobrazení-seznamu-přihlášených-účastníků-kurzu)
+  - [`US-18: Kontrola oprávnění a ochrana tras (RBAC)`](požadavky_ust_podle_src.md#us-18-kontrola-oprávnění-a-ochrana-tras-rbac)
+* **Související Test Casy:**
+  - `TC-38-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py), testovací funkce `test_tc38_lec_unauthorized_cannot_access_participants`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright & Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 07. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+V routeru `App.jsx:47` není trasa `/courses/:id/participants` chráněna kontrolou role `user.role_id` (pouze přihlášením uživatele). Když přihlášený **Zákazník** otevře URL `/courses/1/participants`, komponenta `CourseParticipants` provede požadavek `GET /api/courses/iterations/1/enrolled`, na který backend správně odpoví **HTTP 403 Forbidden** (`{"error":"Only lecturers can view enrolled customers"}`). Frontend však stav 403 ani `null` hodnotu neošetří a zavolá `data.map(...)` nad `null`, čímž celá React aplikace spadne s neošetřenou výjimkou `TypeError` na prázdnou bílou obrazovku bez horní navigace.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Existuje přihlášený uživatel s rolí **Zákazník**.
+   - **E-mail:** `tester@kitner.cz`
+   - **Heslo:** `TajneHeslo123`
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se do aplikace jako Zákazník na `http://testovani.kitner.cz/login`.
+2. Zadej do adresního řádku prohlížeče URL: `http://testovani.kitner.cz/courses/1/participants` a potvrď.
+3. Sleduj vykreslenou stránku, síťovou odpověď `GET /api/courses/iterations/1/enrolled` a výpis JS konzole v DevTools.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Dle `US-15 AK-5` a `US-18` má frontend Zákazníka přesměrovat na katalog `/courses` (nebo zobrazit korektní stránku 403 se zachovanou navigací).
+* Nesmí dojít k pádu Reactu (`Uncaught TypeError`) ani ke zmizení navigační lišty.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* URL zůstane na `http://testovani.kitner.cz/courses/1/participants`.
+* Backend vrátí `GET /api/courses/iterations/1/enrolled` -> **HTTP 403 Forbidden** (`{"error":"Only lecturers can view enrolled customers"}`).
+* V JS konzoli vznikne neošetřená chyba `Uncaught TypeError: Cannot read properties of null (reading 'map')` a celá stránka se vykreslí jako prázdná bílá obrazovka bez navigace.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Neoprávněný přechod na URL zcela rozbije SPA relaci (bílá obrazovka bez možnosti navigace zpět mimo ruční přepsání URL).
+* **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A01 (Broken Access Control – chybějící klientský role guard) + neošetřené chybové stavy (Improper Error Handling). Osobní údaje (PII) účastníků neunikají díky backendové kontrole HTTP 403.
+* **Dopad na testování:** Blokuje průchod smoke testu `TC-38-LEC`.
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-31_20261207_0923.png`
+* **Chybový výpis z JS konzole a sítě:**
+
+```text
+GET http://testovani.kitner.cz/api/courses/iterations/1/enrolled -> 403 (Forbidden)
+Response: {"error":"Only lecturers can view enrolled customers"}
+
+Console:
+Failed to load resource: the server responded with a status of 403 (Forbidden)
+TypeError: Cannot read properties of null (reading 'map')
+Uncaught TypeError: Cannot read properties of null (reading 'map')
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (`App.jsx` + `CourseParticipants.jsx`):**
+   Přidat role guard (`RequireLecturer`) na všechny lektorské routy (včetně `/courses/:id/participants`) s přesměrováním na `/courses`. Současně v `CourseParticipants.jsx` defenzivně kontrolovat `Array.isArray(data)` a ošetřit HTTP 403 v `catch` bloku (plus přidat React Error Boundary).
+2. **Backend API:**
+   Backend již korektně vrací HTTP 403 – ponechat beze změny.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-32 [SEC]: Chybějící frontendová ochrana `/courses/:id/create-iteration` pro Zákazníka a `/courses/:id/register` pro Lektora
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[SEC/RBAC] Chybějící SPA role guard – /courses/:id/create-iteration přístupné Zákazníkovi a /courses/:id/register přístupné Lektorovi`
+* **Komponenta:** Frontend / Autorizace (RBAC) / Routing
+* **Závažnost (Severity):** High (Porušení oddělení rolí RBAC v obou směrech – neoprávněným rolím se vykreslí kompletní formuláře cizích operací)
+* **Priorita (Priority):** Medium (Plánovaná oprava v následujícím sprintu v návaznosti na centrální opravu RBAC guardů spolu s `BR-01` a `BR-31`)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (07. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-11: Přihlášení (zápis) zákazníka na termín kurzu`](požadavky_ust_podle_src.md#us-11-přihlášení-zápis-zákazníka-na-termín-kurzu)
+  - [`US-14: Vytvoření nového termínu / běhu kurzu lektorem`](požadavky_ust_podle_src.md#us-14-vytvoření-nového-termínu--běhu-kurzu-lektorem)
+  - [`US-18: Kontrola oprávnění a ochrana tras (RBAC)`](požadavky_ust_podle_src.md#us-18-kontrola-oprávnění-a-ochrana-tras-rbac)
+* **Související Test Casy:**
+  - `TC-44-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc44_sec_customer_cannot_access_create_course`)
+  - `TC-45-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc45_sec_lecturer_cannot_enroll_in_courses`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright & Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 07. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Klientský router `App.jsx` (ř. 44 a 46) zpřístupňuje všechny routy uvnitř `<AuthLayout/>` jakémukoliv přihlášenému uživateli bez kontroly jeho role (`customer` vs. `lector`). V důsledku toho dochází k obousměrnému narušení RBAC na frontendu (rozšíření nálezu `BR-01`):
+1. **Lektor** může přímým zadáním URL `/courses/1/register` otevřít zákaznický formulář „Registrace kurzu“ (`IČ`, `Telefon`, `Nezávazná registrace`).
+2. **Zákazník** může přímým zadáním URL `/courses/1/create-iteration` otevřít lektorský formulář „Přidat iteraci“ (`Zahájení kurzu`, `Ukončení kurzu`, `Den konání`, `Čas konání`, `Místo/forma kurzu`).
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Existují účty pro role **Lektor** i **Zákazník** a v katalogu existuje kurz s ID `1`.
+   - **Lektor:** `lector@lector.com` / `lector@lector.com`
+   - **Zákazník:** `tester@kitner.cz` / `TajneHeslo123`
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. **Scénář A (Lektor -> zápis na kurz):** Přihlas se jako Lektor (`lector@lector.com`) a otevři přímo URL `http://testovani.kitner.cz/courses/1/register`.
+2. Ověř, zda se zobrazí formulář „Registrace kurzu“.
+3. **Scénář B (Zákazník -> vypsání termínu):** Odhlas se, přihlas se jako Zákazník (`tester@kitner.cz`) a otevři přímo URL `http://testovani.kitner.cz/courses/1/create-iteration`.
+4. Ověř, zda se zobrazí formulář „Přidat iteraci“.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Dle `US-11 AK-5`, `US-14 AK-1` a `US-18` nesmí Lektor přistoupit k registračnímu formuláři `/courses/:id/register` a Zákazník nesmí přistoupit k formuláři `/courses/:id/create-iteration`.
+* Neoprávněná role musí být okamžitě přesměrována (např. na `/courses`) nebo obdržet stránku `403 Forbidden`, a formulář se nesmí vůbec vykreslit.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* **Scénář A:** Lektor zůstane na `http://testovani.kitner.cz/courses/1/register` a vykreslí se mu kompletní zákaznický formulář „Registrace kurzu“.
+* **Scénář B:** Zákazník zůstane na `http://testovani.kitner.cz/courses/1/create-iteration` a vykreslí se mu kompletní lektorský formulář pro vypsání běhu kurzu („Přidat iteraci“).
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Uživatelé obou rolí mají přístup k rozhraním určeným pro jinou roli, což porušuje specifikaci RBAC a mate uživatele.
+* **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A01 (Broken Access Control – chybějící role-based route guards v SPA).
+* **Dopad na testování:** Blokuje průchod bezpečnostních testů `TC-44-SEC` a `TC-45-SEC`.
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-32_20261207_0923.png`
+* **Doplňující screenshot (Zákazník na `/courses/1/create-iteration`):** `docs/screenshots/verify_BR-32_customer_20261207_0923.png`
+* **Zdrojový kód (`app_src/kitner/resources/js/App.jsx:44-47`):**
+
+```jsx
+<Route path="/courses/:id/register" element={<CourseRegistration/>}/>
+<Route path="/courses/create" element={<CreateCourse/>}/>
+<Route path="/courses/:id/create-iteration" element={<CreateCourseIteration/>}/>
+<Route path="/courses/:id/participants" element={<CourseParticipants/>}/>
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (`App.jsx`):**
+   Zavést dedikované route guardy podle role uživatele (`RequireRole role="lector"` pro `/courses/create`, `/courses/:id/create-iteration`, `/courses/:id/participants` a `RequireRole role="customer"` pro `/courses/:id/register`, `/my-courses`) s přesměrováním na `/courses`.
+2. **Backend API:**
+   Ověřit, že všechny odpovídající `POST`/`GET` endpointy (`/api/courses/:id/iterations`, `/api/courses/enroll/:id`) striktně vrací HTTP 403 pro neoprávněnou roli.
 
 ---
 

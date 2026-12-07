@@ -75,10 +75,6 @@ class TestCourseEnrollment:
         expect(profile_page.ico_input).to_have_value(valid_ico)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="Aplikace v rozporu s US-11 AK-3 vyžaduje IČO jako povinné a při prázdném poli hlásí Neplatné IČO",
-        strict=True,
-    )
     def test_tc28_enr_successful_enrollment_without_ico(self, page: Page):
         """TC-28-ENR: Úspěšný zápis na kurz bez vyplněného IČO (IČO je nepovinné)."""
         # 1. ARRANGE: Otevření detailu kurzu a přechod do formuláře zápisu
@@ -212,14 +208,6 @@ class TestMyCoursesOverview:
         expect(my_courses_page.course_cards).to_have_count(0)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "BR-06 (US-11 AK-6): Aplikace povolí duplicitní zápis na tentýž běh kurzu — "
-            "POST /api/courses/enroll/<id> vrací HTTP 200 'Successfully enrolled', přesměruje "
-            "na /my-courses bez chybové hlášky a zvýší obsazenost běhu (users_count) o +1."
-        ),
-        strict=True,
-    )
     def test_tc52_enr_reject_duplicate_enrollment_for_same_iteration(self, page: Page):
         """TC-52-ENR: Odmítnutí duplicitního zápisu na tentýž běh kurzu."""
         # 1. ARRANGE: Registrace izolovaného zákazníka a první platný zápis na volný běh kurzu
@@ -265,14 +253,6 @@ class TestMyCoursesOverview:
         )
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "BR-07 (US-12 AK-1): Přihlášenému lektorovi se v horní navigaci zobrazuje "
-            "položka 'Moje kurzy' a přímý přístup na /my-courses vrací HTTP 200 se zobrazenou "
-            "zákaznickou sekcí 'Mé zapsané kurzy'."
-        ),
-        strict=True,
-    )
     def test_tc53_enr_lecturer_cannot_access_my_courses(self, page: Page):
         """TC-53-ENR: Zamezení přístupu lektora k sekci Moje kurzy."""
         # 1. ARRANGE: Přihlášení lektora a ověření ustáleného stavu rozhraní
@@ -292,14 +272,6 @@ class TestMyCoursesOverview:
         expect(my_courses_page.section).not_to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "BR-08 (US-12 AK-4): Po zápisu zákazníka na dva různé běhy téhož kurzu "
-            "vrací GET /api/courses/my i stránka /my-courses pouze 1 záznam (první běh), "
-            "druhý zapsaný běh téhož kurzu je skryt."
-        ),
-        strict=True,
-    )
     def test_tc54_enr_my_courses_displays_all_enrolled_runs_of_same_course(self, page: Page):
         """TC-54-ENR: Zobrazení všech zapsaných běhů téhož kurzu v Moje kurzy."""
         # 1. ARRANGE: Registrace izolovaného zákazníka a zápis na dva různé běhy téhož kurzu
@@ -353,15 +325,6 @@ class TestCourseEnrollmentBoundaries:
     """Hraniční, validační, souběhové a izolační testy pro zápis na kurz a Moje kurzy."""
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-11 AK-2, AK-4 / BR-16): Pole Telefon nemá validaci maximální délky — "
-            "256 číslic projde na backend, POST /api/courses/enroll vrací HTTP 500 "
-            "(SQLSTATE[22001]: Data too long for column 'phone') a frontend chybu ignoruje "
-            "a přesměruje na /my-courses."
-        ),
-        strict=True,
-    )
     def test_tc92_enr_phone_boundary_lengths(self, page: Page):
         """TC-92-ENR: Hraniční délky telefonního čísla (prázdný vstup, mezery, min-1, min, nadměrná délka)."""
         # 1. ARRANGE: Registrace izolovaného zákazníka a otevření formuláře volného běhu kurzu
@@ -419,15 +382,6 @@ class TestCourseEnrollmentBoundaries:
         expect(my_courses_page.get_course_card(1)).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (BR-04 + US-11 AK-3, AK-4): IČO tvořené pouze mezerami ('        ') není "
-            "oříznuto jako nepovinné prázdné pole a selhává s 'Neplatné IČO'; platné IČO s úvodními "
-            "nulami ('00216208') backend odmítá s HTTP 422 ('The ico field must be an integer.') "
-            "a neuloží jej do profilu."
-        ),
-        strict=True,
-    )
     def test_tc93_enr_ico_boundary_lengths_and_edge_cases(self, page: Page):
         """TC-93-ENR: Hraniční délky a okrajové případy validace IČO (7/9 číslic, mezery, úvodní nuly, modulo 11)."""
         # 1. ARRANGE: Registrace izolovaného zákazníka a výběr volných běhů kurzu
@@ -498,14 +452,6 @@ class TestCourseEnrollmentBoundaries:
         expect(profile_page.ico_input).to_have_value("27082440")
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-11 AK-2, AK-3, AK-4): Neplatné IČO s vnitřními mezerami ('255 966 41') "
-            "projde klientskou validací, backend vrátí HTTP 422, ale frontend chybu ignoruje "
-            "a přesměruje na /my-courses; hodnoty s úvodními/koncovými mezerami navíc nejsou oříznuty (trim)."
-        ),
-        strict=True,
-    )
     def test_tc94_enr_invalid_formats_trimming_and_xss_inputs(self, page: Page):
         """TC-94-ENR: Neplatné formáty, trimming a XSS/speciální znaky v polích telefon a IČO."""
         # 1. ARRANGE: Registrace izolovaného zákazníka, sledování JS dialogů a otevření formuláře
@@ -560,14 +506,6 @@ class TestCourseEnrollmentBoundaries:
         expect(profile_page.ico_input).to_have_value("25596641")
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-11 AK-6, AK-7, AK-8 / BR-06): Rychlý dvojklik na tlačítko odeslání "
-            "odešle dva souběžné požadavky POST /api/courses/enroll (oba HTTP 200) a zvýší "
-            "obsazenost běhu o +2 místo +1; navíc opakované odeslání není odmítnuto."
-        ),
-        strict=True,
-    )
     def test_tc95_enr_submit_idempotency_on_double_click_and_back(self, page: Page):
         """TC-95-ENR: Idempotence odeslání registrace při rychlém dvojkliku a návratu tlačítkem Zpět."""
         # 1. ARRANGE: Registrace izolovaného zákazníka a příprava volného běhu kurzu
@@ -628,14 +566,6 @@ class TestCourseEnrollmentBoundaries:
         )
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-11 AK-6, AK-7): Backend atomicky nehlídá kapacitu běhu — "
-            "souběžný zápis dvou zákazníků na poslední volné místo (N-1)/N zapíše oba zákazníky "
-            "(oba POST /api/courses/enroll vrátí HTTP 200) a překročí kapacitu na (N+1)/N."
-        ),
-        strict=True,
-    )
     def test_tc96_enr_concurrent_enrollment_last_slot_race_condition(self, browser: Browser):
         """TC-96-ENR: Souběžný zápis dvou zákazníků na poslední volné místo běhu (Race Condition)."""
         context_a = browser.new_context()

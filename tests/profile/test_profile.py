@@ -32,13 +32,15 @@ from utils.data_generator import (
 class TestUserProfileAndDashboard:
     """Testovací sada pro domovskou nástěnku a profil uživatele."""
 
-    @pytest.fixture(autouse=True)
+    @pytest.fixture
     def setup_logged_in_user(self, page: Page, test_user: dict):
-        """Přihlásí testovacího uživatele před každým testem."""
+        """Přihlásí sdíleného testovacího uživatele pro testy, které nemodifikují profil."""
         login_user(page, test_user["email"], test_user["password"])
 
     @pytest.mark.smoke
-    def test_tc39_prf_personalized_welcome_dashboard(self, page: Page, test_user: dict):
+    def test_tc39_prf_personalized_welcome_dashboard(
+        self, page: Page, test_user: dict, setup_logged_in_user
+    ):
         """TC-39-PRF: Zobrazení personalizovaného uvítání na domovské nástěnce."""
         home_page = HomePage(page)
         home_page.open()
@@ -47,34 +49,37 @@ class TestUserProfileAndDashboard:
         expect(home_page.welcome_section).to_contain_text(test_user["name"])
 
     @pytest.mark.smoke
-    def test_tc40_prf_display_and_update_profile(self, page: Page, test_user: dict):
+    def test_tc40_prf_display_and_update_profile(self, page: Page):
         """TC-40-PRF: Předvyplnění údajů, úspěšná aktualizace profilu a přesměrování na /home."""
+        # 1. ARRANGE: Registrace a přihlášení izolovaného uživatele (prevence kolize sdíleného test_user)
+        isolated_user = register_and_login_user(page)
         profile_page = ProfilePage(page)
         home_page = HomePage(page)
         profile_page.open()
 
         expect(profile_page.heading).to_be_visible()
-        expect(profile_page.name_input).to_have_value(test_user["name"])
-        expect(profile_page.email_input).to_have_value(test_user["email"])
+        expect(profile_page.name_input).to_have_value(isolated_user["name"])
+        expect(profile_page.email_input).to_have_value(isolated_user["email"])
 
         valid_ico = generate_valid_ico()
         valid_phone = "+420 777 999 888"
 
+        # 2. ACT: Aktualizace údajů profilu a odeslání formuláře
         profile_page.update_profile(ico=valid_ico, phone=valid_phone)
 
-        # US-17: Po uložení je uživatel přesměrován na domovskou stránku
+        # 3. ASSERT: Routing, Session a perzistence uložených dat po návratu do profilu (US-17)
         expect(page).to_have_url(home_page.URL, timeout=10000)
+        expect(home_page.navbar.logout_button).to_be_visible()
         expect(home_page.welcome_section).to_be_visible()
         page.wait_for_load_state("networkidle")
 
-        # Ověření perzistence uložených dat po návratu do profilu
         profile_page.open()
         page.wait_for_load_state("networkidle")
         expect(profile_page.ico_input).to_have_value(valid_ico)
         expect(profile_page.phone_input).to_have_value(valid_phone)
 
     @pytest.mark.regression
-    def test_tc41_prf_ico_and_phone_validation_in_profile(self, page: Page):
+    def test_tc41_prf_ico_and_phone_validation_in_profile(self, page: Page, setup_logged_in_user):
         """TC-41-PRF: Validace formátu IČO a telefonu v profilu."""
         profile_page = ProfilePage(page)
         profile_page.open()
@@ -86,7 +91,9 @@ class TestUserProfileAndDashboard:
         expect(profile_page.form).to_be_visible()
 
     @pytest.mark.regression
-    def test_tc42_prf_duplicate_email_change_rejected(self, page: Page, test_user: dict, lecturer_user: dict):
+    def test_tc42_prf_duplicate_email_change_rejected(
+        self, page: Page, test_user: dict, lecturer_user: dict, setup_logged_in_user
+    ):
         """TC-42-PRF: Pokus o změnu e-mailu na již obsazenou adresu je odmítnut."""
         profile_page = ProfilePage(page)
         profile_page.open()
@@ -108,13 +115,6 @@ class TestUserProfileAndDashboard:
                 None,
                 "name_error",
                 re.compile(r"jmén|name|povinn|required", re.IGNORECASE),
-                marks=pytest.mark.xfail(
-                    reason=(
-                        "BR-10 (US-17 AK-2): Aplikace nemá klientskou validaci povinnosti jména v profilu, "
-                        "ignoruje HTTP 422 z POST /api/users/edit a tiše přesměruje uživatele na /home bez chyby"
-                    ),
-                    strict=True,
-                ),
                 id="empty-name",
             ),
             pytest.param(
@@ -137,6 +137,7 @@ class TestUserProfileAndDashboard:
         self,
         page: Page,
         test_user: dict,
+        setup_logged_in_user,
         name_override: str,
         email_override: str,
         error_attr: str,
@@ -212,13 +213,6 @@ class TestUserProfileExtended:
         )
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-17 AK-3): Klientská validace na /profile odmítá prázdná nepovinná pole "
-            "IČO ('Neplatné IČO') a Telefon ('Neplatné telefonní číslo') a brání uložení profilu."
-        ),
-        strict=True,
-    )
     def test_tc107_prf_clear_optional_ico_and_phone_keep_own_email(self, page: Page, isolated_user: dict):
         """TC-107-PRF: Vymazání nepovinných polí (IČO, telefon) a uložení beze změny vlastního e-mailu."""
         # 1. ARRANGE: Nejprve uložíme platné IČO a telefon, aby bylo co vymazat
@@ -266,13 +260,6 @@ class TestUserProfileExtended:
                 None,
                 "name_error",
                 re.compile(r"jmén|name|povinn|required", re.IGNORECASE),
-                marks=pytest.mark.xfail(
-                    reason=(
-                        "BR-10 (US-17 AK-2): Pole jména obsahující pouze mezery projde bez klientské validace; "
-                        "backend vrátí HTTP 422, ale frontend chybu ignoruje a tiše přesměruje na /home."
-                    ),
-                    strict=True,
-                ),
                 id="whitespace-name",
             ),
             pytest.param(
@@ -309,13 +296,6 @@ class TestUserProfileExtended:
                 "77712345",
                 "phone_error",
                 "Neplatné telefonní číslo",
-                marks=pytest.mark.xfail(
-                    reason=(
-                        "Product Bug (US-17 AK-5): Formulář profilu nevaliduje minimální délku telefonního čísla "
-                        "a akceptuje 8místné číslo (HTTP 200)."
-                    ),
-                    strict=True,
-                ),
                 id="phone-8-digits",
             ),
             pytest.param(
@@ -325,13 +305,6 @@ class TestUserProfileExtended:
                 "7" * 30,
                 "phone_error",
                 "Neplatné telefonní číslo",
-                marks=pytest.mark.xfail(
-                    reason=(
-                        "Product Bug (US-17 AK-5): Formulář profilu nevaliduje maximální délku telefonního čísla "
-                        "a akceptuje 30místné číslo (HTTP 200)."
-                    ),
-                    strict=True,
-                ),
                 id="phone-30-digits",
             ),
             pytest.param(
@@ -341,13 +314,6 @@ class TestUserProfileExtended:
                 None,
                 "name_error",
                 re.compile(r"255|dlouh|jmén|name", re.IGNORECASE),
-                marks=pytest.mark.xfail(
-                    reason=(
-                        "Product Bug (US-17 AK-2, obdoba BR-10): Backend správně odmítne jméno nad 255 znaků "
-                        "(HTTP 422), ale frontend chybu ignoruje a tiše přesměruje na /home bez chybové hlášky."
-                    ),
-                    strict=True,
-                ),
                 id="name-over-255-chars",
             ),
         ],
@@ -441,13 +407,6 @@ class TestUserProfileExtended:
                 "+420 ABC 123 456",
                 "phone_error",
                 "Neplatné telefonní číslo",
-                marks=pytest.mark.xfail(
-                    reason=(
-                        "Product Bug (US-17 AK-5): Formulář profilu nevaliduje znaky v telefonním čísle "
-                        "a akceptuje telefon s písmeny '+420 ABC 123 456' (HTTP 200)."
-                    ),
-                    strict=True,
-                ),
                 id="phone-with-letters",
             ),
         ],
@@ -525,13 +484,6 @@ class TestUserProfileExtended:
         expect(profile_page.name_input).to_have_value(expected_trimmed_name)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-17 AK-2): Klientská validace na /profile před kontrolou neořízne okrajové "
-            "mezery e-mailu a odmítne platný e-mail s mezerami chybou 'Neplatný email'."
-        ),
-        strict=True,
-    )
     def test_tc109_prf_email_trimming_on_save(self, page: Page, isolated_user: dict):
         """TC-109-PRF: Oříznutí okrajových mezer (trim) u e-mailu při uložení profilu."""
         # 1. ARRANGE: Otevření profilu a vygenerování unikátního nového e-mailu s okrajovými mezerami
@@ -558,13 +510,6 @@ class TestUserProfileExtended:
         expect(profile_page.email_input).to_have_value(new_email)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-17 AK-2, obdoba BR-10): Backend správně odmítne obsazený e-mail v jiném case "
-            "(HTTP 422), ale frontend chybu ignoruje, nezobrazí chybovou zprávu a tiše přesměruje na /home."
-        ),
-        strict=True,
-    )
     def test_tc110_prf_duplicate_email_case_insensitive_rejected(
         self, page: Page, isolated_user: dict, lecturer_user: dict
     ):

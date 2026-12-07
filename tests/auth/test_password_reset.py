@@ -57,10 +57,6 @@ class TestPasswordReset:
     # =========================================================================
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="BR-03: Chybějící klientské rozhraní formuláře pro nastavení nového hesla na /reset-password",
-        strict=True
-    )
     def test_tc14_auth_successful_password_reset_with_valid_token(self, page: Page):
         """TC-14-AUTH: Úspěšná změna hesla pomocí platného tokenu."""
         reset_page = ResetPasswordPage(page)
@@ -93,10 +89,6 @@ class TestPasswordReset:
         expect(reset_page.password_input).not_to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="BR-03: Chybějící klientské rozhraní formuláře pro nastavení nového hesla na /reset-password",
-        strict=True
-    )
     def test_tc16_auth_password_reset_mismatched_confirmation(self, page: Page):
         """TC-16-AUTH: Změna hesla s neshodným potvrzením nového hesla."""
         reset_page = ResetPasswordPage(page)
@@ -109,10 +101,6 @@ class TestPasswordReset:
         expect(reset_page.password_error).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="BR-03: Chybějící klientské rozhraní formuláře pro nastavení nového hesla na /reset-password",
-        strict=True
-    )
     def test_tc16_auth_password_reset_short_password(self, page: Page):
         """TC-16-AUTH: Změna hesla s heslem nesplňujícím minimální délku 8 znaků."""
         reset_page = ResetPasswordPage(page)
@@ -129,10 +117,6 @@ class TestPasswordReset:
     # =========================================================================
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="BR-05: Stránka /overeni-emailu vrací prázdný kontejner bez rozhraní pro potvrzení ověření e-mailu",
-        strict=True,
-    )
     def test_tc17_auth_email_verification_success(self, page: Page):
         """TC-17-AUTH: Úspěšné ověření e-mailu přes platný odkaz."""
         verify_page = EmailVerificationPage(page)
@@ -143,10 +127,6 @@ class TestPasswordReset:
         expect(verify_page.container).to_contain_text(re.compile(r"ověř|úspěš|potvrz", re.IGNORECASE))
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="BR-05: Stránka /overeni-emailu vrací prázdný kontejner bez chybového hlášení pro neplatný token",
-        strict=True,
-    )
     def test_tc18_auth_email_verification_invalid_link(self, page: Page):
         """TC-18-AUTH: Pokus o ověření e-mailu s neplatným odkazem."""
         verify_page = EmailVerificationPage(page)
@@ -157,10 +137,6 @@ class TestPasswordReset:
         expect(verify_page.container).to_contain_text(re.compile(r"neplatn|expiro|chyb", re.IGNORECASE))
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="BR-05: Stránka /email/verify vrací prázdný kontejner bez UI pro znovuzaslání ověřovacího e-mailu",
-        strict=True,
-    )
     def test_tc19_auth_resend_verification_email_rate_limit(self, page: Page):
         """TC-19-AUTH: Znovuzaslání ověřovacího e-mailu a časový limit."""
         verify_page = EmailVerificationPage(page)
@@ -175,10 +151,6 @@ class TestPasswordReset:
     # =========================================================================
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="Product Bug: Odeslání žádosti o reset hesla pro existující e-mail na /forgot-password vrací HTTP 500 (chyba SMTP autentizace) a nezobrazí potvrzení.",
-        strict=True,
-    )
     def test_tc79_auth_forgot_password_boundary_invalid_formats_and_normalization(
         self, page: Page
     ):
@@ -238,10 +210,6 @@ class TestPasswordReset:
         expect(forgot_page.success_feedback).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="Product Bug: /forgot-password vrací HTTP 422 'We can't find a user with that email address.' pro neexistující e-mail (OWASP enumerace účtů).",
-        strict=True,
-    )
     def test_tc80_auth_forgot_password_nonexistent_email_neutral_response(self, page: Page):
         """TC-80-AUTH: Žádost o obnovu hesla pro formálně platný neexistující e-mail."""
         # =====================================================================
@@ -265,10 +233,6 @@ class TestPasswordReset:
         expect(forgot_page.success_feedback).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="Product Bug: První žádost o obnovu hesla na /forgot-password padá na HTTP 500 (chyba SMTP autentizace) při rychlém dvojkliku.",
-        strict=True,
-    )
     def test_tc81_auth_forgot_password_duplicate_request_double_click_and_cooldown(
         self, page: Page
     ):
@@ -311,10 +275,6 @@ class TestPasswordReset:
         expect(forgot_page.email_error).to_contain_text(re.compile(r"wait|sekund|počk|throttl", re.IGNORECASE))
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="Product Bug (BR-03 + SMTP 500): /forgot-password padá na HTTP 500 (nelze získat platný token) a formulář /password-reset/<token> nezobrazuje chyby neplatného tokenu.",
-        strict=True,
-    )
     def test_tc82_auth_password_reset_boundary_lengths_whitespace_and_special_chars(
         self, page: Page, test_user: dict
     ):
@@ -360,10 +320,6 @@ class TestPasswordReset:
         expect(page).to_have_url(login_page.URL, timeout=10000)
 
     @pytest.mark.smoke
-    @pytest.mark.xfail(
-        reason="Product Bug (BR-03 + SMTP 500): Nelze získat platný jednorázový resetovací token (/forgot-password vrací HTTP 500) a UI /password-reset/<token> nezobrazuje chybu spotřebovaného tokenu.",
-        strict=True,
-    )
     def test_tc83_auth_password_reset_consumed_token_reuse_and_double_click(
         self, page: Page, test_user: dict
     ):
@@ -394,10 +350,6 @@ class TestPasswordReset:
         expect(reset_page.error_message).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="Product Bug: Chybějící/malformovaný token na /password-reset/ zobrazí prázdnou stránku bez 404/chybové hlášky a pro dlouhý token vykreslí formulář bez chyby neplatného odkazu.",
-        strict=True,
-    )
     def test_tc84_auth_password_reset_missing_or_malformed_token_in_url(self, page: Page):
         """TC-84-AUTH: Změna hesla s chybějícím nebo malformovaným tokenem v URL."""
         # =====================================================================
@@ -420,10 +372,6 @@ class TestPasswordReset:
         )
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="BR-05: Stránky /overeni-emailu a /email/verify vrací prázdný kontejner bez rozhraní pro ověření e-mailu a znovuzaslání.",
-        strict=True,
-    )
     def test_tc85_auth_email_verification_reopen_used_link_and_resend_for_verified_account(self, page: Page):
         """TC-85-AUTH: Opakované otevření použitého ověřovacího odkazu a znovuzaslání pro ověřený účet."""
         # =====================================================================
@@ -441,10 +389,6 @@ class TestPasswordReset:
         )
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="BR-05: Stránky /overeni-emailu a /email/verify vrací prázdný kontejner bez validace malformovaných parametrů a bez UI pro znovuzaslání.",
-        strict=True,
-    )
     def test_tc86_auth_email_verification_malformed_url_params_and_resend_cooldown(self, page: Page):
         """TC-86-AUTH: Malformované parametry ověřovacího URL a hraniční časový limit znovuzaslání."""
         # =====================================================================

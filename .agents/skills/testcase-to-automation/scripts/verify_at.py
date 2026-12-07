@@ -7,8 +7,9 @@ Skript deterministicky ověřuje 4 pilíře kvality dle zadání:
 1. Každý test case má svůj implementovaný test v tests/.
 2. Žádná pevná čekání v kódu (žádný time.sleep ani page.wait_for_timeout).
 3. Pre-flight & Lint kontrola kvality projde bez chyb (žádné přímé lokátory v testech,
-   žádný python assert na UI, povinné pytest markery).
-4. Testy projdou 3x po sobě bez pádu (--retries=0, ochrana proti flaky testům).
+   žádný python assert na UI, žádný @pytest.mark.xfail, povinné pytest markery).
+4. Testy projdou 3x po sobě bez pádu (--retries=0, ochrana proti flaky testům),
+   přičemž deterministický pád zdokumentovaný v docs/JIRA_BUG_REPORTS.md (BR-XX) je přijat.
 
 Návratový kód (Exit Code):
 - 0: Všechna kritéria DoD jsou splněna (PASS).
@@ -30,9 +31,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[4]
 TESTS_DIR = PROJECT_ROOT / "tests"
 PAGES_DIR = PROJECT_ROOT / "pages"
 TEST_CASES_FILE = PROJECT_ROOT / "docs" / "TEST_CASES.md"
+BUG_REPORTS_FILE = PROJECT_ROOT / "docs" / "JIRA_BUG_REPORTS.md"
 
-RE_CANONICAL_TC = re.compile(r'\bTC-(?P<num>\d{1,2})-(?P<mod>[A-Z]{3,4})\b', re.IGNORECASE)
-RE_SIMPLE_TC = re.compile(r'\bTC-?(?P<num>\d{1,2})\b', re.IGNORECASE)
+RE_CANONICAL_TC = re.compile(r'\bTC-(?P<num>\d{1,3})-(?P<mod>[A-Z]{3,4})\b', re.IGNORECASE)
+RE_SIMPLE_TC = re.compile(r'\bTC-?(?P<num>\d{1,3})\b', re.IGNORECASE)
+RE_FAILED_NODEID = re.compile(r'^FAILED\s+(\S+)', re.MULTILINE)
 
 KNOWN_DOMAINS = {"auth", "courses", "enrollment", "lecturer", "profile", "security", "navigation"}
 KNOWN_SEVERITIES = {"smoke", "regression"}
@@ -81,18 +84,31 @@ class TestCodeVisitor(ast.NodeVisitor):
             for m in RE_CANONICAL_TC.finditer(node.name):
                 tc_ids.add(f"TC-{int(m.group('num')):02d}-{m.group('mod').upper()}")
 
-            # Podpora pro zkrácený formát např. TC01 v názvu
-            simple_matches = re.findall(r'test_tc(\d{1,2})_', node.name, re.IGNORECASE)
+            # Podpora pro zkrácený formát např. TC01 / TC107 v názvu
+            simple_matches = re.findall(r'test_tc(\d{1,3})_', node.name, re.IGNORECASE)
             for sm in simple_matches:
                 tc_ids.add(f"TC-{int(sm):02d}")
 
-            # Extrakce markerů
+            # Extrakce markerů a kontrola zákazu @pytest.mark.xfail
             marker_names = []
             for dec in node.decorator_list:
+                dec_attr = None
                 if isinstance(dec, ast.Attribute):
-                    marker_names.append(dec.attr)
+                    dec_attr = dec.attr
                 elif isinstance(dec, ast.Call) and isinstance(dec.func, ast.Attribute):
-                    marker_names.append(dec.func.attr)
+                    dec_attr = dec.func.attr
+                if dec_attr:
+                    marker_names.append(dec_attr)
+                    if dec_attr == "xfail":
+                        self.violations.append({
+                            "line": dec.lineno,
+                            "type": "FORBIDDEN_XFAIL",
+                            "severity": "CRITICAL",
+                            "message": (
+                                f"Testovací funkce '{node.name}' používá zakázaný dekorátor @pytest.mark.xfail. "
+                                "Test musí na chybě aplikace poctivě padat asercí a chyba musí být evidována v docs/JIRA_BUG_REPORTS.md."
+                            ),
+                        })
 
             all_markers = set(marker_names + self.current_class_markers)
 
@@ -187,6 +203,22 @@ class TestCodeVisitor(ast.NodeVisitor):
                     "message": f"Zakázáno přímé volání 'page.{attr_name}()' v testu. Lokátory patří výhradně do Page Objects v pages/.",
                 })
 
+        # 4. Kontrola zákazu marks=pytest.mark.xfail(...) v pytest.param(...)
+        for kw in node.keywords:
+            if kw.arg == "marks":
+                val = kw.value
+                func_node = val.func if isinstance(val, ast.Call) else val
+                if isinstance(func_node, ast.Attribute) and func_node.attr == "xfail":
+                    self.violations.append({
+                        "line": kw.lineno,
+                        "type": "FORBIDDEN_XFAIL",
+                        "severity": "CRITICAL",
+                        "message": (
+                            "Zakázáno použití marks=pytest.mark.xfail(...). "
+                            "Test musí na chybě aplikace poctivě padat asercí a chyba musí být evidována v docs/JIRA_BUG_REPORTS.md."
+                        ),
+                    })
+
         self.generic_visit(node)
 
     def visit_Assert(self, node: ast.Assert):
@@ -226,6 +258,8 @@ class AutomatedTestDoDValidator:
         self.discovered_tests: List[Dict[str, Any]] = []
         self.target_test_file: Optional[Path] = None
         self.target_test_func: Optional[str] = None
+        self.target_test_tc_ids: Set[str] = set()
+        self.documented_bugs: Set[str] = set()
 
     def normalize_tc_id(self, tc_str: str) -> str:
         """Normalizuje ID test casu pro jednotné porovnání (např. 'tc-01-auth' -> 'TC-01-AUTH')."""
@@ -292,6 +326,7 @@ class AutomatedTestDoDValidator:
         else:
             self.target_test_file = found_test["file"]
             self.target_test_func = found_test["name"]
+            self.target_test_tc_ids = set(found_test["tc_ids"])
 
     def validate_pillar_2_and_3_static_checks(self):
         """Pilíř 2 (Zákaz pevných čekání) a Pilíř 3 (Pre-flight & Lint kvalita)."""
@@ -325,8 +360,74 @@ class AutomatedTestDoDValidator:
             except SyntaxError as e:
                 self.errors.append(f"[Syntax Error] [{file_path}:{e.lineno}] {e.msg}")
 
+    def _load_bug_reports(self) -> List[Tuple[str, str]]:
+        """Načte seznam (BR-XX, text_reportu) z docs/JIRA_BUG_REPORTS.md."""
+        if not BUG_REPORTS_FILE.exists():
+            return []
+        content = BUG_REPORTS_FILE.read_text(encoding="utf-8", errors="replace")
+        chunks = re.split(r"(?=^###\s+🐞\s+BR-\d+)", content, flags=re.MULTILINE)
+        reports: List[Tuple[str, str]] = []
+        for chunk in chunks:
+            m = re.match(r"^###\s+🐞\s+(BR-\d+)", chunk.strip())
+            if m:
+                reports.append((m.group(1), chunk))
+        return reports
+
+    def _find_documented_bugs_for_failure(self, stdout: str) -> Tuple[bool, Set[str], List[str]]:
+        """Ověří, zda každý padající test z výstupu pytestu má záznam BR-XX v docs/JIRA_BUG_REPORTS.md.
+
+        Vrací (all_documented, matched_br_ids, undocumented_nodeids).
+        """
+        reports = self._load_bug_reports()
+        if not reports:
+            return False, set(), ["(chybí docs/JIRA_BUG_REPORTS.md)"]
+
+        failed_nodeids = RE_FAILED_NODEID.findall(stdout or "")
+        # Fallback: pokud pytest selhal, ale v stdout není řádek FAILED, použijeme cílový test
+        if not failed_nodeids and self.target_test_func:
+            failed_nodeids = [self.target_test_func]
+        if not failed_nodeids:
+            return False, set(), ["(nepodařilo se určit padající test z výstupu pytestu)"]
+
+        # Mapa: název funkce -> kanonická TC ID z objevených testů
+        func_to_tcs: Dict[str, Set[str]] = {
+            t["name"]: set(t["tc_ids"]) for t in self.discovered_tests
+        }
+
+        matched_brs: Set[str] = set()
+        undocumented: List[str] = []
+
+        for nodeid in failed_nodeids:
+            func_name = nodeid.split("::")[-1].split("[")[0].strip()
+            candidate_tokens: Set[str] = set()
+            if func_name:
+                candidate_tokens.add(func_name.lower())
+                for tid in func_to_tcs.get(func_name, set()):
+                    candidate_tokens.add(self.normalize_tc_id(tid).lower())
+                # Extrakce čísla TC z názvu funkce (např. test_tc44_sec_... -> TC-44-SEC)
+                m_fn = re.search(r"test_tc(\d{1,3})_([a-z]{3,4})_", func_name, re.IGNORECASE)
+                if m_fn:
+                    candidate_tokens.add(f"tc-{int(m_fn.group(1)):02d}-{m_fn.group(2).lower()}")
+            if self.tc_id and (not self.target_test_func or func_name == self.target_test_func):
+                candidate_tokens.add(self.normalize_tc_id(self.tc_id).lower())
+                for tid in self.target_test_tc_ids:
+                    candidate_tokens.add(self.normalize_tc_id(tid).lower())
+
+            found_for_node: Set[str] = set()
+            for br_id, report_text in reports:
+                report_lower = report_text.lower()
+                if any(tok and tok in report_lower for tok in candidate_tokens):
+                    found_for_node.add(br_id)
+
+            if found_for_node:
+                matched_brs.update(found_for_node)
+            else:
+                undocumented.append(nodeid)
+
+        return (len(undocumented) == 0 and bool(matched_brs)), matched_brs, undocumented
+
     def validate_pillar_4_repeat_runs(self) -> bool:
-        """Pilíř 4: Testy projdou 3x po sobě bez pádu (--retries=0, ochrana proti flaky testům)."""
+        """Pilíř 4: Testy projdou 3x po sobě bez pádu, nebo deterministicky padají na zdokumentovaném BR-XX."""
         if self.skip_run:
             self.warnings.append("[PILÍŘ 4 - Dynamický běh] Běh testů byl přeskočen parametrem --skip-run.")
             return True
@@ -349,9 +450,11 @@ class AutomatedTestDoDValidator:
             return False
 
         print("\n" + "=" * 70)
-        print(f"🛡️  PILÍŘ 4: OCHRANA PROTI FLAKY TESTŮM ({self.runs}x běh bez pádu, retries=0)")
+        print(f"🛡️  PILÍŘ 4: OCHRANA PROTI FLAKY TESTŮM ({self.runs}x deterministický běh, retries=0)")
         print(f"🎯 Cíl: {' '.join(target_args)}")
         print("=" * 70)
+
+        run_outcomes: List[str] = []
 
         for iteration in range(1, self.runs + 1):
             print(f"\n▶️  Spouštím běh {iteration}/{self.runs}...")
@@ -361,15 +464,41 @@ class AutomatedTestDoDValidator:
             result = subprocess.run(cmd, cwd=PROJECT_ROOT, capture_output=True, text=True)
 
             if result.returncode != 0:
+                all_documented, matched_brs, undocumented = self._find_documented_bugs_for_failure(result.stdout)
+                if all_documented:
+                    self.documented_bugs.update(matched_brs)
+                    run_outcomes.append("DOCUMENTED_FAIL")
+                    br_list = ", ".join(sorted(matched_brs))
+                    print(f"⚠️  Běh {iteration}/{self.runs} SELHAL na zdokumentovaném Product Bugu ({br_list}) – přijato.")
+                    continue
+
+                undoc_info = ", ".join(undocumented)
                 self.errors.append(
-                    f"[PILÍŘ 4 - Flaky test] Běh {iteration}/{self.runs} selhal s kódem {result.returncode}!\n"
-                    f"Test není stabilní nebo selhává. Výstup chyb:\n"
+                    f"[PILÍŘ 4 - Selhání testu] Běh {iteration}/{self.runs} selhal s kódem {result.returncode}!\n"
+                    f"Nedokumentované padající testy: {undoc_info}\n"
+                    f"Prověř, zda jde o Test Bug / Flaky test (oprav kód testu), nebo o Product Bug\n"
+                    f"(test neohýbej ani nepoužívej xfail – živě ověř přes bug_verification a zapiš BR-XX do docs/JIRA_BUG_REPORTS.md).\n"
+                    f"Výstup chyb:\n"
                     f"{result.stdout[-800:] if result.stdout else ''}\n{result.stderr[-400:] if result.stderr else ''}"
                 )
                 print(f"❌ Běh {iteration}/{self.runs} SELHAL (FAIL)!")
                 return False
             else:
+                run_outcomes.append("PASS")
                 print(f"✅ Běh {iteration}/{self.runs} PROŠEL ÚSPĚŠNĚ (PASS).")
+
+        if len(set(run_outcomes)) > 1:
+            self.errors.append(
+                f"[PILÍŘ 4 - Flaky chování] Test neměl konzistentní výsledek napříč {self.runs} běhy: {run_outcomes}."
+            )
+            return False
+
+        if self.documented_bugs:
+            br_list = ", ".join(sorted(self.documented_bugs))
+            self.warnings.append(
+                f"[PILÍŘ 4 - Zdokumentovaný Product Bug] Test {self.runs}x deterministicky padl na evidovaném defektu "
+                f"v docs/JIRA_BUG_REPORTS.md ({br_list}). Pád je přijat bez použití @pytest.mark.xfail."
+            )
 
         return True
 
@@ -406,8 +535,9 @@ class AutomatedTestDoDValidator:
             for idx, err in enumerate(self.errors, 1):
                 print(f"\n  [{idx}] {err}")
             print("\n" + "=" * 70)
-            print("🛑 VÝSLEDEK: FAIL – Úkol NENÍ hotový! Opravte výše uvedené chyby.")
-            print("   Agent nesmí ohlásit hotovo ani předat test ke schválení před exit code 0.")
+            print("🛑 VÝSLEDEK: FAIL – Úkol NENÍ hotový!")
+            print("   • Test Bug / Lint: Oprav chyby v testu a spusť skript znovu až do exit code 0.")
+            print("   • Product Bug: Neoslabuj aserce – ověř přes bug_verification, zapiš BR-XX a eskaluj.")
             print("=" * 70)
             return 1
         else:
@@ -415,7 +545,11 @@ class AutomatedTestDoDValidator:
             print("   1. Test case má odpovídající test v tests/ (mapování ověřeno).")
             print("   2. V kódu nejsou žádná pevná čekání (sleep ani wait_for_timeout).")
             print("   3. Pre-flight lint proběhl bez chyb (žádné přímé lokátory v testu, markery v pořádku).")
-            print(f"   4. Test prošel {self.runs}x po sobě bez pádu (ochrana proti flaky testům aktivní).")
+            if self.documented_bugs:
+                br_list = ", ".join(sorted(self.documented_bugs))
+                print(f"   4. Test {self.runs}x deterministicky padl na zdokumentovaném Product Bugu ({br_list}) v docs/JIRA_BUG_REPORTS.md.")
+            else:
+                print(f"   4. Test prošel {self.runs}x po sobě bez pádu (ochrana proti flaky testům aktivní).")
             print("=" * 70)
             print("🎉 VÝSLEDEK: PASS – Test je plně připraven k lidskému schválení (Krok 5).")
             print("=" * 70)

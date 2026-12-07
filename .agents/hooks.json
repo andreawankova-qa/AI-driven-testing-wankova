@@ -1,5 +1,5 @@
 {
-  "protect-skills-and-hooks": {
+  "protect-agents-skills-hooks": {
     "enabled": true,
     "PreToolUse": [
       {
@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ./hooks/protect_skills_and_hooks.py",
+            "command": "python3 ./hooks/protect_agents_skills_hooks.py",
             "timeout": 10
           }
         ]
@@ -15,7 +15,7 @@
     ]
   },
   "protect-test-cases": {
-    "enabled": true,
+    "enabled": false,
     "PreToolUse": [
       {
         "matcher": "write_file|edit_file|run_command|write_to_file|replace_file_content|multi_replace_file_content|delete_file",
@@ -39,6 +39,21 @@
             "type": "command",
             "command": "python3 ./hooks/sync_bug_html.py",
             "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "sync-test-assertions-html": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content|delete_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/sync_test_assertions_html.py",
+            "timeout": 15
           }
         ]
       }

@@ -114,7 +114,7 @@ Na konci odpovědi nabídne okamžité vygenerování šablony kódu pro doporu�
 ## 🚀 Standardní pracovní postupy (Workflows)
 
 ### Scénář A: Pravidelný audit pokrytí a defektů
-1. Spusťte `--matrix` pro zjištění aktuálního procenta pokrytí (např. 76.6 %) a stavu XFAIL testů s defekty.
+1. Spusťte `--matrix` pro zjištění aktuálního procenta pokrytí (např. 76.6 %) a stavu testů s evidovanými defekty v `docs/JIRA_BUG_REPORTS.md`.
 2. Spusťte `--verify-markers` pro kontrolu, zda některé testy nemají chybějící markery `@pytest.mark.smoke` / `@pytest.mark.regression`.
 3. V případě potřeby aktualizujte dokumentaci exportem: `--export-md docs/TRACEABILITY_MATRIX.md`.
 

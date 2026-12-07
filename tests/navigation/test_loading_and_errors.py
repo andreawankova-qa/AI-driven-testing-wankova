@@ -209,10 +209,6 @@ class TestLoadingAndErrors:
             expect(my_courses_page.loading_indicator).not_to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason="BR-15 – Product Bug (US-22/TC-64-NAV): Při HTTP 500 na GET /api/courses zmizí Loading..., ale není nahrazen chybovým stavem (zobrazí se prázdný katalog).",
-    )
     def test_tc64_nav_loading_indicator_replaced_by_error_state_on_server_error(self, page: Page):
         """TC-64-NAV: Při chybě načtení (HTTP 500) indikátor 'Loading...' zmizí a je nahrazen chybovým stavem."""
         # Arrange – simulace HTTP 500 při načítání katalogu kurzů
@@ -243,10 +239,6 @@ class TestLoadingAndErrors:
     # ------------------------------------------------------------------
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason="BR-15 – Product Bug (US-25/TC-68-NAV): Při HTTP 500 na GET /api/courses aplikace nezobrazuje chybovou zprávu, pouze prázdný katalog.",
-    )
     def test_tc68_nav_error_message_on_courses_get_500(self, page: Page):
         """TC-68-NAV: Zobrazení srozumitelné chybové zprávy při selhání načtení katalogu kurzů (GET HTTP 500)."""
         # Arrange
@@ -272,10 +264,6 @@ class TestLoadingAndErrors:
             page.unroute("**/api/courses", fail_courses_api)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason="BR-15 – Product Bug (US-25/TC-68-NAV): Při výpadku sítě (abort) na detailu kurzu aplikace vykreslí prázdnou bílou obrazovku bez chybové zprávy.",
-    )
     def test_tc68_nav_error_message_on_course_detail_network_abort(self, page: Page):
         """TC-68-NAV: Zobrazení srozumitelné chybové zprávy při výpadku sítě (abort) na detailu kurzu."""
         # Arrange
@@ -297,10 +285,6 @@ class TestLoadingAndErrors:
             page.unroute("**/api/courses/1/iterations", abort_detail_api)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason="BR-15 – Product Bug (US-25/TC-68-NAV): Při HTTP 500 na GET /api/user aplikace tiše přesměruje z /profile na /courses bez chybové zprávy.",
-    )
     def test_tc68_nav_error_message_on_profile_get_500(self, page: Page, test_user: dict):
         """TC-68-NAV: Zobrazení srozumitelné chybové zprávy při selhání načtení uživatelského profilu (GET HTTP 500)."""
         # Arrange
@@ -330,10 +314,6 @@ class TestLoadingAndErrors:
             page.unroute("**/api/user", fail_user_api)
 
     @pytest.mark.smoke
-    @pytest.mark.xfail(
-        strict=True,
-        reason="BR-16 / BR-10 – Product Bug (US-25/TC-69-NAV): Při HTTP 500 na POST /api/users/edit aplikace tiše přesměruje na /home bez chyby.",
-    )
     def test_tc69_nav_profile_post_error_stays_on_form_with_error_message(self, page: Page):
         """TC-69-NAV: Ošetření chyby HTTP 500 při uložení profilu (POST) bez tichého přesměrování a falešného úspěchu."""
         # Arrange – čerstvý zákazník na /profile + simulace HTTP 500 pro POST /api/users/edit
@@ -371,10 +351,6 @@ class TestLoadingAndErrors:
             page.unroute("**/api/users/edit", fail_profile_edit)
 
     @pytest.mark.smoke
-    @pytest.mark.xfail(
-        strict=True,
-        reason="BR-16 – Product Bug (US-25/TC-69-NAV): Při HTTP 429 / síťovém výpadku zápisu na kurz aplikace nezobrazí chybu a zobrazí falešný alert 'proběhla úspěšná registrace'.",
-    )
     @pytest.mark.parametrize(
         "failure_mode",
         ["http-429", "network-abort"],
@@ -428,10 +404,6 @@ class TestLoadingAndErrors:
             page.unroute(pattern, fail_enrollment)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason="BR-17 – Product Bug (US-25/TC-70-NAV): Profil a obnova hesla nezobrazují potvrzovací zpětnou vazbu v DOM; zápis na kurz používá nejednotný blokující window.alert().",
-    )
     def test_tc70_nav_unified_in_ui_feedback_after_successful_form_submissions(self, page: Page):
         """TC-70-NAV: Jednotná uživatelská zpětná vazba v rozhraní (DOM) po úspěšném odeslání formulářů bez window.alert()."""
         # Arrange – nový zákazník pro test profilu a zápisu na kurz + sledování nativních dialogů
@@ -533,13 +505,6 @@ class TestLoadingAndErrors:
             expect(courses_page.courses_header).not_to_be_visible()
 
     @pytest.mark.smoke
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "BR-16 / BR-10 – Product Bug (US-25/TC-119-NAV): Při HTTP 500 na POST /api/users/edit "
-            "aplikace tiše přesměruje z /profile na /home bez chybové zprávy a ztratí vyplněná data (retry není možný)."
-        ),
-    )
     def test_tc119_nav_profile_form_retry_after_server_500_preserves_data(self, page: Page):
         """TC-119-NAV: Zotavení a opakované odeslání formuláře po chybě serveru (retry se zachováním dat)."""
         # Arrange – nový zákazník na /profile + simulace HTTP 500 pro 1. odeslání formuláře
@@ -601,14 +566,6 @@ class TestLoadingAndErrors:
                 page.unroute("**/api/users/edit", fail_profile_edit)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "BR-15 / BR-16 – Product Bug (US-25/TC-120-NAV): Při HTTP 502 s text/html tělem na GET /api/courses "
-            "aplikace nezobrazí chybovou zprávu (jen prázdný katalog); při prázdném HTTP 500 na POST /api/users/edit "
-            "tiše přesměruje bez zobrazení chyby."
-        ),
-    )
     def test_tc120_nav_non_json_and_empty_server_error_responses_handled_gracefully(
         self, page: Page
     ):

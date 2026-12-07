@@ -325,10 +325,6 @@ class TestRegistration:
         expect(home_page.welcome_section).to_contain_text(new_user["name"])
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="Product Bug: Registrace přijímá neplatný e-mail bez TLD (např. 'jan@example') s HTTP 204 místo validační chyby.",
-        strict=True,
-    )
     def test_tc74_auth_registration_invalid_email_formats_and_xss_name(self, page: Page):
         """TC-74-AUTH: Neplatné formáty e-mailu a speciální/HTML znaky ve jménu při registraci."""
         # =====================================================================

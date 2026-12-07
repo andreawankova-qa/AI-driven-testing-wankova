@@ -106,13 +106,6 @@ class TestNavigation:
         expect(page).to_have_url(expected_kitner_url, timeout=15000)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "BR-13 – Product Bug (US-20/US-23): Na neexistující URL (/neexistujici-stranka-kitner) "
-            "se nevykresluje horní navigace ani brandový odkaz 'Kitner' (prázdný page_container)."
-        ),
-    )
     def test_tc60_nav_kitner_link_stability_in_error_and_session_transitions(
         self, page: Page, test_user: dict
     ):
@@ -215,13 +208,6 @@ class TestNavigation:
         expect(register_page.register_button).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "BR-13 – Product Bug (US-23): Neexistující URL zobrazuje prázdnou stránku "
-            "(prázdný page_container) bez hlášky 404 a bez odkazu pro návrat do aplikace."
-        ),
-    )
     def test_tc65_nav_not_found_404_and_return_to_app(self, page: Page, test_user: dict):
         """TC-65-NAV: Ošetření neexistující adresy (404) a návrat zpět do aplikace (US-23)."""
         # Arrange
@@ -248,13 +234,6 @@ class TestNavigation:
         expect(courses_page.navbar.logout_button).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "BR-14 – Product Bug (US-26): Aplikace používá rozdílné titulky podle stránky "
-            "(např. 'Testování - Přehled kurzů') místo jednotného titulku 'Testování'."
-        ),
-    )
     def test_tc71_nav_consistent_browser_tab_title_across_pages(self, page: Page, test_user: dict):
         """TC-71-NAV: Jednotný a konzistentní titulek záložky 'Testování' napříč stránkami (US-26)."""
         # Arrange
@@ -296,13 +275,6 @@ class TestNavigation:
             expect(page).to_have_title(expected_title)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "BR-14 – Product Bug (US-26): Titulek záložky není jednotný 'Testování' po reloadu "
-            "('Testování - Přehled kurzů'), po chybě loginu ani na 404 (zobrazuje 'Document')."
-        ),
-    )
     def test_tc72_nav_consistent_tab_title_after_reload_and_error_states(self, page: Page):
         """TC-72-NAV: Konzistence titulku záložky 'Testování' po obnovení stránky a v chybových stavech (US-26)."""
         # Arrange
@@ -330,13 +302,6 @@ class TestNavigation:
         expect(page).to_have_title(expected_title)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "BR-13 – Product Bug (US-23/TC-116-NAV): Na mezerové (/%20%20%20) i extrémně dlouhé (1000 znaků) "
-            "neexistující URL zobrazuje aplikace prázdnou stránku bez hlášky 404 a bez návratového odkazu."
-        ),
-    )
     def test_tc116_nav_not_found_404_on_whitespace_and_extreme_long_url(self, page: Page):
         """TC-116-NAV: Ošetření extrémně dlouhé a mezerové neexistující URL cesty (404 – BVA)."""
         # Arrange
@@ -369,13 +334,6 @@ class TestNavigation:
         expect(courses_page.navbar.container).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        strict=True,
-        reason=(
-            "BR-13 – Product Bug (US-23/TC-117-NAV): Na neplatných ID (/courses/abc, -1, 0) i neexistujících "
-            "URL s XSS payloadem zobrazuje aplikace prázdnou stránku bez hlášky 404 a bez návratového odkazu."
-        ),
-    )
     def test_tc117_nav_invalid_course_id_and_xss_payload_in_url_404(self, page: Page):
         """TC-117-NAV: Neplatný formát ID v URL a speciální znaky / XSS payload v neexistující adrese."""
         # Arrange

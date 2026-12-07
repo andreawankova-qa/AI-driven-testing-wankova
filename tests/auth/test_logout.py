@@ -73,10 +73,6 @@ class TestLogoutAndSession:
         expect(profile_page.email_input).to_have_value(test_user["email"])
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="Product Bug: Opakované odhlášení v druhé záložce po ukončení relace vrací HTTP 401, které frontend neošetří a ponechá zobrazené tlačítko 'Odhlásit se'.",
-        strict=True,
-    )
     def test_tc78_auth_duplicate_logout_double_click_and_two_tabs(self, page: Page):
         """TC-78-AUTH: Duplicitní odhlášení (rychlý dvojklik a opakované odhlášení ve dvou záložkách)."""
         # =====================================================================
