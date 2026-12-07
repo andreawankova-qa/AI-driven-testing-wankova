@@ -32,6 +32,7 @@ MODULE_NAMES = {
     "LEC": "Lektorská správa kurzů",
     "PRF": "Uživatelský profil a nástěnka",
     "SEC": "Bezpečnost a autorizace (RBAC)",
+    "NAV": "Navigace a UX",
 }
 
 
@@ -94,8 +95,10 @@ def parse_user_stories(file_path: Path) -> Dict[str, UserStory]:
             mod_code = "LEC"
         elif us_num <= 17:
             mod_code = "PRF"
-        else:
+        elif us_num <= 19:
             mod_code = "SEC"
+        else:
+            mod_code = "NAV"
 
         actor = ""
         goal = ""
@@ -169,7 +172,7 @@ def parse_test_cases(file_path: Path) -> Dict[str, TestCase]:
         if us_match:
             current_us_id = us_match.group(0).upper()
 
-        tc_match = re.search(r'TC-\d{2}-[A-Z]{3,4}', col_tc, re.IGNORECASE)
+        tc_match = re.search(r'TC-\d{2,3}-[A-Z]{3,4}', col_tc, re.IGNORECASE)
         if not tc_match:
             continue
 
@@ -215,15 +218,15 @@ def parse_automated_tests(tests_dir: Path) -> Dict[str, Dict[str, Any]]:
                 continue
 
             doc = ast.get_docstring(node) or ""
-            tc_match = re.search(r'TC-(?P<num>\d{2})-(?P<mod>[A-Z]{3,4})', doc, re.IGNORECASE)
+            tc_match = re.search(r'TC-(?P<num>\d{2,3})-(?P<mod>[A-Z]{3,4})', doc, re.IGNORECASE)
             is_legacy = False
 
             if not tc_match:
-                fn_match = re.search(r'test_tc(?P<num>\d{2})_(?P<mod>[a-z]{3,4})_', node.name, re.IGNORECASE)
+                fn_match = re.search(r'test_tc(?P<num>\d{2,3})_(?P<mod>[a-z]{3,4})_', node.name, re.IGNORECASE)
                 if fn_match:
                     tc_id = f"TC-{fn_match.group('num')}-{fn_match.group('mod').upper()}"
                 else:
-                    leg_match = re.search(r'TC0?(?P<num>\d{1,2})', doc, re.IGNORECASE)
+                    leg_match = re.search(r'TC0?(?P<num>\d{1,2})\b', doc, re.IGNORECASE)
                     if leg_match:
                         num = int(leg_match.group('num'))
                         tc_id = f"TC-{num:02d}"
@@ -322,7 +325,7 @@ def aggregate_story_data(
             tc.automated_test = automated_tests[tc.tc_id]
         else:
             # Zkusit matching podle čísla pro legacy testy
-            num_match = re.search(r'\d{2}', tc.tc_id)
+            num_match = re.search(r'\d{2,3}', tc.tc_id)
             if num_match:
                 leg_key = f"TC-{num_match.group(0)}"
                 if leg_key in automated_tests:
@@ -716,6 +719,7 @@ def render_html_report(data: List[Dict[str, Any]], output_path: Path) -> None:
         .mod-lec {{ background: #fef3c7; color: #92400e; }}
         .mod-prf {{ background: #f3e8ff; color: #6b21a8; }}
         .mod-sec {{ background: #fee2e2; color: #991b1b; }}
+        .mod-nav {{ background: #e0f2fe; color: #075985; }}
 
         .pill {{
             display: inline-block;

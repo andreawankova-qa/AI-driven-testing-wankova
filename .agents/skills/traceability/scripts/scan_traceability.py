@@ -4,8 +4,8 @@ Traceability & Test Coverage Scanner for Playwright / Pytest
 ============================================================
 
 Tento skript zajišťuje 100% obousměrnou trasovatelnost mezi:
-1. Byznysovými požadavky (docs/požadavky_ust_podle_src.md – US-01 až US-19)
-2. Katalogem testovacích případů (docs/TEST_CASES.md – TC-01-AUTH až TC-47-SEC)
+1. Byznysovými požadavky (docs/požadavky_ust_podle_src.md – US-01 až US-26)
+2. Katalogem testovacích případů (docs/TEST_CASES.md – TC-01-AUTH až TC-120-NAV)
 3. Kódem automatizovaných testů (tests/**/*.py)
 4. Centrálním registrem defektů (docs/JIRA_BUG_REPORTS.md – BR-01 až BR-xx)
 
@@ -58,6 +58,14 @@ US_TARGET_MAP = {
     # Bezpečnost (SEC)
     "US-18": {"file": "tests/security/test_security.py", "po": "ProfilePage"},
     "US-19": {"file": "tests/security/test_security.py", "po": "LoginPage"},
+    # Navigace a UX (NAV)
+    "US-20": {"file": "tests/navigation/test_navigation.py", "po": "CoursesPage"},
+    "US-21": {"file": "tests/navigation/test_navigation.py", "po": "LoginPage"},
+    "US-22": {"file": "tests/navigation/test_loading_and_errors.py", "po": "CoursesPage"},
+    "US-23": {"file": "tests/navigation/test_navigation.py", "po": "NotFoundPage"},
+    "US-24": {"file": "tests/navigation/test_mobile_navigation.py", "po": "CoursesPage"},
+    "US-25": {"file": "tests/navigation/test_loading_and_errors.py", "po": "CoursesPage"},
+    "US-26": {"file": "tests/navigation/test_navigation.py", "po": "CoursesPage"},
 }
 
 MODULE_CONFIG = {
@@ -103,13 +111,20 @@ MODULE_CONFIG = {
         "default_file": "tests/security/test_security.py",
         "page_objects": ["ProfilePage", "MyCoursesPage", "CreateCoursePage", "LoginPage"],
     },
+    "NAV": {
+        "name": "Navigace a UX",
+        "domain_marker": "navigation",
+        "target_dir": "tests/navigation",
+        "default_file": "tests/navigation/test_navigation.py",
+        "page_objects": ["CoursesPage", "LoginPage", "NotFoundPage", "HomePage", "MobileNavbarComponent"],
+    },
 }
 
 # Regulární výrazy
-RE_CANONICAL_TC = re.compile(r'\bTC-(?P<num>\d{2})-(?P<mod>[A-Z]{3,4})\b', re.IGNORECASE)
-RE_FUNC_TC = re.compile(r'\btest_tc(?P<num>\d{2})_(?P<mod>[a-z]{3,4})_', re.IGNORECASE)
-RE_LEGACY_TC = re.compile(r'\bTC0?(?P<num>\d{1,2})\b', re.IGNORECASE)
-RE_BR_ID = re.compile(r'\bBR-(?P<num>\d{2})\b', re.IGNORECASE)
+RE_CANONICAL_TC = re.compile(r'\bTC-(?P<num>\d{2,3})-(?P<mod>[A-Z]{3,4})\b', re.IGNORECASE)
+RE_FUNC_TC = re.compile(r'\btest_tc(?P<num>\d{2,3})_(?P<mod>[a-z]{3,4})_', re.IGNORECASE)
+RE_LEGACY_TC = re.compile(r'\bTC0?(?P<num>\d{1,3})\b', re.IGNORECASE)
+RE_BR_ID = re.compile(r'\bBR-(?P<num>\d{2,3})\b', re.IGNORECASE)
 
 
 def strip_accents(text: str) -> str:
@@ -318,7 +333,7 @@ def parse_bug_reports_md(file_path: Path) -> Dict[str, BugReportSpec]:
         body = sections[j + 1] if j + 1 < len(sections) else ""
         j += 2
         if b_id in bugs:
-            tc_matches = re.findall(r'TC-\d{2}-[A-Z]{3,4}', body)
+            tc_matches = re.findall(r'TC-\d{2,3}-[A-Z]{3,4}', body)
             bugs[b_id].linked_tcs = list(dict.fromkeys(tc_matches))
 
     return bugs
@@ -332,7 +347,7 @@ def parse_test_cases_md(file_path: Path) -> Dict[str, TestCaseSpec]:
 
     content = file_path.read_text(encoding="utf-8")
     table_pattern = re.compile(
-        r'\|\s*(?:\*\*\d+\.\s+.*?\((?P<mod>[A-Z]{3,4})\)\*\*)?\s*\|\s*(?:\*\*(?P<us>US-\d+)\*\*.*?)?\s*\|\s*`(?P<tc_id>TC-\d{2}-[A-Z]{3,4})`\s*\|\s*(?P<title>[^|]+?)\s*\|\s*(?P<priority>[^|]+?)\s*\|'
+        r'\|\s*(?:\*\*\d+\.\s+.*?\((?P<mod>[A-Z]{3,4})\)\*\*)?\s*\|\s*(?:\*\*(?P<us>US-\d+)\*\*.*?)?\s*\|\s*`(?P<tc_id>TC-\d{2,3}-[A-Z]{3,4})`\s*\|\s*(?P<aks>[^|]*?)\s*\|\s*(?P<title>[^|]+?)\s*\|\s*(?P<priority>[^|]+?)\s*\|'
     )
 
     current_module = "AUTH"
@@ -361,7 +376,7 @@ def parse_test_cases_md(file_path: Path) -> Dict[str, TestCaseSpec]:
                 priority_type=priority,
             )
 
-    detail_header_pattern = re.compile(r'####\s*`(?P<tc_id>TC-\d{2}-[A-Z]{3,4})`:\s*(?P<title>[^\n]+)')
+    detail_header_pattern = re.compile(r'####\s*`(?P<tc_id>TC-\d{2,3}-[A-Z]{3,4})`:\s*(?P<title>[^\n]+)')
     sections = detail_header_pattern.split(content)
     i = 1
     while i < len(sections):
@@ -479,7 +494,7 @@ class AstTestExtractor(ast.NodeVisitor):
             mod = match.group("mod").upper()
             return f"TC-{num}-{mod}", False
 
-        sec_match = re.search(r'test_tc(?P<num>\d{2})_(?P<mod>[a-zA-Z]{3,4})_', func_name)
+        sec_match = re.search(r'test_tc(?P<num>\d{2,3})_(?P<mod>[a-zA-Z]{3,4})_', func_name)
         if sec_match:
             return f"TC-{sec_match.group('num')}-{sec_match.group('mod').upper()}", False
 
@@ -543,6 +558,7 @@ def scan_test_codebase(tests_dir: Path) -> List[AutomatedTestFunction]:
             "LECTURER": "LEC",
             "PROFILE": "PRF",
             "SECURITY": "SEC",
+            "NAVIGATION": "NAV",
         }
         mod_hint = dir_to_mod.get(parent_dir, "GEN")
 
@@ -579,10 +595,10 @@ def analyze_traceability(
     navigation_journey_tests: List[AutomatedTestFunction] = []
 
     for test in code_tests:
-        if "navigation" in test.markers:
-            navigation_journey_tests.append(test)
-        elif test.matched_tc_id and test.matched_tc_id in tc_to_tests:
+        if test.matched_tc_id and test.matched_tc_id in tc_to_tests:
             tc_to_tests[test.matched_tc_id].append(test)
+        elif "navigation" in test.markers:
+            navigation_journey_tests.append(test)
         else:
             unmapped_tests.append(test)
 
@@ -670,7 +686,7 @@ def print_matrix(analysis: Dict[str, Any]):
     print("-" * 110)
 
     current_mod = ""
-    for tc_id, spec in sorted(spec_cases.items()):
+    for tc_id, spec in sorted(spec_cases.items(), key=lambda kv: (int(re.search(r'\d+', kv[0]).group(0)), kv[0])):
         if spec.module_code != current_mod:
             current_mod = spec.module_code
             print(f"--- Modul {current_mod} ({MODULE_CONFIG.get(current_mod, {}).get('name', '')}) " + "-" * 75)
@@ -1100,7 +1116,7 @@ def export_markdown_report(analysis: Dict[str, Any], output_path: Path):
         "| :---: | :---: | :---: | :--- | :---: | :---: | :--- |",
     ]
 
-    for tc_id, spec in sorted(spec_cases.items()):
+    for tc_id, spec in sorted(spec_cases.items(), key=lambda kv: (int(re.search(r'\d+', kv[0]).group(0)), kv[0])):
         tests = tc_to_tests[tc_id]
         if not tests:
             status = "❌ Neimplementováno"
