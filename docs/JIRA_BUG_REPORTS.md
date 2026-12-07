@@ -2487,6 +2487,8 @@ Formulář pro vypsání nového termínu (běhu) kurzu na trase `/courses/:id/c
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-28_20261207_0923.png`
+
+![Screenshot BR-28 (verify_BR-28_20261207_0923.png)](screenshots/verify_BR-28_20261207_0923.png)
 * **Síťová odpověď (`POST /api/courses/1/iterations` -> HTTP 422):**
 
 ```json
@@ -2582,6 +2584,8 @@ V komponentě `Profile.jsx` (ř. 91–97) volá obsluha odeslání formuláře `
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-29_20261207_0923.png`
+
+![Screenshot BR-29 (verify_BR-29_20261207_0923.png)](screenshots/verify_BR-29_20261207_0923.png)
 * **Zdrojový kód (`app_src/kitner/resources/js/pages/Profile.jsx:91-97`):**
 
 ```javascript
@@ -2680,6 +2684,8 @@ Endpoint `POST /api/courses` (`CourseController.php:52-57`) validuje pole `capac
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-30_20261207_0923.png`
+
+![Screenshot BR-30 (verify_BR-30_20261207_0923.png)](screenshots/verify_BR-30_20261207_0923.png)
 * **Síťová odpověď (`POST /api/courses` -> HTTP 201 Created):**
 
 ```json
@@ -2775,6 +2781,8 @@ V routeru `App.jsx:47` není trasa `/courses/:id/participants` chráněna kontro
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-31_20261207_0923.png`
+
+![Screenshot BR-31 (verify_BR-31_20261207_0923.png)](screenshots/verify_BR-31_20261207_0923.png)
 * **Chybový výpis z JS konzole a sítě:**
 
 ```text
@@ -2871,7 +2879,11 @@ Klientský router `App.jsx` (ř. 44 a 46) zpřístupňuje všechny routy uvnitř
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-32_20261207_0923.png`
+
+![Screenshot BR-32 (verify_BR-32_20261207_0923.png)](screenshots/verify_BR-32_20261207_0923.png)
 * **Doplňující screenshot (Zákazník na `/courses/1/create-iteration`):** `docs/screenshots/verify_BR-32_customer_20261207_0923.png`
+
+![Screenshot BR-32 (verify_BR-32_customer_20261207_0923.png)](screenshots/verify_BR-32_customer_20261207_0923.png)
 * **Zdrojový kód (`app_src/kitner/resources/js/App.jsx:44-47`):**
 
 ```jsx
@@ -2960,6 +2972,8 @@ Endpoint `POST /api/courses` (`app_src/kitner/app/Http/Controllers/API/CourseCon
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-33_20261207_0934.png`
+
+![Screenshot BR-33 (verify_BR-33_20261207_0934.png)](screenshots/verify_BR-33_20261207_0934.png)
 * **Síťová odpověď (`POST /api/courses` s `uploaded_file=br33_test.txt` -> HTTP 201 Created):**
 
 ```json
