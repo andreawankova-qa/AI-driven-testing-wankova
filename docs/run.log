@@ -45,3 +45,6 @@
 [2026-12-07 09:26:49] trigger=subagent | tests=140 asserts=1116 us=25/26_full bugs=32 status=OK
 [2026-12-07 09:36:01] trigger=manual | tests=140 asserts=1116 us=25/26_full bugs=33 status=OK
 [2026-12-07 09:42:27] trigger=hook:docs/JIRA_BUG_REPORTS.md | tests=140 asserts=1116 us=25/26_full bugs=33 status=OK
+[2026-12-07 09:44:44] trigger=hook:.agents/skills/bug_reporting/scripts/manage_bug_reports.py | tests=140 asserts=1116 us=25/26_full bugs=33 status=OK
+[2026-12-07 09:44:44] trigger=hook:.agents/skills/bug_verification/SKILL.md | tests=140 asserts=1116 us=25/26_full bugs=33 status=OK
+[2026-12-07 09:44:44] trigger=hook:.agents/skills/bug_reporting/references/jira_template.md | tests=140 asserts=1116 us=25/26_full bugs=33 status=OK

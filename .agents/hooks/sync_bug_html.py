@@ -84,6 +84,13 @@ def main() -> int:
             scripts_dir = Path(__file__).resolve().parents[1] / "skills" / "bug_reporting" / "scripts"
             sys.path.insert(0, str(scripts_dir))
             from generate_bug_reports import generate_bug_reports_html
+            from manage_bug_reports import ensure_markdown_screenshot_embeds
+
+            original_md = register_path.read_text(encoding="utf-8")
+            updated_md = ensure_markdown_screenshot_embeds(original_md)
+            if updated_md != original_md:
+                register_path.write_text(updated_md, encoding="utf-8")
+                print(f"[sync_bug_html] Doplněny Markdown obrázky screenshotů v {register_path}", file=sys.stderr)
 
             output_path = register_path.parent / "bug_reports.html"
             generate_bug_reports_html(register_path, output_path)

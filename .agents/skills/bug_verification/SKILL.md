@@ -58,5 +58,7 @@ Metodika pro nezávislé ověření, zda je hlášená nebo testem zachycená ch
 * **V sekci `#### 💻 Technický důkaz a vizuální záznamy`:**
   ```markdown
   * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-01_20261124_1245.png`
+
+  ![Screenshot BR-01 (verify_BR-01_20261124_1245.png)](screenshots/verify_BR-01_20261124_1245.png)
   ```
-* Generátor `generate_bug_reports.py` z těchto údajů automaticky vykreslí náhled obrázku i stavový badge v [docs/bug_reports.html](../../../docs/bug_reports.html).
+* Generátor `generate_bug_reports.py` z těchto údajů automaticky vykreslí náhled obrázku i stavový badge v [docs/bug_reports.html](../../../docs/bug_reports.html), a skript `manage_bug_reports.py append` i hook `sync_bug_html.py` případně chybějící Markdown obrázek `![...](screenshots/...)` samy doplní pro přímé vykreslení na GitHubu.

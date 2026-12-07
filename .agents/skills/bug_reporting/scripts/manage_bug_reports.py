@@ -156,8 +156,64 @@ def extract_table_fields(report_text: str) -> dict[str, str]:
     return fields
 
 
+_SCREENSHOT_BACKTICK_RE = re.compile(
+    r"`(?:docs/)?screenshots/([^`\s/]+\.(?:png|jpe?g|webp|gif))`",
+    flags=re.IGNORECASE,
+)
+_BUG_HEADING_RE = re.compile(r"^###\s+🐞\s+(BR-\d+)")
+
+
+def ensure_markdown_screenshot_embeds(markdown_text: str) -> str:
+    """Idempotentně doplní Markdown obrázek `![...](screenshots/...)` za každý backtickový odkaz na screenshot.
+
+    Zajistí, že se screenshoty v `docs/JIRA_BUG_REPORTS.md` automaticky vykreslují
+    přímo na GitHubu stejně jako u `BR-01`–`BR-27`.
+    """
+    existing_embeds = {
+        m.group(1).lower()
+        for m in re.finditer(
+            r"!\[[^\]]*\]\((?:\./)?(?:docs/)?screenshots/([^)\s/]+)\)",
+            markdown_text,
+            flags=re.IGNORECASE,
+        )
+    }
+
+    lines = markdown_text.splitlines(keepends=True)
+    out: list[str] = []
+    current_bug_id = ""
+
+    for line in lines:
+        heading_match = _BUG_HEADING_RE.match(line.strip())
+        if heading_match:
+            current_bug_id = heading_match.group(1)
+
+        out.append(line)
+
+        # Ignorovat řádky, které už samy obsahují Markdown obrázek
+        if "![" in line:
+            continue
+
+        matches = _SCREENSHOT_BACKTICK_RE.findall(line)
+        if not matches:
+            continue
+
+        newline = "\r\n" if line.endswith("\r\n") else "\n"
+        for filename in matches:
+            key = filename.lower()
+            if key in existing_embeds:
+                continue
+            label = f"Screenshot {current_bug_id} ({filename})" if current_bug_id else f"Screenshot ({filename})"
+            if not line.endswith(("\n", "\r\n")):
+                out.append(newline)
+            out.append(f"{newline}![{label}](screenshots/{filename}){newline}")
+            existing_embeds.add(key)
+
+    return "".join(out)
+
+
 def append_bug_report(docs_path: Path, report_text: str, dry_run: bool = False) -> str:
     """Připojí hlášení do přehledové tabulky a na konec registru."""
+    report_text = ensure_markdown_screenshot_embeds(report_text)
     is_valid, errors = validate_report_content(report_text)
     if not is_valid:
         error_msg = "Chyba validace reportu:\n" + "\n".join(f" - {err}" for err in errors)
