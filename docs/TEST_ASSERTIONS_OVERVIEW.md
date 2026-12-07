@@ -1,7 +1,7 @@
 # Přehled kontrol a assertů v automatizovaných testech (Test Assertions Overview)
 
-> **Aktualizováno:** 2026-12-07 (synchronizováno z AST `tests/**/*.py`, Fáze 2 `AUD-40`)  
-> **Pokrytí:** **7 doménových modulů** (`AUTH`, `CRS`, `ENR`, `LEC`, `PRF`, `SEC`, `NAV`) · **26 US (`US-01`–`US-26`)** · **120 / 120 TC** · **152 testovacích funkcí** · **1019× `expect(...)`** + **117× ne-UI `assert`**  
+> **Aktualizováno:** 2026-12-07 (synchronizováno z AST `tests/**/*.py`, Fáze 3)  
+> **Pokrytí:** **7 doménových modulů** (`AUTH`, `CRS`, `ENR`, `LEC`, `PRF`, `SEC`, `NAV`) · **26 US (`US-01`–`US-26`)** · **120 / 120 TC** · **155 testovacích funkcí** · **1057× `expect(...)`** + **120× ne-UI `assert`**  
 > **Živý interaktivní dashboard:** viz [`docs/test_assertions_dashboard.html`](test_assertions_dashboard.html)
 
 ---
@@ -29,7 +29,7 @@ V projektu se striktně uplatňují pravidla `AGENTS.md` §6 a skillu `assertion
 | **`TC-04-AUTH`** | `AUTH` | `tests/auth/test_register.py`<br>`test_tc04_auth_registration_invalid_email_format` | 3 | 1 | Negativní test registrace – neplatný formát e-mailové adresy. |
 | **`TC-04-AUTH`** | `AUTH` | `tests/auth/test_register.py`<br>`test_tc04_auth_registration_required_fields_validation` | 7 | 0 | Validace povinných polí při odeslání prázdného formuláře. |
 | **`TC-04-AUTH`** | `AUTH` | `tests/auth/test_register.py`<br>`test_tc04_auth_registration_short_password` | 3 | 0 | Negativní test registrace – heslo kratší než 8 znaků. |
-| **`TC-05-AUTH`** | `AUTH` | `tests/auth/test_register.py`<br>`test_tc05_auth_email_normalization_on_registration` | 6 | 0 | Normalizace e-mailu (ořezání mezer, case-insensitive). |
+| **`TC-05-AUTH`** | `AUTH` | `tests/auth/test_register.py`<br>`test_tc05_auth_email_normalization_on_registration` | 6 | 1 | Normalizace e-mailu (ořezání mezer, case-insensitive). |
 | **`TC-06-AUTH`** | `AUTH` | `tests/auth/test_login.py`<br>`test_tc06_auth_form_ui_elements_state` | 5 | 0 | Kontrola výchozího stavu UI prvků přihlašovacího formuláře. |
 | **`TC-06-AUTH`** | `AUTH` | `tests/auth/test_login.py`<br>`test_tc06_auth_lecturer_successful_login_and_rights` | 7 | 0 | Úspěšné přihlášení lektora a ověření lektorských práv (přidat kurz). |
 | **`TC-06-AUTH`** | `AUTH` | `tests/auth/test_login.py`<br>`test_tc06_auth_successful_login_variants` | 5 | 0 | Ověření úspěšného přihlášení uživatele (Happy Path a jeho varianty). |
@@ -51,7 +51,7 @@ V projektu se striktně uplatňují pravidla `AGENTS.md` §6 a skillu `assertion
 | **`TC-20-AUTH`** | `AUTH` | `tests/auth/test_login.py`<br>`test_tc20_auth_temporary_lockout_after_five_failed_logins` | 4 | 0 | Dočasná blokace po 5 neúspěšných pokusech o přihlášení. |
 | **`TC-21-AUTH`** | `AUTH` | `tests/auth/test_login.py`<br>`test_tc21_auth_reset_failed_login_counter_on_success` | 8 | 0 | Vynulování počítadla neúspěchů po úspěšném přihlášení. |
 | **`TC-22-CRS`** | `CRS` | `tests/courses/test_courses.py`<br>`test_tc22_crs_catalog_display_for_guest` | 8 | 0 | Zobrazení katalogu kurzů pro nepřihlášeného návštěvníka. |
-| **`TC-23-CRS`** | `CRS` | `tests/courses/test_courses.py`<br>`test_tc23_crs_course_card_attributes` | 7 | 0 | Ověření zobrazení atributů kurzu v katalogu. |
+| **`TC-23-CRS`** | `CRS` | `tests/courses/test_courses.py`<br>`test_tc23_crs_course_card_attributes` | 12 | 2 | Ověření zobrazení atributů kurzu a fallback náhledového obrázku v katalogu. |
 | **`TC-24-CRS`** | `CRS` | `tests/courses/test_courses.py`<br>`test_tc24_crs_course_detail_and_iterations_display` | 10 | 0 | Zobrazení detailu kurzu a seznamu vypsaných termínů. |
 | **`TC-25-CRS`** | `CRS` | `tests/courses/test_courses.py`<br>`test_tc25_crs_enrollment_button_for_available_capacity` | 4 | 0 | Zobrazení tlačítka zápisu u termínu s volnou kapacitou pro přihlášeného zákazníka. |
 | **`TC-26-CRS`** | `CRS` | `tests/courses/test_courses.py`<br>`test_tc26_crs_indication_when_capacity_full_or_unauthenticated` | 13 | 0 | Zamezení registrace a indikace plně obsazeného běhu i výzva pro nepřihlášeného. |
@@ -63,16 +63,19 @@ V projektu se striktně uplatňují pravidla `AGENTS.md` §6 a skillu `assertion
 | **`TC-32-LEC`** | `LEC` | `tests/lecturer/test_lecturer.py`<br>`test_tc32_lec_create_course_with_16_9_aspect_ratio_image` | 11 | 1 | Vytvoření nového kurzu s náhledem s poměrem stran 16:9. |
 | **`TC-33-LEC`** | `LEC` | `tests/lecturer/test_lecturer.py`<br>`test_tc33_lec_reject_invalid_aspect_ratio_image` | 5 | 0 | Odmítnutí náhledového obrázku s nevyhovujícím poměrem stran. |
 | **`TC-34-LEC`** | `LEC` | `tests/lecturer/test_lecturer.py`<br>`test_tc34_lec_validation_required_fields_and_numeric_values` | 9 | 0 | Validace povinných polí a číselné kapacity/ceny kurzu. |
-| **`TC-35-LEC`** | `LEC` | `tests/lecturer/test_lecturer.py`<br>`test_tc35_lec_create_course_iteration_by_lecturer` | 5 | 0 | Úspěšné vypsání nového termínu kurzu lektorem. |
+| **`TC-35-LEC`** | `LEC` | `tests/lecturer/test_lecturer.py`<br>`test_tc35_lec_add_iteration_button_hidden_for_non_lecturer` | 4 | 0 | RBAC skrytí tlačítka 'Přidat iteraci' (Vypsat termín) u karty kurzu pro hosta i zákazníka. |
+| **`TC-35-LEC`** | `LEC` | `tests/lecturer/test_lecturer.py`<br>`test_tc35_lec_create_course_iteration_by_lecturer` | 7 | 0 | Úspěšné vypsání nového termínu kurzu lektorem. |
 | **`TC-36-LEC`** | `LEC` | `tests/lecturer/test_lecturer.py`<br>`test_tc36_lec_validation_iteration_required_fields` | 6 | 0 | Validace povinných polí při vypsání termínu. |
 | **`TC-37-LEC`** | `LEC` | `tests/lecturer/test_lecturer.py`<br>`test_tc37_lec_lecturer_interface_and_navigation` | 20 | 0 | Zobrazení detailu kurzu a ověření tabulky účastníků se sloupci Jméno, Email, Telefon a IČO. |
+| **`TC-37-LEC`** | `LEC` | `tests/lecturer/test_lecturer.py`<br>`test_tc37_lec_participant_without_ico_displays_neuvedeno` | 13 | 0 | Zobrazení zástupné hodnoty 'Neuvedeno' v tabulce účastníků u studenta bez IČO (US-15 AK-3). |
 | **`TC-38-LEC`** | `LEC` | `tests/lecturer/test_lecturer.py`<br>`test_tc38_lec_unauthorized_cannot_access_participants` | 4 | 2 | Zamezení přístupu k účastníkům pro zákazníka i nepřihlášeného návštěvníka. |
-| **`TC-39-PRF`** | `PRF` | `tests/profile/test_profile.py`<br>`test_tc39_prf_personalized_welcome_dashboard` | 2 | 0 | Zobrazení personalizovaného uvítání na domovské nástěnce. |
+| **`TC-39-PRF`** | `PRF` | `tests/profile/test_profile.py`<br>`test_tc39_prf_personalized_welcome_dashboard` | 4 | 0 | Zobrazení personalizovaného uvítání na domovské nástěnce. |
 | **`TC-40-PRF`** | `PRF` | `tests/profile/test_profile.py`<br>`test_tc40_prf_display_and_update_profile` | 8 | 0 | Předvyplnění údajů, úspěšná aktualizace profilu a přesměrování na /home. |
 | **`TC-41-PRF`** | `PRF` | `tests/profile/test_profile.py`<br>`test_tc41_prf_ico_and_phone_validation_in_profile` | 7 | 0 | Validace formátu IČO a telefonu v profilu (izolované ověření obou polí). |
 | **`TC-42-PRF`** | `PRF` | `tests/profile/test_profile.py`<br>`test_tc42_prf_duplicate_email_change_rejected` | 6 | 0 | Pokus o změnu e-mailu na již obsazenou adresu je odmítnut. |
-| **`TC-43-SEC`** | `SEC` | `tests/security/test_security.py`<br>`test_tc43_sec_unauthenticated_private_url_access_blocked` | 3 | 0 | Přesměrování nepřihlášeného uživatele z privátních URL na katalog. |
-| **`TC-44-SEC`** | `SEC` | `tests/security/test_security.py`<br>`test_tc44_sec_customer_cannot_access_lecturer_operations` | 3 | 1 | Zákaz lektorských operací pro uživatele v roli zákazníka. |
+| **`TC-43-SEC`** | `SEC` | `tests/security/test_security.py`<br>`test_tc43_sec_unauthenticated_private_url_access_blocked` | 11 | 0 | Přesměrování nepřihlášeného uživatele z privátních, zápisových a lektorských URL na katalog. |
+| **`TC-44-SEC`** | `SEC` | `tests/security/test_security.py`<br>`test_tc44_sec_customer_cannot_access_lecturer_operations` | 6 | 0 | Zákaz lektorských UI tras pro uživatele v roli zákazníka. |
+| **`TC-44-SEC`** | `SEC` | `tests/security/test_security.py`<br>`test_tc44_sec_customer_cannot_call_lecturer_post_api` | 1 | 1 | Zákaz lektorských POST API endpointů pro uživatele v roli zákazníka. |
 | **`TC-45-SEC`** | `SEC` | `tests/security/test_security.py`<br>`test_tc45_sec_lecturer_cannot_enroll_as_customer` | 10 | 2 | Zákaz zápisu na kurz pro uživatele v roli lektora. |
 | **`TC-46-SEC`** | `SEC` | `tests/security/test_security.py`<br>`test_tc46_sec_csrf_cookie_present_for_stateful_forms` | 3 | 3 | Ochrana formulářů CSRF tokenem (XSRF-TOKEN cookie a odmítnutí neplatného POST). |
 | **`TC-47-SEC`** | `SEC` | `tests/security/test_security.py`<br>`test_tc47_sec_session_regeneration_on_login_and_logout` | 2 | 4 | Regenerace session ID při přihlášení a odhlášení (ochrana proti Session Fixation). |
