@@ -21,6 +21,7 @@ Pokrývá testovací případy:
 """
 
 from pathlib import Path
+import json
 import random
 import re
 import struct
@@ -158,11 +159,14 @@ class TestLecturerCourseManagement:
             re.compile(r"záporn|kladn|čísl|neplatn|chyba|valid", re.IGNORECASE)
         )
 
-    @pytest.mark.regression
+    @pytest.mark.smoke
     def test_tc35_lec_create_course_iteration_by_lecturer(self, page: Page):
         """TC-35-LEC: Úspěšné vypsání nového termínu kurzu lektorem."""
-        # 1. ARRANGE: Přihlášení lektora a otevření formuláře pro nový termín kurzu
+        # 1. ARRANGE: Přihlášení lektora, ověření tlačítka 'Přidat iteraci' u karty (US-14 AK-1) a otevření formuláře
         courses_page = login_lecturer(page)
+        expect(courses_page.primary_course_card).to_be_visible()
+        expect(courses_page.primary_course_card).to_contain_text("Přidat iteraci")
+
         create_iter_page = CreateIterationPage(page)
         create_iter_page.open(course_id=1)
 
@@ -184,6 +188,26 @@ class TestLecturerCourseManagement:
         expect(courses_page.navbar.logout_button).to_be_visible()
         expect(course_detail_page.container).to_be_visible()
         expect(course_detail_page.heading).to_be_visible()
+
+    @pytest.mark.regression
+    @pytest.mark.parametrize("role", ["guest", "customer"], ids=["guest", "customer"])
+    def test_tc35_lec_add_iteration_button_hidden_for_non_lecturer(
+        self, page: Page, test_user: dict, role: str
+    ):
+        """TC-35-LEC: RBAC skrytí tlačítka 'Přidat iteraci' (Vypsat termín) u karty kurzu pro hosta i zákazníka."""
+        # 1. ARRANGE: Příprava uživatele bez lektorské role (Guest vs. Customer)
+        if role == "customer":
+            login_user(page, test_user["email"], test_user["password"])
+        courses_page = CoursesPage(page)
+
+        # 2. ACT: Otevření katalogu kurzů
+        courses_page.open()
+
+        # 3. ASSERT: Karta kurzu je zobrazena, ale akce 'Přidat iteraci' je vyhrazena pouze lektorům (US-14 AK-1)
+        expect(page).to_have_url(courses_page.URL)
+        expect(courses_page.courses_header).to_be_visible()
+        expect(courses_page.primary_course_card).to_be_visible()
+        expect(courses_page.primary_course_card).not_to_contain_text("Přidat iteraci")
 
     @pytest.mark.regression
     def test_tc36_lec_validation_iteration_required_fields(self, page: Page):
@@ -253,7 +277,67 @@ class TestLecturerCourseManagement:
         expect(participants_page.primary_phone).to_be_visible()
         expect(participants_page.primary_ico).to_be_visible()
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
+    def test_tc37_lec_participant_without_ico_displays_neuvedeno(self, page: Page):
+        """TC-37-LEC: Zobrazení zástupné hodnoty 'Neuvedeno' v tabulce účastníků u studenta bez IČO (US-15 AK-3)."""
+        # 1. ARRANGE: Přihlášení lektora a deterministická odpověď API se studentem s IČO i bez IČO
+        courses_page = login_lecturer(page)
+        participants_page = ParticipantsPage(page)
+
+        mock_participants = [
+            {
+                "name": "Student S IČO",
+                "email": "student.ico@example.test",
+                "phone": "+420777111222",
+                "ico": "27082440",
+            },
+            {
+                "name": "Student Bez IČO Null",
+                "email": "student.noico.null@example.test",
+                "phone": "+420777333444",
+                "ico": None,
+            },
+            {
+                "name": "Student Bez IČO Empty",
+                "email": "student.noico.empty@example.test",
+                "phone": "+420777555666",
+                "ico": "",
+            },
+        ]
+        page.route(
+            "**/api/courses/iterations/1/enrolled",
+            lambda route: route.fulfill(
+                status=200,
+                content_type="application/json",
+                body=json.dumps(mock_participants),
+            ),
+        )
+
+        # 2. ACT: Otevření seznamu přihlášených účastníků jako lektor
+        participants_page.open(course_id=1)
+
+        # 3. ASSERT: 3úrovňové ověření a kontrola 'Neuvedeno' u studentů bez IČO (US-15 AK-3)
+        expect(page).to_have_url(participants_page.URL_PATTERN)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        expect(participants_page.table).to_be_visible()
+        expect(participants_page.rows).to_have_count(3)
+
+        row_with_ico = participants_page.rows.filter(has_text="student.ico@example.test")
+        expect(row_with_ico).to_be_visible()
+        expect(row_with_ico).to_contain_text("27082440")
+        expect(row_with_ico).not_to_contain_text("Neuvedeno")
+
+        row_null_ico = participants_page.rows.filter(has_text="student.noico.null@example.test")
+        expect(row_null_ico).to_be_visible()
+        expect(row_null_ico).to_contain_text("Student Bez IČO Null")
+        expect(row_null_ico).to_contain_text("Neuvedeno")
+
+        row_empty_ico = participants_page.rows.filter(has_text="student.noico.empty@example.test")
+        expect(row_empty_ico).to_be_visible()
+        expect(row_empty_ico).to_contain_text("Student Bez IČO Empty")
+        expect(row_empty_ico).to_contain_text("Neuvedeno")
+
+    @pytest.mark.regression
     @pytest.mark.parametrize(
         "role, expected_api_statuses",
         [

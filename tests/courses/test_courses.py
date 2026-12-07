@@ -12,6 +12,7 @@ Pokrývá testovací případy:
 - TC-91-CRS: Hraniční kapacita (poslední volné místo) a zamezení přímého zápisu na plný běh přes URL
 """
 
+from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 import re
@@ -56,15 +57,30 @@ class TestCoursesCatalog:
 
     @pytest.mark.regression
     def test_tc23_crs_course_card_attributes(self, page: Page):
-        """TC-23-CRS: Ověření zobrazení atributů kurzu v katalogu."""
+        """TC-23-CRS: Ověření zobrazení atributů kurzu a fallback náhledového obrázku v katalogu."""
+        # 1. ARRANGE: Nalezení unikátního kurzu bez nahraného obrázku pro ověření fallbacku (US-08 AK-3)
         courses_page = CoursesPage(page)
+        all_courses = courses_page.get_all_courses_api()
+        name_counts = Counter(c.get("name") for c in all_courses)
+        no_image_course = next(
+            (
+                c
+                for c in reversed(all_courses)
+                if not c.get("uploaded_file") and name_counts[c.get("name")] == 1
+            ),
+            None,
+        )
+        assert no_image_course is not None, (
+            "V katalogu nebyl nalezen žádný unikátní kurz bez nahraného náhledového obrázku."
+        )
+
+        # 2. ACT: Otevření katalogu kurzů
         courses_page.open()
 
-        # Karta kurzu přes Page Object (stabilní get_by_test_id bez křehkého indexu .first)
+        # 3. ASSERT: Kontrola primární karty (název, popis, cena, kapacita, obrázek)
+        expect(page).to_have_url(courses_page.URL)
         card = courses_page.primary_course_card
         expect(card).to_be_visible()
-
-        # Kontrola názvu, popisu, ceny, kapacity a náhledu přes Page Object
         expect(courses_page.get_card_name(card)).to_be_visible()
         expect(courses_page.get_card_description(card)).to_be_visible()
         expect(courses_page.get_card_price(card)).to_be_visible()
@@ -73,6 +89,19 @@ class TestCoursesCatalog:
 
         # Cena obsahuje měnu a je zaokrouhlena (např. Kč) – web-first ověření
         expect(courses_page.get_card_price(card)).to_contain_text(re.compile(r"Kč|\d+", re.IGNORECASE))
+
+        # Fallback výchozího obrázku u kurzu bez nahraného souboru (US-08 AK-3, naturalWidth > 0)
+        no_image_card = courses_page.get_course_card_by_name(no_image_course["name"])
+        expect(no_image_card).to_be_visible()
+        fallback_image = courses_page.get_card_image(no_image_card)
+        expect(fallback_image).to_be_visible()
+        expect(fallback_image).to_have_attribute("src", re.compile(r".+"))
+        expect(fallback_image).to_have_js_property("complete", True)
+        natural_width = fallback_image.evaluate("el => el.naturalWidth")
+        assert natural_width > 0, (
+            f"Výchozí fallback obrázek kurzu '{no_image_course['name']}' se nenačetl "
+            f"(naturalWidth={natural_width})."
+        )
 
     @pytest.mark.smoke
     def test_tc24_crs_course_detail_and_iterations_display(self, page: Page):

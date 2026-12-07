@@ -21,11 +21,13 @@ from playwright.sync_api import Page, BrowserContext, expect
 from pages.profile_page import ProfilePage
 from pages.my_courses_page import MyCoursesPage
 from pages.create_course_page import CreateCoursePage
+from pages.create_iteration_page import CreateIterationPage
 from pages.course_detail_page import CourseDetailPage
 from pages.courses_page import CoursesPage
 from pages.enrollment_page import EnrollmentPage
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
+from pages.participants_page import ParticipantsPage
 from pages.register_page import RegisterPage
 from pages.forgot_password_page import ForgotPasswordPage
 from pages.reset_password_page import ResetPasswordPage
@@ -38,66 +40,148 @@ from config.settings import settings
 class TestSecurityAndAuthorization:
     """Testovací sada pro ověření RBAC oprávnění, ochrany privátních tras a integrity sezení."""
 
-    @pytest.mark.smoke
-    def test_tc43_sec_unauthenticated_private_url_access_blocked(self, page: Page):
-        """TC-43-SEC: Přesměrování nepřihlášeného uživatele z privátních URL na katalog."""
-        profile_page = ProfilePage(page)
-        my_courses_page = MyCoursesPage(page)
-
-        # 1. Pokus o přístup na /profile bez přihlášení
-        profile_page.open()
-        expect(profile_page.navbar.login_link).to_be_visible()
-        expect(profile_page.form).not_to_be_visible()
-
-        # 2. Pokus o přístup na /my-courses bez přihlášení
-        my_courses_page.open()
-        expect(my_courses_page.navbar.login_link).to_be_visible()
-
-    @pytest.mark.smoke
-    def test_tc44_sec_customer_cannot_access_lecturer_operations(
-        self, page: Page, context: BrowserContext, test_user: dict
+    @pytest.mark.regression
+    @pytest.mark.parametrize(
+        "protected_path",
+        [
+            pytest.param("/profile", id="profile", marks=pytest.mark.smoke),
+            pytest.param("/my-courses", id="my-courses"),
+            pytest.param("/home", id="home"),
+            pytest.param("/courses/create", id="courses-create"),
+            pytest.param("/courses/1/create-iteration", id="create-iteration"),
+            pytest.param("/courses/1/participants", id="participants"),
+            pytest.param("/courses/1/register", id="register"),
+        ],
+    )
+    def test_tc43_sec_unauthenticated_private_url_access_blocked(
+        self, page: Page, protected_path: str
     ):
-        """TC-44-SEC: Zákaz lektorských operací pro uživatele v roli zákazníka."""
-        # Arrange: Přihlášení uživatele v roli zákazníka a získání CSRF tokenu
+        """TC-43-SEC: Přesměrování nepřihlášeného uživatele z privátních, zápisových a lektorských URL na katalog."""
+        # Arrange: Příprava Page Objectů pro nepřihlášeného návštěvníka (Guest)
+        courses_page = CoursesPage(page)
+        profile_page = ProfilePage(page)
+        create_course_page = CreateCoursePage(page)
+        create_iter_page = CreateIterationPage(page)
+        enrollment_page = EnrollmentPage(page)
+        participants_page = ParticipantsPage(page)
+        home_page = HomePage(page)
+
+        # Act: Přímý pokus o otevření chráněné URL bez přihlášení
+        page.goto(f"{settings.BASE_URL}{protected_path}")
+        page.wait_for_load_state("networkidle")
+
+        # Assert: 1. Routing – přesměrování zpět na veřejný katalog kurzů (/courses)
+        expect(page).to_have_url(courses_page.URL)
+        # Assert: 2. Session – uživatel zůstává nepřihlášený
+        expect(courses_page.navbar.login_link).to_be_visible()
+        expect(courses_page.navbar.logout_button).not_to_be_visible()
+        # Assert: 3. Data State / UI Feedback – zobrazen veřejný katalog a skryty chráněné formuláře/tabulky
+        expect(courses_page.courses_header).to_be_visible()
+        expect(courses_page.guest_registration_prompt).to_be_visible()
+        expect(profile_page.form).not_to_be_visible()
+        expect(create_course_page.form).not_to_be_visible()
+        expect(create_iter_page.form).not_to_be_visible()
+        expect(enrollment_page.form).not_to_be_visible()
+        expect(participants_page.table).not_to_be_visible()
+        expect(home_page.welcome_section).not_to_be_visible()
+
+    @pytest.mark.regression
+    @pytest.mark.parametrize(
+        "lecturer_path",
+        [
+            pytest.param("/courses/create", id="courses-create", marks=pytest.mark.smoke),
+            pytest.param("/courses/1/create-iteration", id="create-iteration"),
+            pytest.param("/courses/1/participants", id="participants"),
+        ],
+    )
+    def test_tc44_sec_customer_cannot_access_lecturer_operations(
+        self, page: Page, test_user: dict, lecturer_path: str
+    ):
+        """TC-44-SEC: Zákaz lektorských UI tras pro uživatele v roli zákazníka."""
+        # Arrange: Přihlášení uživatele v roli zákazníka
         login_user(page, test_user["email"], test_user["password"])
         courses_page = CoursesPage(page)
         create_course_page = CreateCoursePage(page)
+        create_iter_page = CreateIterationPage(page)
+        participants_page = ParticipantsPage(page)
 
+        # Act: Přímé otevření lektorské URL jako zákazník
+        page.goto(f"{settings.BASE_URL}{lecturer_path}")
+        page.wait_for_load_state("networkidle")
+
+        # Assert: 1. Routing – přesměrování na katalog kurzů
+        expect(page).to_have_url(courses_page.URL)
+        # Assert: 2. Session – zákaznické sezení zůstává aktivní
+        expect(courses_page.navbar.logout_button).to_be_visible()
+        # Assert: 3. Data State / UI Feedback – zobrazen katalog a lektorské formuláře/tabulka jsou skryty
+        expect(courses_page.courses_header).to_be_visible()
+        expect(create_course_page.form).not_to_be_visible()
+        expect(create_iter_page.form).not_to_be_visible()
+        expect(participants_page.table).not_to_be_visible()
+
+    @pytest.mark.regression
+    @pytest.mark.parametrize(
+        "api_path, referer_path, payload",
+        [
+            pytest.param(
+                "/api/courses",
+                "/courses/create",
+                {
+                    "name": "Neautorizovany kurz",
+                    "description": "Pokus o vytvoreni kurzu zakaznikem",
+                    "capacity": "10",
+                    "price": "1000",
+                },
+                id="post-courses",
+            ),
+            pytest.param(
+                "/api/courses/1/iterations",
+                "/courses/1/create-iteration",
+                {
+                    "timeFrom": "2026-12-01",
+                    "timeTo": "2026-12-05",
+                    "dayOfWeek": "Úterý",
+                    "time": "18:00",
+                    "location": "Online",
+                },
+                id="post-course-iterations",
+            ),
+        ],
+    )
+    def test_tc44_sec_customer_cannot_call_lecturer_post_api(
+        self,
+        page: Page,
+        context: BrowserContext,
+        test_user: dict,
+        api_path: str,
+        referer_path: str,
+        payload: dict,
+    ):
+        """TC-44-SEC: Zákaz lektorských POST API endpointů pro uživatele v roli zákazníka."""
+        # Arrange: Přihlášení uživatele v roli zákazníka a získání CSRF tokenu
+        courses_page = login_user(page, test_user["email"], test_user["password"])
         cookies = {c["name"]: c["value"] for c in context.cookies()}
         xsrf_token = unquote(cookies.get("XSRF-TOKEN", ""))
 
-        # Act 1 (API): Pokus o přímé vytvoření kurzu přes POST /api/courses
+        # Act: Pokus o přímé volání lektorského POST API jako zákazník
         api_response = context.request.post(
-            f"{settings.BASE_URL}/api/courses",
+            f"{settings.BASE_URL}{api_path}",
             headers={
                 "Accept": "application/json",
                 "X-Requested-With": "XMLHttpRequest",
                 "Origin": settings.BASE_URL,
-                "Referer": create_course_page.URL,
+                "Referer": f"{settings.BASE_URL}{referer_path}",
                 "X-XSRF-TOKEN": xsrf_token,
             },
-            data={
-                "name": "Neautorizovany kurz",
-                "description": "Pokus o vytvoreni kurzu zakaznikem",
-                "capacity": "10",
-                "price": "1000",
-            },
+            data=payload,
         )
 
-        # Assert 1 (API): Backend musí požadavek zákazníka odmítnout (HTTP 403)
+        # Assert: Backend musí požadavek zákazníka odmítnout (HTTP 403) a zachovat relaci
         assert api_response.status == 403, (
-            f"Očekáváno zamítnutí POST /api/courses pro zákazníka (HTTP 403), "
+            f"Očekáváno zamítnutí POST {api_path} pro zákazníka (HTTP 403), "
             f"server vrátil HTTP {api_response.status}."
         )
-
-        # Act 2 (UI): Přímé otevření URL pro vytvoření kurzu (/courses/create)
-        create_course_page.open()
-        page.wait_for_load_state("networkidle")
-
-        # Assert 2 (UI): Pozitivní ustálení stavu (session + redirect), pak ověření absence formuláře
-        expect(create_course_page.navbar.logout_button).to_be_visible()
-        expect(page).to_have_url(courses_page.URL)
-        expect(create_course_page.form).not_to_be_visible()
+        expect(courses_page.navbar.logout_button).to_be_visible()
 
     @pytest.mark.regression
     def test_tc45_sec_lecturer_cannot_enroll_as_customer(self, page: Page, context: BrowserContext):
@@ -162,71 +246,88 @@ class TestSecurityAndAuthorization:
         expect(page).not_to_have_url(enrollment_page.get_url(target_iteration_id))
         expect(enrollment_page.form).not_to_be_visible()
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
+    @pytest.mark.parametrize(
+        "role, api_path, referer_path",
+        [
+            pytest.param("customer", "/api/users/edit", "/profile", id="users-edit", marks=pytest.mark.smoke),
+            pytest.param("customer", "/api/courses/enroll/1", "/courses/1/register", id="courses-enroll"),
+            pytest.param("lecturer", "/api/courses", "/courses/create", id="courses-create"),
+        ],
+    )
     def test_tc46_sec_csrf_cookie_present_for_stateful_forms(
-        self, page: Page, context: BrowserContext, test_user: dict
+        self,
+        page: Page,
+        context: BrowserContext,
+        test_user: dict,
+        role: str,
+        api_path: str,
+        referer_path: str,
     ):
         """TC-46-SEC: Ochrana formulářů CSRF tokenem (XSRF-TOKEN cookie a odmítnutí neplatného POST)."""
-        # Arrange: Otevření přihlašovacího formuláře a ověření XSRF-TOKEN cookie
+        # Arrange 1: Otevření přihlašovacího formuláře a ověření XSRF-TOKEN cookie
         login_page = LoginPage(page)
         login_page.open()
         page.wait_for_load_state("networkidle")
         expect(page).to_have_url(login_page.URL)
         expect(login_page.login_button).to_be_visible()
 
-        # Assert 1: Aplikace explicitně nastavuje neprázdnou XSRF-TOKEN cookie
         cookies = {c["name"]: c["value"] for c in context.cookies()}
         xsrf_token = cookies.get("XSRF-TOKEN")
         assert xsrf_token is not None and xsrf_token.strip() != "", (
             f"Očekávána neprázdná XSRF-TOKEN cookie, nalezené cookies: {list(cookies.keys())}"
         )
 
-        # Arrange 2: Přihlášení uživatele pro ověření CSRF ochrany stavového formuláře (/api/users/edit)
-        login_user(page, test_user["email"], test_user["password"])
-        profile_page = ProfilePage(page)
-        profile_page.open()
-        expect(profile_page.form).to_be_visible()
+        # Arrange 2: Přihlášení oprávněné role pro daný stavový endpoint a sestavení payloadu
+        if role == "lecturer":
+            courses_page = login_lecturer(page)
+            payload = {
+                "name": "CSRF Test Kurz",
+                "description": "Pokus o vytvoření kurzu bez CSRF tokenu",
+                "capacity": "10",
+                "price": "1000",
+            }
+        else:
+            courses_page = login_user(page, test_user["email"], test_user["password"])
+            if api_path == "/api/users/edit":
+                payload = {
+                    "name": test_user["name"],
+                    "email": test_user["email"],
+                    "phone": "+420 777 000 111",
+                    "ico": generate_valid_ico(),
+                }
+            else:
+                payload = {
+                    "ico": generate_valid_ico(),
+                    "phone": "+420 777 000 111",
+                }
+        expect(courses_page.navbar.logout_button).to_be_visible()
 
         # Act: Odeslání stavového POST požadavku bez CSRF tokenu a s neplatným CSRF tokenem
+        base_headers = {
+            "Accept": "application/json",
+            "X-Requested-With": "XMLHttpRequest",
+            "Origin": settings.BASE_URL,
+            "Referer": f"{settings.BASE_URL}{referer_path}",
+        }
         missing_csrf_response = context.request.post(
-            f"{settings.BASE_URL}/api/users/edit",
-            headers={
-                "Accept": "application/json",
-                "X-Requested-With": "XMLHttpRequest",
-                "Origin": settings.BASE_URL,
-                "Referer": profile_page.URL,
-            },
-            multipart={
-                "name": test_user["name"],
-                "email": test_user["email"],
-                "phone": "+420 777 000 111",
-                "ico": generate_valid_ico(),
-            },
+            f"{settings.BASE_URL}{api_path}",
+            headers=base_headers,
+            multipart=payload,
         )
         invalid_csrf_response = context.request.post(
-            f"{settings.BASE_URL}/api/users/edit",
-            headers={
-                "Accept": "application/json",
-                "X-Requested-With": "XMLHttpRequest",
-                "Origin": settings.BASE_URL,
-                "Referer": profile_page.URL,
-                "X-XSRF-TOKEN": "invalid-csrf-token-value",
-            },
-            multipart={
-                "name": test_user["name"],
-                "email": test_user["email"],
-                "phone": "+420 777 000 111",
-                "ico": generate_valid_ico(),
-            },
+            f"{settings.BASE_URL}{api_path}",
+            headers={**base_headers, "X-XSRF-TOKEN": "invalid-csrf-token-value"},
+            multipart=payload,
         )
 
-        # Assert 2: Server musí odmítnout požadavek bez i s neplatným CSRF tokenem (HTTP 419/403)
+        # Assert: Server musí odmítnout požadavek bez i s neplatným CSRF tokenem (HTTP 419/403)
         assert missing_csrf_response.status in (419, 403), (
-            f"Očekáváno odmítnutí POST bez CSRF tokenu (HTTP 419/403), "
+            f"Očekáváno odmítnutí POST {api_path} bez CSRF tokenu (HTTP 419/403), "
             f"server vrátil HTTP {missing_csrf_response.status}."
         )
         assert invalid_csrf_response.status in (419, 403), (
-            f"Očekáváno odmítnutí POST s neplatným CSRF tokenem (HTTP 419/403), "
+            f"Očekáváno odmítnutí POST {api_path} s neplatným CSRF tokenem (HTTP 419/403), "
             f"server vrátil HTTP {invalid_csrf_response.status}."
         )
 
@@ -303,7 +404,7 @@ class TestSecurityAndAuthorization:
         expect(forgot_password_page.submit_button).not_to_be_visible()
         expect(reset_password_page.form).not_to_be_visible()
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     @pytest.mark.parametrize("role", ["guest", "customer"], ids=["guest", "customer"])
     @pytest.mark.parametrize(
         "endpoint",
@@ -348,7 +449,7 @@ class TestSecurityAndAuthorization:
             f"({matched_indicators})."
         )
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc111_sec_private_operation_rejected_after_logout_in_other_tab(
         self, page: Page, context: BrowserContext
     ):
@@ -410,7 +511,7 @@ class TestSecurityAndAuthorization:
         expect(profile_page_a.form).to_be_visible()
         expect(profile_page_a.phone_input).to_have_value(initial_phone)
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc112_sec_rbac_url_resilience_and_lecturer_maintenance_blocked(
         self, page: Page, context: BrowserContext
     ):
@@ -464,7 +565,7 @@ class TestSecurityAndAuthorization:
                     f"nebo údržbový výstup ({matched})."
                 )
 
-    @pytest.mark.smoke
+    @pytest.mark.regression
     def test_tc113_sec_stale_csrf_token_rejected_after_session_regeneration(
         self, page: Page, context: BrowserContext
     ):
