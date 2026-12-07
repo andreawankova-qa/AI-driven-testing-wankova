@@ -14,13 +14,14 @@ dependencies = [
     "pytest>=7.4.0",
     "pytest-playwright>=0.4.0",
     "pytest-html>=4.1.0",
+    "pytest-xdist>=3.5.0",
     "python-dotenv>=1.0.0"
 ]
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["pages*", "config*", "helpers*", "utils*"]
-exclude = ["tests*", "docs*", "reports*", "data*", "Požadavky*"]
+exclude = ["tests*", "docs*", "reports*", "data*", "app_src*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -28,7 +29,9 @@ python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 pythonpath = ["."]
-addopts = "-v --browser chromium --html=reports/html/report.html --self-contained-html"
+# HTML report spouštěj explicitně (např. pytest --html=reports/html/report.html --self-contained-html),
+# aby příkazy jako `pytest --collect-only` nepřepisovaly existující report.
+addopts = "-v --browser chromium"
 markers = [
     "smoke: Kritické integrační a E2E scénáře pro rychlé ověření po nasazení",
     "regression: Kompletní regresní sada testů",

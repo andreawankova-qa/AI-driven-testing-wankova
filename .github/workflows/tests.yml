@@ -10,6 +10,16 @@ jobs:
   test:
     name: Run Test Automation Suite
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      BASE_URL: ${{ secrets.BASE_URL || 'http://testovani.kitner.cz' }}
+      HEADLESS: 'true'
+      TEST_USER_NAME: ${{ secrets.TEST_USER_NAME || 'Test Tester' }}
+      TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+      TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+      LECTURER_USER_EMAIL: ${{ secrets.LECTURER_USER_EMAIL }}
+      LECTURER_USER_PASSWORD: ${{ secrets.LECTURER_USER_PASSWORD }}
 
     steps:
       - name: Checkout repository
@@ -30,14 +40,38 @@ jobs:
         run: |
           playwright install --with-deps chromium
 
-      - name: Run Pytest test suite
+      - name: Run Smoke Gate
         run: |
-          pytest
+          pytest -m smoke -n 4 \
+            --html=reports/html/smoke-report.html \
+            --self-contained-html \
+            --output=test-results/smoke \
+            --screenshot=only-on-failure \
+            --tracing=retain-on-failure
 
-      - name: Upload HTML Test Report
+      - name: Run Regression Suite
+        run: |
+          pytest -m regression -n 4 \
+            --html=reports/html/regression-report.html \
+            --self-contained-html \
+            --output=test-results/regression \
+            --screenshot=only-on-failure \
+            --tracing=retain-on-failure
+
+      - name: Upload HTML Test Reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-test-report
-          path: reports/html/report.html
+          name: playwright-test-reports
+          path: reports/html/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload Playwright Failure Artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-artifacts
+          path: test-results/
+          if-no-files-found: ignore
           retention-days: 14
