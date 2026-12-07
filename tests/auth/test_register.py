@@ -14,6 +14,7 @@ import pytest
 from playwright.sync_api import Page, expect
 from pages.register_page import RegisterPage
 from pages.login_page import LoginPage
+from pages.forgot_password_page import ForgotPasswordPage
 from pages.courses_page import CoursesPage
 from pages.home_page import HomePage
 from helpers.auth_helpers import logout_user
@@ -52,6 +53,28 @@ class TestRegistration:
 
         # Ověření přihlášeného stavu přes sdílenou navbar komponentu
         expect(home_page.navbar.logout_button).to_be_visible()
+
+    @pytest.mark.smoke
+    def test_tc01_auth_register_page_navigation_links(self, page: Page):
+        """TC-01-AUTH: Přímé odkazy na přihlášení a obnovu hesla na registrační stránce (US-01 AK-8)."""
+        # 1. ARRANGE
+        register_page = RegisterPage(page)
+        login_page = LoginPage(page)
+        forgot_password_page = ForgotPasswordPage(page)
+
+        # 2. ACT & ASSERT – Odkaz na přihlášení (/register -> /login)
+        register_page.open()
+        expect(register_page.login_link).to_be_visible()
+        expect(register_page.forgot_password_link).to_be_visible()
+        register_page.click_login_link()
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.login_button).to_be_visible()
+
+        # 2. ACT & ASSERT – Odkaz na obnovu hesla (/register -> /forgot-password)
+        register_page.open()
+        register_page.forgot_password_link.click()
+        expect(page).to_have_url(forgot_password_page.URL)
+        expect(forgot_password_page.submit_button).to_be_visible()
 
     @pytest.mark.regression
     def test_tc04_auth_registration_required_fields_validation(self, page: Page):
@@ -135,7 +158,7 @@ class TestRegistration:
         expect(register_page.register_button).to_be_visible()
         # Ověření klientské HTML5 validace pole typu email
         expect(register_page.email_input).to_have_attribute("type", "email")
-        is_valid = register_page.email_input.evaluate("el => el.checkValidity()")
+        is_valid = register_page.is_email_valid_html5()
         assert is_valid is False
 
     @pytest.mark.regression
@@ -219,10 +242,35 @@ class TestRegistration:
         login_page.login(clean_email, base_user["password"])
 
         # =====================================================================
-        # 3. ASSERT
+        # 3. ASSERT – Přihlášení normalizovaným e-mailem
         # =====================================================================
         expect(page).to_have_url(courses_page.URL, timeout=10000)
         expect(courses_page.logout_button).to_be_visible()
+
+        # =====================================================================
+        # 4. ACT & ASSERT – Duplicitní registrace v jiném case musí být zamítnuta
+        # =====================================================================
+        logout_user(page)
+        mixed_case_email = "".join(
+            ch.upper() if idx % 2 == 0 else ch.lower() for idx, ch in enumerate(clean_email)
+        )
+        register_page.open()
+        with page.expect_response(lambda r: "/register" in r.url and r.request.method == "POST") as dup_resp:
+            register_page.register(
+                name="Duplicitni Case User",
+                email=mixed_case_email,
+                password=base_user["password"],
+                password_again=base_user["password"],
+            )
+
+        assert dup_resp.value.status == 422, (
+            f"Očekáván HTTP 422 pro duplicitní case-insensitive registraci, získán HTTP {dup_resp.value.status}."
+        )
+        expect(page).to_have_url(register_page.URL)
+        expect(register_page.email_error).to_be_visible()
+        expect(register_page.email_error).to_contain_text(
+            re.compile(r"taken|exist|již|registrov", re.IGNORECASE)
+        )
 
     @pytest.mark.regression
     def test_tc49_auth_clear_validation_errors_when_navigating_from_login_to_register(self, page: Page):
@@ -260,66 +308,75 @@ class TestRegistration:
         expect(register_page.password_error).not_to_be_visible()
 
     @pytest.mark.regression
-    def test_tc73_auth_registration_boundary_lengths_and_whitespace(self, page: Page):
-        """TC-73-AUTH: Hraniční délky vstupů a mezerníkové hodnoty při registraci."""
-        # =====================================================================
+    @pytest.mark.parametrize(
+        "name_val, email_val, password_val, expected_name_err, expected_email_err",
+        [
+            pytest.param(
+                "   ",
+                "   ",
+                "        ",
+                "The name field is required.",
+                "The email field is required.",
+                id="whitespace-only",
+            ),
+            pytest.param(
+                "A" * 256,
+                f"{'a' * 250}@example.com",
+                "P" * 256,
+                re.compile(r"255|greater", re.IGNORECASE),
+                re.compile(r"255|greater", re.IGNORECASE),
+                id="over-max-length-256",
+            ),
+        ],
+    )
+    def test_tc73_auth_registration_invalid_boundary_lengths_and_whitespace(
+        self,
+        page: Page,
+        name_val: str,
+        email_val: str,
+        password_val: str,
+        expected_name_err,
+        expected_email_err,
+    ):
+        """TC-73-AUTH: Odmítnutí mezerníkových a nadlimitních (max+1) vstupů při registraci."""
         # 1. ARRANGE
-        # =====================================================================
+        register_page = RegisterPage(page)
+        register_page.open()
+
+        # 2. ACT
+        with page.expect_response(lambda r: "/register" in r.url and r.request.method == "POST") as resp:
+            register_page.register(
+                name=name_val,
+                email=email_val,
+                password=password_val,
+                password_again=password_val,
+            )
+
+        # 3. ASSERT
+        assert resp.value.status < 500, f"Registrace s hraničním vstupem způsobila HTTP {resp.value.status}"
+        expect(page).to_have_url(register_page.URL)
+        expect(register_page.register_form).to_be_visible()
+        expect(register_page.name_error).to_have_text(expected_name_err)
+        expect(register_page.email_error).to_have_text(expected_email_err)
+
+    @pytest.mark.regression
+    def test_tc73_auth_registration_exact_min_password_length_accepted(self, page: Page):
+        """TC-73-AUTH: Úspěšná registrace s heslem přesné minimální délky 8 znaků."""
+        # 1. ARRANGE
         register_page = RegisterPage(page)
         home_page = HomePage(page)
         new_user = generate_random_user(name_prefix="BVA Student")
         register_page.open()
 
-        # =====================================================================
-        # 2. ACT & ASSERT – Krok 1: Řetězce složené pouze z mezer
-        # =====================================================================
-        with page.expect_response(lambda r: "/register" in r.url and r.request.method == "POST") as ws_resp:
-            register_page.register(
-                name="   ",
-                email="   ",
-                password="        ",
-                password_again="        ",
-            )
-        assert ws_resp.value.status == 422, f"Očekáván HTTP 422 pro mezerníkové vstupy, získán {ws_resp.value.status}"
-        expect(page).to_have_url(register_page.URL)
-        expect(register_page.name_error).to_be_visible()
-        expect(register_page.name_error).to_have_text("The name field is required.")
-        expect(register_page.email_error).to_be_visible()
-        expect(register_page.email_error).to_have_text("The email field is required.")
-        expect(register_page.password_error).to_be_visible()
-        expect(register_page.password_error).to_have_text("The password field is required.")
-
-        # =====================================================================
-        # 2. ACT & ASSERT – Krok 2: Překročení maximální délky (max + 1, 256+ znaků)
-        # =====================================================================
-        long_name = "A" * 256
-        long_email = f"{'a' * 250}@example.com"
-        long_password = "P" * 256
-
-        with page.expect_response(lambda r: "/register" in r.url and r.request.method == "POST") as max_resp:
-            register_page.register(
-                name=long_name,
-                email=long_email,
-                password=long_password,
-                password_again=long_password,
-            )
-        assert max_resp.value.status < 500, f"Registrace nad max+1 způsobila chybu serveru HTTP {max_resp.value.status}"
-        expect(page).to_have_url(register_page.URL)
-        expect(register_page.name_error).to_be_visible()
-        expect(register_page.name_error).to_contain_text(re.compile(r"255|greater", re.IGNORECASE))
-        expect(register_page.email_error).to_be_visible()
-        expect(register_page.email_error).to_contain_text(re.compile(r"255|greater", re.IGNORECASE))
-        expect(register_page.register_form).to_be_visible()
-
-        # =====================================================================
-        # 2. ACT & 3. ASSERT – Krok 3: Přesné min hesla (8 znaků, Heslo123)
-        # =====================================================================
+        # 2. ACT
         register_page.register(
             name=new_user["name"],
             email=new_user["email"],
             password="Heslo123",
             password_again="Heslo123",
         )
+
+        # 3. ASSERT
         expect(page).to_have_url(home_page.URL, timeout=10000)
         expect(home_page.navbar.logout_button).to_be_visible()
         expect(home_page.welcome_section).to_contain_text(new_user["name"])

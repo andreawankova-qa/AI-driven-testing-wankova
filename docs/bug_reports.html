@@ -320,7 +320,7 @@
     <div class="container">
         <header>
             <h1>🐞 Centrální registr chyb (JIRA Bug Reports)</h1>
-            <p class="subtitle">Přehled evidovaných defektů aplikace testovani.kitner.cz | Zdroj: <code>docs/JIRA_BUG_REPORTS.md</code> | Vygenerováno: 07. 12. 2026 09:42</p>
+            <p class="subtitle">Přehled evidovaných defektů aplikace testovani.kitner.cz | Zdroj: <code>docs/JIRA_BUG_REPORTS.md</code> | Vygenerováno: 07. 12. 2026 10:09</p>
         </header>
 
         <div class="kpi-grid">
@@ -614,7 +614,7 @@ E Call log:
 E   - Expect &quot;to_be_visible&quot; with timeout 5000ms
 E   - waiting for get_by_test_id(&quot;course_form&quot;)
 E     14 × locator resolved to &lt;form data-test=&quot;course_form&quot; data-testid=&quot;course_form&quot;&gt;…&lt;/form&gt;
-E        - unexpected value &quot;visible&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-01_20261124_1318.png" target="_blank" rel="noopener" title="Otevřít verify_BR-01_20261124_1318.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-01_20261124_1318.png" alt="verify_BR-01_20261124_1318.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-01_20261124_1318.png</span></a><a class="evidence-card" href="screenshots/verify_BR-01_20261124_1318.png" target="_blank" rel="noopener" title="Otevřít verify_BR-01_20261124_1318.png v novém okně"><img src="screenshots/verify_BR-01_20261124_1318.png" alt="verify_BR-01_20261124_1318.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-01_20261124_1318.png</span></a></div></div>
+E        - unexpected value &quot;visible&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-01_20261124_1318.png" target="_blank" rel="noopener" title="Otevřít verify_BR-01_20261124_1318.png v novém okně"><img src="screenshots/verify_BR-01_20261124_1318.png" alt="verify_BR-01_20261124_1318.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-01_20261124_1318.png</span></a><a class="evidence-card" href="screenshots/verify_BR-01_20261124_1318.png" target="_blank" rel="noopener" title="Otevřít verify_BR-01_20261124_1318.png v novém okně"><img src="screenshots/verify_BR-01_20261124_1318.png" alt="verify_BR-01_20261124_1318.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-01_20261124_1318.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -884,7 +884,7 @@ E Actual value: hidden
 E Call log:
 E   - Expect &quot;to_be_visible&quot; with timeout 5000ms
 E   - waiting for get_by_test_id(&quot;course_form&quot;)
-E     Error: element(s) not found (Page redirected to /courses/)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-02_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-02_20261124_1322.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-02_20261124_1322.png" alt="verify_BR-02_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-02_20261124_1322.png</span></a><a class="evidence-card" href="screenshots/verify_BR-02_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-02_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-02_20261124_1322.png" alt="verify_BR-02_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-02_20261124_1322.png</span></a></div></div>
+E     Error: element(s) not found (Page redirected to /courses/)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-02_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-02_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-02_20261124_1322.png" alt="verify_BR-02_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-02_20261124_1322.png</span></a><a class="evidence-card" href="screenshots/verify_BR-02_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-02_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-02_20261124_1322.png" alt="verify_BR-02_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-02_20261124_1322.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -983,6 +983,12 @@ Pokud však uživatel otevře odkaz pro dokončení resetu hesla s tokenem (nap�
 
 ---
 
+#### ⚙️ Předpoklady (Preconditions)
+1. Testovací prostředí `http://testovani.kitner.cz` je dostupné.
+2. V systému existuje registrovaný uživatelský účet (např. `tester@kitner.cz`), pro který je otevírán odkaz pro dokončení obnovy hesla s parametrem `token`.
+
+---
+
 #### 👣 Kroky k reprodukci (Steps to Reproduce)
 1. Otevři v prohlížeči URL: `http://testovani.kitner.cz/reset-password?token=platny_token_123&amp;email=tester@kitner.cz`.
 2. Počkej na dokončení načtení sítě (`networkidle`).
@@ -1004,6 +1010,13 @@ Pokud však uživatel otevře odkaz pro dokončení resetu hesla s tokenem (nap�
 
 ---
 
+#### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
+* **Byznysový dopad:** Uživatelé, kteří zapomněli heslo, nemohou dokončit jeho obnovu a zůstávají bez přístupu ke svému účtu i zakoupeným kurzům bez manuálního zásahu administrátora.
+* **Bezpečnostní klasifikace:** Zásadní selhání procesu obnovy účtu (Account Recovery / `US-05`).
+* **Dopad na testování:** Blokuje automatizované testy `TC-14-AUTH`, `TC-16-AUTH`, `TC-82-AUTH`, `TC-83-AUTH` a `TC-84-AUTH` v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py).
+
+---
+
 #### 💻 Technický důkaz (Failure Log)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-03_20261124_1322.png`
 
@@ -1021,6 +1034,13 @@ E   - waiting for get_by_test_id(&quot;password_input&quot;)
 #### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
 1. Do Vue routeru implementovat komponentu formuláře nového hesla pro trasu `/reset-password`.
 2. Propojit formulář s backendovým koncovým bodem pro uložení nového hesla.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
 
 ---</textarea>
                         </div>
@@ -1040,6 +1060,14 @@ E   - waiting for get_by_test_id(&quot;password_input&quot;)
                     <h4>📝 Popis problému (Description)</h4>
                     <div class="sec-body"><p>Aplikace má funkční odeslání žádosti o reset zapomenutého hesla na <code>/forgot-password</code> (US-04).</p>
 <p>Pokud však uživatel otevře odkaz pro dokončení resetu hesla s tokenem (např. <code>/reset-password?token=XYZ&amp;email=tester@kitner.cz</code>), klientská SPA aplikace vykreslí pouze prázdnou stránku (<code>&lt;div data-testid=&quot;page_container&quot;&gt;</code>) bez jakéhokoliv formuláře, vstupních polí pro nové heslo a potvrzení hesla, i bez tlačítka pro odeslání.</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>⚙️ Předpoklady (Preconditions)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Testovací prostředí <code>http://testovani.kitner.cz</code> je dostupné.</li>
+<li>V systému existuje registrovaný uživatelský účet (např. <code>tester@kitner.cz</code>), pro který je otevírán odkaz pro dokončení obnovy hesla s parametrem <code>token</code>.</li>
+</ol></div>
                 </div>
                 
                 <div class="detail-section">
@@ -1069,6 +1097,15 @@ E   - waiting for get_by_test_id(&quot;password_input&quot;)
 </ul></div>
                 </div>
                 
+                <div class="detail-section sec-impact">
+                    <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Byznysový dopad:</strong> Uživatelé, kteří zapomněli heslo, nemohou dokončit jeho obnovu a zůstávají bez přístupu ke svému účtu i zakoupeným kurzům bez manuálního zásahu administrátora.</li>
+<li><strong>Bezpečnostní klasifikace:</strong> Zásadní selhání procesu obnovy účtu (Account Recovery / <code>US-05</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje automatizované testy <code>TC-14-AUTH</code>, <code>TC-16-AUTH</code>, <code>TC-82-AUTH</code>, <code>TC-83-AUTH</code> a <code>TC-84-AUTH</code> v [<code>tests/auth/test_password_reset.py</code>](../tests/auth/test_password_reset.py).</li>
+</ul></div>
+                </div>
+                
                 <div class="detail-section">
                     <h4>💻 Technický důkaz (Failure Log)</h4>
                     <div class="sec-body"><ul class="md-list">
@@ -1079,7 +1116,7 @@ E   - waiting for get_by_test_id(&quot;password_input&quot;)
 E AssertionError: Locator expected to be visible
 E Call log:
 E   - Expect &quot;to_be_visible&quot; with timeout 5000ms
-E   - waiting for get_by_test_id(&quot;password_input&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-03_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-03_20261124_1322.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-03_20261124_1322.png" alt="verify_BR-03_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-03_20261124_1322.png</span></a><a class="evidence-card" href="screenshots/verify_BR-03_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-03_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-03_20261124_1322.png" alt="verify_BR-03_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-03_20261124_1322.png</span></a></div></div>
+E   - waiting for get_by_test_id(&quot;password_input&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-03_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-03_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-03_20261124_1322.png" alt="verify_BR-03_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-03_20261124_1322.png</span></a><a class="evidence-card" href="screenshots/verify_BR-03_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-03_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-03_20261124_1322.png" alt="verify_BR-03_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-03_20261124_1322.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -1088,6 +1125,15 @@ E   - waiting for get_by_test_id(&quot;password_input&quot;)</code></pre><div cl
 <li>Do Vue routeru implementovat komponentu formuláře nového hesla pro trasu <code>/reset-password</code>.</li>
 <li>Propojit formulář s backendovým koncovým bodem pro uložení nového hesla.</li>
 </ol></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Datum re-testu:</strong> <em>(vyplní se po nasazení opravy)</em></li>
+<li><strong>Verifikoval:</strong> <em>(jméno testera po re-testu)</em></li>
+<li><strong>Výsledek re-testu:</strong> <em>(zatím neproveden)</em></li>
+</ul></div>
                 </div>
                 
                         </div>
@@ -1183,6 +1229,13 @@ V aplikaci však validační logika na klientské straně vyhodnocuje i prázdn�
 
 ---
 
+#### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
+* **Byznysový dopad:** Zcela znemožňuje nezávaznou registraci na kurzy všem soukromým osobám a studentům bez IČO, což přímo vede ke ztrátě přihlášek a konverzí.
+* **Bezpečnostní klasifikace:** Nejde o bezpečnostní zranitelnost; jde o závažnou vadu klientské validační a byznysové logiky (`US-11 AK-3`).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-28-ENR` v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py).
+
+---
+
 #### 💻 Technický důkaz (Failure Log)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-04_20261124_1322.png`
 
@@ -1205,6 +1258,13 @@ if (ico &amp;&amp; ico.trim() !== &quot;&quot;) {
     // spustit validaci modulo 11
 }
 ```
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
 
 ---</textarea>
                         </div>
@@ -1255,6 +1315,15 @@ if (ico &amp;&amp; ico.trim() !== &quot;&quot;) {
 </ul></div>
                 </div>
                 
+                <div class="detail-section sec-impact">
+                    <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Byznysový dopad:</strong> Zcela znemožňuje nezávaznou registraci na kurzy všem soukromým osobám a studentům bez IČO, což přímo vede ke ztrátě přihlášek a konverzí.</li>
+<li><strong>Bezpečnostní klasifikace:</strong> Nejde o bezpečnostní zranitelnost; jde o závažnou vadu klientské validační a byznysové logiky (<code>US-11 AK-3</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-28-ENR</code> v [<code>tests/enrollment/test_enrollment.py</code>](../tests/enrollment/test_enrollment.py).</li>
+</ul></div>
+                </div>
+                
                 <div class="detail-section">
                     <h4>💻 Technický důkaz (Failure Log)</h4>
                     <div class="sec-body"><ul class="md-list">
@@ -1266,7 +1335,7 @@ E AssertionError: Page URL expected to be &#x27;http://testovani.kitner.cz/my-co
 E Actual value: http://testovani.kitner.cz/courses/76/register
 E Call log:
 E   - Expect &quot;to_have_url&quot; with timeout 5000ms
-E     14 × unexpected value &quot;http://testovani.kitner.cz/courses/76/register&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-04_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-04_20261124_1322.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-04_20261124_1322.png" alt="verify_BR-04_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-04_20261124_1322.png</span></a><a class="evidence-card" href="screenshots/verify_BR-04_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-04_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-04_20261124_1322.png" alt="verify_BR-04_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-04_20261124_1322.png</span></a></div></div>
+E     14 × unexpected value &quot;http://testovani.kitner.cz/courses/76/register&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-04_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-04_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-04_20261124_1322.png" alt="verify_BR-04_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-04_20261124_1322.png</span></a><a class="evidence-card" href="screenshots/verify_BR-04_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-04_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-04_20261124_1322.png" alt="verify_BR-04_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-04_20261124_1322.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -1275,6 +1344,15 @@ E     14 × unexpected value &quot;http://testovani.kitner.cz/courses/76/registe
 <pre class="code-block"><code>if (ico &amp;&amp; ico.trim() !== &quot;&quot;) {
     // spustit validaci modulo 11
 }</code></pre></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Datum re-testu:</strong> <em>(vyplní se po nasazení opravy)</em></li>
+<li><strong>Verifikoval:</strong> <em>(jméno testera po re-testu)</em></li>
+<li><strong>Výsledek re-testu:</strong> <em>(zatím neproveden)</em></li>
+</ul></div>
                 </div>
                 
                         </div>
@@ -1460,7 +1538,7 @@ URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document,
 <p><a href="screenshots/verify_BR-05_20261124_1322.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-05_20261124_1322.png" alt="Screenshot BR-05 (verify_BR-05_20261124_1322.png)" class="inline-thumb" loading="lazy"></a></p>
 <pre class="code-block"><code>URL: http://testovani.kitner.cz/overeni-emailu?token=platny_verifikacni_token_123 -&gt; status: 200, TITLE: Document, TEXT: &quot;&quot;
 URL: http://testovani.kitner.cz/overeni-emailu?token=neplatny_token_xyz -&gt; status: 200, TITLE: Document, TEXT: &quot;&quot;
-URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document, TEXT: &quot;&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-05_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-05_20261124_1322.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-05_20261124_1322.png" alt="verify_BR-05_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-05_20261124_1322.png</span></a><a class="evidence-card" href="screenshots/verify_BR-05_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-05_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-05_20261124_1322.png" alt="verify_BR-05_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-05_20261124_1322.png</span></a></div></div>
+URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document, TEXT: &quot;&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-05_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-05_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-05_20261124_1322.png" alt="verify_BR-05_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-05_20261124_1322.png</span></a><a class="evidence-card" href="screenshots/verify_BR-05_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-05_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-05_20261124_1322.png" alt="verify_BR-05_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-05_20261124_1322.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -1680,7 +1758,7 @@ Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt;
 </ul>
 <pre class="code-block"><code>POST http://testovani.kitner.cz/api/courses/enroll/1503 -&gt; 200 OK
 Response JSON: {&quot;message&quot;:&quot;Successfully enrolled&quot;}
-Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt; 2/12</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-06_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-06_20261201_1321.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-06_20261201_1321.png" alt="verify_BR-06_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-06_20261201_1321.png</span></a><a class="evidence-card" href="screenshots/verify_BR-06_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-06_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-06_20261201_1321.png" alt="verify_BR-06_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-06_20261201_1321.png</span></a></div></div>
+Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt; 2/12</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-06_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-06_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-06_20261201_1321.png" alt="verify_BR-06_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-06_20261201_1321.png</span></a><a class="evidence-card" href="screenshots/verify_BR-06_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-06_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-06_20261201_1321.png" alt="verify_BR-06_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-06_20261201_1321.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -1910,7 +1988,7 @@ Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: &quot;Mé zapsan�
 </ul>
 <pre class="code-block"><code>GET http://testovani.kitner.cz/api/user -&gt; 200 OK {&quot;id&quot;:6,&quot;email&quot;:&quot;lector@lector.com&quot;,&quot;role_id&quot;:2,...}
 GET http://testovani.kitner.cz/api/courses/my -&gt; 200 OK []
-Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: &quot;Mé zapsané kurzy&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-07_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-07_20261201_1321.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-07_20261201_1321.png" alt="verify_BR-07_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-07_20261201_1321.png</span></a><a class="evidence-card" href="screenshots/verify_BR-07_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-07_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-07_20261201_1321.png" alt="verify_BR-07_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-07_20261201_1321.png</span></a></div></div>
+Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: &quot;Mé zapsané kurzy&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-07_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-07_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-07_20261201_1321.png" alt="verify_BR-07_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-07_20261201_1321.png</span></a><a class="evidence-card" href="screenshots/verify_BR-07_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-07_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-07_20261201_1321.png" alt="verify_BR-07_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-07_20261201_1321.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -2130,7 +2208,7 @@ GET  /api/courses/my -&gt; 200 OK (length = 1):
 <pre class="code-block"><code>POST /api/courses/enroll/1503 -&gt; 200 OK
 POST /api/courses/enroll/1504 -&gt; 200 OK
 GET  /api/courses/my -&gt; 200 OK (length = 1):
-[{&quot;course&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Jak ovládat GIT&quot;,...},&quot;iteration&quot;:{&quot;id&quot;:1503,&quot;course_id&quot;:1,&quot;time_from&quot;:&quot;2063-12-04 00:00:00&quot;,...}}]</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-08_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-08_20261201_1321.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-08_20261201_1321.png" alt="verify_BR-08_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-08_20261201_1321.png</span></a><a class="evidence-card" href="screenshots/verify_BR-08_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-08_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-08_20261201_1321.png" alt="verify_BR-08_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-08_20261201_1321.png</span></a></div></div>
+[{&quot;course&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Jak ovládat GIT&quot;,...},&quot;iteration&quot;:{&quot;id&quot;:1503,&quot;course_id&quot;:1,&quot;time_from&quot;:&quot;2063-12-04 00:00:00&quot;,...}}]</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-08_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-08_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-08_20261201_1321.png" alt="verify_BR-08_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-08_20261201_1321.png</span></a><a class="evidence-card" href="screenshots/verify_BR-08_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-08_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-08_20261201_1321.png" alt="verify_BR-08_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-08_20261201_1321.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -2351,7 +2429,7 @@ DOM: &lt;h1&gt;Seznam přihlášených&lt;/h1&gt; + &lt;table&gt;&lt;thead&gt;..
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>GET http://testovani.kitner.cz/api/courses/iterations/1502/enrolled -&gt; 200 OK []
-DOM: &lt;h1&gt;Seznam přihlášených&lt;/h1&gt; + &lt;table&gt;&lt;thead&gt;...&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt; (žádná empty-state zpráva)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-09_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-09_20261201_1324.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-09_20261201_1324.png" alt="verify_BR-09_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-09_20261201_1324.png</span></a><a class="evidence-card" href="screenshots/verify_BR-09_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-09_20261201_1324.png v novém okně"><img src="screenshots/verify_BR-09_20261201_1324.png" alt="verify_BR-09_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-09_20261201_1324.png</span></a></div></div>
+DOM: &lt;h1&gt;Seznam přihlášených&lt;/h1&gt; + &lt;table&gt;&lt;thead&gt;...&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt; (žádná empty-state zpráva)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-09_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-09_20261201_1324.png v novém okně"><img src="screenshots/verify_BR-09_20261201_1324.png" alt="verify_BR-09_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-09_20261201_1324.png</span></a><a class="evidence-card" href="screenshots/verify_BR-09_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-09_20261201_1324.png v novém okně"><img src="screenshots/verify_BR-09_20261201_1324.png" alt="verify_BR-09_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-09_20261201_1324.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -2571,7 +2649,7 @@ Final URL: http://testovani.kitner.cz/home (bez validační hlášky)
 <pre class="code-block"><code>POST http://testovani.kitner.cz/api/users/edit -&gt; 422 Unprocessable Content
 Response JSON: {&quot;message&quot;:&quot;The name field is required.&quot;,&quot;errors&quot;:{&quot;name&quot;:[&quot;The name field is required.&quot;]}}
 Console: Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
-Final URL: http://testovani.kitner.cz/home (bez validační hlášky)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-10_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-10_20261201_1324.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-10_20261201_1324.png" alt="verify_BR-10_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-10_20261201_1324.png</span></a><a class="evidence-card" href="screenshots/verify_BR-10_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-10_20261201_1324.png v novém okně"><img src="screenshots/verify_BR-10_20261201_1324.png" alt="verify_BR-10_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-10_20261201_1324.png</span></a></div></div>
+Final URL: http://testovani.kitner.cz/home (bez validační hlášky)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-10_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-10_20261201_1324.png v novém okně"><img src="screenshots/verify_BR-10_20261201_1324.png" alt="verify_BR-10_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-10_20261201_1324.png</span></a><a class="evidence-card" href="screenshots/verify_BR-10_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-10_20261201_1324.png v novém okně"><img src="screenshots/verify_BR-10_20261201_1324.png" alt="verify_BR-10_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-10_20261201_1324.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -2799,7 +2877,7 @@ GET /api/user -&gt; 200 OK (aktivní session, v navigaci viditelné &quot;Odhlá
 /login -&gt; zůstává na /login, zobrazen formulář &quot;Přihlášení&quot;
 /register -&gt; zůstává na /register, zobrazen formulář &quot;Registrace&quot;
 /forgot-password -&gt; zůstává na /forgot-password, zobrazen formulář obnovy hesla
-/password-reset/test-token -&gt; zůstává na /password-reset/test-token, zobrazen formulář nového hesla</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-11_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-11_20261201_1316.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-11_20261201_1316.png" alt="verify_BR-11_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-11_20261201_1316.png</span></a><a class="evidence-card" href="screenshots/verify_BR-11_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-11_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-11_20261201_1316.png" alt="verify_BR-11_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-11_20261201_1316.png</span></a></div></div>
+/password-reset/test-token -&gt; zůstává na /password-reset/test-token, zobrazen formulář nového hesla</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-11_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-11_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-11_20261201_1316.png" alt="verify_BR-11_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-11_20261201_1316.png</span></a><a class="evidence-card" href="screenshots/verify_BR-11_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-11_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-11_20261201_1316.png" alt="verify_BR-11_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-11_20261201_1316.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -3029,7 +3107,7 @@ GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)
 <pre class="code-block"><code>GET http://testovani.kitner.cz/clear-cache (Guest &amp; Customer) -&gt; 200 OK (&quot;Cache cleared successfully&quot;)
 GET http://testovani.kitner.cz/migrate (Guest) -&gt; 500 Internal Server Error (Symfony VarDumper Sfdump: &quot;migrated!&quot; // routes/web.php:19)
 GET http://testovani.kitner.cz/artisan/migrate -&gt; 200 OK (SPA catch-all)
-GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-12_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_20261201_1316.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-12_20261201_1316.png" alt="verify_BR-12_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_20261201_1316.png</span></a><a class="evidence-card" href="screenshots/verify_BR-12_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-12_20261201_1316.png" alt="verify_BR-12_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_20261201_1316.png</span></a><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-12_migrate_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_migrate_20261201_1316.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-12_migrate_20261201_1316.png" alt="verify_BR-12_migrate_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_migrate_20261201_1316.png</span></a><a class="evidence-card" href="screenshots/verify_BR-12_migrate_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_migrate_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-12_migrate_20261201_1316.png" alt="verify_BR-12_migrate_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_migrate_20261201_1316.png</span></a></div></div>
+GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-12_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-12_20261201_1316.png" alt="verify_BR-12_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_20261201_1316.png</span></a><a class="evidence-card" href="screenshots/verify_BR-12_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-12_20261201_1316.png" alt="verify_BR-12_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_20261201_1316.png</span></a><a class="evidence-card" href="screenshots/verify_BR-12_migrate_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_migrate_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-12_migrate_20261201_1316.png" alt="verify_BR-12_migrate_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_migrate_20261201_1316.png</span></a><a class="evidence-card" href="screenshots/verify_BR-12_migrate_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_migrate_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-12_migrate_20261201_1316.png" alt="verify_BR-12_migrate_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_migrate_20261201_1316.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -3255,7 +3333,7 @@ Console: [issue] Page layout may be unexpected due to Quirks Mode
 <pre class="code-block"><code>URL: http://testovani.kitner.cz/neexistujici-stranka-kitner
 document.title: &quot;Document&quot;
 DOM / A11y tree: RootWebArea &quot;Document&quot; (0 prvků, chybí navbar i odkaz Kitner, chybí text 404)
-Console: [issue] Page layout may be unexpected due to Quirks Mode</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-13_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-13_20261201_1416.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-13_20261201_1416.png" alt="verify_BR-13_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-13_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-13_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-13_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-13_20261201_1416.png" alt="verify_BR-13_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-13_20261201_1416.png</span></a></div></div>
+Console: [issue] Page layout may be unexpected due to Quirks Mode</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-13_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-13_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-13_20261201_1416.png" alt="verify_BR-13_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-13_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-13_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-13_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-13_20261201_1416.png" alt="verify_BR-13_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-13_20261201_1416.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -3486,7 +3564,7 @@ Aplikace nedodržuje požadavek `US-26` na jednotný a konzistentní titulek zá
 /courses (po reloadu)         -&gt; &quot;Testování - Přehled kurzů&quot;
 /profile                      -&gt; &quot;Testování - profil&quot;
 /home                         -&gt; &quot;Testování - domovská stránka&quot;
-/neexistujici-stranka-kitner  -&gt; &quot;Document&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-14_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-14_20261201_1416.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-14_20261201_1416.png" alt="verify_BR-14_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-14_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-14_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-14_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-14_20261201_1416.png" alt="verify_BR-14_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-14_20261201_1416.png</span></a></div></div>
+/neexistujici-stranka-kitner  -&gt; &quot;Document&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-14_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-14_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-14_20261201_1416.png" alt="verify_BR-14_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-14_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-14_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-14_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-14_20261201_1416.png" alt="verify_BR-14_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-14_20261201_1416.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -3702,7 +3780,7 @@ Výsledek UI: &quot;Loading...&quot; zmizelo, seznam kurzů je prázdný, v DOM 
 <li><strong>Konzolový log z živého ověření v Chrome:</strong></li>
 </ul>
 <pre class="code-block"><code>[log] MOCKED_XHR_500: http://testovani.kitner.cz/api/courses
-Výsledek UI: &quot;Loading...&quot; zmizelo, seznam kurzů je prázdný, v DOM chybí jakýkoliv chybový banner/alert.</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-15_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-15_20261201_1416.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-15_20261201_1416.png" alt="verify_BR-15_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-15_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-15_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-15_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-15_20261201_1416.png" alt="verify_BR-15_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-15_20261201_1416.png</span></a></div></div>
+Výsledek UI: &quot;Loading...&quot; zmizelo, seznam kurzů je prázdný, v DOM chybí jakýkoliv chybový banner/alert.</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-15_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-15_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-15_20261201_1416.png" alt="verify_BR-15_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-15_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-15_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-15_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-15_20261201_1416.png" alt="verify_BR-15_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-15_20261201_1416.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -3933,7 +4011,7 @@ Výsledná URL: http://testovani.kitner.cz/my-courses (bez chybové zprávy)
 <pre class="code-block"><code>[log] Registered successfully
 [log] MOCKED_ENROLL_XHR_500: http://testovani.kitner.cz/api/courses/enroll/1507
 [log] CAPTURED_ALERT: proběhla úspěšná registrace
-Výsledná URL: http://testovani.kitner.cz/my-courses (bez chybové zprávy)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-16_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-16_20261201_1416.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-16_20261201_1416.png" alt="verify_BR-16_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-16_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-16_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-16_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-16_20261201_1416.png" alt="verify_BR-16_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-16_20261201_1416.png</span></a></div></div>
+Výsledná URL: http://testovani.kitner.cz/my-courses (bez chybové zprávy)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-16_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-16_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-16_20261201_1416.png" alt="verify_BR-16_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-16_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-16_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-16_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-16_20261201_1416.png" alt="verify_BR-16_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-16_20261201_1416.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -4148,7 +4226,7 @@ DOM obsah: Pouze navigace + &quot;Vítej uživateli Test Tester!&quot; (žádný
 </ul>
 <pre class="code-block"><code>Akce: Kliknutí na &quot;Uložit&quot; na http://testovani.kitner.cz/profile
 Výsledná URL: http://testovani.kitner.cz/home
-DOM obsah: Pouze navigace + &quot;Vítej uživateli Test Tester!&quot; (žádný toast / banner / status alert).</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-17_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-17_20261201_1416.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-17_20261201_1416.png" alt="verify_BR-17_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-17_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-17_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-17_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-17_20261201_1416.png" alt="verify_BR-17_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-17_20261201_1416.png</span></a></div></div>
+DOM obsah: Pouze navigace + &quot;Vítej uživateli Test Tester!&quot; (žádný toast / banner / status alert).</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-17_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-17_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-17_20261201_1416.png" alt="verify_BR-17_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-17_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-17_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-17_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-17_20261201_1416.png" alt="verify_BR-17_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-17_20261201_1416.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -4351,7 +4429,7 @@ Final URL: http://testovani.kitner.cz/home (&quot;Vítej uživateli Verify TLD!&
 </ul>
 <pre class="code-block"><code>POST http://testovani.kitner.cz/register -&gt; 204 No Content (email: &quot;verify.tld.20261201.1804@example&quot;)
 GET http://testovani.kitner.cz/api/user -&gt; 200 OK
-Final URL: http://testovani.kitner.cz/home (&quot;Vítej uživateli Verify TLD!&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-18_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-18_20261201_1811.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-18_20261201_1811.png" alt="verify_BR-18_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-18_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-18_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-18_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-18_20261201_1811.png" alt="verify_BR-18_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-18_20261201_1811.png</span></a></div></div>
+Final URL: http://testovani.kitner.cz/home (&quot;Vítej uživateli Verify TLD!&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-18_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-18_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-18_20261201_1811.png" alt="verify_BR-18_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-18_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-18_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-18_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-18_20261201_1811.png" alt="verify_BR-18_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-18_20261201_1811.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -4560,7 +4638,7 @@ Final URL in Tab A: http://testovani.kitner.cz/home (UI stále zobrazuje &quot;V
 </ul>
 <pre class="code-block"><code>POST http://testovani.kitner.cz/api/users/edit -&gt; 401 Unauthorized
 Console: Failed to load resource: the server responded with a status of 401 (Unauthorized)
-Final URL in Tab A: http://testovani.kitner.cz/home (UI stále zobrazuje &quot;Vítej uživateli Test Tester!&quot; a &quot;Odhlásit se&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-19_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-19_20261201_1820.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-19_20261201_1820.png" alt="verify_BR-19_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-19_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-19_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-19_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-19_20261201_1820.png" alt="verify_BR-19_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-19_20261201_1820.png</span></a></div></div>
+Final URL in Tab A: http://testovani.kitner.cz/home (UI stále zobrazuje &quot;Vítej uživateli Test Tester!&quot; a &quot;Odhlásit se&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-19_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-19_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-19_20261201_1820.png" alt="verify_BR-19_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-19_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-19_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-19_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-19_20261201_1820.png" alt="verify_BR-19_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-19_20261201_1820.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -4769,7 +4847,7 @@ Formulář obnovy hesla na `/forgot-password` vykazuje dvě závažné vady:
 </ul>
 <pre class="code-block"><code>1) POST http://testovani.kitner.cz/forgot-password (neexistujici.verify.20261201@example.com) -&gt; 422 Unprocessable Content
    UI text: &quot;We can&#x27;t find a user with that email address.&quot;
-2) POST http://testovani.kitner.cz/forgot-password (tester@kitner.cz) -&gt; 500 Internal Server Error (SMTP auth failure)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-20_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-20_20261201_1811.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-20_20261201_1811.png" alt="verify_BR-20_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-20_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-20_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-20_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-20_20261201_1811.png" alt="verify_BR-20_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-20_20261201_1811.png</span></a></div></div>
+2) POST http://testovani.kitner.cz/forgot-password (tester@kitner.cz) -&gt; 500 Internal Server Error (SMTP auth failure)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-20_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-20_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-20_20261201_1811.png" alt="verify_BR-20_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-20_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-20_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-20_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-20_20261201_1811.png" alt="verify_BR-20_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-20_20261201_1811.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -4978,7 +5056,7 @@ UI: Prázdná bílá stránka (RootWebArea bez obsahu)
 </ul>
 <pre class="code-block"><code>GET http://testovani.kitner.cz/api/courses/999999/iterations -&gt; 404 Not Found
 Console: Uncaught TypeError: Cannot read properties of null (reading &#x27;uploaded_file&#x27;)
-UI: Prázdná bílá stránka (RootWebArea bez obsahu)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-21_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-21_20261201_1811.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-21_20261201_1811.png" alt="verify_BR-21_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-21_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-21_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-21_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-21_20261201_1811.png" alt="verify_BR-21_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-21_20261201_1811.png</span></a></div></div>
+UI: Prázdná bílá stránka (RootWebArea bez obsahu)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-21_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-21_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-21_20261201_1811.png" alt="verify_BR-21_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-21_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-21_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-21_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-21_20261201_1811.png" alt="verify_BR-21_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-21_20261201_1811.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -5188,7 +5266,7 @@ Detail /courses/1 (iteration_id=3): Kapacita: 12/12 -&gt; 13/12 (a 1. běh vykaz
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>POST http://testovani.kitner.cz/api/courses/enroll/3 -&gt; 200 OK {&quot;message&quot;:&quot;Successfully enrolled&quot;}
-Detail /courses/1 (iteration_id=3): Kapacita: 12/12 -&gt; 13/12 (a 1. běh vykazuje 206/12)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-22_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-22_20261201_1820.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-22_20261201_1820.png" alt="verify_BR-22_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-22_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-22_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-22_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-22_20261201_1820.png" alt="verify_BR-22_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-22_20261201_1820.png</span></a></div></div>
+Detail /courses/1 (iteration_id=3): Kapacita: 12/12 -&gt; 13/12 (a 1. běh vykazuje 206/12)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-22_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-22_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-22_20261201_1820.png" alt="verify_BR-22_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-22_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-22_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-22_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-22_20261201_1820.png" alt="verify_BR-22_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-22_20261201_1820.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -5396,7 +5474,7 @@ Test B (phone=256 digits): POST /api/courses/enroll/1577 -&gt; 500 SQLSTATE[2200
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>Test A (ico=&quot;00216208&quot;): POST /api/courses/enroll/1577 -&gt; 422 {&quot;message&quot;:&quot;The ico field must be an integer.&quot;}
-Test B (phone=256 digits): POST /api/courses/enroll/1577 -&gt; 500 SQLSTATE[22001]: Data too long for column &#x27;phone&#x27;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-23_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-23_20261201_1820.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-23_20261201_1820.png" alt="verify_BR-23_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-23_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-23_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-23_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-23_20261201_1820.png" alt="verify_BR-23_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-23_20261201_1820.png</span></a></div></div>
+Test B (phone=256 digits): POST /api/courses/enroll/1577 -&gt; 500 SQLSTATE[22001]: Data too long for column &#x27;phone&#x27;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-23_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-23_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-23_20261201_1820.png" alt="verify_BR-23_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-23_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-23_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-23_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-23_20261201_1820.png" alt="verify_BR-23_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-23_20261201_1820.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -5598,7 +5676,7 @@ POST http://testovani.kitner.cz/api/courses -&gt; 201 Created (bez validace typu
 <ul class="md-list">
 <li><strong>Síťový log:</strong></li>
 </ul>
-<pre class="code-block"><code>POST http://testovani.kitner.cz/api/courses -&gt; 201 Created (bez validace typu souboru .txt a tolerance 16:9 ±5 %)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-24_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-24_20261201_1820.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-24_20261201_1820.png" alt="verify_BR-24_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-24_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-24_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-24_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-24_20261201_1820.png" alt="verify_BR-24_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-24_20261201_1820.png</span></a></div></div>
+<pre class="code-block"><code>POST http://testovani.kitner.cz/api/courses -&gt; 201 Created (bez validace typu souboru .txt a tolerance 16:9 ±5 %)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-24_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-24_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-24_20261201_1820.png" alt="verify_BR-24_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-24_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-24_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-24_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-24_20261201_1820.png" alt="verify_BR-24_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-24_20261201_1820.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -5804,7 +5882,7 @@ Response: {&quot;time_from&quot;:&quot;2026-12-20&quot;,&quot;time_to&quot;:&quo
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>POST http://testovani.kitner.cz/api/courses/1/iterations -&gt; 201 Created
-Response: {&quot;time_from&quot;:&quot;2026-12-20&quot;,&quot;time_to&quot;:&quot;2026-12-01&quot;,&quot;day_of_week&quot;:&quot;Úterý&quot;,&quot;time&quot;:&quot;18:00&quot;,&quot;location&quot;:&quot;Online Verify&quot;,&quot;course_id&quot;:&quot;1&quot;,&quot;id&quot;:1579}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-25_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-25_20261201_1820.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-25_20261201_1820.png" alt="verify_BR-25_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-25_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-25_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-25_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-25_20261201_1820.png" alt="verify_BR-25_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-25_20261201_1820.png</span></a></div></div>
+Response: {&quot;time_from&quot;:&quot;2026-12-20&quot;,&quot;time_to&quot;:&quot;2026-12-01&quot;,&quot;day_of_week&quot;:&quot;Úterý&quot;,&quot;time&quot;:&quot;18:00&quot;,&quot;location&quot;:&quot;Online Verify&quot;,&quot;course_id&quot;:&quot;1&quot;,&quot;id&quot;:1579}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-25_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-25_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-25_20261201_1820.png" alt="verify_BR-25_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-25_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-25_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-25_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-25_20261201_1820.png" alt="verify_BR-25_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-25_20261201_1820.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -6014,7 +6092,7 @@ Validace formuláře uživatelského profilu na `/profile` má tři nesoulady v�
 <li><strong>Pozorování v Chrome DevTools:</strong></li>
 </ul>
 <pre class="code-block"><code>1) Prázdné IČO &amp; Telefon -&gt; UI blokuje uložení (&quot;Neplatné IČO&quot;, &quot;Neplatné telefonní číslo&quot;)
-2) Telefon &quot;+420 ABC 123 456&quot; -&gt; POST /api/users/edit -&gt; 200 OK {&quot;message&quot;:&quot;Profile updated successfully.&quot;}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-26_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-26_20261201_1811.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-26_20261201_1811.png" alt="verify_BR-26_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-26_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-26_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-26_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-26_20261201_1811.png" alt="verify_BR-26_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-26_20261201_1811.png</span></a></div></div>
+2) Telefon &quot;+420 ABC 123 456&quot; -&gt; POST /api/users/edit -&gt; 200 OK {&quot;message&quot;:&quot;Profile updated successfully.&quot;}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-26_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-26_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-26_20261201_1811.png" alt="verify_BR-26_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-26_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-26_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-26_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-26_20261201_1811.png" alt="verify_BR-26_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-26_20261201_1811.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -6216,7 +6294,7 @@ Stav menu: navigation_links_div zůstává aktivní a viditelné přes obsah str
 <pre class="code-block"><code>Viewport: 375x667 px (mobile)
 Akce: Otevření hamburger menu -&gt; kliknutí na &quot;Moje kurzy&quot;
 Výsledná URL: http://testovani.kitner.cz/my-courses
-Stav menu: navigation_links_div zůstává aktivní a viditelné přes obsah stránky.</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-27_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-27_20261201_1811.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-27_20261201_1811.png" alt="verify_BR-27_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-27_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-27_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-27_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-27_20261201_1811.png" alt="verify_BR-27_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-27_20261201_1811.png</span></a></div></div>
+Stav menu: navigation_links_div zůstává aktivní a viditelné přes obsah stránky.</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-27_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-27_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-27_20261201_1811.png" alt="verify_BR-27_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-27_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-27_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-27_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-27_20261201_1811.png" alt="verify_BR-27_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-27_20261201_1811.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -6448,7 +6526,7 @@ Formulář pro vypsání nového termínu (běhu) kurzu na trase `/courses/:id/c
     &quot;time&quot;: [&quot;The time field must match the format H:i.&quot;],
     &quot;location&quot;: [&quot;The location field is required.&quot;]
   }
-}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-28_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-28_20261207_0923.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-28_20261207_0923.png" alt="verify_BR-28_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-28_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-28_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-28_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-28_20261207_0923.png" alt="verify_BR-28_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-28_20261207_0923.png</span></a></div></div>
+}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-28_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-28_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-28_20261207_0923.png" alt="verify_BR-28_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-28_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-28_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-28_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-28_20261207_0923.png" alt="verify_BR-28_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-28_20261207_0923.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -6683,7 +6761,7 @@ const handleSubmit = (e) =&gt; {
 };</code></pre>
 <ul class="md-list">
 <li>**Pozorování ze sítě (DevTools <code>Slow 3G</code>):** Po kliknutí na „Uložit“ se URL okamžitě změnila na <code>/home</code>, přičemž <code>POST /api/users/edit</code> byl stále ve stavu <code>[pending]</code>.</li>
-</ul><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-29_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-29_20261207_0923.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-29_20261207_0923.png" alt="verify_BR-29_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-29_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-29_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-29_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-29_20261207_0923.png" alt="verify_BR-29_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-29_20261207_0923.png</span></a></div></div>
+</ul><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-29_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-29_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-29_20261207_0923.png" alt="verify_BR-29_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-29_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-29_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-29_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-29_20261207_0923.png" alt="verify_BR-29_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-29_20261207_0923.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -6930,7 +7008,7 @@ Endpoint `POST /api/courses` (`CourseController.php:52-57`) validuje pole `capac
   &quot;updated_at&quot;: &quot;2026-12-07T08:17:36.000000Z&quot;,
   &quot;created_at&quot;: &quot;2026-12-07T08:17:36.000000Z&quot;,
   &quot;id&quot;: 1854
-}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-30_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-30_20261207_0923.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-30_20261207_0923.png" alt="verify_BR-30_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-30_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-30_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-30_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-30_20261207_0923.png" alt="verify_BR-30_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-30_20261207_0923.png</span></a></div></div>
+}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-30_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-30_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-30_20261207_0923.png" alt="verify_BR-30_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-30_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-30_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-30_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-30_20261207_0923.png" alt="verify_BR-30_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-30_20261207_0923.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -7162,7 +7240,7 @@ Response: {&quot;error&quot;:&quot;Only lecturers can view enrolled customers&qu
 Console:
 Failed to load resource: the server responded with a status of 403 (Forbidden)
 TypeError: Cannot read properties of null (reading &#x27;map&#x27;)
-Uncaught TypeError: Cannot read properties of null (reading &#x27;map&#x27;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-31_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-31_20261207_0923.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-31_20261207_0923.png" alt="verify_BR-31_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-31_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-31_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-31_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-31_20261207_0923.png" alt="verify_BR-31_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-31_20261207_0923.png</span></a></div></div>
+Uncaught TypeError: Cannot read properties of null (reading &#x27;map&#x27;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-31_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-31_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-31_20261207_0923.png" alt="verify_BR-31_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-31_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-31_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-31_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-31_20261207_0923.png" alt="verify_BR-31_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-31_20261207_0923.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -7406,7 +7484,7 @@ Klientský router `App.jsx` (ř. 44 a 46) zpřístupňuje všechny routy uvnitř
 <pre class="code-block"><code>&lt;Route path=&quot;/courses/:id/register&quot; element={&lt;CourseRegistration/&gt;}/&gt;
 &lt;Route path=&quot;/courses/create&quot; element={&lt;CreateCourse/&gt;}/&gt;
 &lt;Route path=&quot;/courses/:id/create-iteration&quot; element={&lt;CreateCourseIteration/&gt;}/&gt;
-&lt;Route path=&quot;/courses/:id/participants&quot; element={&lt;CourseParticipants/&gt;}/&gt;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-32_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-32_20261207_0923.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-32_20261207_0923.png" alt="verify_BR-32_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-32_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-32_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-32_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-32_20261207_0923.png" alt="verify_BR-32_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-32_20261207_0923.png</span></a><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-32_customer_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-32_customer_20261207_0923.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-32_customer_20261207_0923.png" alt="verify_BR-32_customer_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-32_customer_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-32_customer_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-32_customer_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-32_customer_20261207_0923.png" alt="verify_BR-32_customer_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-32_customer_20261207_0923.png</span></a></div></div>
+&lt;Route path=&quot;/courses/:id/participants&quot; element={&lt;CourseParticipants/&gt;}/&gt;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-32_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-32_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-32_20261207_0923.png" alt="verify_BR-32_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-32_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-32_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-32_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-32_20261207_0923.png" alt="verify_BR-32_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-32_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-32_customer_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-32_customer_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-32_customer_20261207_0923.png" alt="verify_BR-32_customer_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-32_customer_20261207_0923.png</span></a><a class="evidence-card" href="screenshots/verify_BR-32_customer_20261207_0923.png" target="_blank" rel="noopener" title="Otevřít verify_BR-32_customer_20261207_0923.png v novém okně"><img src="screenshots/verify_BR-32_customer_20261207_0923.png" alt="verify_BR-32_customer_20261207_0923.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-32_customer_20261207_0923.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -7647,7 +7725,7 @@ Endpoint `POST /api/courses` (`app_src/kitner/app/Http/Controllers/API/CourseCon
     &quot;file_link&quot;: &quot;http://testovani.kitner.cz/storage/app/public/tww4NeBXMPVjIRY71klk9JUlRn8pm93pYHpYElA3.txt&quot;,
     &quot;id&quot;: 146
   }
-}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-33_20261207_0934.png" target="_blank" rel="noopener" title="Otevřít verify_BR-33_20261207_0934.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-33_20261207_0934.png" alt="verify_BR-33_20261207_0934.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-33_20261207_0934.png</span></a><a class="evidence-card" href="screenshots/verify_BR-33_20261207_0934.png" target="_blank" rel="noopener" title="Otevřít verify_BR-33_20261207_0934.png v novém okně"><img src="screenshots/verify_BR-33_20261207_0934.png" alt="verify_BR-33_20261207_0934.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-33_20261207_0934.png</span></a></div></div>
+}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-33_20261207_0934.png" target="_blank" rel="noopener" title="Otevřít verify_BR-33_20261207_0934.png v novém okně"><img src="screenshots/verify_BR-33_20261207_0934.png" alt="verify_BR-33_20261207_0934.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-33_20261207_0934.png</span></a><a class="evidence-card" href="screenshots/verify_BR-33_20261207_0934.png" target="_blank" rel="noopener" title="Otevřít verify_BR-33_20261207_0934.png v novém okně"><img src="screenshots/verify_BR-33_20261207_0934.png" alt="verify_BR-33_20261207_0934.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-33_20261207_0934.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">

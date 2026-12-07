@@ -9,6 +9,8 @@ class BasePage:
     def __init__(self, page: Page):
         self.page = page
         self.navbar = NavbarComponent(page)
+        # Sdílený kořenový kontejner obsahu stránky
+        self.page_container: Locator = page.get_by_test_id("page_container")
         # Sdílený indikátor načítání dat ze serveru (US-22)
         self.loading_indicator: Locator = page.get_by_text("Loading...", exact=True)
         # Sdílené lokátory uživatelské zpětné vazby a chyb komunikace se serverem (US-25)
@@ -37,10 +39,10 @@ class BasePage:
         """Přejde na zadanou URL bez čekání na networkidle (vhodné pro zachycení stavu Loading...)."""
         self.page.goto(url, wait_until="domcontentloaded")
 
-    def get_title(self) -> str:
-        """Vrátí titulek aktuální stránky."""
-        return self.page.title()
-
-    def get_current_url(self) -> str:
-        """Vrátí aktuální URL adresu."""
-        return self.page.url
+    def has_horizontal_overflow(self) -> bool:
+        """Vrátí True, pokud obsah stránky horizontálně přetéká šířku viewportu."""
+        return bool(
+            self.page.evaluate(
+                "() => document.documentElement.scrollWidth > document.documentElement.clientWidth"
+            )
+        )

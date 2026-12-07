@@ -24,21 +24,21 @@ class CourseDetailPage(BasePage):
 
     @property
     def available_run_enroll_button(self) -> Locator:
-        """Vrátí první dostupné tlačítko pro nezávaznou registraci."""
-        buttons = self.container.get_by_role("button", name="Nezávazná registrace").all()
-        if buttons:
-            return buttons[0]
-        return self.container.get_by_test_id("registration_link")
+        """Vrátí lokátor tlačítka nezávazné registrace u dostupného běhu kurzu (bez indexování DOM)."""
+        response = self.page.request.get(f"{settings.BASE_URL}/api/courses/{self.course_id}")
+        course_data = response.json()
+        capacity = course_data.get("capacity", 0)
+        iterations = course_data.get("iterations", [])
+        for position, iteration in enumerate(iterations, start=1):
+            if iteration.get("users_count", 0) < capacity:
+                return self.get_iteration_enroll_button(self.get_iteration(position))
+        return self.get_iteration_enroll_button(self.primary_iteration)
 
     def open(self, course_id: int = None):
         """Otevře detail kurzu přímo."""
         c_id = course_id or self.course_id
         self.navigate_to(f"{settings.BASE_URL}/courses/{c_id}")
         return self
-
-    def get_run_enroll_button(self, iteration_testid: str = "iteration_24") -> Locator:
-        """Vrátí lokátor tlačítka zápisu pro konkrétní vypsaný termín."""
-        return self.page.get_by_test_id(iteration_testid).get_by_test_id("registration_link")
 
     def get_iteration(self, iteration_number: int) -> Locator:
         """Vrátí lokátor kontejneru vypsaného termínu podle jeho test_id čísla (např. iteration_1)."""

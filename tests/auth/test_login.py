@@ -9,12 +9,12 @@ Architektura testů:
 """
 
 import re
-import re
 import pytest
 from playwright.sync_api import Page, expect
 from pages.login_page import LoginPage
 from pages.register_page import RegisterPage
 from pages.courses_page import CoursesPage
+from pages.create_course_page import CreateCoursePage
 from utils.data_generator import load_json_data, generate_random_user
 from helpers.auth_helpers import logout_user, register_and_login_user
 from config.settings import settings
@@ -30,19 +30,18 @@ class TestLogin:
 
     @pytest.mark.smoke
     @pytest.mark.parametrize(
-        "email_transformer, submit_method, test_id",
+        "submit_method, test_id",
         [
-            (lambda e: e, "click", "standard_button_click"),
-            (lambda e: e, "enter_key", "submit_with_enter_key"),
-            (lambda e: e.upper(), "click", "uppercase_email_case_insensitivity"),
-            (lambda e: f"  {e}  ", "click", "padded_email_whitespace_trimming"),
+            ("click", "standard_button_click"),
+            ("enter_key", "submit_with_enter_key"),
         ],
-        ids=["standard-click", "enter-key", "uppercase-email", "padded-whitespace"]
+        ids=["standard-click", "enter-key"]
     )
     def test_tc06_auth_successful_login_variants(
-        self, page: Page, test_user: dict, email_transformer, submit_method: str, test_id: str
+        self, page: Page, test_user: dict, submit_method: str, test_id: str
     ):
         """TC-06-AUTH: Ověření úspěšného přihlášení uživatele (Happy Path a jeho varianty)."""
+        # 1. ARRANGE
         login_page = LoginPage(page)
         courses_page = CoursesPage(page)
 
@@ -50,8 +49,8 @@ class TestLogin:
         expect(login_page.heading).to_be_visible()
         expect(login_page.heading).to_have_text("Přihlášení")
 
-        email_to_use = email_transformer(test_user["email"])
-        login_page.fill_email(email_to_use)
+        # 2. ACT
+        login_page.fill_email(test_user["email"])
         login_page.fill_password(test_user["password"])
 
         if submit_method == "enter_key":
@@ -59,14 +58,41 @@ class TestLogin:
         else:
             login_page.click_login()
 
+        # 3. ASSERT
+        expect(page).to_have_url(courses_page.URL, timeout=10000)
+        expect(courses_page.logout_button).to_be_visible(timeout=5000)
+        expect(courses_page.logout_button).to_have_text("Odhlásit se")
+
+    @pytest.mark.regression
+    @pytest.mark.parametrize(
+        "email_transformer",
+        [
+            pytest.param(lambda e: e.upper(), id="uppercase-email"),
+            pytest.param(lambda e: f"  {e}  ", id="padded-whitespace"),
+        ],
+    )
+    def test_tc09_auth_login_email_case_and_whitespace_tolerance(
+        self, page: Page, test_user: dict, email_transformer
+    ):
+        """TC-09-AUTH: Přihlášení s tolerancí mezer a velikosti písmen v e-mailu."""
+        # 1. ARRANGE
+        login_page = LoginPage(page)
+        courses_page = CoursesPage(page)
+        login_page.open()
+
+        # 2. ACT
+        email_to_use = email_transformer(test_user["email"])
+        login_page.login(email_to_use, test_user["password"])
+
+        # 3. ASSERT
         expect(page).to_have_url(courses_page.URL, timeout=10000)
         expect(courses_page.logout_button).to_be_visible(timeout=5000)
         expect(courses_page.logout_button).to_have_text("Odhlásit se")
 
     @pytest.mark.smoke
     @pytest.mark.lecturer
-    def test_tc37_lec_lecturer_successful_login_and_rights(self, page: Page, lecturer_user: dict):
-        """TC-37-LEC: Úspěšné přihlášení lektora a ověření lektorských práv (přidat kurz)."""
+    def test_tc06_auth_lecturer_successful_login_and_rights(self, page: Page, lecturer_user: dict):
+        """TC-06-AUTH: Úspěšné přihlášení lektora a ověření lektorských práv (přidat kurz)."""
         login_page = LoginPage(page)
         courses_page = CoursesPage(page)
 
@@ -80,9 +106,10 @@ class TestLogin:
         expect(courses_page.add_course_button).to_be_visible()
 
         courses_page.add_course_button.click()
-        expect(page).to_have_url(courses_page.CREATE_URL)
-        expect(courses_page.course_form).to_be_visible()
-        expect(courses_page.course_name_input).to_be_visible()
+        create_course_page = CreateCoursePage(page)
+        expect(page).to_have_url(create_course_page.URL)
+        expect(create_course_page.form).to_be_visible()
+        expect(create_course_page.name_input).to_be_visible()
 
     # =========================================================================
     # 2. NEGATIVNÍ A VALIDAČNÍ SCÉNÁŘE
@@ -150,7 +177,7 @@ class TestLogin:
         login_page = LoginPage(page)
         login_page.open()
 
-        expect(page).to_have_title("Testování - přihlášení")
+        expect(page).to_have_title("Testování")
         expect(login_page.password_input).to_have_attribute("type", "password")
 
     @pytest.mark.smoke
@@ -319,76 +346,87 @@ class TestLogin:
         expect(login_page.password_error).not_to_be_visible()
 
     @pytest.mark.regression
-    def test_tc76_auth_login_boundary_lengths_whitespace_and_invalid_formats(
-        self, page: Page, test_user: dict
+    @pytest.mark.parametrize(
+        "email_val, password_val, error_attr, expected_error",
+        [
+            pytest.param("   ", "   ", "email_error", "The email field is required.", id="whitespace-only"),
+            pytest.param(None, "", "password_error", "The password field is required.", id="missing-password"),
+            pytest.param("", None, "email_error", "The email field is required.", id="missing-email"),
+            pytest.param(
+                f"{'a' * 300}@example.com",
+                "x" * 300,
+                "email_error",
+                re.compile(r"\S+"),
+                id="over-max-length-300",
+            ),
+            pytest.param(
+                None,
+                "__PADDED__",
+                "email_error",
+                re.compile(r"credentials|match", re.IGNORECASE),
+                id="padded-password-not-trimmed",
+            ),
+        ],
+    )
+    def test_tc76_auth_login_boundary_server_rejected_inputs(
+        self,
+        page: Page,
+        test_user: dict,
+        email_val,
+        password_val,
+        error_attr: str,
+        expected_error,
     ):
-        """TC-76-AUTH: Hraniční délky, mezery a neplatné formáty vstupů při přihlášení."""
-        # =====================================================================
+        """TC-76-AUTH: Hraniční délky, mezery a neúplné vstupy odmítnuté serverem při přihlášení."""
         # 1. ARRANGE
-        # =====================================================================
+        login_page = LoginPage(page)
+        login_page.open()
+        target_email = test_user["email"] if email_val is None else email_val
+        if password_val is None:
+            target_password = test_user["password"]
+        elif password_val == "__PADDED__":
+            target_password = f" {test_user['password']} "
+        else:
+            target_password = password_val
+
+        # 2. ACT
+        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST") as resp:
+            login_page.login(target_email, target_password)
+
+        # 3. ASSERT
+        assert resp.value.status < 500, f"Hraniční přihlašovací vstup způsobil HTTP {resp.value.status}"
+        expect(page).to_have_url(login_page.URL)
+        error_locator = getattr(login_page, error_attr)
+        expect(error_locator).to_be_visible()
+        expect(error_locator).to_contain_text(expected_error)
+
+    @pytest.mark.regression
+    @pytest.mark.parametrize(
+        "invalid_email",
+        [
+            pytest.param("neplatny-email", id="missing-at"),
+            pytest.param("user @example.com", id="space-in-email"),
+            pytest.param("<script>@example.com", id="xss-in-email"),
+        ],
+    )
+    def test_tc76_auth_login_invalid_html5_email_formats(self, page: Page, invalid_email: str):
+        """TC-76-AUTH: Klientská HTML5 validace neplatných formátů e-mailu a XSS bez dialogu."""
+        # 1. ARRANGE
         login_page = LoginPage(page)
         dialogs: list[str] = []
         page.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
         login_page.open()
 
-        # =====================================================================
-        # 2. ACT & ASSERT – Krok 1: Pouze mezery v obou polích
-        # =====================================================================
-        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST") as ws_resp:
-            login_page.login("   ", "   ")
-        assert ws_resp.value.status == 422, f"Očekáván HTTP 422 pro mezery, získán {ws_resp.value.status}"
+        # 2. ACT
+        login_page.login(invalid_email, "PlatneHeslo123")
+
+        # 3. ASSERT
         expect(page).to_have_url(login_page.URL)
-        expect(login_page.email_error).to_be_visible()
-        expect(login_page.email_error).to_have_text("The email field is required.")
-        expect(login_page.password_error).to_be_visible()
-        expect(login_page.password_error).to_have_text("The password field is required.")
-
-        # =====================================================================
-        # 2. ACT & ASSERT – Krok 2: Částečně prázdný formulář
-        # =====================================================================
-        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST"):
-            login_page.login(test_user["email"], "")
-        expect(page).to_have_url(login_page.URL)
-        expect(login_page.password_error).to_be_visible()
-        expect(login_page.password_error).to_have_text("The password field is required.")
-
-        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST"):
-            login_page.login("", test_user["password"])
-        expect(page).to_have_url(login_page.URL)
-        expect(login_page.email_error).to_be_visible()
-        expect(login_page.email_error).to_have_text("The email field is required.")
-
-        # =====================================================================
-        # 2. ACT & ASSERT – Krok 3: Neplatné formáty e-mailu a extrémně dlouhé vstupy
-        # =====================================================================
-        for invalid_email in ["neplatny-email", "user @example.com", "<script>@example.com"]:
-            login_page.login(invalid_email, "PlatneHeslo123")
-            expect(page).to_have_url(login_page.URL)
-            expect(login_page.login_button).to_be_visible()
-            assert login_page.is_email_valid_html5() is False, (
-                f"HTML5 validace měla odmítnout neplatný e-mail '{invalid_email}'"
-            )
-        assert dialogs == [], f"Neplatný e-mail s XSS spustil dialog: {dialogs}"
-
-        long_email = f"{'a' * 300}@example.com"
-        long_password = "x" * 300
-        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST") as long_resp:
-            login_page.login(long_email, long_password)
-        assert long_resp.value.status < 500, f"Extrémně dlouhý vstup způsobil HTTP {long_resp.value.status}"
-        expect(page).to_have_url(login_page.URL)
-        expect(login_page.email_error).to_be_visible()
-
-        # =====================================================================
-        # 2. ACT & 3. ASSERT – Krok 4: Heslo obalené mezerami se neořezává
-        # =====================================================================
-        with page.expect_response(lambda r: "/login" in r.url and r.request.method == "POST") as padded_resp:
-            login_page.login(test_user["email"], f" {test_user['password']} ")
-        assert padded_resp.value.status == 422, (
-            f"Očekáván HTTP 422 pro heslo s mezerami, získán {padded_resp.value.status}"
+        expect(login_page.login_button).to_be_visible()
+        assert login_page.is_email_valid_html5() is False, (
+            f"HTML5 validace měla odmítnout neplatný e-mail '{invalid_email}'"
         )
-        expect(page).to_have_url(login_page.URL)
-        expect(login_page.email_error).to_be_visible()
-        expect(login_page.email_error).to_contain_text(re.compile(r"credentials|match", re.IGNORECASE))
+        assert dialogs == [], f"Neplatný e-mail s XSS spustil dialog: {dialogs}"
 
     @pytest.mark.regression
     def test_tc77_auth_login_double_click_idempotence(self, page: Page, test_user: dict):

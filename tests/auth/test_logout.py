@@ -21,16 +21,33 @@ class TestLogoutAndSession:
 
     @pytest.mark.smoke
     def test_tc11_auth_login_and_logout_lifecycle(self, page: Page, test_user: dict):
-        """TC-11-AUTH: E2E test kompletního životního cyklu (Login -> Logout)."""
-        # 1. Přihlášení přes sdílený helper (DRY princip)
+        """TC-11-AUTH: E2E test kompletního životního cyklu (Login -> Logout -> kontrola Zpět a /profile)."""
+        # 1. ARRANGE: Přihlášení přes sdílený helper a otevření privátního profilu
         courses_page = login_user(page, test_user["email"], test_user["password"])
+        profile_page = ProfilePage(page)
+        profile_page.open()
+        expect(page).to_have_url(profile_page.URL)
+        expect(profile_page.form).to_be_visible()
 
-        # 2. Odhlášení
+        # 2. ACT: Odhlášení z horní navigace
         courses_page.logout()
 
-        # 3. Ověření ukončení relace (nejprve pozitivní indikátor ustálení nového stavu)
+        # 3. ASSERT: Přesměrování na veřejnou stránku a zánik relace
         expect(courses_page.login_link).to_be_visible()
         expect(courses_page.logout_button).not_to_be_visible()
+        expect(page).to_have_url(courses_page.URL)
+
+        # Krok 2 (US-03 AK-4): Návrat tlačítkem Zpět a přímý pokus o otevření /profile nesmí zpřístupnit profil
+        page.go_back()
+        expect(courses_page.login_link).to_be_visible()
+        expect(courses_page.logout_button).not_to_be_visible()
+        expect(profile_page.form).not_to_be_visible()
+
+        profile_page.open()
+        expect(profile_page.navbar.login_link).to_be_visible()
+        expect(profile_page.navbar.logout_button).not_to_be_visible()
+        expect(page).not_to_have_url(profile_page.URL)
+        expect(profile_page.form).not_to_be_visible()
 
     @pytest.mark.smoke
     def test_tc50_auth_session_persists_after_page_reload(self, page: Page, test_user: dict):

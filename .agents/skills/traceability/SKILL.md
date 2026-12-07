@@ -13,8 +13,8 @@ description: >-
 # 🧭 Traceability – Matice pokrytí a obousměrná trasovatelnost (Playwright & Pytest)
 
 Tento skill představuje ucelenou metodiku a automatizovaný nástroj pro zajištění 100% obousměrné trasovatelnosti mezi:
-1. **Byznysovými požadavky** ([`docs/požadavky_ust_podle_src.md`](../../../docs/požadavky_ust_podle_src.md) – `US-01` až `US-19`)
-2. **Katalogem testovacích případů** ([`docs/TEST_CASES.md`](../../../docs/TEST_CASES.md) – `TC-01-AUTH` až `TC-47-SEC`)
+1. **Byznysovými požadavky** ([`docs/požadavky_ust_podle_src.md`](../../../docs/požadavky_ust_podle_src.md) – 26 US: `US-01` až `US-26`)
+2. **Katalogem testovacích případů** ([`docs/TEST_CASES.md`](../../../docs/TEST_CASES.md) – 120 TC: `TC-01-AUTH` až `TC-120-NAV`)
 3. **Kódem automatizovaných testů** (`tests/**/*.py`)
 4. **Centrálním registrem defektů** ([`docs/JIRA_BUG_REPORTS.md`](../../../docs/JIRA_BUG_REPORTS.md) – `BR-01` až `BR-xx`)
 
@@ -26,9 +26,9 @@ Tento skill představuje ucelenou metodiku a automatizovaný nástroj pro zajiš
 ## 🏆 5 zlatých pravidel trasovatelnosti v projektu
 
 1. **Jednoznačné kanonické ID (`TC-xx-MODUL`):**  
-   Každý testovací případ má unikátní kód s dvoumístným číslem a kódem modulu (`TC-01-AUTH` až `TC-47-SEC`). Toto ID musí být uvedeno v prvním řádku docstringu testovací funkce a doporučeno i v jejím názvu.
+   Každý testovací případ má unikátní kód s dvou- či třímístným číslem a kódem modulu (`TC-01-AUTH` až `TC-120-NAV`, moduly `AUTH`, `CRS`, `ENR`, `LEC`, `NAV`, `PRF`, `SEC`). Toto ID musí být uvedeno v prvním řádku docstringu testovací funkce a doporučeno i v jejím názvu.
 2. **Konzistence Pytest markerů:**  
-   Každý test musí nést doménový marker odpovídající modulu (`@pytest.mark.auth`, `courses`, `enrollment`, `lecturer`, `profile`, `security`) a marker závažnosti odpovídající prioritě v `TEST_CASES.md` (`smoke` pro P1/Smoke, `regression` pro P2/P3).
+   Každý test musí nést doménový marker odpovídající modulu (`@pytest.mark.auth`, `courses`, `enrollment`, `lecturer`, `navigation`, `profile`, `security` — včetně složky `tests/navigation/` pro modul `NAV`) a marker závažnosti odpovídající prioritě v `TEST_CASES.md` (`smoke` pro P1/Smoke, `regression` pro P2/P3).
 3. **Striktní AAA struktura (Arrange, Act, Assert):**  
    Implementace testu musí být členěna do 3 bloků. Příprava dat využívá výhradně dynamický generátor [`utils.data_generator`](../../../utils/data_generator.py) pro zaručení idempotence.
 4. **Žádné osiřelé testy ani slepá místa:**  
@@ -132,7 +132,7 @@ Na konci odpovědi nabídne okamžité vygenerování šablony kódu pro doporu�
    ```bash
    python3 .agents/skills/traceability/scripts/scan_traceability.py --scaffold TC-13-AUTH
    ```
-3. Vygenerovaný kód slouží jako vstup pro skill `test_authoring` (implementace Page Object akcí, fixtures a autonomní odladění).
+3. Vygenerovaný kód slouží jako vstup pro skill `testcase-to-automation` (implementace Page Object akcí, fixtures a autonomní odladění).
 
 ### Scénář D: Sjednocení označení testů (Normalizace na TC-xx-MODUL)
 1. Spusťte `--fix-docstrings` pro zobrazení diffu.
@@ -141,11 +141,11 @@ Na konci odpovědi nabídne okamžité vygenerování šablony kódu pro doporu�
 4. Spusťte testovací sadu a ověřte, že všechny testy nadále procházejí (PASS).
 
 ### Scénář E: Škálování – Rozšíření aplikace o novou User Story nebo modul
-1. **Nová User Story:** Zapište ji do [`docs/požadavky_ust_podle_src.md`](../../../docs/požadavky_ust_podle_src.md) (např. `US-20: Dvoufaktorová autentizace`).
-2. **Okamžitá detekce:** Spuštěním `--matrix` skript ihned upozorní, že v katalogu chybí Test Casy pro `US-20`.
-3. **Doplnění test casu:** Do [`docs/TEST_CASES.md`](../../../docs/TEST_CASES.md) přidejte nový scénář (např. `TC-48-AUTH`).
-4. **Automatické zapojení:** Skript dynamicky zařadí `TC-48-AUTH` do `--missing` a přes `--scaffold TC-48-AUTH` okamžitě vygeneruje kód pro nový test.
-5. **Nový modul (např. Platby - PAY):** Skript dynamicky podporuje libovolné 3-4 písmenné kódy domén (např. `TC-49-PAY`) s automatickým odvozením markerů (`@pytest.mark.pay`) a cílové složky (`tests/pay/`).
+1. **Nová User Story:** Zapište ji do [`docs/požadavky_ust_podle_src.md`](../../../docs/požadavky_ust_podle_src.md) (např. `US-27: Dvoufaktorová autentizace`).
+2. **Okamžitá detekce:** Spuštěním `--matrix` skript ihned upozorní, že v katalogu chybí Test Casy pro `US-27`.
+3. **Doplnění test casu:** Do [`docs/TEST_CASES.md`](../../../docs/TEST_CASES.md) přidejte nový scénář (např. `TC-121-AUTH`).
+4. **Automatické zapojení:** Skript dynamicky zařadí `TC-121-AUTH` do `--missing` a přes `--scaffold TC-121-AUTH` okamžitě vygeneruje kód pro nový test.
+5. **Nový modul (např. Platby - PAY):** Skript dynamicky podporuje libovolné 3-4 písmenné kódy domén (např. `TC-122-PAY`) s automatickým odvozením markerů (`@pytest.mark.pay`) a cílové složky (`tests/pay/`).
 
 ---
 

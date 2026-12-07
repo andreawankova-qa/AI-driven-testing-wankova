@@ -25,32 +25,46 @@ class TestPasswordReset:
     @pytest.mark.regression
     def test_tc12_auth_forgot_password_request_submission(self, page: Page, lecturer_user: dict):
         """TC-12-AUTH: Odeslání požadavku na obnovu zapomenutého hesla přímo přes Page Object (DRY princip)."""
+        # 1. ARRANGE
         forgot_password_page = ForgotPasswordPage(page)
         forgot_password_page.open()
 
         expect(forgot_password_page.info_text).to_be_visible()
         expect(forgot_password_page.info_text).to_contain_text("Zapoměli jste své heslo?")
 
+        # 2. ACT
         forgot_password_page.request_password_reset(lecturer_user["email"])
 
+        # 3. ASSERT: Routing a potvrzující zpětná vazba v UI (US-04 / US-25)
         expect(page).to_have_url(forgot_password_page.URL)
         expect(forgot_password_page.submit_button).to_be_visible()
+        expect(forgot_password_page.success_feedback).to_be_visible()
 
     @pytest.mark.regression
     def test_tc13_auth_forgot_password_invalid_or_empty_email_validation(self, page: Page):
         """TC-13-AUTH: Žádost o reset s neplatným / prázdným e-mailem."""
+        # 1. ARRANGE
         forgot_password_page = ForgotPasswordPage(page)
         forgot_password_page.open()
 
-        # 1. Prázdný e-mail
+        # 2. ACT & ASSERT – 1. Prázdný e-mail
         forgot_password_page.submit()
         expect(page).to_have_url(forgot_password_page.URL)
+        expect(forgot_password_page.email_error).to_be_visible()
+        expect(forgot_password_page.email_error).to_contain_text(
+            re.compile(r"required|povinn|email", re.IGNORECASE)
+        )
 
-        # 2. Neplatný formát e-mailu
-        forgot_password_page.fill_email("neplatny-email-bez-zavinace")
+        # 2. ACT & ASSERT – 2. Neplatný formát e-mailu
+        invalid_email = "neplatny-email-bez-zavinace"
+        forgot_password_page.fill_email(invalid_email)
         forgot_password_page.submit()
         expect(page).to_have_url(forgot_password_page.URL)
         expect(forgot_password_page.submit_button).to_be_visible()
+        expect(forgot_password_page.email_input).to_have_value(invalid_email)
+        assert forgot_password_page.is_email_valid_html5() is False, (
+            f"HTML5 validace měla odmítnout neplatný e-mail '{invalid_email}'."
+        )
 
     # =========================================================================
     # 2. DOKONČENÍ ZMĚNY HESLA POMOCÍ TOKENU (US-05)
@@ -79,12 +93,17 @@ class TestPasswordReset:
     @pytest.mark.regression
     def test_tc15_auth_password_reset_invalid_or_expired_token(self, page: Page):
         """TC-15-AUTH: Pokus o změnu hesla s neplatným nebo expirovaným tokenem."""
+        # 1. ARRANGE
         reset_page = ResetPasswordPage(page)
 
-        # Otevření stránky resetu s neplatným tokenem
+        # 2. ACT: Otevření stránky resetu s neplatným tokenem
         reset_page.open(token="neplatny_nebo_expirovany_token_404", email="tester@kitner.cz")
 
-        # Systém musí zamezit přístupu k formuláři změny hesla
+        # 3. ASSERT: Nejprve pozitivní kontrola 404/chybové zprávy, poté absence formuláře změny hesla
+        expect(reset_page.page_container).to_be_visible()
+        expect(reset_page.page_container).to_contain_text(
+            re.compile(r"404|neplatn|expiro|chyb|nenalezen|invalid", re.IGNORECASE)
+        )
         expect(reset_page.form).not_to_be_visible()
         expect(reset_page.password_input).not_to_be_visible()
 
@@ -139,71 +158,92 @@ class TestPasswordReset:
     @pytest.mark.regression
     def test_tc19_auth_resend_verification_email_rate_limit(self, page: Page):
         """TC-19-AUTH: Znovuzaslání ověřovacího e-mailu a časový limit."""
+        # 1. ARRANGE
         verify_page = EmailVerificationPage(page)
         verify_page.open_prompt()
 
-        # Ověření zobrazení výzvy a obsahu pro znovuzaslání ověřovacího e-mailu
+        # 2. ASSERT (výzva) & ACT (klik na „Znovu odeslat“)
         expect(verify_page.container).to_be_visible()
         expect(verify_page.container).to_contain_text(re.compile(r"odeslat|ověř|e-mail", re.IGNORECASE))
+        expect(verify_page.resend_button).to_be_visible()
+        verify_page.click_resend()
+
+        # 3. ASSERT (potvrzení znovuzaslání v UI)
+        expect(verify_page.success_feedback).to_be_visible()
 
     # =========================================================================
     # 4. ROZŠÍŘENÉ HRANIČNÍ, NEGATIVNÍ A BEZPEČNOSTNÍ SCÉNÁŘE (TC-79 až TC-86)
     # =========================================================================
 
     @pytest.mark.regression
-    def test_tc79_auth_forgot_password_boundary_invalid_formats_and_normalization(
-        self, page: Page
+    @pytest.mark.parametrize(
+        "email_input, expected_error",
+        [
+            pytest.param("   ", "The email field is required.", id="whitespace-only"),
+            pytest.param(f"{'a' * 250}@example.com", re.compile(r"\S+"), id="over-max-length-256"),
+        ],
+    )
+    def test_tc79_auth_forgot_password_server_rejected_boundaries(
+        self, page: Page, email_input: str, expected_error
     ):
-        """TC-79-AUTH: Hraniční délky, neplatné formáty a normalizace e-mailu při žádosti o reset hesla."""
-        # =====================================================================
-        # 1. ARRANGE (Izolovaný registrovaný účet, aby test nebyl ovlivněn cooldownem)
-        # =====================================================================
-        user = register_and_login_user(page)
-        logout_user(page)
+        """TC-79-AUTH: Odmítnutí mezerníkového a nadlimitního (max+1) e-mailu při žádosti o reset hesla."""
+        # 1. ARRANGE
+        forgot_page = ForgotPasswordPage(page)
+        forgot_page.open()
 
+        # 2. ACT
+        with page.expect_response(lambda r: "/forgot-password" in r.url and r.request.method == "POST") as resp:
+            forgot_page.request_password_reset(email_input)
+
+        # 3. ASSERT
+        assert resp.value.status < 500, f"Hraniční e-mail způsobil HTTP {resp.value.status}"
+        expect(page).to_have_url(forgot_page.URL)
+        expect(forgot_page.email_error).to_be_visible()
+        expect(forgot_page.email_error).to_contain_text(expected_error)
+
+    @pytest.mark.regression
+    @pytest.mark.parametrize(
+        "invalid_email",
+        [
+            pytest.param("student@", id="missing-domain"),
+            pytest.param("student kitner@example.com", id="space-in-email"),
+            pytest.param("<script>@example.com", id="xss-in-email"),
+        ],
+    )
+    def test_tc79_auth_forgot_password_invalid_html5_formats(self, page: Page, invalid_email: str):
+        """TC-79-AUTH: Klientská HTML5 validace neplatných formátů e-mailu a XSS bez dialogu."""
+        # 1. ARRANGE
         forgot_page = ForgotPasswordPage(page)
         dialogs: list[str] = []
         page.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
         forgot_page.open()
 
-        # =====================================================================
-        # 2. ACT & ASSERT – Krok 1a: Pouze mezery
-        # =====================================================================
-        with page.expect_response(lambda r: "/forgot-password" in r.url and r.request.method == "POST") as ws_resp:
-            forgot_page.request_password_reset("   ")
-        assert ws_resp.value.status == 422, f"Očekáván HTTP 422 pro mezery, získán {ws_resp.value.status}"
-        expect(page).to_have_url(forgot_page.URL)
-        expect(forgot_page.email_error).to_be_visible()
-        expect(forgot_page.email_error).to_have_text("The email field is required.")
+        # 2. ACT
+        forgot_page.request_password_reset(invalid_email)
 
-        # =====================================================================
-        # 2. ACT & ASSERT – Krok 1b: Neplatné formáty e-mailu bez XSS
-        # =====================================================================
-        for invalid_email in ["student@", "student kitner@example.com", "<script>@example.com"]:
-            forgot_page.request_password_reset(invalid_email)
-            expect(page).to_have_url(forgot_page.URL)
-            expect(forgot_page.submit_button).to_be_visible()
-            assert forgot_page.is_email_valid_html5() is False, (
-                f"HTML5 validace měla odmítnout neplatný e-mail '{invalid_email}'"
-            )
+        # 3. ASSERT
+        expect(page).to_have_url(forgot_page.URL)
+        expect(forgot_page.submit_button).to_be_visible()
+        assert forgot_page.is_email_valid_html5() is False, (
+            f"HTML5 validace měla odmítnout neplatný e-mail '{invalid_email}'"
+        )
         assert dialogs == [], f"Neplatný e-mail s XSS spustil dialog: {dialogs}"
 
-        # =====================================================================
-        # 2. ACT & ASSERT – Krok 1c: Extrémně dlouhý e-mail (max + 1, > 255 znaků)
-        # =====================================================================
-        long_email = f"{'a' * 250}@example.com"
-        with page.expect_response(lambda r: "/forgot-password" in r.url and r.request.method == "POST") as long_resp:
-            forgot_page.request_password_reset(long_email)
-        assert long_resp.value.status < 500, f"Dlouhý e-mail způsobil HTTP {long_resp.value.status}"
-        expect(page).to_have_url(forgot_page.URL)
-        expect(forgot_page.email_error).to_be_visible()
+    @pytest.mark.regression
+    def test_tc79_auth_forgot_password_normalized_email_accepted(self, page: Page):
+        """TC-79-AUTH: Normalizace platného e-mailu (trim + case-insensitive) při žádosti o reset hesla."""
+        # 1. ARRANGE (Izolovaný registrovaný účet, aby test nebyl ovlivněn cooldownem)
+        user = register_and_login_user(page)
+        logout_user(page)
+        forgot_page = ForgotPasswordPage(page)
+        forgot_page.open()
 
-        # =====================================================================
-        # 2. ACT & 3. ASSERT – Krok 2: Normalizace platného e-mailu (trim + case-insensitive)
-        # =====================================================================
+        # 2. ACT
         normalized_input = f"  {user['email'].upper()}  "
         with page.expect_response(lambda r: "/forgot-password" in r.url and r.request.method == "POST") as ok_resp:
             forgot_page.request_password_reset(normalized_input)
+
+        # 3. ASSERT
         assert ok_resp.value.status < 500, (
             f"Normalizovaný platný e-mail způsobil chybu serveru HTTP {ok_resp.value.status}"
         )

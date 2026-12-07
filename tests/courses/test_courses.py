@@ -45,10 +45,14 @@ class TestCoursesCatalog:
         # Ověření zobrazení záhlaví a karet kurzů
         expect(courses_page.courses_header).to_be_visible()
         expect(courses_page.primary_course_card).to_be_visible()
-        expect(courses_page.course_cards).not_to_have_count(0)
+        expect(courses_page.course_card_items).not_to_have_count(0)
 
-        # Ověření přítomnosti výzvy k registraci pod katalogem pro nepřihlášeného
+        # Ověření přítomnosti výzvy k registraci pod katalogem pro nepřihlášeného (US-08 AK-5)
+        expect(page).to_have_url(courses_page.URL)
         expect(courses_page.navbar.login_link).to_be_visible()
+        expect(courses_page.guest_registration_prompt).to_be_visible()
+        expect(courses_page.guest_registration_link).to_be_visible()
+        expect(courses_page.guest_registration_link).to_have_attribute("href", "/register")
 
     @pytest.mark.regression
     def test_tc23_crs_course_card_attributes(self, page: Page):

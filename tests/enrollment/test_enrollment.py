@@ -102,6 +102,7 @@ class TestCourseEnrollment:
     @pytest.mark.regression
     def test_tc29_enr_invalid_ico_validation(self, page: Page):
         """TC-29-ENR: Zápis s neplatným IČO (chyba kontrolního součtu modulo 11)."""
+        # 1. ARRANGE
         course_detail = CourseDetailPage(page, course_id=1)
         course_detail.open()
         course_detail.click_first_enroll_button()
@@ -109,16 +110,28 @@ class TestCourseEnrollment:
         enrollment_page = EnrollmentPage(page)
         expect(enrollment_page.form).to_be_visible()
 
+        phone_value = "777123456"
         invalid_ico = generate_invalid_ico()
-        enrollment_page.fill_enrollment_form(phone="777123456", ico=invalid_ico)
+
+        # 2. ACT
+        enrollment_page.fill_enrollment_form(phone=phone_value, ico=invalid_ico)
         enrollment_page.submit()
 
-        # Uživatel zůstává na formuláři, objednávka není dokončena
+        # 3. ASSERT: Uživatel zůstává na formuláři s chybou IČO a zachovanými hodnotami
+        expect(page).to_have_url(re.compile(r".*/courses/\d+/register$"))
+        expect(enrollment_page.navbar.logout_button).to_be_visible()
         expect(enrollment_page.form).to_be_visible()
+        expect(enrollment_page.ico_error).to_be_visible()
+        expect(enrollment_page.ico_error).to_contain_text(
+            re.compile(r"ičo|ico|neplatn|platn|chyb|valid|číslic", re.IGNORECASE)
+        )
+        expect(enrollment_page.phone_input).to_have_value(phone_value)
+        expect(enrollment_page.ico_input).to_have_value(invalid_ico)
 
     @pytest.mark.regression
     def test_tc30_enr_short_phone_validation(self, page: Page):
         """TC-30-ENR: Zápis s neplatným telefonem (méně než 9 číslic)."""
+        # 1. ARRANGE
         course_detail = CourseDetailPage(page, course_id=1)
         course_detail.open()
         course_detail.click_first_enroll_button()
@@ -126,11 +139,23 @@ class TestCourseEnrollment:
         enrollment_page = EnrollmentPage(page)
         expect(enrollment_page.form).to_be_visible()
 
-        enrollment_page.fill_enrollment_form(phone="12345", ico=generate_valid_ico())
+        short_phone = "12345"
+        valid_ico = generate_valid_ico()
+
+        # 2. ACT
+        enrollment_page.fill_enrollment_form(phone=short_phone, ico=valid_ico)
         enrollment_page.submit()
 
-        # Formulář se neodešle a zůstává zobrazen
+        # 3. ASSERT: Formulář se neodešle, zobrazí se chyba telefonu a hodnoty zůstanou zachovány
+        expect(page).to_have_url(re.compile(r".*/courses/\d+/register$"))
+        expect(enrollment_page.navbar.logout_button).to_be_visible()
         expect(enrollment_page.form).to_be_visible()
+        expect(enrollment_page.phone_error).to_be_visible()
+        expect(enrollment_page.phone_error).to_contain_text(
+            re.compile(r"telefon|phone|číslic|délk|neplatn|platn|chyb|valid", re.IGNORECASE)
+        )
+        expect(enrollment_page.phone_input).to_have_value(short_phone)
+        expect(enrollment_page.ico_input).to_have_value(valid_ico)
 
     @pytest.mark.smoke
     def test_tc31_enr_my_courses_overview_display(self, page: Page):
@@ -325,11 +350,19 @@ class TestCourseEnrollmentBoundaries:
     """Hraniční, validační, souběhové a izolační testy pro zápis na kurz a Moje kurzy."""
 
     @pytest.mark.regression
-    def test_tc92_enr_phone_boundary_lengths(self, page: Page):
-        """TC-92-ENR: Hraniční délky telefonního čísla (prázdný vstup, mezery, min-1, min, nadměrná délka)."""
-        # 1. ARRANGE: Registrace izolovaného zákazníka a otevření formuláře volného běhu kurzu
+    @pytest.mark.parametrize(
+        "phone_value",
+        [
+            pytest.param("", id="empty"),
+            pytest.param("         ", id="whitespace"),
+            pytest.param("12345678", id="min-1-eight-digits"),
+            pytest.param("7" * 256, id="over-max-256"),
+        ],
+    )
+    def test_tc92_enr_phone_invalid_boundary_lengths(self, page: Page, phone_value: str):
+        """TC-92-ENR: Neplatné hraniční délky telefonního čísla jsou odmítnuty bez HTTP 500."""
+        # 1. ARRANGE
         register_and_login_user(page)
-
         course_detail = CourseDetailPage(page, course_id=1)
         available_iterations = course_detail.get_available_iterations(min_free_slots=1)
         assert available_iterations, "Kurz 1 nemá žádný volný běh pro TC-92-ENR."
@@ -347,33 +380,40 @@ class TestCourseEnrollmentBoundaries:
         enrollment_page.open(iteration_id)
         expect(enrollment_page.form).to_be_visible()
 
-        valid_ico = "25596641"
-        invalid_phones = [
-            "",
-            "         ",
-            "12345678",
-            "7" * 256,
-        ]
+        # 2. ACT
+        enrollment_page.fill_enrollment_form(phone=phone_value, ico="25596641")
+        enrollment_page.submit()
 
-        # 2. ACT & ASSERT (Negativní hraniční hodnoty): Neplatné délky musí být odmítnuty bez HTTP 500
-        for phone_value in invalid_phones:
-            enrollment_page.fill_enrollment_form(phone=phone_value, ico=valid_ico)
-            enrollment_page.submit()
+        # 3. ASSERT
+        expect(page).to_have_url(enrollment_page.get_url(iteration_id))
+        expect(enrollment_page.navbar.logout_button).to_be_visible()
+        expect(enrollment_page.form).to_be_visible()
+        expect(enrollment_page.phone_error).to_be_visible()
+        assert not enroll_server_errors, (
+            f"Backend vrátil chybu serveru HTTP {enroll_server_errors} pro telefon délky {len(phone_value)}."
+        )
 
-            expect(page).to_have_url(enrollment_page.get_url(iteration_id))
-            expect(enrollment_page.navbar.logout_button).to_be_visible()
-            expect(enrollment_page.form).to_be_visible()
-            expect(enrollment_page.phone_error).to_be_visible()
-            assert not enroll_server_errors, (
-                f"Backend vrátil chybu serveru HTTP {enroll_server_errors} pro telefon délky {len(phone_value)}."
-            )
+    @pytest.mark.regression
+    def test_tc92_enr_phone_exact_min_nine_digits_accepted(self, page: Page):
+        """TC-92-ENR: Platný 9místný telefon (přesná dolní hranice min = 9) projde a dokončí zápis."""
+        # 1. ARRANGE
+        register_and_login_user(page)
+        course_detail = CourseDetailPage(page, course_id=1)
+        available_iterations = course_detail.get_available_iterations(min_free_slots=1)
+        assert available_iterations, "Kurz 1 nemá žádný volný běh pro TC-92-ENR."
+        iteration_id = available_iterations[0]["id"]
 
-        # 3. ACT & ASSERT (Hraniční min = 9 číslic): Platný 9místný telefon projde a dokončí zápis
+        enrollment_page = EnrollmentPage(page)
+        enrollment_page.open(iteration_id)
+        expect(enrollment_page.form).to_be_visible()
+
+        # 2. ACT
         valid_min_phone = "777123456"
-        enrollment_page.fill_enrollment_form(phone=valid_min_phone, ico=valid_ico)
+        enrollment_page.fill_enrollment_form(phone=valid_min_phone, ico="25596641")
         expect(enrollment_page.phone_input).to_have_value(valid_min_phone)
         enrollment_page.submit()
 
+        # 3. ASSERT
         my_courses_page = MyCoursesPage(page)
         expect(page).to_have_url(my_courses_page.URL)
         expect(my_courses_page.navbar.logout_button).to_be_visible()
@@ -382,14 +422,22 @@ class TestCourseEnrollmentBoundaries:
         expect(my_courses_page.get_course_card(1)).to_be_visible()
 
     @pytest.mark.regression
-    def test_tc93_enr_ico_boundary_lengths_and_edge_cases(self, page: Page):
-        """TC-93-ENR: Hraniční délky a okrajové případy validace IČO (7/9 číslic, mezery, úvodní nuly, modulo 11)."""
-        # 1. ARRANGE: Registrace izolovaného zákazníka a výběr volných běhů kurzu
+    @pytest.mark.parametrize(
+        "invalid_ico",
+        [
+            pytest.param("2559664", id="seven-digits"),
+            pytest.param("255966410", id="nine-digits"),
+            pytest.param("2" * 256, id="over-max-256"),
+        ],
+    )
+    def test_tc93_enr_ico_invalid_boundary_lengths(self, page: Page, invalid_ico: str):
+        """TC-93-ENR: Neplatné hraniční délky IČO (7, 9, 256 číslic) jsou odmítnuty bez HTTP 500."""
+        # 1. ARRANGE
         register_and_login_user(page)
-
         course_detail = CourseDetailPage(page, course_id=1)
         available_iterations = course_detail.get_available_iterations(min_free_slots=1)
-        assert len(available_iterations) >= 3, "Kurz 1 nemá alespoň 3 volné běhy pro TC-93-ENR."
+        assert available_iterations, "Kurz 1 nemá žádný volný běh pro TC-93-ENR."
+        iteration_id = available_iterations[0]["id"]
 
         enroll_server_errors: list[int] = []
         page.on(
@@ -400,63 +448,97 @@ class TestCourseEnrollmentBoundaries:
         )
 
         enrollment_page = EnrollmentPage(page)
-        my_courses_page = MyCoursesPage(page)
-        profile_page = ProfilePage(page)
-        valid_phone = "777123456"
-
-        first_iter_id = available_iterations[0]["id"]
-        enrollment_page.open(first_iter_id)
+        enrollment_page.open(iteration_id)
         expect(enrollment_page.form).to_be_visible()
 
-        # 2. ACT & ASSERT (7 číslic, 9 číslic, 256 číslic): Odmítnutí validační chybou u IČO
-        for invalid_ico in ("2559664", "255966410", "2" * 256):
-            enrollment_page.fill_enrollment_form(phone=valid_phone, ico=invalid_ico)
-            enrollment_page.submit()
-
-            expect(page).to_have_url(enrollment_page.get_url(first_iter_id))
-            expect(enrollment_page.navbar.logout_button).to_be_visible()
-            expect(enrollment_page.form).to_be_visible()
-            expect(enrollment_page.ico_error).to_be_visible()
-            expect(enrollment_page.ico_error).to_have_text("Neplatné IČO")
-            assert not enroll_server_errors, f"Backend vrátil HTTP {enroll_server_errors} pro IČO délky {len(invalid_ico)}."
-
-        # 3. ACT & ASSERT (Pouze mezery): Po oříznutí se chová jako nepovinné prázdné pole
-        enrollment_page.fill_enrollment_form(phone=valid_phone, ico="        ")
+        # 2. ACT
+        enrollment_page.fill_enrollment_form(phone="777123456", ico=invalid_ico)
         enrollment_page.submit()
+
+        # 3. ASSERT
+        expect(page).to_have_url(enrollment_page.get_url(iteration_id))
+        expect(enrollment_page.navbar.logout_button).to_be_visible()
+        expect(enrollment_page.form).to_be_visible()
+        expect(enrollment_page.ico_error).to_be_visible()
+        expect(enrollment_page.ico_error).to_have_text("Neplatné IČO")
+        assert not enroll_server_errors, (
+            f"Backend vrátil HTTP {enroll_server_errors} pro IČO délky {len(invalid_ico)}."
+        )
+
+    @pytest.mark.regression
+    def test_tc93_enr_ico_whitespace_only_treated_as_optional(self, page: Page):
+        """TC-93-ENR: IČO složené pouze z mezer se po oříznutí chová jako nepovinné prázdné pole."""
+        # 1. ARRANGE
+        register_and_login_user(page)
+        course_detail = CourseDetailPage(page, course_id=1)
+        available_iterations = course_detail.get_available_iterations(min_free_slots=1)
+        assert available_iterations, "Kurz 1 nemá žádný volný běh pro TC-93-ENR."
+
+        enrollment_page = EnrollmentPage(page)
+        enrollment_page.open(available_iterations[0]["id"])
+        expect(enrollment_page.form).to_be_visible()
+
+        # 2. ACT
+        enrollment_page.fill_enrollment_form(phone="777123456", ico="        ")
+        enrollment_page.submit()
+
+        # 3. ASSERT
+        my_courses_page = MyCoursesPage(page)
         expect(page).to_have_url(my_courses_page.URL)
         expect(my_courses_page.navbar.logout_button).to_be_visible()
         expect(my_courses_page.section).to_be_visible()
 
-        # 4. ACT & ASSERT (Platné IČO s úvodními nulami 00216208): Projde a uloží se včetně nul
-        second_iter_id = available_iterations[1]["id"]
-        enrollment_page.open(second_iter_id)
+    @pytest.mark.regression
+    @pytest.mark.parametrize(
+        "valid_ico",
+        [
+            pytest.param("00216208", id="leading-zeros"),
+            pytest.param("27082440", id="mod11-check-zero"),
+        ],
+    )
+    def test_tc93_enr_ico_valid_edge_cases_persisted(self, page: Page, valid_ico: str):
+        """TC-93-ENR: Platné hraniční IČO (úvodní nuly, modulo 11 = 0) projde a uloží se do profilu."""
+        # 1. ARRANGE
+        register_and_login_user(page)
+        course_detail = CourseDetailPage(page, course_id=1)
+        available_iterations = course_detail.get_available_iterations(min_free_slots=1)
+        assert available_iterations, "Kurz 1 nemá žádný volný běh pro TC-93-ENR."
+
+        enrollment_page = EnrollmentPage(page)
+        my_courses_page = MyCoursesPage(page)
+        profile_page = ProfilePage(page)
+
+        enrollment_page.open(available_iterations[0]["id"])
         expect(enrollment_page.form).to_be_visible()
-        enrollment_page.fill_enrollment_form(phone=valid_phone, ico="00216208")
+
+        # 2. ACT
+        enrollment_page.fill_enrollment_form(phone="777123456", ico=valid_ico)
         enrollment_page.submit()
 
+        # 3. ASSERT
         expect(page).to_have_url(my_courses_page.URL)
         expect(my_courses_page.navbar.logout_button).to_be_visible()
         profile_page.open()
-        expect(profile_page.ico_input).to_have_value("00216208")
-
-        # 5. ACT & ASSERT (Platné IČO s modulo 11 = 1 -> kontrolní číslice 0: 27082440)
-        third_iter_id = available_iterations[2]["id"]
-        enrollment_page.open(third_iter_id)
-        expect(enrollment_page.form).to_be_visible()
-        enrollment_page.fill_enrollment_form(phone=valid_phone, ico="27082440")
-        enrollment_page.submit()
-
-        expect(page).to_have_url(my_courses_page.URL)
-        expect(my_courses_page.navbar.logout_button).to_be_visible()
-        profile_page.open()
-        expect(profile_page.ico_input).to_have_value("27082440")
+        expect(profile_page.ico_input).to_have_value(valid_ico)
 
     @pytest.mark.regression
-    def test_tc94_enr_invalid_formats_trimming_and_xss_inputs(self, page: Page):
-        """TC-94-ENR: Neplatné formáty, trimming a XSS/speciální znaky v polích telefon a IČO."""
-        # 1. ARRANGE: Registrace izolovaného zákazníka, sledování JS dialogů a otevření formuláře
+    @pytest.mark.parametrize(
+        "phone_value, ico_value, error_attr",
+        [
+            pytest.param("777abcdef", "25596641", "phone_error", id="phone-letters"),
+            pytest.param("++420777123456", "25596641", "phone_error", id="phone-double-plus"),
+            pytest.param("<script>alert(1)</script>", "25596641", "phone_error", id="phone-xss"),
+            pytest.param("777123456", "ABCDEFGH", "ico_error", id="ico-letters"),
+            pytest.param("777123456", "255 966 41", "ico_error", id="ico-inner-spaces"),
+            pytest.param("777123456", "<script>12345678</script>", "ico_error", id="ico-xss"),
+        ],
+    )
+    def test_tc94_enr_invalid_formats_and_xss_rejected(
+        self, page: Page, phone_value: str, ico_value: str, error_attr: str
+    ):
+        """TC-94-ENR: Neplatné formáty a XSS vstupy v polích telefon/IČO jsou odmítnuty bez dialogu."""
+        # 1. ARRANGE
         register_and_login_user(page)
-
         course_detail = CourseDetailPage(page, course_id=1)
         available_iterations = course_detail.get_available_iterations(min_free_slots=1)
         assert available_iterations, "Kurz 1 nemá žádný volný běh pro TC-94-ENR."
@@ -469,32 +551,35 @@ class TestCourseEnrollmentBoundaries:
         enrollment_page.open(iteration_id)
         expect(enrollment_page.form).to_be_visible()
 
-        # 2. ACT & ASSERT (Neplatné formáty a XSS v poli Telefon)
-        for bad_phone in ("777abcdef", "++420777123456", "<script>alert(1)</script>"):
-            enrollment_page.fill_enrollment_form(phone=bad_phone, ico="25596641")
-            enrollment_page.submit()
+        # 2. ACT
+        enrollment_page.fill_enrollment_form(phone=phone_value, ico=ico_value)
+        enrollment_page.submit()
 
-            expect(page).to_have_url(enrollment_page.get_url(iteration_id))
-            expect(enrollment_page.navbar.logout_button).to_be_visible()
-            expect(enrollment_page.form).to_be_visible()
-            expect(enrollment_page.phone_error).to_be_visible()
-            assert not triggered_dialogs, f"Spustil se neočekávaný XSS dialog: {triggered_dialogs}"
+        # 3. ASSERT
+        expect(page).to_have_url(enrollment_page.get_url(iteration_id))
+        expect(enrollment_page.navbar.logout_button).to_be_visible()
+        expect(enrollment_page.form).to_be_visible()
+        expect(getattr(enrollment_page, error_attr)).to_be_visible()
+        assert not triggered_dialogs, f"Spustil se neočekávaný XSS dialog: {triggered_dialogs}"
 
-        # 3. ACT & ASSERT (Neplatné formáty a XSS v poli IČO)
-        for bad_ico in ("ABCDEFGH", "255 966 41", "<script>12345678</script>"):
-            enrollment_page.fill_enrollment_form(phone="777123456", ico=bad_ico)
-            enrollment_page.submit()
+    @pytest.mark.regression
+    def test_tc94_enr_valid_phone_and_ico_trimming(self, page: Page):
+        """TC-94-ENR: Oříznutí úvodních a koncových mezer u platného telefonu a IČO při zápisu."""
+        # 1. ARRANGE
+        register_and_login_user(page)
+        course_detail = CourseDetailPage(page, course_id=1)
+        available_iterations = course_detail.get_available_iterations(min_free_slots=1)
+        assert available_iterations, "Kurz 1 nemá žádný volný běh pro TC-94-ENR."
 
-            expect(page).to_have_url(enrollment_page.get_url(iteration_id))
-            expect(enrollment_page.navbar.logout_button).to_be_visible()
-            expect(enrollment_page.form).to_be_visible()
-            expect(enrollment_page.ico_error).to_be_visible()
-            assert not triggered_dialogs, f"Spustil se neočekávaný XSS dialog: {triggered_dialogs}"
+        enrollment_page = EnrollmentPage(page)
+        enrollment_page.open(available_iterations[0]["id"])
+        expect(enrollment_page.form).to_be_visible()
 
-        # 4. ACT & ASSERT (Trimming úvodních/koncových mezer u platných hodnot)
+        # 2. ACT
         enrollment_page.fill_enrollment_form(phone="  +420777123456  ", ico="  25596641  ")
         enrollment_page.submit()
 
+        # 3. ASSERT
         my_courses_page = MyCoursesPage(page)
         expect(page).to_have_url(my_courses_page.URL)
         expect(my_courses_page.navbar.logout_button).to_be_visible()

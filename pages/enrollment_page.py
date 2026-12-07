@@ -8,13 +8,12 @@ class EnrollmentPage(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
-        self.title: Locator = page.get_by_test_id("registration_title")
         self.form: Locator = page.get_by_test_id("registration_form")
         self.ico_input: Locator = page.get_by_test_id("ico_input")
         self.ico_error: Locator = page.get_by_test_id("ico_error")
         self.phone_input: Locator = page.get_by_test_id("phone_input")
         self.phone_error: Locator = page.get_by_test_id("phone_error")
-        self.submit_button: Locator = page.get_by_test_id("registration_link")
+        self.submit_button: Locator = self.form.get_by_test_id("registration_link")
 
     def get_url(self, iteration_id: int) -> str:
         """Vrátí URL adresu registračního formuláře pro konkrétní běh kurzu."""

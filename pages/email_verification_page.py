@@ -1,3 +1,4 @@
+import re
 from playwright.sync_api import Page, Locator
 from pages.base_page import BasePage
 from config.settings import settings
@@ -11,7 +12,11 @@ class EmailVerificationPage(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
-        self.container: Locator = page.get_by_test_id("page_container")
+        self.container: Locator = self.page_container
+        self.resend_button: Locator = page.get_by_role(
+            "button",
+            name=re.compile(r"znovu odeslat|odeslat", re.IGNORECASE),
+        )
 
     def open_verification_link(self, token: str = None):
         """Otevře verifikační odkaz s tokenem."""
@@ -30,4 +35,9 @@ class EmailVerificationPage(BasePage):
     def open_prompt(self):
         """Otevře stránku s výzvou k ověření e-mailu."""
         self.navigate_to(self.PROMPT_URL)
+        return self
+
+    def click_resend(self):
+        """Klikne na tlačítko pro opětovné odeslání ověřovacího e-mailu."""
+        self.resend_button.click()
         return self

@@ -16,7 +16,6 @@ class ForgotPasswordPage(BasePage):
         self.email_error: Locator = page.get_by_test_id("email_input_errors")
         self.submit_button: Locator = page.get_by_test_id("submit_button")
         self.info_text: Locator = page.get_by_test_id("forget_password_p")
-        self.login_link: Locator = self.navbar.login_link
 
     def open(self):
         """Otevře stránku pro obnovení hesla."""

@@ -51,6 +51,21 @@ class _DeferredRouteGate:
             route.continue_()
         self._pending.clear()
 
+    def fulfill_error(
+        self,
+        status: int = 500,
+        body: str = '{"message": "Internal Server Error"}',
+    ) -> None:
+        """Uvolní všechny zadržené požadavky s chybovou HTTP odpovědí (např. HTTP 500)."""
+        self._released = True
+        for route in list(self._pending):
+            route.fulfill(
+                status=status,
+                content_type="application/json",
+                body=body,
+            )
+        self._pending.clear()
+
     def __exit__(self, exc_type, exc_val, exc_tb) -> None:
         self.release()
         self.page.unroute(self.url_pattern, self._handler)
@@ -210,29 +225,26 @@ class TestLoadingAndErrors:
 
     @pytest.mark.regression
     def test_tc64_nav_loading_indicator_replaced_by_error_state_on_server_error(self, page: Page):
-        """TC-64-NAV: Při chybě načtení (HTTP 500) indikátor 'Loading...' zmizí a je nahrazen chybovým stavem."""
-        # Arrange – simulace HTTP 500 při načítání katalogu kurzů
+        """TC-64-NAV: Přechod z indikátoru 'Loading...' do chybového stavu při chybě serveru (HTTP 500)."""
+        # Arrange – zadržení GET /api/courses pro deterministické ověření přechodu Loading... -> HTTP 500
         courses_page = CoursesPage(page)
 
-        def fail_courses_api(route: Route):
-            route.fulfill(
-                status=500,
-                content_type="application/json",
-                body='{"message": "Internal Server Error"}',
-            )
+        with _DeferredRouteGate(page, "**/api/courses") as gate:
+            # Act 1 – otevření /courses a zachycení aktivního stavu Loading...
+            with page.expect_request("**/api/courses"):
+                courses_page.navigate_dom_loaded(courses_page.URL)
 
-        page.route("**/api/courses", fail_courses_api)
+            # Assert 1 – během probíhajícího požadavku je zobrazen indikátor Loading...
+            expect(page).to_have_url(courses_page.URL)
+            expect(courses_page.loading_indicator).to_be_visible()
 
-        try:
-            # Act – otevření /courses při výpadku API
-            courses_page.open()
+            # Act 2 – dokončení zadrženého požadavku chybou HTTP 500
+            gate.fulfill_error(status=500)
 
-            # Assert – indikátor Loading... nezůstane viset a je nahrazen chybovým stavem v UI
+            # Assert 2 – indikátor Loading... zmizí a je nahrazen chybovým stavem v UI
             expect(page).to_have_url(courses_page.URL)
             expect(courses_page.loading_indicator).not_to_be_visible()
             expect(courses_page.error_feedback).to_be_visible()
-        finally:
-            page.unroute("**/api/courses", fail_courses_api)
 
     # ------------------------------------------------------------------
     # US-25: Chyby komunikace se serverem a zpětná vazba (TC-68, TC-69, TC-70)
@@ -404,54 +416,65 @@ class TestLoadingAndErrors:
             page.unroute(pattern, fail_enrollment)
 
     @pytest.mark.regression
-    def test_tc70_nav_unified_in_ui_feedback_after_successful_form_submissions(self, page: Page):
-        """TC-70-NAV: Jednotná uživatelská zpětná vazba v rozhraní (DOM) po úspěšném odeslání formulářů bez window.alert()."""
-        # Arrange – nový zákazník pro test profilu a zápisu na kurz + sledování nativních dialogů
-        new_user = register_and_login_user(page)
+    def test_tc70_nav_unified_in_ui_feedback_profile_update(self, page: Page):
+        """TC-70-NAV: Jednotná uživatelská zpětná vazba v DOM po uložení profilu bez window.alert()."""
+        # Arrange
+        register_and_login_user(page)
         dialogs: list[tuple[str, str]] = []
         page.on("dialog", lambda d: (dialogs.append((d.type, d.message)), d.accept()))
-
         profile_page = ProfilePage(page)
         home_page = HomePage(page)
-        forgot_password_page = ForgotPasswordPage(page)
 
-        # Act 1 – úspěšná aktualizace profilu
+        # Act
         profile_page.open()
         expect(profile_page.form).to_be_visible()
         profile_page.update_profile(phone="777123456", ico=generate_valid_ico())
 
-        # Assert 1 – po přesměrování na /home musí být v DOM jednotná potvrzovací zpětná vazba bez window.alert()
+        # Assert
         expect(page).to_have_url(home_page.URL)
         expect(home_page.navbar.logout_button).to_be_visible()
         expect(home_page.welcome_section).to_be_visible()
         expect(home_page.success_feedback).to_be_visible()
         assert not dialogs, f"Neočekávaný nativní dialog po uložení profilu: {dialogs}"
 
-        # Act 2 – úspěšný zápis na volný běh kurzu
+    @pytest.mark.regression
+    def test_tc70_nav_unified_in_ui_feedback_course_enrollment(self, page: Page):
+        """TC-70-NAV: Jednotná uživatelská zpětná vazba v DOM po zápisu na kurz bez window.alert()."""
+        # Arrange
+        register_and_login_user(page)
+        dialogs: list[tuple[str, str]] = []
+        page.on("dialog", lambda d: (dialogs.append((d.type, d.message)), d.accept()))
+
         course_detail_page = CourseDetailPage(page, course_id=1)
         available_iterations = course_detail_page.get_available_iterations(min_free_slots=1)
         assert available_iterations, "Pro test TC-70-NAV nebyl nalezen žádný volný běh kurzu č. 1."
         iteration_id = available_iterations[0]["id"]
 
+        # Act
         enrollment_page = EnrollmentPage(page)
         enrollment_page.open(iteration_id)
         enrollment_page.fill_enrollment_form(phone="777123456", ico=generate_valid_ico())
         enrollment_page.submit()
 
-        # Assert 2 – potvrzení v DOM bez blokujícího window.alert()
+        # Assert
         my_courses_page = MyCoursesPage(page)
         expect(page).to_have_url(my_courses_page.URL)
         expect(my_courses_page.success_feedback).to_be_visible()
         assert not dialogs, f"Zápis na kurz použil nativní blokující dialog místo DOM zpětné vazby: {dialogs}"
 
-        # Act 3 – odeslání žádosti o obnovu hesla pro nepřihlášeného uživatele
-        my_courses_page.navbar.click_logout()
-        expect(my_courses_page.navbar.login_link).to_be_visible()
+    @pytest.mark.regression
+    def test_tc70_nav_unified_in_ui_feedback_forgot_password(self, page: Page, test_user: dict):
+        """TC-70-NAV: Jednotná uživatelská zpětná vazba v DOM po žádosti o obnovu hesla bez window.alert()."""
+        # Arrange
+        dialogs: list[tuple[str, str]] = []
+        page.on("dialog", lambda d: (dialogs.append((d.type, d.message)), d.accept()))
+        forgot_password_page = ForgotPasswordPage(page)
 
+        # Act
         forgot_password_page.open()
-        forgot_password_page.request_password_reset(new_user["email"])
+        forgot_password_page.request_password_reset(test_user["email"])
 
-        # Assert 3 – jednotná potvrzovací zpětná vazba v DOM bez window.alert()
+        # Assert
         expect(page).to_have_url(forgot_password_page.URL)
         expect(forgot_password_page.success_feedback).to_be_visible()
         assert not dialogs, f"Obnova hesla použila nativní blokující dialog: {dialogs}"

@@ -12,8 +12,6 @@ class ResetPasswordPage(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
         # Nativní Playwright lokátory s prioritou get_by_test_id
-        self.page_container: Locator = page.get_by_test_id("page_container")
-        self.section: Locator = page.get_by_test_id("reset_password_section")
         self.form: Locator = page.get_by_test_id("reset_password_form")
         self.email_input: Locator = page.get_by_test_id("email_input")
         self.password_input: Locator = page.get_by_test_id("password_input")
@@ -21,9 +19,7 @@ class ResetPasswordPage(BasePage):
         self.submit_button: Locator = page.get_by_test_id("submit_button")
 
         # Chybová a stavová hlášení
-        self.email_error: Locator = page.get_by_test_id("email_input_errors")
         self.password_error: Locator = page.get_by_test_id("password_input_errors")
-        self.status_message: Locator = page.get_by_test_id("status_message")
         self.error_message: Locator = page.get_by_test_id("error_message")
 
     def open(self, token: str = None, email: str = None):

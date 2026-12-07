@@ -9,7 +9,6 @@ class CoursesPage(BasePage):
     """Page Object reprezentující stránku přehledu kurzů po přihlášení."""
 
     URL = f"{settings.BASE_URL}/courses"
-    CREATE_URL = f"{settings.BASE_URL}/courses/create"
 
     def __init__(self, page: Page):
         super().__init__(page)
@@ -20,22 +19,14 @@ class CoursesPage(BasePage):
         # Výzva k registraci pod katalogem pro nepřihlášeného návštěvníka
         self.guest_registration_prompt: Locator = self.courses_section.get_by_text("Máte zájem o naše kurzy?")
         self.guest_registration_link: Locator = self.courses_section.get_by_role("link", name="Zaregistrujte se zde")
-        # Formulář pro tvorbu kurzu (lektorská práva)
-        self.course_form: Locator = page.get_by_test_id("course_form")
-        self.course_name_input: Locator = page.get_by_test_id("course_name_input")
         # Karty kurzů a jejich atributy (nativní get_by_test_id s regulárním výrazem)
-        self.course_cards: Locator = page.get_by_test_id(re.compile(r"^course_"))
         self.course_card_items: Locator = page.get_by_test_id(re.compile(r"^course_\d+$"))
         self.primary_course_card: Locator = page.get_by_test_id("course_1")
         self.course_names: Locator = page.get_by_test_id("course_name")
         self.course_descriptions: Locator = page.get_by_test_id("course_description")
-        self.course_prices: Locator = page.get_by_test_id("course_price")
-        self.course_capacities: Locator = page.get_by_test_id("course_capacity")
-        self.course_images: Locator = page.get_by_test_id("course_image")
         # Delegace na sdílenou komponentu Navbar
         self.logout_button: Locator = self.navbar.logout_button
         self.login_link: Locator = self.navbar.login_link
-        self.courses_link: Locator = self.navbar.courses_link
 
     def open(self):
         """Otevře stránku kurzů přímo."""
@@ -65,10 +56,6 @@ class CoursesPage(BasePage):
     def is_logged_in(self) -> bool:
         """Ověří, zda je uživatel přihlášen podle přítomnosti tlačítka Odhlásit se."""
         return self.navbar.is_logged_in()
-
-    def get_course_card(self, course_id: int = 1) -> Locator:
-        """Vrátí lokátor konkrétní karty kurzu podle ID (bez použití indexu)."""
-        return self.page.get_by_test_id(f"course_{course_id}")
 
     def get_course_card_by_name(self, course_name: str) -> Locator:
         """Vrátí lokátor karty kurzu podle unikátního názvu kurzu (bez indexů)."""

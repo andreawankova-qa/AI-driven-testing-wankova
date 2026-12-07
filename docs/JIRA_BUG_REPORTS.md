@@ -300,6 +300,12 @@ Pokud však uživatel otevře odkaz pro dokončení resetu hesla s tokenem (nap�
 
 ---
 
+#### ⚙️ Předpoklady (Preconditions)
+1. Testovací prostředí `http://testovani.kitner.cz` je dostupné.
+2. V systému existuje registrovaný uživatelský účet (např. `tester@kitner.cz`), pro který je otevírán odkaz pro dokončení obnovy hesla s parametrem `token`.
+
+---
+
 #### 👣 Kroky k reprodukci (Steps to Reproduce)
 1. Otevři v prohlížeči URL: `http://testovani.kitner.cz/reset-password?token=platny_token_123&email=tester@kitner.cz`.
 2. Počkej na dokončení načtení sítě (`networkidle`).
@@ -321,6 +327,13 @@ Pokud však uživatel otevře odkaz pro dokončení resetu hesla s tokenem (nap�
 
 ---
 
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Uživatelé, kteří zapomněli heslo, nemohou dokončit jeho obnovu a zůstávají bez přístupu ke svému účtu i zakoupeným kurzům bez manuálního zásahu administrátora.
+* **Bezpečnostní klasifikace:** Zásadní selhání procesu obnovy účtu (Account Recovery / `US-05`).
+* **Dopad na testování:** Blokuje automatizované testy `TC-14-AUTH`, `TC-16-AUTH`, `TC-82-AUTH`, `TC-83-AUTH` a `TC-84-AUTH` v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py).
+
+---
+
 #### 💻 Technický důkaz (Failure Log)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-03_20261124_1322.png`
 
@@ -338,6 +351,13 @@ E   - waiting for get_by_test_id("password_input")
 #### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
 1. Do Vue routeru implementovat komponentu formuláře nového hesla pro trasu `/reset-password`.
 2. Propojit formulář s backendovým koncovým bodem pro uložení nového hesla.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
 
 ---
 
@@ -395,6 +415,13 @@ V aplikaci však validační logika na klientské straně vyhodnocuje i prázdn�
 
 ---
 
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Zcela znemožňuje nezávaznou registraci na kurzy všem soukromým osobám a studentům bez IČO, což přímo vede ke ztrátě přihlášek a konverzí.
+* **Bezpečnostní klasifikace:** Nejde o bezpečnostní zranitelnost; jde o závažnou vadu klientské validační a byznysové logiky (`US-11 AK-3`).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-28-ENR` v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py).
+
+---
+
 #### 💻 Technický důkaz (Failure Log)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-04_20261124_1322.png`
 
@@ -417,6 +444,13 @@ if (ico && ico.trim() !== "") {
     // spustit validaci modulo 11
 }
 ```
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
 
 ---
 

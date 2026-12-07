@@ -24,7 +24,7 @@ class ProfilePage(BasePage):
         self.phone_error: Locator = self.phone_label.locator("span")
         self.ico_input: Locator = page.get_by_test_id("profile_ico_input")
         self.phone_input: Locator = page.get_by_test_id("profile_phone_input")
-        self.save_button: Locator = page.get_by_test_id("registration_link")
+        self.save_button: Locator = self.form.get_by_test_id("registration_link")
 
     def open(self):
         """Otevře profil přímo přes URL."""

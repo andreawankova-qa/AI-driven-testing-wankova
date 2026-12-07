@@ -12,12 +12,8 @@ from config.settings import settings
 class NotFoundPage(BasePage):
     """Page Object pro ověření ošetření neexistujících URL adres (404)."""
 
-    NOT_FOUND_URL = f"{settings.BASE_URL}/neexistujici-stranka-404"
-    NESTED_NOT_FOUND_URL = f"{settings.BASE_URL}/courses/999999/neexistuje"
-
     def __init__(self, page: Page):
         super().__init__(page)
-        self.page_container: Locator = page.get_by_test_id("page_container")
         self.not_found_message: Locator = page.get_by_text(
             re.compile(r"404|nenalezen|neexistuj|not found", re.IGNORECASE)
         )
@@ -37,14 +33,6 @@ class NotFoundPage(BasePage):
         normalized_path = path if path.startswith("/") else f"/{path}"
         response = self.page.goto(f"{settings.BASE_URL}{normalized_path}", wait_until="networkidle")
         return response.status if response is not None else None
-
-    def has_horizontal_overflow(self) -> bool:
-        """Ověří, zda obsah stránky nepřetéká horizontálně za šířku viewportu."""
-        return bool(
-            self.page.evaluate(
-                "() => document.documentElement.scrollWidth > window.innerWidth + 1"
-            )
-        )
 
     def has_injected_xss_elements(self) -> bool:
         """Zkontroluje, zda DOM obsahuje aktivní injektovaný XSS prvek z URL payloadu."""

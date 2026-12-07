@@ -17,11 +17,3 @@ class HomePage(BasePage):
         """Otevře domovskou stránku přímo."""
         self.navigate_to(self.URL)
         return self
-
-    def has_horizontal_overflow(self) -> bool:
-        """Vrátí True, pokud stránka horizontálně přetéká šířku viewportu."""
-        return bool(
-            self.page.evaluate(
-                "document.documentElement.scrollWidth > document.documentElement.clientWidth"
-            )
-        )

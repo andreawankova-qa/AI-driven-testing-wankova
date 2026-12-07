@@ -105,11 +105,12 @@ class TestLecturerCourseManagement:
     @pytest.mark.regression
     def test_tc33_lec_reject_invalid_aspect_ratio_image(self, page: Page):
         """TC-33-LEC: Odmítnutí náhledového obrázku s nevyhovujícím poměrem stran."""
+        # 1. ARRANGE
         login_lecturer(page)
-
         create_page = CreateCoursePage(page)
         create_page.open()
 
+        # 2. ACT
         create_page.fill_course_form(
             name="Kurz s chybným poměrem",
             description="Testovací popis",
@@ -119,26 +120,43 @@ class TestLecturerCourseManagement:
         )
         create_page.submit()
 
-        # Podle US-13 má systém zůstat na formuláři s chybou
+        # 3. ASSERT: Podle US-13 má systém zůstat na formuláři s validační hláškou
+        expect(page).to_have_url(create_page.URL)
+        expect(create_page.navbar.logout_button).to_be_visible()
         expect(create_page.form).to_be_visible()
+        expect(create_page.validation_message).to_be_visible()
+        expect(create_page.validation_message).to_contain_text(
+            re.compile(r"poměr|16:9|obráz|formát|neplatn|chyba|valid", re.IGNORECASE)
+        )
 
     @pytest.mark.regression
     def test_tc34_lec_validation_required_fields_and_numeric_values(self, page: Page):
         """TC-34-LEC: Validace povinných polí a číselné kapacity/ceny kurzu."""
+        # 1. ARRANGE
         login_lecturer(page)
-
         create_page = CreateCoursePage(page)
         create_page.open()
 
-        # Odeslání s prázdnými poli
+        # 2. ACT & ASSERT – Odeslání s prázdnými poli
         create_page.submit()
+        expect(page).to_have_url(create_page.URL)
+        expect(create_page.navbar.logout_button).to_be_visible()
         expect(create_page.form).to_be_visible()
+        expect(create_page.validation_message).to_be_visible()
+        expect(create_page.validation_message).to_contain_text(
+            re.compile(r"povinn|chyba|neplatn|valid", re.IGNORECASE)
+        )
 
-        # Pokus o nečíselné / záporné hodnoty
+        # 2. ACT & ASSERT – Pokus o nečíselné / záporné hodnoty
         create_page.capacity_input.fill("-5")
         create_page.price_input.fill("zdarma")
         create_page.submit()
+        expect(page).to_have_url(create_page.URL)
         expect(create_page.form).to_be_visible()
+        expect(create_page.validation_message).to_be_visible()
+        expect(create_page.validation_message).to_contain_text(
+            re.compile(r"záporn|kladn|čísl|neplatn|chyba|valid", re.IGNORECASE)
+        )
 
     @pytest.mark.regression
     def test_tc35_lec_create_course_iteration_by_lecturer(self, page: Page):
@@ -170,17 +188,24 @@ class TestLecturerCourseManagement:
     @pytest.mark.regression
     def test_tc36_lec_validation_iteration_required_fields(self, page: Page):
         """TC-36-LEC: Validace povinných polí při vypsání termínu."""
+        # 1. ARRANGE
         login_lecturer(page)
         create_iter_page = CreateIterationPage(page)
         create_iter_page.open(course_id=1)
 
         expect(create_iter_page.form).to_be_visible()
 
-        # Pokus o odeslání prázdného formuláře
+        # 2. ACT: Pokus o odeslání prázdného formuláře
         create_iter_page.submit()
 
-        # Dle US-14 AK-3 má systém zůstat na formuláři s validační chybou
+        # 3. ASSERT: Dle US-14 AK-3 má systém zůstat na formuláři s validační chybou
+        expect(page).to_have_url(create_iter_page.URL_PATTERN)
+        expect(create_iter_page.navbar.logout_button).to_be_visible()
         expect(create_iter_page.form).to_be_visible()
+        expect(create_iter_page.validation_message).to_be_visible()
+        expect(create_iter_page.validation_message).to_contain_text(
+            re.compile(r"povinn|chyba|neplatn|valid|datum|čas", re.IGNORECASE)
+        )
 
 
     @pytest.mark.smoke
@@ -319,11 +344,21 @@ class TestLecturerCourseManagement:
         expect(participants_page.section).to_be_visible()
         expect(participants_page.header_title).to_have_text("Seznam přihlášených")
         expect(participants_page.rows).to_have_count(0)
-        expect(participants_page.table_body_rows).to_have_count(0)
         expect(participants_page.empty_state_message).to_be_visible()
 
     @pytest.mark.regression
-    def test_tc98_lec_course_boundary_lengths_and_numeric_limits(self, page: Page):
+    @pytest.mark.parametrize(
+        "name, description, capacity, price",
+        [
+            pytest.param("   ", "   ", "", "", id="whitespace-and-empty"),
+            pytest.param("BVA Test Kurz", "Validní popis kurzu", "0", "-1", id="zero-capacity-negative-price"),
+            pytest.param("BVA Test Kurz", "Validní popis kurzu", "10.5", "0", id="decimal-capacity-zero-price"),
+            pytest.param("A" * 260, "B" * 10000, "1", "0", id="extreme-lengths-260-10000"),
+        ],
+    )
+    def test_tc98_lec_course_boundary_lengths_and_numeric_limits(
+        self, page: Page, name: str, description: str, capacity: str, price: str
+    ):
         """TC-98-LEC: Hraniční délky, prázdné vstupy a limity kapacity/ceny kurzu."""
         # 1. ARRANGE: Přihlášení lektora a otevření formuláře pro vytvoření kurzu
         courses_page = login_lecturer(page)
@@ -334,49 +369,23 @@ class TestLecturerCourseManagement:
             lambda r: server_errors.append((r.status, r.url)) if r.status >= 500 else None,
         )
 
-        # 2. ACT & ASSERT – Scénář A: Prázdné vstupy a vstupy složené pouze z mezer
+        # 2. ACT
         create_page.open()
         expect(create_page.form).to_be_visible()
-        create_page.fill_course_form(name="   ", description="   ", capacity="", price="")
+        create_page.fill_course_form(
+            name=name,
+            description=description,
+            capacity=capacity,
+            price=price,
+        )
         create_page.submit()
 
+        # 3. ASSERT
         expect(page).to_have_url(create_page.URL)
         expect(courses_page.navbar.logout_button).to_be_visible()
         expect(create_page.form).to_be_visible()
         expect(create_page.validation_message).to_be_visible()
-
-        # Scénář B & C: BVA kapacity (0, 10.5) a záporné ceny (-1)
-        create_page.fill_course_form(
-            name="BVA Test Kurz",
-            description="Validní popis kurzu",
-            capacity="0",
-            price="-1",
-        )
-        create_page.submit()
-        expect(page).to_have_url(create_page.URL)
-        expect(create_page.validation_message).to_be_visible()
-
-        create_page.fill_course_form(
-            name="BVA Test Kurz",
-            description="Validní popis kurzu",
-            capacity="10.5",
-            price="0",
-        )
-        create_page.submit()
-        expect(page).to_have_url(create_page.URL)
-        expect(create_page.validation_message).to_be_visible()
-
-        # Scénář D: Extrémní délky (název 260 znaků, popis 10 000 znaků) s platnou kapacitou 1 a cenou 0
-        create_page.fill_course_form(
-            name="A" * 260,
-            description="B" * 10000,
-            capacity="1",
-            price="0",
-        )
-        create_page.submit()
-        expect(page).to_have_url(create_page.URL)
-        expect(create_page.validation_message).to_be_visible()
-        assert not server_errors, f"Server vrátil chybu 500 při extrémní délce textu: {server_errors}"
+        assert not server_errors, f"Server vrátil chybu 500 při hraničním vstupu kurzu: {server_errors}"
 
     @pytest.mark.regression
     def test_tc99_lec_image_aspect_ratio_tolerance_and_invalid_format(self, page: Page, tmp_path: Path):

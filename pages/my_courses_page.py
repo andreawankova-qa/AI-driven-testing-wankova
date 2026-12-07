@@ -18,7 +18,6 @@ class MyCoursesPage(BasePage):
         # Karta zapsaného kurzu a její atributy
         self.course_cards: Locator = page.get_by_test_id(re.compile(r"^course_\d+$"))
         self.primary_course_card: Locator = page.get_by_test_id("course_1")
-        self.course_info: Locator = page.get_by_test_id("course_info")
         self.course_name: Locator = page.get_by_test_id("course_name")
         self.course_description: Locator = page.get_by_test_id("course_description")
         self.course_price: Locator = page.get_by_test_id("course_price")
@@ -30,10 +29,6 @@ class MyCoursesPage(BasePage):
         self.date_time_to: Locator = page.get_by_test_id("date_time_to")
         self.day_information: Locator = page.get_by_test_id("day_information")
         self.place_information: Locator = page.get_by_test_id("place_information")
-
-        # Tlačítko pro přechod na detail kurzu
-        self.course_buttons: Locator = page.get_by_test_id("course_buttons")
-        self.detail_button: Locator = self.course_buttons.get_by_test_id("registration_link")
 
     def open(self):
         """Otevře sekci Moje kurzy přímo."""

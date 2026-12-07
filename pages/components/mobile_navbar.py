@@ -17,8 +17,6 @@ class MobileNavbarComponent(NavbarComponent):
 
     def __init__(self, page: Page):
         super().__init__(page)
-        self.inner_container: Locator = self.container.get_by_test_id("navigation_container")
-        self.kitner_link: Locator = self.container.get_by_test_id("navigation_home_link")
         self.links_container: Locator = self.container.get_by_test_id("navigation_links_div")
         self.hamburger_menu: Locator = self.container.get_by_test_id("hamburger_menu")
         # Pro nepřihlášeného návštěvníka má odkaz na katalog text "Kurzy"

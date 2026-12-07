@@ -89,7 +89,7 @@ Veškerý kód musí striktně patřit do jedné z 9 definovaných vrstev (žád
    ```
    Chybu v testu (*Test Bug*) oprav. Při chybě v aplikaci (*Product Bug*) postupuj dle sekce 10.
 4. **Ochrana kódu:** Nemazat ani nepřepisovat existující funkční testy bez výslovného souhlasu.
-5. **Aktualizace QA přehledu (Sub-agent):** Po každé dokončené změně ve složce `tests/` nebo `pages/` spusť sub-agenta `test-assertions-tracker` pro aktualizaci přehledu [docs/test_assertions_dashboard.html](docs/test_assertions_dashboard.html) a ověření zápisu v [docs/run.log](docs/run.log).
+5. **Aktualizace QA přehledu (Hook & Sub-agent):** Automatický `PostToolUse` hook `sync-test-assertions-html` (`.agents/hooks/sync_test_assertions_html.py`) po úpravách v `tests/` či `pages/` nebo po běhu `pytest` synchronizuje [docs/test_assertions_dashboard.html](docs/test_assertions_dashboard.html) a log [docs/run.log](docs/run.log) automaticky. Sub-agent `test-assertions-tracker` slouží k vyžádanému přegenerování, kontrole konzistence dashboardu a vypracování shrnutí pro testera.
 
 ---
 

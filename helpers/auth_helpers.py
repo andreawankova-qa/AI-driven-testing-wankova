@@ -47,10 +47,12 @@ def register_and_login_user(page: Page, user: dict = None) -> dict:
 
 
 def logout_user(page: Page) -> CoursesPage:
-    """Provede bezpečné odhlášení uživatele přes navigační lištu."""
+    """Provede bezpečné odhlášení uživatele přes navigační lištu včetně dokončení POST /logout."""
     courses_page = CoursesPage(page)
     if courses_page.is_logged_in():
-        courses_page.logout()
+        with page.expect_response(lambda r: "/logout" in r.url and r.request.method == "POST"):
+            courses_page.logout()
+        page.wait_for_load_state("networkidle")
     expect(courses_page.navbar.logout_button).not_to_be_visible()
     expect(courses_page.navbar.login_link).to_be_visible()
     return courses_page

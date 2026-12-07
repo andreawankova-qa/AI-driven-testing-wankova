@@ -18,7 +18,7 @@ class CreateCoursePage(BasePage):
         self.capacity_input: Locator = page.get_by_test_id("course_capacity_input")
         self.price_input: Locator = page.get_by_test_id("course_price_input")
         self.file_input: Locator = page.get_by_test_id("course_file_input")
-        self.submit_button: Locator = page.get_by_test_id("registration_link")
+        self.submit_button: Locator = self.form.get_by_test_id("registration_link")
         self.validation_message: Locator = self.form.get_by_text(
             re.compile(
                 r"povinn|chyba|neplatn|valid|poměr|16:9|formát|velikost|délk|záporn|kladn",

@@ -19,7 +19,6 @@ class RegisterPage(BasePage):
         # Tlačítka a formulář
         self.register_button: Locator = page.get_by_test_id("register_button")
         self.register_form: Locator = page.get_by_test_id("register_form")
-        self.heading: Locator = page.get_by_test_id("register_text")
 
         # Validační chybové zprávy
         self.name_error: Locator = page.get_by_test_id("name_input_errors")

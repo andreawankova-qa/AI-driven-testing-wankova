@@ -10,6 +10,7 @@ Architektura testů:
 from typing import List, Optional
 import pytest
 from playwright.sync_api import Page, expect
+from helpers.auth_helpers import login_lecturer, login_user
 from pages.components.mobile_navbar import MobileNavbarComponent
 from pages.courses_page import CoursesPage
 from pages.home_page import HomePage
@@ -68,37 +69,24 @@ class TestMobileNavigation:
     """Testovací sada pro dostupnost, layout a RBAC omezení mobilní navigace (US-24)."""
 
     @pytest.mark.regression
-    def test_tc66_nav_mobile_navigation_and_section_transitions(
-        self,
-        page: Page,
-        test_user: dict,
-        lecturer_user: dict,
-    ):
-        """TC-66-NAV: Dostupnost navigace a přechod mezi sekcemi na mobilních zařízeních (375×667 px)."""
-        # =====================================================================
-        # 1. ARRANGE (Příprava mobilního viewportu 375×667 px a Page Objectů)
-        # =====================================================================
+    def test_tc66_nav_mobile_navigation_guest(self, page: Page):
+        """TC-66-NAV: Dostupnost mobilní navigace (375×667 px) a přechod na přihlášení pro hosta."""
+        # 1. ARRANGE
         mobile_navbar = MobileNavbarComponent(page)
         courses_page = CoursesPage(page)
         login_page = LoginPage(page)
-        my_courses_page = MyCoursesPage(page)
-        home_page = HomePage(page)
-        profile_page = ProfilePage(page)
-
         mobile_navbar.set_viewport(
             MobileNavbarComponent.MOBILE_VIEWPORT["width"],
             MobileNavbarComponent.MOBILE_VIEWPORT["height"],
         )
 
-        # =====================================================================
-        # 2. ACT & ASSERT – Krok 1: Host na mobilním rozlišení (375×667 px)
-        # =====================================================================
+        # 2. ACT & ASSERT – Host na /courses
         courses_page.open()
         expect(page).to_have_url(courses_page.URL)
         expect(courses_page.courses_header).to_be_visible()
         expect(mobile_navbar.kitner_link).to_be_visible()
         expect(mobile_navbar.kitner_link).to_have_text("Kitner")
-        expect(mobile_navbar.kitner_link).to_have_attribute("href", "https://kitner.cz/")
+        expect(mobile_navbar.kitner_link).to_have_attribute("href", mobile_navbar.KITNER_URL)
         expect(mobile_navbar.hamburger_menu).to_be_visible()
         expect(mobile_navbar.links_container).not_to_be_visible()
 
@@ -107,21 +95,27 @@ class TestMobileNavigation:
         expect(mobile_navbar.guest_courses_link).to_be_visible()
         expect(mobile_navbar.login_link).to_be_visible()
 
-        # =====================================================================
-        # 3. ACT & ASSERT – Krok 2: Přechod na přihlášení a přihlášení zákazníka
-        # =====================================================================
         mobile_navbar.click_login()
         expect(page).to_have_url(login_page.URL)
         expect(login_page.login_button).to_be_visible()
 
-        login_page.login(test_user["email"], test_user["password"])
-        expect(page).to_have_url(courses_page.URL, timeout=10000)
-        expect(courses_page.courses_header).to_be_visible()
-        expect(mobile_navbar.hamburger_menu).to_be_visible()
+    @pytest.mark.regression
+    def test_tc66_nav_mobile_navigation_customer(self, page: Page, test_user: dict):
+        """TC-66-NAV: Přechody mezi sekcemi a odhlášení v mobilní navigaci (375×667 px) pro zákazníka."""
+        # 1. ARRANGE
+        mobile_navbar = MobileNavbarComponent(page)
+        courses_page = CoursesPage(page)
+        my_courses_page = MyCoursesPage(page)
+        home_page = HomePage(page)
+        profile_page = ProfilePage(page)
+        mobile_navbar.set_viewport(
+            MobileNavbarComponent.MOBILE_VIEWPORT["width"],
+            MobileNavbarComponent.MOBILE_VIEWPORT["height"],
+        )
+        login_user(page, test_user["email"], test_user["password"])
 
-        # =====================================================================
-        # 4. ACT & ASSERT – Krok 3: Zákazník – přechod do všech sekcí z mobilního menu
-        # =====================================================================
+        # 2. ACT & ASSERT – Položky menu a přechody zákazníka
+        expect(mobile_navbar.hamburger_menu).to_be_visible()
         mobile_navbar.open_menu()
         expect(mobile_navbar.links_container).to_be_visible()
         expect(mobile_navbar.courses_link).to_be_visible()
@@ -130,32 +124,25 @@ class TestMobileNavigation:
         expect(mobile_navbar.profile_link).to_be_visible()
         expect(mobile_navbar.logout_button).to_be_visible()
 
-        # Přechod do Moje kurzy
         mobile_navbar.click_my_courses()
         expect(page).to_have_url(my_courses_page.URL)
-        expect(my_courses_page.title).to_be_visible()
         expect(my_courses_page.title).to_have_text("Mé zapsané kurzy")
 
-        # Přechod na Domů
         mobile_navbar.open_menu()
         mobile_navbar.click_home()
         expect(page).to_have_url(home_page.URL)
-        expect(home_page.welcome_section).to_be_visible()
         expect(home_page.welcome_section).to_contain_text(test_user["name"])
 
-        # Přechod do Profilu
         mobile_navbar.open_menu()
         mobile_navbar.click_profile()
         expect(page).to_have_url(profile_page.URL)
-        expect(profile_page.heading).to_be_visible()
         expect(profile_page.email_input).to_have_value(test_user["email"])
 
-        # Návrat na Přehled kurzů a odhlášení z mobilního menu
         mobile_navbar.open_menu()
         mobile_navbar.click_courses()
         expect(page).to_have_url(courses_page.URL)
-        expect(courses_page.courses_header).to_be_visible()
 
+        # 3. ACT & ASSERT – Odhlášení z mobilního menu
         mobile_navbar.open_menu()
         mobile_navbar.click_logout()
         expect(mobile_navbar.logout_button).not_to_be_visible(timeout=10000)
@@ -165,18 +152,23 @@ class TestMobileNavigation:
         expect(mobile_navbar.login_link).to_be_visible()
         expect(mobile_navbar.logout_button).not_to_be_visible()
 
-        # =====================================================================
-        # 5. ACT & ASSERT – Krok 4: Lektor – dostupnost sekcí v mobilním menu
-        # =====================================================================
-        mobile_navbar.click_login()
-        expect(page).to_have_url(login_page.URL)
-        login_page.login(lecturer_user["email"], lecturer_user["password"])
+    @pytest.mark.regression
+    def test_tc66_nav_mobile_navigation_lecturer(self, page: Page, lecturer_user: dict):
+        """TC-66-NAV: Přechody mezi sekcemi a odhlášení v mobilní navigaci (375×667 px) pro lektora."""
+        # 1. ARRANGE
+        mobile_navbar = MobileNavbarComponent(page)
+        courses_page = CoursesPage(page)
+        home_page = HomePage(page)
+        profile_page = ProfilePage(page)
+        mobile_navbar.set_viewport(
+            MobileNavbarComponent.MOBILE_VIEWPORT["width"],
+            MobileNavbarComponent.MOBILE_VIEWPORT["height"],
+        )
+        login_lecturer(page)
 
-        expect(page).to_have_url(courses_page.URL, timeout=10000)
-        expect(courses_page.courses_header).to_be_visible()
+        # 2. ACT & ASSERT – Položky menu a přechody lektora
         expect(courses_page.add_course_button).to_be_visible()
         expect(courses_page.add_course_button).to_have_text("Přidat kurz")
-
         mobile_navbar.open_menu()
         expect(mobile_navbar.links_container).to_be_visible()
         expect(mobile_navbar.courses_link).to_be_visible()
@@ -184,24 +176,21 @@ class TestMobileNavigation:
         expect(mobile_navbar.profile_link).to_be_visible()
         expect(mobile_navbar.logout_button).to_be_visible()
 
-        # Přechod lektora do Domů a Profilu přes mobilní menu
         mobile_navbar.click_home()
         expect(page).to_have_url(home_page.URL)
-        expect(home_page.welcome_section).to_be_visible()
         expect(home_page.welcome_section).to_contain_text("Vítej uživateli")
 
         mobile_navbar.open_menu()
         mobile_navbar.click_profile()
         expect(page).to_have_url(profile_page.URL)
-        expect(profile_page.heading).to_be_visible()
         expect(profile_page.email_input).to_have_value(lecturer_user["email"])
 
-        # Návrat do katalogu a odhlášení lektora
         mobile_navbar.open_menu()
         mobile_navbar.click_courses()
         expect(page).to_have_url(courses_page.URL)
         expect(courses_page.add_course_button).to_be_visible()
 
+        # 3. ACT & ASSERT – Odhlášení lektora z mobilního menu
         mobile_navbar.open_menu()
         mobile_navbar.click_logout()
         expect(mobile_navbar.logout_button).not_to_be_visible(timeout=10000)

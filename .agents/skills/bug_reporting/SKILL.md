@@ -76,9 +76,9 @@ Před založením nového `BR-XX` agent aktivuje skill `bug_verification` a poku
 ## 2. 🗺️ Doménové mapování a trasovatelnost
 
 Vazby agent vyhledá v [domain_mapping.md](./references/domain_mapping.md):
-1. **Modul & Komponenta:** `AUTH`, `CRS`, `ENR`, `LEC`, `PRF` nebo `SEC`.
-2. **Vázané User Stories:** Odkaz do [docs/požadavky_ust_podle_src.md](../../../docs/požadavky_ust_podle_src.md) (např. `US-18`, lze i více).
-3. **Související Test Case:** Kód z [docs/TEST_CASES.md](../../../docs/TEST_CASES.md) a cesta k testu (pokud test neexistuje: `Zatím nepokryto`).
+1. **Modul & Komponenta:** `AUTH`, `CRS`, `ENR`, `LEC`, `NAV`, `PRF` nebo `SEC` (včetně markeru `navigation` a složky `tests/navigation/`).
+2. **Vázané User Stories:** Odkaz do [docs/požadavky_ust_podle_src.md](../../../docs/požadavky_ust_podle_src.md) (26 US: `US-01` až `US-26`, např. `US-18`, lze i více).
+3. **Související Test Case:** Kód z [docs/TEST_CASES.md](../../../docs/TEST_CASES.md) (120 TC: `TC-01-AUTH` až `TC-120-NAV`) a cesta k testu (pokud test neexistuje: `Zatím nepokryto`).
 4. **Inspekce kódu testu:** Z fází *Arrange* a *Act* v `tests/` zrekonstruuje číslované **Kroky k reprodukci**.
 
 ---

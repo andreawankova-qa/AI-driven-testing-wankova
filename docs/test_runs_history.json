@@ -341,5 +341,77 @@
       "tests/profile/test_profile.py::TestUserProfileAndDashboard::test_tc39_prf_personalized_welcome_dashboard[chromium]": "passed",
       "tests/profile/test_profile.py::TestUserProfileAndDashboard::test_tc40_prf_display_and_update_profile[chromium]": "passed"
     }
+  },
+  {
+    "timestamp": "2026-12-07 10:12:29",
+    "source": "reports/html/report.html",
+    "counts": {
+      "passed": 32,
+      "failed": 6,
+      "xfailed": 0,
+      "xpassed": 0,
+      "skipped": 0,
+      "error": 0
+    },
+    "total": 38,
+    "results": {
+      "tests/auth/test_login.py::TestLogin::test_tc06_auth_successful_login_variants[chromium-standard-click]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc09_auth_login_email_case_and_whitespace_tolerance[chromium-uppercase-email]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc06_auth_lecturer_successful_login_and_rights[chromium]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc06_auth_title_and_password_masking[chromium]": "failed",
+      "tests/auth/test_login.py::TestLogin::test_tc06_auth_form_ui_elements_state[chromium]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc76_auth_login_boundary_server_rejected_inputs[chromium-whitespace-only]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc76_auth_login_invalid_html5_email_formats[chromium-missing-at]": "passed",
+      "tests/auth/test_password_reset.py::TestPasswordReset::test_tc12_auth_forgot_password_request_submission[chromium]": "failed",
+      "tests/auth/test_password_reset.py::TestPasswordReset::test_tc13_auth_forgot_password_invalid_or_empty_email_validation[chromium]": "passed",
+      "tests/auth/test_password_reset.py::TestPasswordReset::test_tc19_auth_resend_verification_email_rate_limit[chromium]": "failed",
+      "tests/auth/test_register.py::TestRegistration::test_tc01_auth_successful_registration_and_password_masking[chromium]": "passed",
+      "tests/auth/test_register.py::TestRegistration::test_tc01_auth_register_page_navigation_links[chromium]": "passed",
+      "tests/auth/test_register.py::TestRegistration::test_tc04_auth_registration_required_fields_validation[chromium]": "passed",
+      "tests/auth/test_register.py::TestRegistration::test_tc04_auth_registration_short_password[chromium]": "passed",
+      "tests/auth/test_register.py::TestRegistration::test_tc04_auth_registration_invalid_email_format[chromium]": "passed",
+      "tests/auth/test_register.py::TestRegistration::test_tc01_auth_registration_and_subsequent_login_with_enter_key[chromium]": "passed",
+      "tests/auth/test_register.py::TestRegistration::test_tc05_auth_email_normalization_on_registration[chromium]": "failed",
+      "tests/auth/test_register.py::TestRegistration::test_tc73_auth_registration_invalid_boundary_lengths_and_whitespace[chromium-whitespace-only]": "passed",
+      "tests/auth/test_register.py::TestRegistration::test_tc73_auth_registration_exact_min_password_length_accepted[chromium]": "passed",
+      "tests/courses/test_courses.py::TestCoursesCatalog::test_tc22_crs_catalog_display_for_guest[chromium]": "passed",
+      "tests/courses/test_courses.py::TestCoursesCatalog::test_tc26_crs_indication_when_capacity_full_or_unauthenticated[chromium]": "passed",
+      "tests/enrollment/test_enrollment.py::TestCourseEnrollment::test_tc29_enr_invalid_ico_validation[chromium]": "passed",
+      "tests/enrollment/test_enrollment.py::TestCourseEnrollment::test_tc30_enr_short_phone_validation[chromium]": "passed",
+      "tests/lecturer/test_lecturer.py::TestLecturerCourseManagement::test_tc55_lec_empty_participants_list_state[chromium]": "failed",
+      "tests/navigation/test_loading_and_errors.py::TestLoadingAndErrors::test_tc64_nav_loading_indicator_disappears_on_empty_my_courses[chromium]": "passed",
+      "tests/navigation/test_loading_and_errors.py::TestLoadingAndErrors::test_tc64_nav_loading_indicator_replaced_by_error_state_on_server_error[chromium]": "failed",
+      "tests/navigation/test_mobile_navigation.py::TestMobileNavigation::test_tc66_nav_mobile_navigation_guest[chromium]": "passed",
+      "tests/navigation/test_mobile_navigation.py::TestMobileNavigation::test_tc66_nav_mobile_navigation_customer[chromium]": "passed",
+      "tests/navigation/test_mobile_navigation.py::TestMobileNavigation::test_tc66_nav_mobile_navigation_lecturer[chromium]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc06_auth_successful_login_variants[chromium-enter-key]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc09_auth_login_email_case_and_whitespace_tolerance[chromium-padded-whitespace]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc76_auth_login_boundary_server_rejected_inputs[chromium-missing-password]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc76_auth_login_invalid_html5_email_formats[chromium-space-in-email]": "passed",
+      "tests/auth/test_register.py::TestRegistration::test_tc73_auth_registration_invalid_boundary_lengths_and_whitespace[chromium-over-max-length-256]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc76_auth_login_boundary_server_rejected_inputs[chromium-missing-email]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc76_auth_login_invalid_html5_email_formats[chromium-xss-in-email]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc76_auth_login_boundary_server_rejected_inputs[chromium-over-max-length-300]": "passed",
+      "tests/auth/test_login.py::TestLogin::test_tc76_auth_login_boundary_server_rejected_inputs[chromium-padded-password-not-trimmed]": "passed"
+    }
+  },
+  {
+    "timestamp": "2026-12-07 10:17:26",
+    "source": "reports/html/report.html",
+    "counts": {
+      "passed": 3,
+      "failed": 1,
+      "xfailed": 0,
+      "xpassed": 0,
+      "skipped": 0,
+      "error": 0
+    },
+    "total": 4,
+    "results": {
+      "tests/auth/test_logout.py::TestLogoutAndSession::test_tc11_auth_login_and_logout_lifecycle[chromium]": "failed",
+      "tests/navigation/test_mobile_navigation.py::TestMobileNavigation::test_tc66_nav_mobile_navigation_guest[chromium]": "passed",
+      "tests/navigation/test_mobile_navigation.py::TestMobileNavigation::test_tc66_nav_mobile_navigation_customer[chromium]": "passed",
+      "tests/navigation/test_mobile_navigation.py::TestMobileNavigation::test_tc66_nav_mobile_navigation_lecturer[chromium]": "passed"
+    }
   }
 ]

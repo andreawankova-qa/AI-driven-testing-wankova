@@ -19,7 +19,7 @@ Funguje na principu **Maker vs. Checker**: Auditor pouze diagnostikuje a reportu
 ## 🔒 Závazná pravidla auditora (Read-Only Mandate)
 
 1. 🛑 **ABSOLUTNÍ ZÁKAZ ÚPRAV KÓDU:**
-   - Auditor nesmí volat nástroje pro modifikaci (`write_to_file`, `replace_file_content`, `multi_replace_file_content`).
+   - Auditor nesmí volat nástroje pro modifikaci (`write_file`, `edit_file`, ani případné starší aliasy `write_to_file`, `replace_file_content`, `multi_replace_file_content`, `delete_file`).
    - Přísný zákaz používat přepínače pro automatické opravy (např. `--fix` nebo `--apply` u skenerů).
    - Pokud je nalezena chyba, auditor ji **pouze popíše a navrhne řešení**, úpravy však neprovádí.
 2. 🎯 **Nestrannost a nulové předpoklady:**

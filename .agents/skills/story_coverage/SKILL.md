@@ -16,9 +16,9 @@ Tento skill slouží k vygenerování opakovatelného a přehledného HTML repor
 ## 🎯 Zdroje dat
 
 Skript analyzuje 4 klíčové zdroje v projektu:
-1. **Byznysové požadavky:** `docs/požadavky_ust_podle_src.md` (User Stories `US-01` až `US-19` a jejich akceptační kritéria).
-2. **Katalog testovacích případů:** `docs/TEST_CASES.md` (Přiřazení Test Casů k User Stories a pokrytá AK).
-3. **Kód automatizovaných testů:** `tests/**/*.py` (Reálně implementované testy a markery).
+1. **Byznysové požadavky:** `docs/požadavky_ust_podle_src.md` (26 User Stories: `US-01` až `US-26` a jejich akceptační kritéria).
+2. **Katalog testovacích případů:** `docs/TEST_CASES.md` (120 Test Casů: `TC-01-AUTH` až `TC-120-NAV`, přiřazení k User Stories a pokrytá AK).
+3. **Kód automatizovaných testů:** `tests/**/*.py` (Reálně implementované testy a doménové markery `auth`, `courses`, `enrollment`, `lecturer`, `navigation` / `NAV` v `tests/navigation/`, `profile`, `security`).
 4. **Centrální registr defektů:** `docs/JIRA_BUG_REPORTS.md` (Evidované chyby `BR-xx` v aplikaci).
 
 ---

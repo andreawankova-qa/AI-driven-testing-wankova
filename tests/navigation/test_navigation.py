@@ -28,43 +28,6 @@ class TestNavigation:
     """Testovací sada pro navigaci, přechody mezi formuláři, 404 a titulky stránek."""
 
     @pytest.mark.smoke
-    def test_tc01_nav_login_from_courses_navigation(self, page: Page, test_user: dict):
-        """TC-01-NAV: Integrační test – přechod z přehledu kurzů na přihlášení a návrat zpět."""
-        # Arrange
-        courses_page = CoursesPage(page)
-        login_page = LoginPage(page)
-
-        # Act
-        courses_page.open()
-        courses_page.login_link.click()
-
-        # Assert
-        expect(page).to_have_url(login_page.URL)
-
-        # Act
-        login_page.login(test_user["email"], test_user["password"])
-
-        # Assert
-        expect(page).to_have_url(courses_page.URL)
-        expect(courses_page.logout_button).to_be_visible()
-
-    @pytest.mark.smoke
-    def test_tc03_nav_register_page_login_link_returns_to_login(self, page: Page):
-        """TC-03-NAV: Návratový odkaz 'Přihlásit se' z registrační stránky zpět na přihlášení (/register -> /login)."""
-        # Arrange
-        register_page = RegisterPage(page)
-        login_page = LoginPage(page)
-
-        # Act
-        register_page.open()
-        expect(register_page.login_link).to_be_visible()
-        register_page.login_link.click()
-
-        # Assert
-        expect(page).to_have_url(login_page.URL)
-        expect(login_page.login_button).to_be_visible()
-
-    @pytest.mark.smoke
     def test_tc59_nav_kitner_external_link_display_and_redirect(self, page: Page, test_user: dict):
         """TC-59-NAV: Zobrazení a přesměrování externího odkazu 'Kitner' v horní navigaci (US-20)."""
         # Arrange

@@ -79,28 +79,68 @@ class TestUserProfileAndDashboard:
         expect(profile_page.phone_input).to_have_value(valid_phone)
 
     @pytest.mark.regression
-    def test_tc41_prf_ico_and_phone_validation_in_profile(self, page: Page, setup_logged_in_user):
-        """TC-41-PRF: Validace formátu IČO a telefonu v profilu."""
+    @pytest.mark.parametrize(
+        "ico_val, phone_val, error_attr, expected_error",
+        [
+            pytest.param(
+                None,
+                "777123456",
+                "ico_error",
+                re.compile(r"ičo|ico|neplatn|platn|chyb|valid|číslic", re.IGNORECASE),
+                id="invalid-ico",
+            ),
+            pytest.param(
+                "25596641",
+                "123",
+                "phone_error",
+                re.compile(r"telefon|phone|neplatn|platn|chyb|valid|číslic|délk", re.IGNORECASE),
+                id="short-phone",
+            ),
+        ],
+    )
+    def test_tc41_prf_ico_and_phone_validation_in_profile(
+        self, page: Page, setup_logged_in_user, ico_val, phone_val: str, error_attr: str, expected_error
+    ):
+        """TC-41-PRF: Validace formátu IČO a telefonu v profilu (izolované ověření obou polí)."""
+        # 1. ARRANGE
         profile_page = ProfilePage(page)
         profile_page.open()
+        target_ico = generate_invalid_ico() if ico_val is None else ico_val
 
-        invalid_ico = generate_invalid_ico()
-        profile_page.update_profile(ico=invalid_ico, phone="123")
+        # 2. ACT
+        profile_page.update_profile(ico=target_ico, phone=phone_val)
 
-        # Formulář zůstává zobrazen
+        # 3. ASSERT: Formulář zůstává na /profile se zobrazenou chybou u dotčeného pole a zachovanými hodnotami
+        expect(page).to_have_url(profile_page.URL)
+        expect(profile_page.navbar.logout_button).to_be_visible()
         expect(profile_page.form).to_be_visible()
+        error_locator = getattr(profile_page, error_attr)
+        expect(error_locator).to_be_visible()
+        expect(error_locator).to_contain_text(expected_error)
+        expect(profile_page.ico_input).to_have_value(target_ico)
+        expect(profile_page.phone_input).to_have_value(phone_val)
 
     @pytest.mark.regression
     def test_tc42_prf_duplicate_email_change_rejected(
         self, page: Page, test_user: dict, lecturer_user: dict, setup_logged_in_user
     ):
         """TC-42-PRF: Pokus o změnu e-mailu na již obsazenou adresu je odmítnut."""
+        # 1. ARRANGE
         profile_page = ProfilePage(page)
         profile_page.open()
 
-        # Pokus o nastavení e-mailu existujícího lektora
+        # 2. ACT: Pokus o nastavení e-mailu existujícího lektora
         profile_page.email_input.fill(lecturer_user["email"])
         profile_page.save_button.click()
+
+        # 3. ASSERT: Zůstává na /profile s chybou duplicitního e-mailu a e-mail nebyl přepsán
+        expect(page).to_have_url(profile_page.URL)
+        expect(profile_page.navbar.logout_button).to_be_visible()
+        expect(profile_page.form).to_be_visible()
+        expect(profile_page.email_error).to_be_visible()
+        expect(profile_page.email_error).to_contain_text(
+            re.compile(r"email|e-mail|taken|exist|obsazen|již|neplatn|chyb", re.IGNORECASE)
+        )
 
         # Znovunačtení profilu ověří, že e-mail nebyl přepsán na cizí adresu
         profile_page.open()
