@@ -117,22 +117,76 @@ class TestCoursesCatalog:
     @pytest.mark.regression
     def test_tc26_crs_indication_when_capacity_full_or_unauthenticated(self, page: Page, test_user: dict):
         """TC-26-CRS: Zamezení registrace a indikace plně obsazeného běhu i výzva pro nepřihlášeného."""
-        course_detail = CourseDetailPage(page, course_id=1)
+        # 1. ARRANGE: Vytvoření izolovaného kurzu s kapacitou 1 a 1 běhu zaplněného na 1/1
+        courses_page = login_lecturer(page)
+        unique_suffix = uuid.uuid4().hex[:8]
+        course_name = f"AUTOTEST TC26 Full {unique_suffix}"
 
-        # 1. Krok: Nepřihlášený návštěvník nemá tlačítko přímého zápisu, ale výzvu k přihlášení/registraci
+        create_course_page = CreateCoursePage(page)
+        create_course_page.open()
+        create_course_page.fill_course_form(
+            name=course_name,
+            description="Izolovaný kurz pro test plné kapacity TC-26-CRS",
+            capacity="1",
+            price="1200",
+            file_path=IMAGE_16_9,
+        )
+        create_course_page.submit()
+        expect(courses_page.courses_header).to_be_visible()
+
+        course_id = courses_page.find_course_id_by_name(course_name)
+        course_detail = CourseDetailPage(page, course_id=course_id)
+        create_iter_page = CreateIterationPage(page)
+
+        create_iter_page.open(course_id=course_id)
+        create_iter_page.fill_iteration_form(
+            start_date="2026-12-01",
+            end_date="2026-12-05",
+            day="Pondělí",
+            time="18:00",
+            location="Online",
+        )
+        with page.expect_response(
+            lambda r: "/api/courses" in r.url and r.request.method == "POST"
+        ):
+            create_iter_page.submit()
+        expect(course_detail.container).to_be_visible()
+
+        iteration_id = course_detail.get_iterations()[0]["id"]
+        logout_user(page)
+
+        # Zaplnění běhu prvním zákazníkem na plnou kapacitu 1/1
+        register_and_login_user(page)
+        enrollment_page = EnrollmentPage(page)
+        my_courses_page = MyCoursesPage(page)
+        page.on("dialog", lambda dialog: dialog.accept())
+
+        enrollment_page.open(iteration_id)
+        enrollment_page.fill_enrollment_form(phone="+420777111222", ico=generate_valid_ico())
+        with page.expect_response(
+            lambda r: f"/api/courses/enroll/{iteration_id}" in r.url and r.request.method == "POST"
+        ):
+            enrollment_page.submit()
+        expect(page).to_have_url(my_courses_page.URL)
+        logout_user(page)
+
+        # 2. ACT & ASSERT (Krok 1): Nepřihlášený návštěvník vidí výzvu k registraci a nemá tlačítko zápisu
         course_detail.open()
+        full_iteration = course_detail.get_iteration(1)
+        expect(page).to_have_url(course_detail.URL)
+        expect(course_detail.navbar.login_link).to_be_visible()
         expect(course_detail.guest_registration_prompt).to_be_visible()
+        expect(full_iteration).to_be_visible()
+        expect(course_detail.get_iteration_enroll_button(full_iteration)).not_to_be_visible()
 
-        # 2. Krok: Přihlášený zákazník na detailu kurzu – ověření plně obsazeného termínu
+        # 3. ACT & ASSERT (Krok 2): Přihlášený zákazník na detailu kurzu vidí plný běh (1/1) bez tlačítka registrace
         login_user(page, test_user["email"], test_user["password"])
         course_detail.open()
-
-        # Vyhledání běhu s plně obsazenou kapacitou (např. 12/12)
-        expect(course_detail.full_iteration).to_be_visible()
-        expect(course_detail.full_iteration).to_contain_text(re.compile(r"Kapacita:\s*12/12"))
-
-        # Zamezení registrace: plně obsazený běh nemá tlačítko pro registraci
-        expect(course_detail.full_iteration.get_by_test_id("registration_link")).not_to_be_visible()
+        expect(page).to_have_url(course_detail.URL)
+        expect(course_detail.navbar.logout_button).to_be_visible()
+        expect(full_iteration).to_be_visible()
+        expect(full_iteration).to_contain_text(re.compile(r"Kapacita:\s*1/1"))
+        expect(course_detail.get_iteration_enroll_button(full_iteration)).not_to_be_visible()
 
     @pytest.mark.regression
     def test_tc89_crs_hide_registration_prompt_and_boundary_prices_in_catalog(
@@ -175,15 +229,6 @@ class TestCoursesCatalog:
         expect(courses_page.get_card_price(zero_card)).to_have_text("Cena: 0 Kč")
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-09 / TC-90-CRS, souvisí s BR-13): Při zadání neexistujícího ID kurzu "
-            "/courses/999999 vrátí API HTTP 404, ale React komponenta detailu kurzu spadne na "
-            "TypeError (Cannot read properties of null reading 'uploaded_file') a zobrazí prázdnou "
-            "stránku bez 404 hlášení a návratového odkazu do katalogu."
-        ),
-        strict=True,
-    )
     def test_tc90_crs_course_detail_boundary_and_negative_states(
         self, page: Page, test_user: dict
     ):
@@ -212,14 +257,6 @@ class TestCoursesCatalog:
         expect(not_found_page.return_link).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-10 AK-3 / TC-91-CRS): Přímý pokus o zápis na plně obsazený běh "
-            "přes URL /courses/{id}/register není backendem zamítnut – POST /api/courses/enroll/{id} "
-            "vrací HTTP 200 a vytváří zápis nad kapacitu (2/1) místo odmítnutí a hlášení o plné kapacitě."
-        ),
-        strict=True,
-    )
     def test_tc91_crs_boundary_last_slot_and_direct_full_enrollment_block(self, page: Page):
         """TC-91-CRS: Hraniční kapacita (poslední volné místo) a zamezení přímého zápisu na plný běh přes URL."""
         # 1. ARRANGE: Izolovaný kurz s kapacitou 1 a 2 běhy (Běh A: 0/1 = poslední volné místo, Běh B: 1/1 = plný)

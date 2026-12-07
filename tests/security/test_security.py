@@ -23,6 +23,7 @@ from pages.my_courses_page import MyCoursesPage
 from pages.create_course_page import CreateCoursePage
 from pages.course_detail_page import CourseDetailPage
 from pages.courses_page import CoursesPage
+from pages.enrollment_page import EnrollmentPage
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
 from pages.register_page import RegisterPage
@@ -53,83 +54,218 @@ class TestSecurityAndAuthorization:
         expect(my_courses_page.navbar.login_link).to_be_visible()
 
     @pytest.mark.smoke
-    @pytest.mark.xfail(
-        reason="BR-01: Aplikace v rozporu s US-18 nezabezpečuje /courses/create před rolí Zákazník",
-        strict=True,
-    )
-    def test_tc44_sec_customer_cannot_access_lecturer_operations(self, page: Page, test_user: dict):
+    def test_tc44_sec_customer_cannot_access_lecturer_operations(
+        self, page: Page, context: BrowserContext, test_user: dict
+    ):
         """TC-44-SEC: Zákaz lektorských operací pro uživatele v roli zákazníka."""
+        # Arrange: Přihlášení uživatele v roli zákazníka a získání CSRF tokenu
         login_user(page, test_user["email"], test_user["password"])
-
+        courses_page = CoursesPage(page)
         create_course_page = CreateCoursePage(page)
+
+        cookies = {c["name"]: c["value"] for c in context.cookies()}
+        xsrf_token = unquote(cookies.get("XSRF-TOKEN", ""))
+
+        # Act 1 (API): Pokus o přímé vytvoření kurzu přes POST /api/courses
+        api_response = context.request.post(
+            f"{settings.BASE_URL}/api/courses",
+            headers={
+                "Accept": "application/json",
+                "X-Requested-With": "XMLHttpRequest",
+                "Origin": settings.BASE_URL,
+                "Referer": create_course_page.URL,
+                "X-XSRF-TOKEN": xsrf_token,
+            },
+            data={
+                "name": "Neautorizovany kurz",
+                "description": "Pokus o vytvoreni kurzu zakaznikem",
+                "capacity": "10",
+                "price": "1000",
+            },
+        )
+
+        # Assert 1 (API): Backend musí požadavek zákazníka odmítnout (HTTP 403)
+        assert api_response.status == 403, (
+            f"Očekáváno zamítnutí POST /api/courses pro zákazníka (HTTP 403), "
+            f"server vrátil HTTP {api_response.status}."
+        )
+
+        # Act 2 (UI): Přímé otevření URL pro vytvoření kurzu (/courses/create)
         create_course_page.open()
         page.wait_for_load_state("networkidle")
 
-        # Zákazník nemá přístup k formuláři pro tvorbu kurzu
+        # Assert 2 (UI): Pozitivní ustálení stavu (session + redirect), pak ověření absence formuláře
+        expect(create_course_page.navbar.logout_button).to_be_visible()
+        expect(page).to_have_url(courses_page.URL)
         expect(create_course_page.form).not_to_be_visible()
 
     @pytest.mark.regression
-    def test_tc45_sec_lecturer_cannot_enroll_as_customer(self, page: Page):
+    def test_tc45_sec_lecturer_cannot_enroll_as_customer(self, page: Page, context: BrowserContext):
         """TC-45-SEC: Zákaz zápisu na kurz pro uživatele v roli lektora."""
+        # Arrange: Přihlášení lektora a vyhledání vypsaného běhu kurzu
         login_lecturer(page)
-        courses_page = CoursesPage(page)
+        course_detail = CourseDetailPage(page, course_id=1)
+        enrollment_page = EnrollmentPage(page)
 
-        # Lektor otevře katalog
-        expect(courses_page.courses_header).to_be_visible()
-        # V horní liště má tlačítko pro přidání kurzu, nikoliv klientské registrace
-        expect(courses_page.add_course_button).to_have_text("Přidat kurz")
+        available_iterations = course_detail.get_available_iterations()
+        iterations = available_iterations or course_detail.get_iterations()
+        assert iterations, "Kurz neobsahuje žádné vypsané termíny pro ověření RBAC."
+        target_iteration_id = iterations[0]["id"]
 
-    @pytest.mark.security
+        # Act 1 (UI detail): Otevření detailu kurzu jako lektor
+        course_detail.open()
+        page.wait_for_load_state("networkidle")
+
+        # Assert 1 (UI detail): Pozitivní ověření načtení detailu a absence možnosti zákaznického zápisu
+        expect(page).to_have_url(course_detail.URL)
+        expect(course_detail.navbar.logout_button).to_be_visible()
+        expect(course_detail.heading).to_be_visible()
+        expect(course_detail.runs_heading).to_be_visible()
+
+        target_iteration = course_detail.get_iteration(target_iteration_id)
+        expect(target_iteration).to_be_visible()
+        # Lektor u běhu vidí akci pro správu účastníků ("Přihlášení"), nikoli zákaznickou "Nezávazná registrace"
+        iteration_action_button = course_detail.get_iteration_enroll_button(target_iteration)
+        expect(iteration_action_button).to_have_text("Přihlášení")
+        expect(iteration_action_button).not_to_contain_text("Nezávazná registrace")
+
+        # Act 2 (API): Pokus o přímý zápis lektora na běh přes POST /api/courses/enroll/:id
+        cookies = {c["name"]: c["value"] for c in context.cookies()}
+        xsrf_token = unquote(cookies.get("XSRF-TOKEN", ""))
+        enroll_response = context.request.post(
+            f"{settings.BASE_URL}/api/courses/enroll/{target_iteration_id}",
+            headers={
+                "Accept": "application/json",
+                "X-Requested-With": "XMLHttpRequest",
+                "Origin": settings.BASE_URL,
+                "Referer": enrollment_page.get_url(target_iteration_id),
+                "X-XSRF-TOKEN": xsrf_token,
+            },
+            data={
+                "ico": generate_valid_ico(),
+                "phone": "+420 600 111 222",
+            },
+        )
+
+        # Assert 2 (API): Backend musí zápis lektora odmítnout (HTTP 403)
+        assert enroll_response.status == 403, (
+            f"Očekáváno zamítnutí POST /api/courses/enroll/{target_iteration_id} pro lektora (HTTP 403), "
+            f"server vrátil HTTP {enroll_response.status}."
+        )
+
+        # Act 3 (UI přímý přístup): Přímá navigace lektora na /courses/:id/register
+        enrollment_page.open(target_iteration_id)
+        page.wait_for_load_state("networkidle")
+
+        # Assert 3 (UI přímý přístup): Pozitivní ustálení session a blokace registračního formuláře
+        expect(enrollment_page.navbar.logout_button).to_be_visible()
+        expect(page).not_to_have_url(enrollment_page.get_url(target_iteration_id))
+        expect(enrollment_page.form).not_to_be_visible()
+
     @pytest.mark.smoke
-    def test_tc46_sec_csrf_cookie_present_for_stateful_forms(self, page: Page, context: BrowserContext):
-        """TC-46-SEC: Ochrana formulářů CSRF tokenem (přítomnost XSRF-TOKEN)."""
+    def test_tc46_sec_csrf_cookie_present_for_stateful_forms(
+        self, page: Page, context: BrowserContext, test_user: dict
+    ):
+        """TC-46-SEC: Ochrana formulářů CSRF tokenem (XSRF-TOKEN cookie a odmítnutí neplatného POST)."""
+        # Arrange: Otevření přihlašovacího formuláře a ověření XSRF-TOKEN cookie
         login_page = LoginPage(page)
         login_page.open()
         page.wait_for_load_state("networkidle")
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.login_button).to_be_visible()
 
-        cookies = context.cookies()
-        cookie_names = [c["name"] for c in cookies]
+        # Assert 1: Aplikace explicitně nastavuje neprázdnou XSRF-TOKEN cookie
+        cookies = {c["name"]: c["value"] for c in context.cookies()}
+        xsrf_token = cookies.get("XSRF-TOKEN")
+        assert xsrf_token is not None and xsrf_token.strip() != "", (
+            f"Očekávána neprázdná XSRF-TOKEN cookie, nalezené cookies: {list(cookies.keys())}"
+        )
 
-        # Aplikace nastavuje bezpečnostní CSRF / session tokeny
-        has_security_cookie = any("XSRF" in name or "session" in name.lower() for name in cookie_names)
-        assert has_security_cookie, f"Očekáván bezpečnostní token v cookies, nalezeno: {cookie_names}"
+        # Arrange 2: Přihlášení uživatele pro ověření CSRF ochrany stavového formuláře (/api/users/edit)
+        login_user(page, test_user["email"], test_user["password"])
+        profile_page = ProfilePage(page)
+        profile_page.open()
+        expect(profile_page.form).to_be_visible()
 
-    @pytest.mark.security
+        # Act: Odeslání stavového POST požadavku bez CSRF tokenu a s neplatným CSRF tokenem
+        missing_csrf_response = context.request.post(
+            f"{settings.BASE_URL}/api/users/edit",
+            headers={
+                "Accept": "application/json",
+                "X-Requested-With": "XMLHttpRequest",
+                "Origin": settings.BASE_URL,
+                "Referer": profile_page.URL,
+            },
+            multipart={
+                "name": test_user["name"],
+                "email": test_user["email"],
+                "phone": "+420 777 000 111",
+                "ico": generate_valid_ico(),
+            },
+        )
+        invalid_csrf_response = context.request.post(
+            f"{settings.BASE_URL}/api/users/edit",
+            headers={
+                "Accept": "application/json",
+                "X-Requested-With": "XMLHttpRequest",
+                "Origin": settings.BASE_URL,
+                "Referer": profile_page.URL,
+                "X-XSRF-TOKEN": "invalid-csrf-token-value",
+            },
+            multipart={
+                "name": test_user["name"],
+                "email": test_user["email"],
+                "phone": "+420 777 000 111",
+                "ico": generate_valid_ico(),
+            },
+        )
+
+        # Assert 2: Server musí odmítnout požadavek bez i s neplatným CSRF tokenem (HTTP 419/403)
+        assert missing_csrf_response.status in (419, 403), (
+            f"Očekáváno odmítnutí POST bez CSRF tokenu (HTTP 419/403), "
+            f"server vrátil HTTP {missing_csrf_response.status}."
+        )
+        assert invalid_csrf_response.status in (419, 403), (
+            f"Očekáváno odmítnutí POST s neplatným CSRF tokenem (HTTP 419/403), "
+            f"server vrátil HTTP {invalid_csrf_response.status}."
+        )
+
     @pytest.mark.regression
     def test_tc47_sec_session_regeneration_on_login_and_logout(self, page: Page, context: BrowserContext, test_user: dict):
         """TC-47-SEC: Regenerace session ID při přihlášení a odhlášení (ochrana proti Session Fixation)."""
-        page.goto(f"{settings.BASE_URL}/login")
+        # Arrange: Otevření úvodní stránky a zachycení session cookie před přihlášením
+        login_page = LoginPage(page)
+        login_page.open()
         page.wait_for_load_state("networkidle")
 
         initial_cookies = {c["name"]: c["value"] for c in context.cookies()}
         initial_session = initial_cookies.get("laravel_session")
 
-        # Přihlášení
+        # Act 1: Přihlášení uživatele
         login_user(page, test_user["email"], test_user["password"])
         logged_in_cookies = {c["name"]: c["value"] for c in context.cookies()}
         logged_in_session = logged_in_cookies.get("laravel_session")
 
-        # Session ID musí existovat před přihlášením a po úspěšném přihlášení se změnit
+        # Assert 1: Session ID musí existovat před přihlášením a po přihlášení se regenerovat
         assert initial_session is not None, "Před přihlášením musí existovat úvodní laravel_session cookie"
-        assert logged_in_session is not None
+        assert logged_in_session is not None, "Po přihlášení musí existovat laravel_session cookie"
         assert logged_in_session != initial_session, "Session ID musí být při přihlášení regenerováno"
 
-        # Odhlášení
+        # Act 2: Odhlášení uživatele
         logout_user(page)
+        page.wait_for_load_state("networkidle")
         logged_out_cookies = {c["name"]: c["value"] for c in context.cookies()}
+        logged_out_session = logged_out_cookies.get("laravel_session")
+
+        # Assert 2: UI potvrdí ukončení relace a laravel_session se po odhlášení regeneruje nebo smaže
         courses_page = CoursesPage(page)
         expect(courses_page.login_link).to_be_visible()
         expect(courses_page.logout_button).not_to_be_visible()
+        assert logged_out_session != logged_in_session, (
+            "Session ID (laravel_session) musí být po odhlášení regenerováno nebo smazáno."
+        )
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "BR-11 (US-18/AK-7): Aplikace nepřesměrovává již přihlášeného uživatele "
-            "z autentizačních stránek (/login, /register, /forgot-password, "
-            "/password-reset/:token) na /home a nadále zobrazuje autentizační formuláře."
-        ),
-        strict=True,
-    )
     @pytest.mark.parametrize(
         "auth_path",
         [
@@ -168,15 +304,6 @@ class TestSecurityAndAuthorization:
         expect(reset_password_page.form).not_to_be_visible()
 
     @pytest.mark.smoke
-    @pytest.mark.xfail(
-        reason=(
-            "BR-12 (US-18/AK-8): Servisní endpointy nejsou zabezpečeny – "
-            "/clear-cache vrací HTTP 200 'Cache cleared successfully', "
-            "/migrate vrací HTTP 500 se Symfony VarDumper (Sfdump) diagnostickým výstupem, "
-            "/artisan/migrate a /optimize-clear vrací HTTP 200 (SPA fallback) místo 401/403/404."
-        ),
-        strict=True,
-    )
     @pytest.mark.parametrize("role", ["guest", "customer"], ids=["guest", "customer"])
     @pytest.mark.parametrize(
         "endpoint",
@@ -222,15 +349,6 @@ class TestSecurityAndAuthorization:
         )
 
     @pytest.mark.smoke
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-18/AK-2, AK-6): Po odhlášení v jiné záložce server správně odmítne "
-            "POST /api/users/edit (HTTP 419 CSRF token mismatch) a data nezmění, ale frontend "
-            "chybu ignoruje, tiše přesměruje Záložku A na /home (falešné potvrzení uložení) "
-            "a nadále zobrazuje přihlášený stav (logout_button)."
-        ),
-        strict=True,
-    )
     def test_tc111_sec_private_operation_rejected_after_logout_in_other_tab(
         self, page: Page, context: BrowserContext
     ):
@@ -293,16 +411,6 @@ class TestSecurityAndAuthorization:
         expect(profile_page_a.phone_input).to_have_value(initial_phone)
 
     @pytest.mark.smoke
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-18/AK-7, AK-8 – rozšíření BR-11 a BR-12 pro roli Lektor): "
-            "Přihlášený lektor není z /password-reset/:token (512 znaků, path traversal, XSS) "
-            "přesměrován na /home (vrací 200 na /password-reset nebo 400); servisní endpointy "
-            "pro lektora nejsou chráněny (GET /clear-cache -> 200 'Cache cleared successfully', "
-            "GET /migrate -> 500 Sfdump, GET /optimize-clear -> 200, POST -> 405 s debug výstupem)."
-        ),
-        strict=True,
-    )
     def test_tc112_sec_rbac_url_resilience_and_lecturer_maintenance_blocked(
         self, page: Page, context: BrowserContext
     ):

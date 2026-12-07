@@ -314,17 +314,13 @@
             font-size: 12px;
             color: var(--text-muted);
         }
-        tr.story-row.hash-highlight {
-            background: rgba(56, 189, 248, 0.16) !important;
-            outline: 2px solid var(--accent-blue, #38bdf8);
-        }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1>🐞 Centrální registr chyb (JIRA Bug Reports)</h1>
-            <p class="subtitle">Přehled evidovaných defektů aplikace testovani.kitner.cz | Zdroj: <code>docs/JIRA_BUG_REPORTS.md</code> | Vygenerováno: 01. 12. 2026 18:25</p>
+            <p class="subtitle">Přehled evidovaných defektů aplikace testovani.kitner.cz | Zdroj: <code>docs/JIRA_BUG_REPORTS.md</code> | Vygenerováno: 07. 12. 2026 08:43</p>
         </header>
 
         <div class="kpi-grid">
@@ -394,7 +390,7 @@
                 </thead>
                 <tbody id="bugsTableBody">
                     
-            <tr id="BR-01" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="critical"
                 data-module="SEC"
@@ -499,6 +495,8 @@ Běžný přihlášený uživatel s klientskou rolí **Zákazník (Customer)** t
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Výstup z běhu testů:** `tests/lecturer/test_lecturer.py::TestLecturerCourseManagement::test_tc38_lec_customer_cannot_access_lecturer_create_course` a `tests/security/test_security.py::TestSecurityAndAuthorization::test_tc44_sec_customer_cannot_access_lecturer_operations`
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-01_20261124_1318.png`
+
+![Screenshot BR-01 (verify_BR-01_20261124_1318.png)](screenshots/verify_BR-01_20261124_1318.png)
 * **Chybový výpis z Playwrightu (AssertionError &amp; Call Log):**
 
 ```text
@@ -604,6 +602,9 @@ E        - unexpected value &quot;visible&quot;
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Výstup z běhu testů:</strong> <code>tests/lecturer/test_lecturer.py::TestLecturerCourseManagement::test_tc38_lec_customer_cannot_access_lecturer_create_course</code> a <code>tests/security/test_security.py::TestSecurityAndAuthorization::test_tc44_sec_customer_cannot_access_lecturer_operations</code></li>
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-01_20261124_1318.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-01_20261124_1318.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-01_20261124_1318.png" alt="Screenshot BR-01 (verify_BR-01_20261124_1318.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Chybový výpis z Playwrightu (AssertionError &amp; Call Log):</strong></li>
 </ul>
 <pre class="code-block"><code>&gt; expect(create_course_page.form).not_to_be_visible()
@@ -613,7 +614,7 @@ E Call log:
 E   - Expect &quot;to_be_visible&quot; with timeout 5000ms
 E   - waiting for get_by_test_id(&quot;course_form&quot;)
 E     14 × locator resolved to &lt;form data-test=&quot;course_form&quot; data-testid=&quot;course_form&quot;&gt;…&lt;/form&gt;
-E        - unexpected value &quot;visible&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-01_20261124_1318.png" target="_blank" rel="noopener" title="Otevřít verify_BR-01_20261124_1318.png v novém okně"><img src="screenshots/verify_BR-01_20261124_1318.png" alt="verify_BR-01_20261124_1318.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-01_20261124_1318.png</span></a></div></div>
+E        - unexpected value &quot;visible&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-01_20261124_1318.png" target="_blank" rel="noopener" title="Otevřít verify_BR-01_20261124_1318.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-01_20261124_1318.png" alt="verify_BR-01_20261124_1318.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-01_20261124_1318.png</span></a><a class="evidence-card" href="screenshots/verify_BR-01_20261124_1318.png" target="_blank" rel="noopener" title="Otevřít verify_BR-01_20261124_1318.png v novém okně"><img src="screenshots/verify_BR-01_20261124_1318.png" alt="verify_BR-01_20261124_1318.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-01_20261124_1318.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -642,7 +643,7 @@ E        - unexpected value &quot;visible&quot;</code></pre><div class="evidence
                 </td>
             </tr>
             
-            <tr id="BR-02" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="LEC"
@@ -751,6 +752,8 @@ Lektor tak ztrácí kontext, nezíská žádnou zpětnou vazbu o neúspěšném 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Výstup z běhu testu:** `tests/lecturer/test_lecturer.py::TestLecturerCourseManagement::test_tc34_lec_validation_required_fields_and_numeric_values`
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-02_20261124_1322.png`
+
+![Screenshot BR-02 (verify_BR-02_20261124_1322.png)](screenshots/verify_BR-02_20261124_1322.png)
 * **Zachycená síťová komunikace:**
 ```text
 Request: POST http://testovani.kitner.cz/api/courses
@@ -863,6 +866,9 @@ E     Error: element(s) not found (Page redirected to /courses/)
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Výstup z běhu testu:</strong> <code>tests/lecturer/test_lecturer.py::TestLecturerCourseManagement::test_tc34_lec_validation_required_fields_and_numeric_values</code></li>
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-02_20261124_1322.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-02_20261124_1322.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-02_20261124_1322.png" alt="Screenshot BR-02 (verify_BR-02_20261124_1322.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Zachycená síťová komunikace:</strong></li>
 </ul>
 <pre class="code-block"><code>Request: POST http://testovani.kitner.cz/api/courses
@@ -878,7 +884,7 @@ E Actual value: hidden
 E Call log:
 E   - Expect &quot;to_be_visible&quot; with timeout 5000ms
 E   - waiting for get_by_test_id(&quot;course_form&quot;)
-E     Error: element(s) not found (Page redirected to /courses/)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-02_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-02_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-02_20261124_1322.png" alt="verify_BR-02_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-02_20261124_1322.png</span></a></div></div>
+E     Error: element(s) not found (Page redirected to /courses/)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-02_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-02_20261124_1322.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-02_20261124_1322.png" alt="verify_BR-02_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-02_20261124_1322.png</span></a><a class="evidence-card" href="screenshots/verify_BR-02_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-02_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-02_20261124_1322.png" alt="verify_BR-02_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-02_20261124_1322.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -912,7 +918,7 @@ E     Error: element(s) not found (Page redirected to /courses/)</code></pre><di
                 </td>
             </tr>
             
-            <tr id="BR-03" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="AUTH"
@@ -961,6 +967,9 @@ E     Error: element(s) not found (Page redirected to /courses/)</code></pre><di
 * **Související Test Casy:** 
   - `TC-14-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
   - `TC-16-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-82-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-83-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-84-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 1. 11. 2026
@@ -997,6 +1006,8 @@ Pokud však uživatel otevře odkaz pro dokončení resetu hesla s tokenem (nap�
 
 #### 💻 Technický důkaz (Failure Log)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-03_20261124_1322.png`
+
+![Screenshot BR-03 (verify_BR-03_20261124_1322.png)](screenshots/verify_BR-03_20261124_1322.png)
 ```text
 &gt; expect(reset_page.password_input).to_be_visible()
 E AssertionError: Locator expected to be visible
@@ -1018,6 +1029,9 @@ E   - waiting for get_by_test_id(&quot;password_input&quot;)
                             <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[AUTH/Reset] Chybějící klientské rozhraní formuláře pro nastavení nového hesla na /reset-password</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Autentizace / Reset hesla</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>High (Uživatel po obdržení resetovacího odkazu nemůže dokončit změnu zapomenutého hesla)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>High (Závažná funkční překážka v klíčovém bezpečnostním procesu obnovy přístupu)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-05: Dokončení změny hesla pomocí tokenu</code>](požadavky_ust_podle_src.md#us-05-dokončení-změny-hesla-pomocí-tokenu)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'><ul class="md-list">
 <li><code>TC-14-AUTH</code> (v [<code>tests/auth/test_password_reset.py</code>](../tests/auth/test_password_reset.py))</li>
 <li><code>TC-16-AUTH</code> (v [<code>tests/auth/test_password_reset.py</code>](../tests/auth/test_password_reset.py))</li>
+<li><code>TC-82-AUTH</code> (v [<code>tests/auth/test_password_reset.py</code>](../tests/auth/test_password_reset.py))</li>
+<li><code>TC-83-AUTH</code> (v [<code>tests/auth/test_password_reset.py</code>](../tests/auth/test_password_reset.py))</li>
+<li><code>TC-84-AUTH</code> (v [<code>tests/auth/test_password_reset.py</code>](../tests/auth/test_password_reset.py))</li>
 </ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Playwright</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>1. 11. 2026</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (24. 11. 2026)</td></tr></table>
                         </div>
                         <div class="sections-grid">
@@ -1060,11 +1074,12 @@ E   - waiting for get_by_test_id(&quot;password_input&quot;)
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-03_20261124_1322.png</code></li>
 </ul>
+<p><a href="screenshots/verify_BR-03_20261124_1322.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-03_20261124_1322.png" alt="Screenshot BR-03 (verify_BR-03_20261124_1322.png)" class="inline-thumb" loading="lazy"></a></p>
 <pre class="code-block"><code>&gt; expect(reset_page.password_input).to_be_visible()
 E AssertionError: Locator expected to be visible
 E Call log:
 E   - Expect &quot;to_be_visible&quot; with timeout 5000ms
-E   - waiting for get_by_test_id(&quot;password_input&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-03_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-03_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-03_20261124_1322.png" alt="verify_BR-03_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-03_20261124_1322.png</span></a></div></div>
+E   - waiting for get_by_test_id(&quot;password_input&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-03_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-03_20261124_1322.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-03_20261124_1322.png" alt="verify_BR-03_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-03_20261124_1322.png</span></a><a class="evidence-card" href="screenshots/verify_BR-03_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-03_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-03_20261124_1322.png" alt="verify_BR-03_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-03_20261124_1322.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -1080,7 +1095,7 @@ E   - waiting for get_by_test_id(&quot;password_input&quot;)</code></pre><div cl
                 </td>
             </tr>
             
-            <tr id="BR-04" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="ENR"
@@ -1170,6 +1185,8 @@ V aplikaci však validační logika na klientské straně vyhodnocuje i prázdn�
 
 #### 💻 Technický důkaz (Failure Log)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-04_20261124_1322.png`
+
+![Screenshot BR-04 (verify_BR-04_20261124_1322.png)](screenshots/verify_BR-04_20261124_1322.png)
 ```text
 &gt; expect(page).to_have_url(my_courses_page.URL)
 E AssertionError: Page URL expected to be &#x27;http://testovani.kitner.cz/my-courses&#x27;
@@ -1243,12 +1260,13 @@ if (ico &amp;&amp; ico.trim() !== &quot;&quot;) {
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-04_20261124_1322.png</code></li>
 </ul>
+<p><a href="screenshots/verify_BR-04_20261124_1322.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-04_20261124_1322.png" alt="Screenshot BR-04 (verify_BR-04_20261124_1322.png)" class="inline-thumb" loading="lazy"></a></p>
 <pre class="code-block"><code>&gt; expect(page).to_have_url(my_courses_page.URL)
 E AssertionError: Page URL expected to be &#x27;http://testovani.kitner.cz/my-courses&#x27;
 E Actual value: http://testovani.kitner.cz/courses/76/register
 E Call log:
 E   - Expect &quot;to_have_url&quot; with timeout 5000ms
-E     14 × unexpected value &quot;http://testovani.kitner.cz/courses/76/register&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-04_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-04_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-04_20261124_1322.png" alt="verify_BR-04_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-04_20261124_1322.png</span></a></div></div>
+E     14 × unexpected value &quot;http://testovani.kitner.cz/courses/76/register&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-04_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-04_20261124_1322.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-04_20261124_1322.png" alt="verify_BR-04_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-04_20261124_1322.png</span></a><a class="evidence-card" href="screenshots/verify_BR-04_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-04_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-04_20261124_1322.png" alt="verify_BR-04_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-04_20261124_1322.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -1264,7 +1282,7 @@ E     14 × unexpected value &quot;http://testovani.kitner.cz/courses/76/registe
                 </td>
             </tr>
             
-            <tr id="BR-05" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="AUTH"
@@ -1314,6 +1332,8 @@ E     14 × unexpected value &quot;http://testovani.kitner.cz/courses/76/registe
   - `TC-17-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
   - `TC-18-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
   - `TC-19-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-85-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-86-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 23. 11. 2026
@@ -1356,6 +1376,8 @@ Aplikace vrací na adresách `/overeni-emailu?token=...` a `/email/verify` stavo
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-05_20261124_1322.png`
+
+![Screenshot BR-05 (verify_BR-05_20261124_1322.png)](screenshots/verify_BR-05_20261124_1322.png)
 ```text
 URL: http://testovani.kitner.cz/overeni-emailu?token=platny_verifikacni_token_123 -&gt; status: 200, TITLE: Document, TEXT: &quot;&quot;
 URL: http://testovani.kitner.cz/overeni-emailu?token=neplatny_token_xyz -&gt; status: 200, TITLE: Document, TEXT: &quot;&quot;
@@ -1371,7 +1393,7 @@ URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document,
 ---
 
 #### 🔄 Záznam o verifikaci opravy (Verification Log)
-* *23. 11. 2026:* Chyba potvrzena v testovacím prostředí (`TC-17-AUTH`, `TC-18-AUTH`, `TC-19-AUTH` označeny jako `@pytest.mark.xfail(..., strict=True)`). Čeká na opravu.
+* *23. 11. 2026:* Chyba potvrzena v testovacím prostředí (testy `TC-17-AUTH`, `TC-18-AUTH`, `TC-19-AUTH` na defektu padají asercí). Čeká na opravu.
 
 ---</textarea>
                         </div>
@@ -1381,6 +1403,8 @@ URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document,
 <li><code>TC-17-AUTH</code> (v [<code>tests/auth/test_password_reset.py</code>](../tests/auth/test_password_reset.py))</li>
 <li><code>TC-18-AUTH</code> (v [<code>tests/auth/test_password_reset.py</code>](../tests/auth/test_password_reset.py))</li>
 <li><code>TC-19-AUTH</code> (v [<code>tests/auth/test_password_reset.py</code>](../tests/auth/test_password_reset.py))</li>
+<li><code>TC-85-AUTH</code> (v [<code>tests/auth/test_password_reset.py</code>](../tests/auth/test_password_reset.py))</li>
+<li><code>TC-86-AUTH</code> (v [<code>tests/auth/test_password_reset.py</code>](../tests/auth/test_password_reset.py))</li>
 </ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Playwright</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>23. 11. 2026</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (24. 11. 2026)</td></tr></table>
                         </div>
                         <div class="sections-grid">
@@ -1433,9 +1457,10 @@ URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document,
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-05_20261124_1322.png</code></li>
 </ul>
+<p><a href="screenshots/verify_BR-05_20261124_1322.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-05_20261124_1322.png" alt="Screenshot BR-05 (verify_BR-05_20261124_1322.png)" class="inline-thumb" loading="lazy"></a></p>
 <pre class="code-block"><code>URL: http://testovani.kitner.cz/overeni-emailu?token=platny_verifikacni_token_123 -&gt; status: 200, TITLE: Document, TEXT: &quot;&quot;
 URL: http://testovani.kitner.cz/overeni-emailu?token=neplatny_token_xyz -&gt; status: 200, TITLE: Document, TEXT: &quot;&quot;
-URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document, TEXT: &quot;&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-05_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-05_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-05_20261124_1322.png" alt="verify_BR-05_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-05_20261124_1322.png</span></a></div></div>
+URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document, TEXT: &quot;&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-05_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-05_20261124_1322.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-05_20261124_1322.png" alt="verify_BR-05_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-05_20261124_1322.png</span></a><a class="evidence-card" href="screenshots/verify_BR-05_20261124_1322.png" target="_blank" rel="noopener" title="Otevřít verify_BR-05_20261124_1322.png v novém okně"><img src="screenshots/verify_BR-05_20261124_1322.png" alt="verify_BR-05_20261124_1322.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-05_20261124_1322.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -1449,7 +1474,7 @@ URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document,
                 <div class="detail-section">
                     <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
                     <div class="sec-body"><ul class="md-list">
-<li><em>23. 11. 2026:</em> Chyba potvrzena v testovacím prostředí (<code>TC-17-AUTH</code>, <code>TC-18-AUTH</code>, <code>TC-19-AUTH</code> označeny jako <code>@pytest.mark.xfail(..., strict=True)</code>). Čeká na opravu.</li>
+<li><em>23. 11. 2026:</em> Chyba potvrzena v testovacím prostředí (testy <code>TC-17-AUTH</code>, <code>TC-18-AUTH</code>, <code>TC-19-AUTH</code> na defektu padají asercí). Čeká na opravu.</li>
 </ul></div>
                 </div>
                 
@@ -1458,7 +1483,7 @@ URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document,
                 </td>
             </tr>
             
-            <tr id="BR-06" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="ENR"
@@ -1507,6 +1532,7 @@ URL: http://testovani.kitner.cz/email/verify -&gt; status: 200, TITLE: Document,
   - [`US-11: Zápis zákazníka na běh kurzu`](požadavky_ust_podle_src.md#us-11-zápis-zákazníka-na-běh-kurzu)
 * **Související Test Casy:** 
   - `TC-52-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc52_enr_duplicate_enrollment_same_iteration_rejected`)
+  - `TC-95-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc95_enr_submit_idempotency_on_double_click_and_back`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -1550,12 +1576,14 @@ Zákazník, který je již zapsán na konkrétní běh kurzu, se může opakovan
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Jeden zákazník může nechtěně i úmyslně (DoS na kapacitu) vyčerpat všechna volná místa v běhu kurzu opakovaným zápisem a zablokovat ostatní zájemce.
 * **Bezpečnostní klasifikace:** Business Logic Flaw / nedostatečná integrita dat na backendu.
-* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-52-ENR` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-52-ENR` (test na defektu padá asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-06_20261201_1321.png`
+
+![Screenshot BR-06 (verify_BR-06_20261201_1321.png)](screenshots/verify_BR-06_20261201_1321.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -1583,7 +1611,10 @@ Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt;
                         </div>
                         <div class="detail-section">
                             <h4>📋 JIRA Ticket Metadata</h4>
-                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[ENR/Backend] Aplikace povolí duplicitní zápis na tentýž běh kurzu a opakovaně zvyšuje obsazenost</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Backend API / Frontend / Zápis na kurz (Enrollment)</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>High (Porušení integrity dat obsazenosti běhu a duplicitní přihlášky bez ochrany)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>High (Přímý dopad na klíčový byznysový proces zápisu a dostupnou kapacitu kurzů)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-11: Zápis zákazníka na běh kurzu</code>](požadavky_ust_podle_src.md#us-11-zápis-zákazníka-na-běh-kurzu)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-52-ENR</code> (v [<code>tests/enrollment/test_enrollment.py</code>](../tests/enrollment/test_enrollment.py), testovací funkce <code>test_tc52_enr_duplicate_enrollment_same_iteration_rejected</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[ENR/Backend] Aplikace povolí duplicitní zápis na tentýž běh kurzu a opakovaně zvyšuje obsazenost</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Backend API / Frontend / Zápis na kurz (Enrollment)</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>High (Porušení integrity dat obsazenosti běhu a duplicitní přihlášky bez ochrany)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>High (Přímý dopad na klíčový byznysový proces zápisu a dostupnou kapacitu kurzů)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-11: Zápis zákazníka na běh kurzu</code>](požadavky_ust_podle_src.md#us-11-zápis-zákazníka-na-běh-kurzu)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'><ul class="md-list">
+<li><code>TC-52-ENR</code> (v [<code>tests/enrollment/test_enrollment.py</code>](../tests/enrollment/test_enrollment.py), testovací funkce <code>test_tc52_enr_duplicate_enrollment_same_iteration_rejected</code>)</li>
+<li><code>TC-95-ENR</code> (v [<code>tests/enrollment/test_enrollment.py</code>](../tests/enrollment/test_enrollment.py), testovací funkce <code>test_tc95_enr_submit_idempotency_on_double_click_and_back</code>)</li>
+</ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
                         </div>
                         <div class="sections-grid">
                             
@@ -1634,7 +1665,7 @@ Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt;
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Jeden zákazník může nechtěně i úmyslně (DoS na kapacitu) vyčerpat všechna volná místa v běhu kurzu opakovaným zápisem a zablokovat ostatní zájemce.</li>
 <li><strong>Bezpečnostní klasifikace:</strong> Business Logic Flaw / nedostatečná integrita dat na backendu.</li>
-<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-52-ENR</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-52-ENR</code> (test na defektu padá asercí).</li>
 </ul></div>
                 </div>
                 
@@ -1642,11 +1673,14 @@ Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt;
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-06_20261201_1321.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-06_20261201_1321.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-06_20261201_1321.png" alt="Screenshot BR-06 (verify_BR-06_20261201_1321.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>POST http://testovani.kitner.cz/api/courses/enroll/1503 -&gt; 200 OK
 Response JSON: {&quot;message&quot;:&quot;Successfully enrolled&quot;}
-Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt; 2/12</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-06_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-06_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-06_20261201_1321.png" alt="verify_BR-06_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-06_20261201_1321.png</span></a></div></div>
+Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt; 2/12</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-06_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-06_20261201_1321.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-06_20261201_1321.png" alt="verify_BR-06_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-06_20261201_1321.png</span></a><a class="evidence-card" href="screenshots/verify_BR-06_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-06_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-06_20261201_1321.png" alt="verify_BR-06_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-06_20261201_1321.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -1675,7 +1709,7 @@ Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt;
                 </td>
             </tr>
             
-            <tr id="BR-07" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="ENR"
@@ -1725,6 +1759,7 @@ Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -&gt; 1/12 -&gt;
   - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
 * **Související Test Casy:** 
   - `TC-53-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc53_enr_lecturer_cannot_access_my_courses`)
+  - `TC-67-NAV` (v [`tests/navigation/test_mobile_navigation.py`](../tests/navigation/test_mobile_navigation.py), testovací funkce `test_tc67_nav_lecturer_boundary_viewports_rbac_hides_my_courses`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -1767,12 +1802,14 @@ Sekce „Moje kurzy“ (`/my-courses`) má být dle `US-12 AK-1` přístupná z 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Matoucí rozhraní pro lektory (zobrazuje se prázdná zákaznická sekce, kterou lektor nemůže používat) a nekonzistentní prosazování rolí.
 * **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A01 (Broken Access Control).
-* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-53-ENR` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-53-ENR` (test na defektu padá asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-07_20261201_1321.png`
+
+![Screenshot BR-07 (verify_BR-07_20261201_1321.png)](screenshots/verify_BR-07_20261201_1321.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -1803,7 +1840,10 @@ Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: &quot;Mé zapsan�
                             <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[ENR/RBAC] Lektor má v horní navigaci zobrazenu položku „Moje kurzy“ a přístup na /my-courses</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Routing / Autorizace (RBAC) / Backend API</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>High (OWASP A01:2021 – Broken Access Control: vystavení zákaznické sekce roli Lektor)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Medium (Porušení RBAC bez úniku cizích dat – API vrací prázdné pole <code>[]</code>)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'><ul class="md-list">
 <li>[<code>US-12: Přehled zapsaných kurzů (Moje kurzy)</code>](požadavky_ust_podle_src.md#us-12-přehled-zapsaných-kurzů-moje-kurzy)</li>
 <li>[<code>US-18: Řízení přístupu na základě rolí (RBAC)</code>](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)</li>
-</ul></td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-53-ENR</code> (v [<code>tests/enrollment/test_enrollment.py</code>](../tests/enrollment/test_enrollment.py), testovací funkce <code>test_tc53_enr_lecturer_cannot_access_my_courses</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+</ul></td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'><ul class="md-list">
+<li><code>TC-53-ENR</code> (v [<code>tests/enrollment/test_enrollment.py</code>](../tests/enrollment/test_enrollment.py), testovací funkce <code>test_tc53_enr_lecturer_cannot_access_my_courses</code>)</li>
+<li><code>TC-67-NAV</code> (v [<code>tests/navigation/test_mobile_navigation.py</code>](../tests/navigation/test_mobile_navigation.py), testovací funkce <code>test_tc67_nav_lecturer_boundary_viewports_rbac_hides_my_courses</code>)</li>
+</ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
                         </div>
                         <div class="sections-grid">
                             
@@ -1855,7 +1895,7 @@ Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: &quot;Mé zapsan�
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Matoucí rozhraní pro lektory (zobrazuje se prázdná zákaznická sekce, kterou lektor nemůže používat) a nekonzistentní prosazování rolí.</li>
 <li><strong>Bezpečnostní klasifikace:</strong> OWASP Top 10:2021 – A01 (Broken Access Control).</li>
-<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-53-ENR</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-53-ENR</code> (test na defektu padá asercí).</li>
 </ul></div>
                 </div>
                 
@@ -1863,11 +1903,14 @@ Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: &quot;Mé zapsan�
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-07_20261201_1321.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-07_20261201_1321.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-07_20261201_1321.png" alt="Screenshot BR-07 (verify_BR-07_20261201_1321.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>GET http://testovani.kitner.cz/api/user -&gt; 200 OK {&quot;id&quot;:6,&quot;email&quot;:&quot;lector@lector.com&quot;,&quot;role_id&quot;:2,...}
 GET http://testovani.kitner.cz/api/courses/my -&gt; 200 OK []
-Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: &quot;Mé zapsané kurzy&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-07_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-07_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-07_20261201_1321.png" alt="verify_BR-07_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-07_20261201_1321.png</span></a></div></div>
+Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: &quot;Mé zapsané kurzy&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-07_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-07_20261201_1321.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-07_20261201_1321.png" alt="verify_BR-07_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-07_20261201_1321.png</span></a><a class="evidence-card" href="screenshots/verify_BR-07_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-07_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-07_20261201_1321.png" alt="verify_BR-07_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-07_20261201_1321.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -1896,7 +1939,7 @@ Final URL: http://testovani.kitner.cz/my-courses (Rendered H1: &quot;Mé zapsan�
                 </td>
             </tr>
             
-            <tr id="BR-08" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="ENR"
@@ -1986,12 +2029,14 @@ Pokud se zákazník zapíše na dva různé běhy (termíny) téhož kurzu, back
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Zákazník zapsaný na více termínů téhož kurzu ztrácí přehled o svém druhém termínu (datum, čas, místo konání), což vede k dotazům na podporu nebo zmeškání výuky.
 * **Bezpečnostní klasifikace:** N/A (funkční / datová chyba agregace na backendu).
-* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-54-ENR` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-54-ENR` (test na defektu padá asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-08_20261201_1321.png`
+
+![Screenshot BR-08 (verify_BR-08_20261201_1321.png)](screenshots/verify_BR-08_20261201_1321.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -2069,7 +2114,7 @@ GET  /api/courses/my -&gt; 200 OK (length = 1):
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Zákazník zapsaný na více termínů téhož kurzu ztrácí přehled o svém druhém termínu (datum, čas, místo konání), což vede k dotazům na podporu nebo zmeškání výuky.</li>
 <li><strong>Bezpečnostní klasifikace:</strong> N/A (funkční / datová chyba agregace na backendu).</li>
-<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-54-ENR</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-54-ENR</code> (test na defektu padá asercí).</li>
 </ul></div>
                 </div>
                 
@@ -2077,12 +2122,15 @@ GET  /api/courses/my -&gt; 200 OK (length = 1):
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-08_20261201_1321.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-08_20261201_1321.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-08_20261201_1321.png" alt="Screenshot BR-08 (verify_BR-08_20261201_1321.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>POST /api/courses/enroll/1503 -&gt; 200 OK
 POST /api/courses/enroll/1504 -&gt; 200 OK
 GET  /api/courses/my -&gt; 200 OK (length = 1):
-[{&quot;course&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Jak ovládat GIT&quot;,...},&quot;iteration&quot;:{&quot;id&quot;:1503,&quot;course_id&quot;:1,&quot;time_from&quot;:&quot;2063-12-04 00:00:00&quot;,...}}]</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-08_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-08_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-08_20261201_1321.png" alt="verify_BR-08_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-08_20261201_1321.png</span></a></div></div>
+[{&quot;course&quot;:{&quot;id&quot;:1,&quot;name&quot;:&quot;Jak ovládat GIT&quot;,...},&quot;iteration&quot;:{&quot;id&quot;:1503,&quot;course_id&quot;:1,&quot;time_from&quot;:&quot;2063-12-04 00:00:00&quot;,...}}]</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-08_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-08_20261201_1321.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-08_20261201_1321.png" alt="verify_BR-08_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-08_20261201_1321.png</span></a><a class="evidence-card" href="screenshots/verify_BR-08_20261201_1321.png" target="_blank" rel="noopener" title="Otevřít verify_BR-08_20261201_1321.png v novém okně"><img src="screenshots/verify_BR-08_20261201_1321.png" alt="verify_BR-08_20261201_1321.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-08_20261201_1321.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -2111,7 +2159,7 @@ GET  /api/courses/my -&gt; 200 OK (length = 1):
                 </td>
             </tr>
             
-            <tr id="BR-09" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="low"
                 data-module="LEC"
@@ -2203,12 +2251,14 @@ Pokud lektor otevře seznam přihlášených účastníků u běhu kurzu, na kte
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Lektor na první pohled nepozná, zda na běh skutečně nikdo není přihlášen, nebo zda selhalo načtení dat.
 * **Bezpečnostní klasifikace:** N/A (UX vada).
-* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-55-LEC` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-55-LEC` (test na defektu padá asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-09_20261201_1324.png`
+
+![Screenshot BR-09 (verify_BR-09_20261201_1324.png)](screenshots/verify_BR-09_20261201_1324.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -2287,7 +2337,7 @@ DOM: &lt;h1&gt;Seznam přihlášených&lt;/h1&gt; + &lt;table&gt;&lt;thead&gt;..
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Lektor na první pohled nepozná, zda na běh skutečně nikdo není přihlášen, nebo zda selhalo načtení dat.</li>
 <li><strong>Bezpečnostní klasifikace:</strong> N/A (UX vada).</li>
-<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-55-LEC</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje přechod automatizovaného testu <code>TC-55-LEC</code> (test na defektu padá asercí).</li>
 </ul></div>
                 </div>
                 
@@ -2295,10 +2345,13 @@ DOM: &lt;h1&gt;Seznam přihlášených&lt;/h1&gt; + &lt;table&gt;&lt;thead&gt;..
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-09_20261201_1324.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-09_20261201_1324.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-09_20261201_1324.png" alt="Screenshot BR-09 (verify_BR-09_20261201_1324.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>GET http://testovani.kitner.cz/api/courses/iterations/1502/enrolled -&gt; 200 OK []
-DOM: &lt;h1&gt;Seznam přihlášených&lt;/h1&gt; + &lt;table&gt;&lt;thead&gt;...&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt; (žádná empty-state zpráva)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-09_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-09_20261201_1324.png v novém okně"><img src="screenshots/verify_BR-09_20261201_1324.png" alt="verify_BR-09_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-09_20261201_1324.png</span></a></div></div>
+DOM: &lt;h1&gt;Seznam přihlášených&lt;/h1&gt; + &lt;table&gt;&lt;thead&gt;...&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt; (žádná empty-state zpráva)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-09_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-09_20261201_1324.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-09_20261201_1324.png" alt="verify_BR-09_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-09_20261201_1324.png</span></a><a class="evidence-card" href="screenshots/verify_BR-09_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-09_20261201_1324.png v novém okně"><img src="screenshots/verify_BR-09_20261201_1324.png" alt="verify_BR-09_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-09_20261201_1324.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -2323,7 +2376,7 @@ DOM: &lt;h1&gt;Seznam přihlášených&lt;/h1&gt; + &lt;table&gt;&lt;thead&gt;..
                 </td>
             </tr>
             
-            <tr id="BR-10" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="PRF"
@@ -2372,6 +2425,8 @@ DOM: &lt;h1&gt;Seznam přihlášených&lt;/h1&gt; + &lt;table&gt;&lt;thead&gt;..
   - [`US-17: Úprava uživatelského profilu`](požadavky_ust_podle_src.md#us-17-úprava-uživatelského-profilu)
 * **Související Test Casy:** 
   - `TC-56-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py), testovací funkce `test_tc56_prf_required_name_email_and_email_format_validation[empty-name]`)
+  - `TC-110-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py), testovací funkce `test_tc110_prf_duplicate_email_case_insensitive_rejected` a `test_tc110_prf_double_click_and_back_resubmit_idempotent`)
+  - `TC-119-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc119_nav_profile_form_retry_after_server_500_preserves_data`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -2413,12 +2468,14 @@ Při pokusu o uložení profilu (`/profile`) s vymazaným povinným polem „Už
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Uživatel je přesměrován stejně jako při úspěšném uložení a nemá žádnou zpětnou vazbu, že jeho akce selhala (porušení `US-17 AK-2` i `US-25 AK-2`).
 * **Bezpečnostní klasifikace:** N/A (validační / UX chyba).
-* **Dopad na testování:** Blokuje scénář `empty-name` v automatizovaném testu `TC-56-PRF` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje scénář `empty-name` v automatizovaném testu `TC-56-PRF` (test na defektu padá asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-10_20261201_1324.png`
+
+![Screenshot BR-10 (verify_BR-10_20261201_1324.png)](screenshots/verify_BR-10_20261201_1324.png)
 * **Síťový a konzolový log z prohlížeče:**
 
 ```text
@@ -2445,7 +2502,11 @@ Final URL: http://testovani.kitner.cz/home (bez validační hlášky)
                         </div>
                         <div class="detail-section">
                             <h4>📋 JIRA Ticket Metadata</h4>
-                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[PRF/Validace] Formulář /profile při prázdném jménu ignoruje HTTP 422 a tiše přesměruje na /home</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Validace / Profil</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Medium (Chybějící klientská validace povinného pole a tiché zahození chyby 422)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Medium (Běžná validační vada s workaroundem – uživatel dostává zavádějící zpětnou vazbu)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-17: Úprava uživatelského profilu</code>](požadavky_ust_podle_src.md#us-17-úprava-uživatelského-profilu)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-56-PRF</code> (v [<code>tests/profile/test_profile.py</code>](../tests/profile/test_profile.py), testovací funkce <code>test_tc56_prf_required_name_email_and_email_format_validation[empty-name]</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[PRF/Validace] Formulář /profile při prázdném jménu ignoruje HTTP 422 a tiše přesměruje na /home</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Validace / Profil</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Medium (Chybějící klientská validace povinného pole a tiché zahození chyby 422)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Medium (Běžná validační vada s workaroundem – uživatel dostává zavádějící zpětnou vazbu)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-17: Úprava uživatelského profilu</code>](požadavky_ust_podle_src.md#us-17-úprava-uživatelského-profilu)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'><ul class="md-list">
+<li><code>TC-56-PRF</code> (v [<code>tests/profile/test_profile.py</code>](../tests/profile/test_profile.py), testovací funkce <code>test_tc56_prf_required_name_email_and_email_format_validation[empty-name]</code>)</li>
+<li><code>TC-110-PRF</code> (v [<code>tests/profile/test_profile.py</code>](../tests/profile/test_profile.py), testovací funkce <code>test_tc110_prf_duplicate_email_case_insensitive_rejected</code> a <code>test_tc110_prf_double_click_and_back_resubmit_idempotent</code>)</li>
+<li><code>TC-119-NAV</code> (v [<code>tests/navigation/test_loading_and_errors.py</code>](../tests/navigation/test_loading_and_errors.py), testovací funkce <code>test_tc119_nav_profile_form_retry_after_server_500_preserves_data</code>)</li>
+</ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
                         </div>
                         <div class="sections-grid">
                             
@@ -2494,7 +2555,7 @@ Final URL: http://testovani.kitner.cz/home (bez validační hlášky)
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Uživatel je přesměrován stejně jako při úspěšném uložení a nemá žádnou zpětnou vazbu, že jeho akce selhala (porušení <code>US-17 AK-2</code> i <code>US-25 AK-2</code>).</li>
 <li><strong>Bezpečnostní klasifikace:</strong> N/A (validační / UX chyba).</li>
-<li><strong>Dopad na testování:</strong> Blokuje scénář <code>empty-name</code> v automatizovaném testu <code>TC-56-PRF</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje scénář <code>empty-name</code> v automatizovaném testu <code>TC-56-PRF</code> (test na defektu padá asercí).</li>
 </ul></div>
                 </div>
                 
@@ -2502,12 +2563,15 @@ Final URL: http://testovani.kitner.cz/home (bez validační hlášky)
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-10_20261201_1324.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-10_20261201_1324.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-10_20261201_1324.png" alt="Screenshot BR-10 (verify_BR-10_20261201_1324.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový a konzolový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>POST http://testovani.kitner.cz/api/users/edit -&gt; 422 Unprocessable Content
 Response JSON: {&quot;message&quot;:&quot;The name field is required.&quot;,&quot;errors&quot;:{&quot;name&quot;:[&quot;The name field is required.&quot;]}}
 Console: Failed to load resource: the server responded with a status of 422 (Unprocessable Content)
-Final URL: http://testovani.kitner.cz/home (bez validační hlášky)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-10_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-10_20261201_1324.png v novém okně"><img src="screenshots/verify_BR-10_20261201_1324.png" alt="verify_BR-10_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-10_20261201_1324.png</span></a></div></div>
+Final URL: http://testovani.kitner.cz/home (bez validační hlášky)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-10_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-10_20261201_1324.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-10_20261201_1324.png" alt="verify_BR-10_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-10_20261201_1324.png</span></a><a class="evidence-card" href="screenshots/verify_BR-10_20261201_1324.png" target="_blank" rel="noopener" title="Otevřít verify_BR-10_20261201_1324.png v novém okně"><img src="screenshots/verify_BR-10_20261201_1324.png" alt="verify_BR-10_20261201_1324.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-10_20261201_1324.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -2532,7 +2596,7 @@ Final URL: http://testovani.kitner.cz/home (bez validační hlášky)</code></pr
                 </td>
             </tr>
             
-            <tr id="BR-11" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="SEC"
@@ -2581,6 +2645,7 @@ Final URL: http://testovani.kitner.cz/home (bez validační hlášky)</code></pr
   - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
 * **Související Test Casy:** 
   - `TC-57-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc57_sec_authenticated_user_redirected_from_auth_pages`)
+  - `TC-112-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc112_sec_rbac_url_resilience_and_lecturer_maintenance_blocked`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -2623,12 +2688,14 @@ Již přihlášený uživatel (Customer i Lecturer) má být dle `US-18 AK-7` p�
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Nekonzistentní UX a riziko nechtěného přepsání či zmatení aktivní uživatelské session při návratu tlačítkem Zpět nebo přes záložku `/login`.
 * **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A07 (Identification and Authentication Failures – nedostatečná správa autentizačních tras).
-* **Dopad na testování:** Blokuje všech 4 parametrizovaných běhů testu `TC-57-SEC` (označeno `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje všech 4 parametrizovaných běhů testu `TC-57-SEC` (testy na defektu padají asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-11_20261201_1316.png`
+
+![Screenshot BR-11 (verify_BR-11_20261201_1316.png)](screenshots/verify_BR-11_20261201_1316.png)
 * **Pozorování v prohlížeči:**
 
 ```text
@@ -2658,7 +2725,10 @@ GET /api/user -&gt; 200 OK (aktivní session, v navigaci viditelné &quot;Odhlá
                         </div>
                         <div class="detail-section">
                             <h4>📋 JIRA Ticket Metadata</h4>
-                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[SEC/Routing] Chybějící guest guard – přihlášený uživatel zůstává na /login, /register, /forgot-password a /password-reset</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Routing / Autentizace</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Medium (Chybějící směrování již přihlášeného uživatele mimo autentizační formuláře dle US-18 AK-7)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Medium (Plánovaná oprava v rámci autentizačních route guardů)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-18: Řízení přístupu na základě rolí (RBAC)</code>](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-57-SEC</code> (v [<code>tests/security/test_security.py</code>](../tests/security/test_security.py), testovací funkce <code>test_tc57_sec_authenticated_user_redirected_from_auth_pages</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[SEC/Routing] Chybějící guest guard – přihlášený uživatel zůstává na /login, /register, /forgot-password a /password-reset</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Routing / Autentizace</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Medium (Chybějící směrování již přihlášeného uživatele mimo autentizační formuláře dle US-18 AK-7)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Medium (Plánovaná oprava v rámci autentizačních route guardů)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-18: Řízení přístupu na základě rolí (RBAC)</code>](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'><ul class="md-list">
+<li><code>TC-57-SEC</code> (v [<code>tests/security/test_security.py</code>](../tests/security/test_security.py), testovací funkce <code>test_tc57_sec_authenticated_user_redirected_from_auth_pages</code>)</li>
+<li><code>TC-112-SEC</code> (v [<code>tests/security/test_security.py</code>](../tests/security/test_security.py), testovací funkce <code>test_tc112_sec_rbac_url_resilience_and_lecturer_maintenance_blocked</code>)</li>
+</ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
                         </div>
                         <div class="sections-grid">
                             
@@ -2712,7 +2782,7 @@ GET /api/user -&gt; 200 OK (aktivní session, v navigaci viditelné &quot;Odhlá
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Nekonzistentní UX a riziko nechtěného přepsání či zmatení aktivní uživatelské session při návratu tlačítkem Zpět nebo přes záložku <code>/login</code>.</li>
 <li><strong>Bezpečnostní klasifikace:</strong> OWASP Top 10:2021 – A07 (Identification and Authentication Failures – nedostatečná správa autentizačních tras).</li>
-<li><strong>Dopad na testování:</strong> Blokuje všech 4 parametrizovaných běhů testu <code>TC-57-SEC</code> (označeno <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje všech 4 parametrizovaných běhů testu <code>TC-57-SEC</code> (testy na defektu padají asercí).</li>
 </ul></div>
                 </div>
                 
@@ -2720,13 +2790,16 @@ GET /api/user -&gt; 200 OK (aktivní session, v navigaci viditelné &quot;Odhlá
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-11_20261201_1316.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-11_20261201_1316.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-11_20261201_1316.png" alt="Screenshot BR-11 (verify_BR-11_20261201_1316.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Pozorování v prohlížeči:</strong></li>
 </ul>
 <pre class="code-block"><code>GET /api/user -&gt; 200 OK (aktivní session, v navigaci viditelné &quot;Odhlásit se&quot;)
 /login -&gt; zůstává na /login, zobrazen formulář &quot;Přihlášení&quot;
 /register -&gt; zůstává na /register, zobrazen formulář &quot;Registrace&quot;
 /forgot-password -&gt; zůstává na /forgot-password, zobrazen formulář obnovy hesla
-/password-reset/test-token -&gt; zůstává na /password-reset/test-token, zobrazen formulář nového hesla</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-11_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-11_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-11_20261201_1316.png" alt="verify_BR-11_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-11_20261201_1316.png</span></a></div></div>
+/password-reset/test-token -&gt; zůstává na /password-reset/test-token, zobrazen formulář nového hesla</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-11_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-11_20261201_1316.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-11_20261201_1316.png" alt="verify_BR-11_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-11_20261201_1316.png</span></a><a class="evidence-card" href="screenshots/verify_BR-11_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-11_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-11_20261201_1316.png" alt="verify_BR-11_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-11_20261201_1316.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -2755,7 +2828,7 @@ GET /api/user -&gt; 200 OK (aktivní session, v navigaci viditelné &quot;Odhlá
                 </td>
             </tr>
             
-            <tr id="BR-12" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="critical"
                 data-module="SEC"
@@ -2803,6 +2876,7 @@ GET /api/user -&gt; 200 OK (aktivní session, v navigaci viditelné &quot;Odhlá
   - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
 * **Související Test Casy:** 
   - `TC-58-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc58_sec_maintenance_endpoints_protected`)
+  - `TC-112-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc112_sec_rbac_url_resilience_and_lecturer_maintenance_blocked`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -2844,13 +2918,17 @@ Servisní a údržbové endpointy aplikace nejsou chráněny proti přístupu ne
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Kdokoliv z internetu může opakovaně mazat aplikační cache (výkonnostní DoS), spouštět databázové migrace a číst interní strukturu serveru.
 * **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A01 (Broken Access Control) a A05 (Security Misconfiguration).
-* **Dopad na testování:** Blokuje všech 8 parametrizovaných běhů testu `TC-58-SEC` (označeno `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje všech 8 parametrizovaných běhů testu `TC-58-SEC` (testy na defektu padají asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-12_20261201_1316.png`
+
+![Screenshot BR-12 (verify_BR-12_20261201_1316.png)](screenshots/verify_BR-12_20261201_1316.png)
 * **Doplňkový screenshot (`/migrate` 500 + Sfdump):** `docs/screenshots/verify_BR-12_migrate_20261201_1316.png`
+
+![Screenshot BR-12 (verify_BR-12_migrate_20261201_1316.png)](screenshots/verify_BR-12_migrate_20261201_1316.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -2879,7 +2957,10 @@ GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)
                         </div>
                         <div class="detail-section">
                             <h4>📋 JIRA Ticket Metadata</h4>
-                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[SEC/Backend] Veřejně dostupné údržbové endpointy /clear-cache (200) a /migrate (500 + Sfdump)</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Backend / Routing / Zabezpečení (Security Misconfiguration)</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Critical (OWASP A01:2021 Broken Access Control &amp; A05:2021 Security Misconfiguration – veřejné spuštění údržbových operací a únik interního výpisu)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>High (Kritická bezpečnostní zranitelnost vyžadující okamžitý hotfix)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-18: Řízení přístupu na základě rolí (RBAC)</code>](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-58-SEC</code> (v [<code>tests/security/test_security.py</code>](../tests/security/test_security.py), testovací funkce <code>test_tc58_sec_maintenance_endpoints_protected</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[SEC/Backend] Veřejně dostupné údržbové endpointy /clear-cache (200) a /migrate (500 + Sfdump)</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Backend / Routing / Zabezpečení (Security Misconfiguration)</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Critical (OWASP A01:2021 Broken Access Control &amp; A05:2021 Security Misconfiguration – veřejné spuštění údržbových operací a únik interního výpisu)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>High (Kritická bezpečnostní zranitelnost vyžadující okamžitý hotfix)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-18: Řízení přístupu na základě rolí (RBAC)</code>](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'><ul class="md-list">
+<li><code>TC-58-SEC</code> (v [<code>tests/security/test_security.py</code>](../tests/security/test_security.py), testovací funkce <code>test_tc58_sec_maintenance_endpoints_protected</code>)</li>
+<li><code>TC-112-SEC</code> (v [<code>tests/security/test_security.py</code>](../tests/security/test_security.py), testovací funkce <code>test_tc112_sec_rbac_url_resilience_and_lecturer_maintenance_blocked</code>)</li>
+</ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chromium / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
                         </div>
                         <div class="sections-grid">
                             
@@ -2928,7 +3009,7 @@ GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Kdokoliv z internetu může opakovaně mazat aplikační cache (výkonnostní DoS), spouštět databázové migrace a číst interní strukturu serveru.</li>
 <li><strong>Bezpečnostní klasifikace:</strong> OWASP Top 10:2021 – A01 (Broken Access Control) a A05 (Security Misconfiguration).</li>
-<li><strong>Dopad na testování:</strong> Blokuje všech 8 parametrizovaných běhů testu <code>TC-58-SEC</code> (označeno <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje všech 8 parametrizovaných běhů testu <code>TC-58-SEC</code> (testy na defektu padají asercí).</li>
 </ul></div>
                 </div>
                 
@@ -2936,13 +3017,19 @@ GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-12_20261201_1316.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-12_20261201_1316.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-12_20261201_1316.png" alt="Screenshot BR-12 (verify_BR-12_20261201_1316.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li>**Doplňkový screenshot (<code>/migrate</code> 500 + Sfdump):** <code>docs/screenshots/verify_BR-12_migrate_20261201_1316.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-12_migrate_20261201_1316.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-12_migrate_20261201_1316.png" alt="Screenshot BR-12 (verify_BR-12_migrate_20261201_1316.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>GET http://testovani.kitner.cz/clear-cache (Guest &amp; Customer) -&gt; 200 OK (&quot;Cache cleared successfully&quot;)
 GET http://testovani.kitner.cz/migrate (Guest) -&gt; 500 Internal Server Error (Symfony VarDumper Sfdump: &quot;migrated!&quot; // routes/web.php:19)
 GET http://testovani.kitner.cz/artisan/migrate -&gt; 200 OK (SPA catch-all)
-GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-12_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-12_20261201_1316.png" alt="verify_BR-12_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_20261201_1316.png</span></a><a class="evidence-card" href="screenshots/verify_BR-12_migrate_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_migrate_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-12_migrate_20261201_1316.png" alt="verify_BR-12_migrate_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_migrate_20261201_1316.png</span></a></div></div>
+GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-12_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_20261201_1316.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-12_20261201_1316.png" alt="verify_BR-12_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_20261201_1316.png</span></a><a class="evidence-card" href="screenshots/verify_BR-12_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-12_20261201_1316.png" alt="verify_BR-12_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_20261201_1316.png</span></a><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-12_migrate_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_migrate_20261201_1316.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-12_migrate_20261201_1316.png" alt="verify_BR-12_migrate_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_migrate_20261201_1316.png</span></a><a class="evidence-card" href="screenshots/verify_BR-12_migrate_20261201_1316.png" target="_blank" rel="noopener" title="Otevřít verify_BR-12_migrate_20261201_1316.png v novém okně"><img src="screenshots/verify_BR-12_migrate_20261201_1316.png" alt="verify_BR-12_migrate_20261201_1316.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-12_migrate_20261201_1316.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -2971,7 +3058,7 @@ GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)</code
                 </td>
             </tr>
             
-            <tr id="BR-13" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="NAV"
@@ -3022,6 +3109,8 @@ GET http://testovani.kitner.cz/optimize-clear -&gt; 200 OK (SPA catch-all)</code
 * **Související Test Casy:** 
   - `TC-65-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc65_nav_not_found_page_and_return_to_catalog`)
   - `TC-60-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc60_nav_kitner_link_stability_in_error_and_session_states`)
+  - `TC-116-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc116_nav_not_found_404_on_whitespace_and_extreme_long_url`)
+  - `TC-117-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc117_nav_invalid_course_id_and_xss_payload_in_url_404`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chrome / Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -3060,12 +3149,14 @@ Při přechodu na neexistující URL adresu (např. `/neexistujici-stranka-kitne
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Uživatel při překlepu v URL nebo kliknutí na zastaralý odkaz narazí na prázdnou bílou obrazovku bez možnosti návratu, což působí jako výpadek portálu a vede k opuštění stránky.
-* **Dopad na testování:** Blokuje úspěšný průchod `TC-60-NAV` a `TC-65-NAV` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje úspěšný průchod `TC-60-NAV` a `TC-65-NAV` (testy na defektu padají asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-13_20261201_1416.png`
+
+![Screenshot BR-13 (verify_BR-13_20261201_1416.png)](screenshots/verify_BR-13_20261201_1416.png)
 * **Pozorování v Chrome DevTools:**
 
 ```text
@@ -3100,6 +3191,8 @@ Console: [issue] Page layout may be unexpected due to Quirks Mode
 </ul></td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'><ul class="md-list">
 <li><code>TC-65-NAV</code> (v [<code>tests/navigation/test_navigation.py</code>](../tests/navigation/test_navigation.py), testovací funkce <code>test_tc65_nav_not_found_page_and_return_to_catalog</code>)</li>
 <li><code>TC-60-NAV</code> (v [<code>tests/navigation/test_navigation.py</code>](../tests/navigation/test_navigation.py), testovací funkce <code>test_tc60_nav_kitner_link_stability_in_error_and_session_states</code>)</li>
+<li><code>TC-116-NAV</code> (v [<code>tests/navigation/test_navigation.py</code>](../tests/navigation/test_navigation.py), testovací funkce <code>test_tc116_nav_not_found_404_on_whitespace_and_extreme_long_url</code>)</li>
+<li><code>TC-117-NAV</code> (v [<code>tests/navigation/test_navigation.py</code>](../tests/navigation/test_navigation.py), testovací funkce <code>test_tc117_nav_invalid_course_id_and_xss_payload_in_url_404</code>)</li>
 </ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chrome / Playwright</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
                         </div>
                         <div class="sections-grid">
@@ -3146,7 +3239,7 @@ Console: [issue] Page layout may be unexpected due to Quirks Mode
                     <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Uživatel při překlepu v URL nebo kliknutí na zastaralý odkaz narazí na prázdnou bílou obrazovku bez možnosti návratu, což působí jako výpadek portálu a vede k opuštění stránky.</li>
-<li><strong>Dopad na testování:</strong> Blokuje úspěšný průchod <code>TC-60-NAV</code> a <code>TC-65-NAV</code> (označeny <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje úspěšný průchod <code>TC-60-NAV</code> a <code>TC-65-NAV</code> (testy na defektu padají asercí).</li>
 </ul></div>
                 </div>
                 
@@ -3154,12 +3247,15 @@ Console: [issue] Page layout may be unexpected due to Quirks Mode
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-13_20261201_1416.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-13_20261201_1416.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-13_20261201_1416.png" alt="Screenshot BR-13 (verify_BR-13_20261201_1416.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Pozorování v Chrome DevTools:</strong></li>
 </ul>
 <pre class="code-block"><code>URL: http://testovani.kitner.cz/neexistujici-stranka-kitner
 document.title: &quot;Document&quot;
 DOM / A11y tree: RootWebArea &quot;Document&quot; (0 prvků, chybí navbar i odkaz Kitner, chybí text 404)
-Console: [issue] Page layout may be unexpected due to Quirks Mode</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-13_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-13_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-13_20261201_1416.png" alt="verify_BR-13_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-13_20261201_1416.png</span></a></div></div>
+Console: [issue] Page layout may be unexpected due to Quirks Mode</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-13_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-13_20261201_1416.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-13_20261201_1416.png" alt="verify_BR-13_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-13_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-13_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-13_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-13_20261201_1416.png" alt="verify_BR-13_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-13_20261201_1416.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -3188,7 +3284,7 @@ Console: [issue] Page layout may be unexpected due to Quirks Mode</code></pre><d
                 </td>
             </tr>
             
-            <tr id="BR-14" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="low"
                 data-module="NAV"
@@ -3281,12 +3377,14 @@ Aplikace nedodržuje požadavek `US-26` na jednotný a konzistentní titulek zá
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Nekonzistentní branding a zobrazení technického `&quot;Document&quot;` v záložce prohlížeče snižují profesionální dojem z portálu.
-* **Dopad na testování:** Blokuje průchod `TC-71-NAV` a `TC-72-NAV` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-71-NAV` a `TC-72-NAV` (testy na defektu padají asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-14_20261201_1416.png`
+
+![Screenshot BR-14 (verify_BR-14_20261201_1416.png)](screenshots/verify_BR-14_20261201_1416.png)
 * **Naměřené hodnoty `document.title` v Chrome:**
 
 ```text
@@ -3369,7 +3467,7 @@ Aplikace nedodržuje požadavek `US-26` na jednotný a konzistentní titulek zá
                     <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Nekonzistentní branding a zobrazení technického <code>&quot;Document&quot;</code> v záložce prohlížeče snižují profesionální dojem z portálu.</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-71-NAV</code> a <code>TC-72-NAV</code> (označeny <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-71-NAV</code> a <code>TC-72-NAV</code> (testy na defektu padají asercí).</li>
 </ul></div>
                 </div>
                 
@@ -3377,6 +3475,9 @@ Aplikace nedodržuje požadavek `US-26` na jednotný a konzistentní titulek zá
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-14_20261201_1416.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-14_20261201_1416.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-14_20261201_1416.png" alt="Screenshot BR-14 (verify_BR-14_20261201_1416.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li>**Naměřené hodnoty <code>document.title</code> v Chrome:**</li>
 </ul>
 <pre class="code-block"><code>/courses                      -&gt; &quot;Testování - Přehled kurzů&quot;
@@ -3385,7 +3486,7 @@ Aplikace nedodržuje požadavek `US-26` na jednotný a konzistentní titulek zá
 /courses (po reloadu)         -&gt; &quot;Testování - Přehled kurzů&quot;
 /profile                      -&gt; &quot;Testování - profil&quot;
 /home                         -&gt; &quot;Testování - domovská stránka&quot;
-/neexistujici-stranka-kitner  -&gt; &quot;Document&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-14_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-14_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-14_20261201_1416.png" alt="verify_BR-14_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-14_20261201_1416.png</span></a></div></div>
+/neexistujici-stranka-kitner  -&gt; &quot;Document&quot;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-14_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-14_20261201_1416.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-14_20261201_1416.png" alt="verify_BR-14_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-14_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-14_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-14_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-14_20261201_1416.png" alt="verify_BR-14_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-14_20261201_1416.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -3410,7 +3511,7 @@ Aplikace nedodržuje požadavek `US-26` na jednotný a konzistentní titulek zá
                 </td>
             </tr>
             
-            <tr id="BR-15" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="NAV"
@@ -3461,6 +3562,7 @@ Aplikace nedodržuje požadavek `US-26` na jednotný a konzistentní titulek zá
 * **Související Test Casy:** 
   - `TC-64-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc64_nav_loading_replaced_by_error_state_on_courses_api_failure`)
   - `TC-68-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc68_nav_get_error_displays_user_friendly_message`)
+  - `TC-120-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc120_nav_non_json_and_empty_server_error_responses_handled_gracefully`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chrome / Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -3500,12 +3602,14 @@ Pokud selže načítání dat ze serveru (`GET /api/courses`, detail kurzu nebo 
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Při dočasném výpadku backendu se katalog tváří jako prázdný (žádné kurzy v nabídce), což mate zákazníky a snižuje důvěryhodnost portálu.
-* **Dopad na testování:** Blokuje průchod `TC-64-NAV` (chybová větev) a `TC-68-NAV` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-64-NAV` (chybová větev) a `TC-68-NAV` (testy na defektu padají asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-15_20261201_1416.png`
+
+![Screenshot BR-15 (verify_BR-15_20261201_1416.png)](screenshots/verify_BR-15_20261201_1416.png)
 * **Konzolový log z živého ověření v Chrome:**
 
 ```text
@@ -3536,6 +3640,7 @@ Výsledek UI: &quot;Loading...&quot; zmizelo, seznam kurzů je prázdný, v DOM 
 </ul></td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'><ul class="md-list">
 <li><code>TC-64-NAV</code> (v [<code>tests/navigation/test_loading_and_errors.py</code>](../tests/navigation/test_loading_and_errors.py), testovací funkce <code>test_tc64_nav_loading_replaced_by_error_state_on_courses_api_failure</code>)</li>
 <li><code>TC-68-NAV</code> (v [<code>tests/navigation/test_loading_and_errors.py</code>](../tests/navigation/test_loading_and_errors.py), testovací funkce <code>test_tc68_nav_get_error_displays_user_friendly_message</code>)</li>
+<li><code>TC-120-NAV</code> (v [<code>tests/navigation/test_loading_and_errors.py</code>](../tests/navigation/test_loading_and_errors.py), testovací funkce <code>test_tc120_nav_non_json_and_empty_server_error_responses_handled_gracefully</code>)</li>
 </ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chrome / Playwright</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
                         </div>
                         <div class="sections-grid">
@@ -3583,7 +3688,7 @@ Výsledek UI: &quot;Loading...&quot; zmizelo, seznam kurzů je prázdný, v DOM 
                     <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Při dočasném výpadku backendu se katalog tváří jako prázdný (žádné kurzy v nabídce), což mate zákazníky a snižuje důvěryhodnost portálu.</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-64-NAV</code> (chybová větev) a <code>TC-68-NAV</code> (označeny <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-64-NAV</code> (chybová větev) a <code>TC-68-NAV</code> (testy na defektu padají asercí).</li>
 </ul></div>
                 </div>
                 
@@ -3591,10 +3696,13 @@ Výsledek UI: &quot;Loading...&quot; zmizelo, seznam kurzů je prázdný, v DOM 
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-15_20261201_1416.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-15_20261201_1416.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-15_20261201_1416.png" alt="Screenshot BR-15 (verify_BR-15_20261201_1416.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Konzolový log z živého ověření v Chrome:</strong></li>
 </ul>
 <pre class="code-block"><code>[log] MOCKED_XHR_500: http://testovani.kitner.cz/api/courses
-Výsledek UI: &quot;Loading...&quot; zmizelo, seznam kurzů je prázdný, v DOM chybí jakýkoliv chybový banner/alert.</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-15_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-15_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-15_20261201_1416.png" alt="verify_BR-15_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-15_20261201_1416.png</span></a></div></div>
+Výsledek UI: &quot;Loading...&quot; zmizelo, seznam kurzů je prázdný, v DOM chybí jakýkoliv chybový banner/alert.</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-15_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-15_20261201_1416.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-15_20261201_1416.png" alt="verify_BR-15_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-15_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-15_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-15_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-15_20261201_1416.png" alt="verify_BR-15_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-15_20261201_1416.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -3619,7 +3727,7 @@ Výsledek UI: &quot;Loading...&quot; zmizelo, seznam kurzů je prázdný, v DOM 
                 </td>
             </tr>
             
-            <tr id="BR-16" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="NAV"
@@ -3668,6 +3776,7 @@ Výsledek UI: &quot;Loading...&quot; zmizelo, seznam kurzů je prázdný, v DOM 
   - [`US-11: Zápis zákazníka na běh kurzu`](požadavky_ust_podle_src.md#us-11-zápis-zákazníka-na-běh-kurzu)
 * **Související Test Casy:** 
   - `TC-69-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc69_nav_post_error_shows_error_without_false_success`)
+  - `TC-119-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc119_nav_profile_form_retry_after_server_500_preserves_data`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chrome / Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -3712,12 +3821,14 @@ Při selhání odeslání formuláře zápisu na kurz (`POST /api/courses/enroll
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Zákazník obdrží explicitní potvrzení, že je zapsán na kurz, ačkoli se objednávka neuložila – přímá ztráta zákazníků, reklamace a poškození důvěryhodnosti portálu.
-* **Dopad na testování:** Blokuje průchod smoke testu `TC-69-NAV` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod smoke testu `TC-69-NAV` (test na defektu padá asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-16_20261201_1416.png`
+
+![Screenshot BR-16 (verify_BR-16_20261201_1416.png)](screenshots/verify_BR-16_20261201_1416.png)
 * **Konzolový log z živého ověření v Chrome:**
 
 ```text
@@ -3747,7 +3858,10 @@ Výsledná URL: http://testovani.kitner.cz/my-courses (bez chybové zprávy)
                             <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[NAV/ErrorHandling] Falešný úspěch „proběhla úspěšná registrace“ při chybě POST /api/courses/enroll a tiché přesměrování při HTTP 500</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Formuláře / API komunikace</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>High (Uživatel je mylně informován o úspěšném zápisu na kurz a přesměrován, přestože požadavek na serveru selhal)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>High (Kritický dopad na obchodní proces zápisu na kurzy – zákazník se domnívá, že je zapsán, ačkoli objednávka neexistuje)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'><ul class="md-list">
 <li>[<code>US-25: Zpětná vazba a ošetření chyb při komunikaci se serverem</code>](požadavky_ust_podle_src.md#us-25-zpětná-vazba-a-ošetření-chyb-při-komunikaci-se-serverem)</li>
 <li>[<code>US-11: Zápis zákazníka na běh kurzu</code>](požadavky_ust_podle_src.md#us-11-zápis-zákazníka-na-běh-kurzu)</li>
-</ul></td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-69-NAV</code> (v [<code>tests/navigation/test_loading_and_errors.py</code>](../tests/navigation/test_loading_and_errors.py), testovací funkce <code>test_tc69_nav_post_error_shows_error_without_false_success</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chrome / Playwright</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+</ul></td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'><ul class="md-list">
+<li><code>TC-69-NAV</code> (v [<code>tests/navigation/test_loading_and_errors.py</code>](../tests/navigation/test_loading_and_errors.py), testovací funkce <code>test_tc69_nav_post_error_shows_error_without_false_success</code>)</li>
+<li><code>TC-119-NAV</code> (v [<code>tests/navigation/test_loading_and_errors.py</code>](../tests/navigation/test_loading_and_errors.py), testovací funkce <code>test_tc119_nav_profile_form_retry_after_server_500_preserves_data</code>)</li>
+</ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Chrome / Playwright</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
                         </div>
                         <div class="sections-grid">
                             
@@ -3803,7 +3917,7 @@ Výsledná URL: http://testovani.kitner.cz/my-courses (bez chybové zprávy)
                     <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Zákazník obdrží explicitní potvrzení, že je zapsán na kurz, ačkoli se objednávka neuložila – přímá ztráta zákazníků, reklamace a poškození důvěryhodnosti portálu.</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod smoke testu <code>TC-69-NAV</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod smoke testu <code>TC-69-NAV</code> (test na defektu padá asercí).</li>
 </ul></div>
                 </div>
                 
@@ -3811,12 +3925,15 @@ Výsledná URL: http://testovani.kitner.cz/my-courses (bez chybové zprávy)
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-16_20261201_1416.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-16_20261201_1416.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-16_20261201_1416.png" alt="Screenshot BR-16 (verify_BR-16_20261201_1416.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Konzolový log z živého ověření v Chrome:</strong></li>
 </ul>
 <pre class="code-block"><code>[log] Registered successfully
 [log] MOCKED_ENROLL_XHR_500: http://testovani.kitner.cz/api/courses/enroll/1507
 [log] CAPTURED_ALERT: proběhla úspěšná registrace
-Výsledná URL: http://testovani.kitner.cz/my-courses (bez chybové zprávy)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-16_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-16_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-16_20261201_1416.png" alt="verify_BR-16_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-16_20261201_1416.png</span></a></div></div>
+Výsledná URL: http://testovani.kitner.cz/my-courses (bez chybové zprávy)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-16_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-16_20261201_1416.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-16_20261201_1416.png" alt="verify_BR-16_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-16_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-16_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-16_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-16_20261201_1416.png" alt="verify_BR-16_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-16_20261201_1416.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -3841,7 +3958,7 @@ Výsledná URL: http://testovani.kitner.cz/my-courses (bez chybové zprávy)</co
                 </td>
             </tr>
             
-            <tr id="BR-17" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="NAV"
@@ -3930,12 +4047,14 @@ Po úspěšném uložení formuláře v uživatelském profilu (`/profile`) je u
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Uživatel si nemůže být jistý, zda se úprava profilu skutečně uložila (zvláště v kombinaci s `BR-10`, kdy i při chybě dojde ke stejnému přesměrování na `/home`).
-* **Dopad na testování:** Blokuje průchod `TC-70-NAV` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-70-NAV` (test na defektu padá asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-17_20261201_1416.png`
+
+![Screenshot BR-17 (verify_BR-17_20261201_1416.png)](screenshots/verify_BR-17_20261201_1416.png)
 * **Pozorování v Chrome DevTools:**
 
 ```text
@@ -4014,7 +4133,7 @@ DOM obsah: Pouze navigace + &quot;Vítej uživateli Test Tester!&quot; (žádný
                     <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Uživatel si nemůže být jistý, zda se úprava profilu skutečně uložila (zvláště v kombinaci s <code>BR-10</code>, kdy i při chybě dojde ke stejnému přesměrování na <code>/home</code>).</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-70-NAV</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-70-NAV</code> (test na defektu padá asercí).</li>
 </ul></div>
                 </div>
                 
@@ -4022,11 +4141,14 @@ DOM obsah: Pouze navigace + &quot;Vítej uživateli Test Tester!&quot; (žádný
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-17_20261201_1416.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-17_20261201_1416.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-17_20261201_1416.png" alt="Screenshot BR-17 (verify_BR-17_20261201_1416.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Pozorování v Chrome DevTools:</strong></li>
 </ul>
 <pre class="code-block"><code>Akce: Kliknutí na &quot;Uložit&quot; na http://testovani.kitner.cz/profile
 Výsledná URL: http://testovani.kitner.cz/home
-DOM obsah: Pouze navigace + &quot;Vítej uživateli Test Tester!&quot; (žádný toast / banner / status alert).</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-17_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-17_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-17_20261201_1416.png" alt="verify_BR-17_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-17_20261201_1416.png</span></a></div></div>
+DOM obsah: Pouze navigace + &quot;Vítej uživateli Test Tester!&quot; (žádný toast / banner / status alert).</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-17_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-17_20261201_1416.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-17_20261201_1416.png" alt="verify_BR-17_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-17_20261201_1416.png</span></a><a class="evidence-card" href="screenshots/verify_BR-17_20261201_1416.png" target="_blank" rel="noopener" title="Otevřít verify_BR-17_20261201_1416.png v novém okně"><img src="screenshots/verify_BR-17_20261201_1416.png" alt="verify_BR-17_20261201_1416.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-17_20261201_1416.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -4051,7 +4173,7 @@ DOM obsah: Pouze navigace + &quot;Vítej uživateli Test Tester!&quot; (žádný
                 </td>
             </tr>
             
-            <tr id="BR-18" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="AUTH"
@@ -4137,12 +4259,14 @@ Registrační formulář na `/register` i backendový endpoint `POST /register` 
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Vznikají účty s nedoručitelnou e-mailovou adresou (nemožnost obnovy hesla ani doručení organizačních informací ke kurzům).
-* **Dopad na testování:** Blokuje průchod `TC-74-AUTH` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-74-AUTH` (test na defektu padá asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-18_20261201_1811.png`
+
+![Screenshot BR-18 (verify_BR-18_20261201_1811.png)](screenshots/verify_BR-18_20261201_1811.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -4212,7 +4336,7 @@ Final URL: http://testovani.kitner.cz/home (&quot;Vítej uživateli Verify TLD!&
                     <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Vznikají účty s nedoručitelnou e-mailovou adresou (nemožnost obnovy hesla ani doručení organizačních informací ke kurzům).</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-74-AUTH</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-74-AUTH</code> (test na defektu padá asercí).</li>
 </ul></div>
                 </div>
                 
@@ -4220,11 +4344,14 @@ Final URL: http://testovani.kitner.cz/home (&quot;Vítej uživateli Verify TLD!&
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-18_20261201_1811.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-18_20261201_1811.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-18_20261201_1811.png" alt="Screenshot BR-18 (verify_BR-18_20261201_1811.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>POST http://testovani.kitner.cz/register -&gt; 204 No Content (email: &quot;verify.tld.20261201.1804@example&quot;)
 GET http://testovani.kitner.cz/api/user -&gt; 200 OK
-Final URL: http://testovani.kitner.cz/home (&quot;Vítej uživateli Verify TLD!&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-18_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-18_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-18_20261201_1811.png" alt="verify_BR-18_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-18_20261201_1811.png</span></a></div></div>
+Final URL: http://testovani.kitner.cz/home (&quot;Vítej uživateli Verify TLD!&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-18_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-18_20261201_1811.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-18_20261201_1811.png" alt="verify_BR-18_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-18_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-18_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-18_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-18_20261201_1811.png" alt="verify_BR-18_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-18_20261201_1811.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -4249,7 +4376,7 @@ Final URL: http://testovani.kitner.cz/home (&quot;Vítej uživateli Verify TLD!&
                 </td>
             </tr>
             
-            <tr id="BR-19" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="SEC"
@@ -4336,12 +4463,14 @@ Pokud má přihlášený uživatel otevřenou aplikaci ve dvou záložkách (Zá
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Uživatel se mylně domnívá, že změny profilu byly uloženy a že je stále přihlášen.
-* **Dopad na testování:** Blokuje průchod `TC-78-AUTH` a `TC-111-SEC` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-78-AUTH` a `TC-111-SEC` (testy na defektu padají asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-19_20261201_1820.png`
+
+![Screenshot BR-19 (verify_BR-19_20261201_1820.png)](screenshots/verify_BR-19_20261201_1820.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -4416,7 +4545,7 @@ Final URL in Tab A: http://testovani.kitner.cz/home (UI stále zobrazuje &quot;V
                     <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Uživatel se mylně domnívá, že změny profilu byly uloženy a že je stále přihlášen.</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-78-AUTH</code> a <code>TC-111-SEC</code> (označeny <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-78-AUTH</code> a <code>TC-111-SEC</code> (testy na defektu padají asercí).</li>
 </ul></div>
                 </div>
                 
@@ -4424,11 +4553,14 @@ Final URL in Tab A: http://testovani.kitner.cz/home (UI stále zobrazuje &quot;V
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-19_20261201_1820.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-19_20261201_1820.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-19_20261201_1820.png" alt="Screenshot BR-19 (verify_BR-19_20261201_1820.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>POST http://testovani.kitner.cz/api/users/edit -&gt; 401 Unauthorized
 Console: Failed to load resource: the server responded with a status of 401 (Unauthorized)
-Final URL in Tab A: http://testovani.kitner.cz/home (UI stále zobrazuje &quot;Vítej uživateli Test Tester!&quot; a &quot;Odhlásit se&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-19_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-19_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-19_20261201_1820.png" alt="verify_BR-19_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-19_20261201_1820.png</span></a></div></div>
+Final URL in Tab A: http://testovani.kitner.cz/home (UI stále zobrazuje &quot;Vítej uživateli Test Tester!&quot; a &quot;Odhlásit se&quot;)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-19_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-19_20261201_1820.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-19_20261201_1820.png" alt="verify_BR-19_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-19_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-19_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-19_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-19_20261201_1820.png" alt="verify_BR-19_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-19_20261201_1820.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -4452,7 +4584,7 @@ Final URL in Tab A: http://testovani.kitner.cz/home (UI stále zobrazuje &quot;V
                 </td>
             </tr>
             
-            <tr id="BR-20" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="AUTH"
@@ -4540,12 +4672,14 @@ Formulář obnovy hesla na `/forgot-password` vykazuje dvě závažné vady:
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Bezpečnostní klasifikace:** OWASP Identification and Authentication Failures (Account Enumeration).
 * **Byznysový dopad:** Žádný uživatel si nemůže obnovit zapomenuté heslo.
-* **Dopad na testování:** Blokuje průchod `TC-79-AUTH`, `TC-80-AUTH` a `TC-81-AUTH` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-79-AUTH`, `TC-80-AUTH` a `TC-81-AUTH` (testy na defektu padají asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-20_20261201_1811.png`
+
+![Screenshot BR-20 (verify_BR-20_20261201_1811.png)](screenshots/verify_BR-20_20261201_1811.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -4620,7 +4754,7 @@ Formulář obnovy hesla na `/forgot-password` vykazuje dvě závažné vady:
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Bezpečnostní klasifikace:</strong> OWASP Identification and Authentication Failures (Account Enumeration).</li>
 <li><strong>Byznysový dopad:</strong> Žádný uživatel si nemůže obnovit zapomenuté heslo.</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-79-AUTH</code>, <code>TC-80-AUTH</code> a <code>TC-81-AUTH</code> (označeny <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-79-AUTH</code>, <code>TC-80-AUTH</code> a <code>TC-81-AUTH</code> (testy na defektu padají asercí).</li>
 </ul></div>
                 </div>
                 
@@ -4628,11 +4762,14 @@ Formulář obnovy hesla na `/forgot-password` vykazuje dvě závažné vady:
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-20_20261201_1811.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-20_20261201_1811.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-20_20261201_1811.png" alt="Screenshot BR-20 (verify_BR-20_20261201_1811.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>1) POST http://testovani.kitner.cz/forgot-password (neexistujici.verify.20261201@example.com) -&gt; 422 Unprocessable Content
    UI text: &quot;We can&#x27;t find a user with that email address.&quot;
-2) POST http://testovani.kitner.cz/forgot-password (tester@kitner.cz) -&gt; 500 Internal Server Error (SMTP auth failure)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-20_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-20_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-20_20261201_1811.png" alt="verify_BR-20_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-20_20261201_1811.png</span></a></div></div>
+2) POST http://testovani.kitner.cz/forgot-password (tester@kitner.cz) -&gt; 500 Internal Server Error (SMTP auth failure)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-20_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-20_20261201_1811.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-20_20261201_1811.png" alt="verify_BR-20_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-20_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-20_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-20_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-20_20261201_1811.png" alt="verify_BR-20_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-20_20261201_1811.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -4657,7 +4794,7 @@ Formulář obnovy hesla na `/forgot-password` vykazuje dvě závažné vady:
                 </td>
             </tr>
             
-            <tr id="BR-21" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="CRS"
@@ -4708,6 +4845,7 @@ Formulář obnovy hesla na `/forgot-password` vykazuje dvě závažné vady:
 * **Související Test Casy:**
   - `TC-90-CRS` (v [`tests/courses/test_courses.py`](../tests/courses/test_courses.py))
   - `TC-105-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py))
+  - `TC-117-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py))
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -4743,12 +4881,14 @@ Při otevření detailu neexistujícího kurzu (`/courses/999999`) nebo neexistu
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Uživatel s neplatným nebo starým odkazem na kurz zůstane na prázdné bílé obrazovce bez možnosti návratu do aplikace.
-* **Dopad na testování:** Blokuje průchod `TC-90-CRS` a `TC-105-LEC` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-90-CRS` a `TC-105-LEC` (testy na defektu padají asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-21_20261201_1811.png`
+
+![Screenshot BR-21 (verify_BR-21_20261201_1811.png)](screenshots/verify_BR-21_20261201_1811.png)
 * **Konzole a síť v prohlížeči:**
 
 ```text
@@ -4779,6 +4919,7 @@ UI: Prázdná bílá stránka (RootWebArea bez obsahu)
 </ul></td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'><ul class="md-list">
 <li><code>TC-90-CRS</code> (v [<code>tests/courses/test_courses.py</code>](../tests/courses/test_courses.py))</li>
 <li><code>TC-105-LEC</code> (v [<code>tests/lecturer/test_lecturer.py</code>](../tests/lecturer/test_lecturer.py))</li>
+<li><code>TC-117-NAV</code> (v [<code>tests/navigation/test_navigation.py</code>](../tests/navigation/test_navigation.py))</li>
 </ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Google Chrome / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
                         </div>
                         <div class="sections-grid">
@@ -4822,7 +4963,7 @@ UI: Prázdná bílá stránka (RootWebArea bez obsahu)
                     <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Uživatel s neplatným nebo starým odkazem na kurz zůstane na prázdné bílé obrazovce bez možnosti návratu do aplikace.</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-90-CRS</code> a <code>TC-105-LEC</code> (označeny <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-90-CRS</code> a <code>TC-105-LEC</code> (testy na defektu padají asercí).</li>
 </ul></div>
                 </div>
                 
@@ -4830,11 +4971,14 @@ UI: Prázdná bílá stránka (RootWebArea bez obsahu)
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-21_20261201_1811.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-21_20261201_1811.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-21_20261201_1811.png" alt="Screenshot BR-21 (verify_BR-21_20261201_1811.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Konzole a síť v prohlížeči:</strong></li>
 </ul>
 <pre class="code-block"><code>GET http://testovani.kitner.cz/api/courses/999999/iterations -&gt; 404 Not Found
 Console: Uncaught TypeError: Cannot read properties of null (reading &#x27;uploaded_file&#x27;)
-UI: Prázdná bílá stránka (RootWebArea bez obsahu)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-21_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-21_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-21_20261201_1811.png" alt="verify_BR-21_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-21_20261201_1811.png</span></a></div></div>
+UI: Prázdná bílá stránka (RootWebArea bez obsahu)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-21_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-21_20261201_1811.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-21_20261201_1811.png" alt="verify_BR-21_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-21_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-21_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-21_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-21_20261201_1811.png" alt="verify_BR-21_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-21_20261201_1811.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -4858,7 +5002,7 @@ UI: Prázdná bílá stránka (RootWebArea bez obsahu)</code></pre><div class="e
                 </td>
             </tr>
             
-            <tr id="BR-22" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="CRS"
@@ -4947,12 +5091,14 @@ Omezení kapacity běhu kurzu je řešeno pouze skrytím tlačítka registrace n
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Overbooking kurzů nad fyzickou/organizační kapacitu učeben a lektorů.
 * **Bezpečnostní klasifikace:** Business Logic Flaw / Race Condition (chybějící server-side enforcement).
-* **Dopad na testování:** Blokuje průchod `TC-91-CRS` a `TC-96-ENR` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-91-CRS` a `TC-96-ENR` (testy na defektu padají asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-22_20261201_1820.png`
+
+![Screenshot BR-22 (verify_BR-22_20261201_1820.png)](screenshots/verify_BR-22_20261201_1820.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -5028,7 +5174,7 @@ Detail /courses/1 (iteration_id=3): Kapacita: 12/12 -&gt; 13/12 (a 1. běh vykaz
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Overbooking kurzů nad fyzickou/organizační kapacitu učeben a lektorů.</li>
 <li><strong>Bezpečnostní klasifikace:</strong> Business Logic Flaw / Race Condition (chybějící server-side enforcement).</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-91-CRS</code> a <code>TC-96-ENR</code> (označeny <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-91-CRS</code> a <code>TC-96-ENR</code> (testy na defektu padají asercí).</li>
 </ul></div>
                 </div>
                 
@@ -5036,10 +5182,13 @@ Detail /courses/1 (iteration_id=3): Kapacita: 12/12 -&gt; 13/12 (a 1. běh vykaz
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-22_20261201_1820.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-22_20261201_1820.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-22_20261201_1820.png" alt="Screenshot BR-22 (verify_BR-22_20261201_1820.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>POST http://testovani.kitner.cz/api/courses/enroll/3 -&gt; 200 OK {&quot;message&quot;:&quot;Successfully enrolled&quot;}
-Detail /courses/1 (iteration_id=3): Kapacita: 12/12 -&gt; 13/12 (a 1. běh vykazuje 206/12)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-22_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-22_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-22_20261201_1820.png" alt="verify_BR-22_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-22_20261201_1820.png</span></a></div></div>
+Detail /courses/1 (iteration_id=3): Kapacita: 12/12 -&gt; 13/12 (a 1. běh vykazuje 206/12)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-22_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-22_20261201_1820.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-22_20261201_1820.png" alt="verify_BR-22_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-22_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-22_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-22_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-22_20261201_1820.png" alt="verify_BR-22_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-22_20261201_1820.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -5063,7 +5212,7 @@ Detail /courses/1 (iteration_id=3): Kapacita: 12/12 -&gt; 13/12 (a 1. běh vykaz
                 </td>
             </tr>
             
-            <tr id="BR-23" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="high"
                 data-module="ENR"
@@ -5151,12 +5300,14 @@ Validace polí Telefon a IČO na formuláři zápisu `/courses/&lt;id&gt;/regist
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Veřejné instituce a starší subjekty s IČO začínajícím `0` (např. univerzity, obce) nemohou dokončit zápis se svým IČO.
 * **Bezpečnostní dopad:** Únik detailů databázového schématu a stack trace v `HTTP 500` odpovědi.
-* **Dopad na testování:** Blokuje průchod `TC-92-ENR`, `TC-93-ENR` a `TC-94-ENR` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-92-ENR`, `TC-93-ENR` a `TC-94-ENR` (testy na defektu padají asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-23_20261201_1820.png`
+
+![Screenshot BR-23 (verify_BR-23_20261201_1820.png)](screenshots/verify_BR-23_20261201_1820.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -5231,7 +5382,7 @@ Test B (phone=256 digits): POST /api/courses/enroll/1577 -&gt; 500 SQLSTATE[2200
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Veřejné instituce a starší subjekty s IČO začínajícím <code>0</code> (např. univerzity, obce) nemohou dokončit zápis se svým IČO.</li>
 <li><strong>Bezpečnostní dopad:</strong> Únik detailů databázového schématu a stack trace v <code>HTTP 500</code> odpovědi.</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-92-ENR</code>, <code>TC-93-ENR</code> a <code>TC-94-ENR</code> (označeny <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-92-ENR</code>, <code>TC-93-ENR</code> a <code>TC-94-ENR</code> (testy na defektu padají asercí).</li>
 </ul></div>
                 </div>
                 
@@ -5239,10 +5390,13 @@ Test B (phone=256 digits): POST /api/courses/enroll/1577 -&gt; 500 SQLSTATE[2200
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-23_20261201_1820.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-23_20261201_1820.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-23_20261201_1820.png" alt="Screenshot BR-23 (verify_BR-23_20261201_1820.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>Test A (ico=&quot;00216208&quot;): POST /api/courses/enroll/1577 -&gt; 422 {&quot;message&quot;:&quot;The ico field must be an integer.&quot;}
-Test B (phone=256 digits): POST /api/courses/enroll/1577 -&gt; 500 SQLSTATE[22001]: Data too long for column &#x27;phone&#x27;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-23_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-23_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-23_20261201_1820.png" alt="verify_BR-23_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-23_20261201_1820.png</span></a></div></div>
+Test B (phone=256 digits): POST /api/courses/enroll/1577 -&gt; 500 SQLSTATE[22001]: Data too long for column &#x27;phone&#x27;</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-23_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-23_20261201_1820.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-23_20261201_1820.png" alt="verify_BR-23_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-23_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-23_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-23_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-23_20261201_1820.png" alt="verify_BR-23_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-23_20261201_1820.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -5267,7 +5421,7 @@ Test B (phone=256 digits): POST /api/courses/enroll/1577 -&gt; 500 SQLSTATE[2200
                 </td>
             </tr>
             
-            <tr id="BR-24" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="LEC"
@@ -5316,6 +5470,7 @@ Test B (phone=256 digits): POST /api/courses/enroll/1577 -&gt; 500 SQLSTATE[2200
   - [`US-13: Vytvoření nového kurzu s kontrolou poměru stran obrázku`](požadavky_ust_podle_src.md#us-13-vytvoření-nového-kurzu-s-kontrolou-poměru-stran-obrázku)
 * **Související Test Casy:**
   - `TC-99-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py))
+  - `TC-33-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py))
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools &amp; Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -5352,12 +5507,14 @@ Formulář pro založení nového kurzu na `/courses/create` ani backendový end
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Bezpečnostní dopad:** Chybějící validace typu nahrávaných souborů (Unrestricted File Upload riziko).
-* **Dopad na testování:** Blokuje průchod `TC-99-LEC` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-99-LEC` (test na defektu padá asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-24_20261201_1820.png`
+
+![Screenshot BR-24 (verify_BR-24_20261201_1820.png)](screenshots/verify_BR-24_20261201_1820.png)
 * **Síťový log:**
 
 ```text
@@ -5381,7 +5538,10 @@ POST http://testovani.kitner.cz/api/courses -&gt; 201 Created (bez validace typu
                         </div>
                         <div class="detail-section">
                             <h4>📋 JIRA Ticket Metadata</h4>
-                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[LEC/Validace] Vytvoření kurzu (/courses/create) přijme neobrazový soubor (.txt) i obrázek mimo 5% toleranci 16:9 (HTTP 201)</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Backend API / Správa kurzů (Lektor)</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Medium (Porušení validace nahrávaných souborů a poměru stran náhledu v US-13)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Medium (Riziko nahrání neplatných souborů a rozbitých náhledů v katalogu)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-13: Vytvoření nového kurzu s kontrolou poměru stran obrázku</code>](požadavky_ust_podle_src.md#us-13-vytvoření-nového-kurzu-s-kontrolou-poměru-stran-obrázku)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-99-LEC</code> (v [<code>tests/lecturer/test_lecturer.py</code>](../tests/lecturer/test_lecturer.py))</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Google Chrome / Chrome DevTools &amp; Playwright</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[LEC/Validace] Vytvoření kurzu (/courses/create) přijme neobrazový soubor (.txt) i obrázek mimo 5% toleranci 16:9 (HTTP 201)</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend / Backend API / Správa kurzů (Lektor)</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Medium (Porušení validace nahrávaných souborů a poměru stran náhledu v US-13)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Medium (Riziko nahrání neplatných souborů a rozbitých náhledů v katalogu)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (01. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-13: Vytvoření nového kurzu s kontrolou poměru stran obrázku</code>](požadavky_ust_podle_src.md#us-13-vytvoření-nového-kurzu-s-kontrolou-poměru-stran-obrázku)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'><ul class="md-list">
+<li><code>TC-99-LEC</code> (v [<code>tests/lecturer/test_lecturer.py</code>](../tests/lecturer/test_lecturer.py))</li>
+<li><code>TC-33-LEC</code> (v [<code>tests/lecturer/test_lecturer.py</code>](../tests/lecturer/test_lecturer.py))</li>
+</ul></td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Google Chrome / Chrome DevTools &amp; Playwright</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>01. 12. 2026</td></tr></table>
                         </div>
                         <div class="sections-grid">
                             
@@ -5425,7 +5585,7 @@ POST http://testovani.kitner.cz/api/courses -&gt; 201 Created (bez validace typu
                     <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Bezpečnostní dopad:</strong> Chybějící validace typu nahrávaných souborů (Unrestricted File Upload riziko).</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-99-LEC</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-99-LEC</code> (test na defektu padá asercí).</li>
 </ul></div>
                 </div>
                 
@@ -5433,9 +5593,12 @@ POST http://testovani.kitner.cz/api/courses -&gt; 201 Created (bez validace typu
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-24_20261201_1820.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-24_20261201_1820.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-24_20261201_1820.png" alt="Screenshot BR-24 (verify_BR-24_20261201_1820.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový log:</strong></li>
 </ul>
-<pre class="code-block"><code>POST http://testovani.kitner.cz/api/courses -&gt; 201 Created (bez validace typu souboru .txt a tolerance 16:9 ±5 %)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-24_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-24_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-24_20261201_1820.png" alt="verify_BR-24_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-24_20261201_1820.png</span></a></div></div>
+<pre class="code-block"><code>POST http://testovani.kitner.cz/api/courses -&gt; 201 Created (bez validace typu souboru .txt a tolerance 16:9 ±5 %)</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-24_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-24_20261201_1820.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-24_20261201_1820.png" alt="verify_BR-24_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-24_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-24_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-24_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-24_20261201_1820.png" alt="verify_BR-24_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-24_20261201_1820.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -5460,7 +5623,7 @@ POST http://testovani.kitner.cz/api/courses -&gt; 201 Created (bez validace typu
                 </td>
             </tr>
             
-            <tr id="BR-25" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="LEC"
@@ -5547,12 +5710,14 @@ Formulář pro vypsání nového termínu kurzu (`/courses/:id/create-iteration`
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Studenti vidí nesmyslné nebo duplicitní termíny výuky.
-* **Dopad na testování:** Blokuje průchod `TC-102-LEC`, `TC-103-LEC` a `TC-104-LEC` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-102-LEC`, `TC-103-LEC` a `TC-104-LEC` (testy na defektu padají asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-25_20261201_1820.png`
+
+![Screenshot BR-25 (verify_BR-25_20261201_1820.png)](screenshots/verify_BR-25_20261201_1820.png)
 * **Síťový log z prohlížeče:**
 
 ```text
@@ -5625,7 +5790,7 @@ Response: {&quot;time_from&quot;:&quot;2026-12-20&quot;,&quot;time_to&quot;:&quo
                     <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Studenti vidí nesmyslné nebo duplicitní termíny výuky.</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-102-LEC</code>, <code>TC-103-LEC</code> a <code>TC-104-LEC</code> (označeny <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-102-LEC</code>, <code>TC-103-LEC</code> a <code>TC-104-LEC</code> (testy na defektu padají asercí).</li>
 </ul></div>
                 </div>
                 
@@ -5633,10 +5798,13 @@ Response: {&quot;time_from&quot;:&quot;2026-12-20&quot;,&quot;time_to&quot;:&quo
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-25_20261201_1820.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-25_20261201_1820.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-25_20261201_1820.png" alt="Screenshot BR-25 (verify_BR-25_20261201_1820.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Síťový log z prohlížeče:</strong></li>
 </ul>
 <pre class="code-block"><code>POST http://testovani.kitner.cz/api/courses/1/iterations -&gt; 201 Created
-Response: {&quot;time_from&quot;:&quot;2026-12-20&quot;,&quot;time_to&quot;:&quot;2026-12-01&quot;,&quot;day_of_week&quot;:&quot;Úterý&quot;,&quot;time&quot;:&quot;18:00&quot;,&quot;location&quot;:&quot;Online Verify&quot;,&quot;course_id&quot;:&quot;1&quot;,&quot;id&quot;:1579}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-25_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-25_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-25_20261201_1820.png" alt="verify_BR-25_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-25_20261201_1820.png</span></a></div></div>
+Response: {&quot;time_from&quot;:&quot;2026-12-20&quot;,&quot;time_to&quot;:&quot;2026-12-01&quot;,&quot;day_of_week&quot;:&quot;Úterý&quot;,&quot;time&quot;:&quot;18:00&quot;,&quot;location&quot;:&quot;Online Verify&quot;,&quot;course_id&quot;:&quot;1&quot;,&quot;id&quot;:1579}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-25_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-25_20261201_1820.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-25_20261201_1820.png" alt="verify_BR-25_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-25_20261201_1820.png</span></a><a class="evidence-card" href="screenshots/verify_BR-25_20261201_1820.png" target="_blank" rel="noopener" title="Otevřít verify_BR-25_20261201_1820.png v novém okně"><img src="screenshots/verify_BR-25_20261201_1820.png" alt="verify_BR-25_20261201_1820.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-25_20261201_1820.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -5661,7 +5829,7 @@ Response: {&quot;time_from&quot;:&quot;2026-12-20&quot;,&quot;time_to&quot;:&quo
                 </td>
             </tr>
             
-            <tr id="BR-26" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="medium"
                 data-module="PRF"
@@ -5750,12 +5918,14 @@ Validace formuláře uživatelského profilu na `/profile` má tři nesoulady v�
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Uživatel nemůže odstranit staré firemní IČO z profilu a v databázi vznikají nevalidní telefonní čísla s písmeny.
-* **Dopad na testování:** Blokuje průchod `TC-107-PRF`, `TC-108-PRF` a `TC-109-PRF` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-107-PRF`, `TC-108-PRF` a `TC-109-PRF` (testy na defektu padají asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-26_20261201_1811.png`
+
+![Screenshot BR-26 (verify_BR-26_20261201_1811.png)](screenshots/verify_BR-26_20261201_1811.png)
 * **Pozorování v Chrome DevTools:**
 
 ```text
@@ -5830,7 +6000,7 @@ Validace formuláře uživatelského profilu na `/profile` má tři nesoulady v�
                     <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Uživatel nemůže odstranit staré firemní IČO z profilu a v databázi vznikají nevalidní telefonní čísla s písmeny.</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-107-PRF</code>, <code>TC-108-PRF</code> a <code>TC-109-PRF</code> (označeny <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-107-PRF</code>, <code>TC-108-PRF</code> a <code>TC-109-PRF</code> (testy na defektu padají asercí).</li>
 </ul></div>
                 </div>
                 
@@ -5838,10 +6008,13 @@ Validace formuláře uživatelského profilu na `/profile` má tři nesoulady v�
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-26_20261201_1811.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-26_20261201_1811.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-26_20261201_1811.png" alt="Screenshot BR-26 (verify_BR-26_20261201_1811.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Pozorování v Chrome DevTools:</strong></li>
 </ul>
 <pre class="code-block"><code>1) Prázdné IČO &amp; Telefon -&gt; UI blokuje uložení (&quot;Neplatné IČO&quot;, &quot;Neplatné telefonní číslo&quot;)
-2) Telefon &quot;+420 ABC 123 456&quot; -&gt; POST /api/users/edit -&gt; 200 OK {&quot;message&quot;:&quot;Profile updated successfully.&quot;}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-26_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-26_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-26_20261201_1811.png" alt="verify_BR-26_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-26_20261201_1811.png</span></a></div></div>
+2) Telefon &quot;+420 ABC 123 456&quot; -&gt; POST /api/users/edit -&gt; 200 OK {&quot;message&quot;:&quot;Profile updated successfully.&quot;}</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-26_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-26_20261201_1811.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-26_20261201_1811.png" alt="verify_BR-26_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-26_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-26_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-26_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-26_20261201_1811.png" alt="verify_BR-26_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-26_20261201_1811.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -5865,7 +6038,7 @@ Validace formuláře uživatelského profilu na `/profile` má tři nesoulady v�
                 </td>
             </tr>
             
-            <tr id="BR-27" class="story-row"
+            <tr class="story-row"
                 data-status="open"
                 data-severity="low"
                 data-module="NAV"
@@ -5950,12 +6123,14 @@ V mobilním zobrazení (viewport `375×667` px, pod breakpointem `768px`) po roz
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
 * **Byznysový dopad:** Zhoršená použitelnost aplikace na mobilních telefonech.
-* **Dopad na testování:** Blokuje průchod `TC-118-NAV` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-118-NAV` (test na defektu padá asercí).
 
 ---
 
 #### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
 * **Screenshot z živého ověření:** `docs/screenshots/verify_BR-27_20261201_1811.png`
+
+![Screenshot BR-27 (verify_BR-27_20261201_1811.png)](screenshots/verify_BR-27_20261201_1811.png)
 * **Pozorování v Chrome DevTools:**
 
 ```text
@@ -6023,7 +6198,7 @@ Stav menu: navigation_links_div zůstává aktivní a viditelné přes obsah str
                     <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Byznysový dopad:</strong> Zhoršená použitelnost aplikace na mobilních telefonech.</li>
-<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-118-NAV</code> (označen <code>@pytest.mark.xfail(strict=True)</code>).</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod <code>TC-118-NAV</code> (test na defektu padá asercí).</li>
 </ul></div>
                 </div>
                 
@@ -6031,12 +6206,15 @@ Stav menu: navigation_links_div zůstává aktivní a viditelné přes obsah str
                     <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
                     <div class="sec-body"><ul class="md-list">
 <li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-27_20261201_1811.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-27_20261201_1811.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-27_20261201_1811.png" alt="Screenshot BR-27 (verify_BR-27_20261201_1811.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
 <li><strong>Pozorování v Chrome DevTools:</strong></li>
 </ul>
 <pre class="code-block"><code>Viewport: 375x667 px (mobile)
 Akce: Otevření hamburger menu -&gt; kliknutí na &quot;Moje kurzy&quot;
 Výsledná URL: http://testovani.kitner.cz/my-courses
-Stav menu: navigation_links_div zůstává aktivní a viditelné přes obsah stránky.</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-27_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-27_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-27_20261201_1811.png" alt="verify_BR-27_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-27_20261201_1811.png</span></a></div></div>
+Stav menu: navigation_links_div zůstává aktivní a viditelné přes obsah stránky.</code></pre><div class="evidence-gallery"><a class="evidence-card" href="../../AI automatizované testování/docs/screenshots/verify_BR-27_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-27_20261201_1811.png v novém okně"><img src="../../AI automatizované testování/docs/screenshots/verify_BR-27_20261201_1811.png" alt="verify_BR-27_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-27_20261201_1811.png</span></a><a class="evidence-card" href="screenshots/verify_BR-27_20261201_1811.png" target="_blank" rel="noopener" title="Otevřít verify_BR-27_20261201_1811.png v novém okně"><img src="screenshots/verify_BR-27_20261201_1811.png" alt="verify_BR-27_20261201_1811.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-27_20261201_1811.png</span></a></div></div>
                 </div>
                 
                 <div class="detail-section">
@@ -6137,24 +6315,6 @@ Stav menu: navigation_links_div zůstává aktivní a viditelné přes obsah str
                 }, 1800);
             });
         }
-        function openBugFromHash() {
-            const hash = decodeURIComponent(window.location.hash || '').replace(/^#/, '').trim();
-            if (!hash) return;
-            const row = document.getElementById(hash);
-            if (!row || !row.classList.contains('story-row')) return;
-            document.querySelectorAll('tr.story-row.hash-highlight').forEach(r => r.classList.remove('hash-highlight'));
-            row.classList.add('hash-highlight');
-            const detailRow = row.nextElementSibling;
-            if (detailRow && detailRow.classList.contains('accordion-content')) {
-                detailRow.classList.add('show');
-                const btn = row.querySelector('.btn-toggle');
-                if (btn) btn.classList.add('open');
-            }
-            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        window.addEventListener('DOMContentLoaded', openBugFromHash);
-        window.addEventListener('hashchange', openBugFromHash);
     </script>
 </body>
 </html>

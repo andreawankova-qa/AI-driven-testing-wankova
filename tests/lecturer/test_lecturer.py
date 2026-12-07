@@ -8,7 +8,7 @@ Pokrývá testovací případy:
 - TC-35-LEC: Úspěšné vypsání nového termínu kurzu lektorem
 - TC-36-LEC: Validace povinných polí při vypsání termínu
 - TC-37-LEC: Zobrazení tabulky přihlášených účastníků pro lektora
-- TC-38-LEC: Zamezení přístupu k účastníkům pro zákazníka
+- TC-38-LEC: Zamezení přístupu k účastníkům pro zákazníka i nepřihlášeného návštěvníka
 - TC-55-LEC: Prázdný stav seznamu účastníků bez zapsaných studentů (Empty State)
 - TC-98-LEC: Hraniční délky, prázdné vstupy a limity kapacity/ceny kurzu
 - TC-99-LEC: Hraniční tolerance poměru stran 16:9 a neplatný formát/velikost obrázku
@@ -33,6 +33,7 @@ from pages.create_iteration_page import CreateIterationPage
 from pages.course_detail_page import CourseDetailPage
 from pages.participants_page import ParticipantsPage
 from helpers.auth_helpers import login_lecturer, login_user
+from utils.data_generator import generate_random_password
 from config.settings import settings
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -60,32 +61,48 @@ class TestLecturerCourseManagement:
     @pytest.mark.smoke
     def test_tc32_lec_create_course_with_16_9_aspect_ratio_image(self, page: Page):
         """TC-32-LEC: Vytvoření nového kurzu s náhledem s poměrem stran 16:9."""
-        login_lecturer(page)
-
+        # 1. ARRANGE: Přihlášení lektora a příprava unikátního názvu kurzu
+        courses_page = login_lecturer(page)
         create_page = CreateCoursePage(page)
-        create_page.open()
+        unique_course_name = f"Playwright Testování Pokročilý {generate_random_password(8)}"
+        course_description = "Detailní kurz automatizace"
 
+        create_page.open()
         expect(create_page.title).to_be_visible()
         expect(create_page.form).to_be_visible()
 
+        # 2. ACT: Vyplnění formuláře s obrázkem 16:9 a odeslání
         create_page.fill_course_form(
-            name="Playwright Testování Pokročilý",
-            description="Detailní kurz automatizace",
+            name=unique_course_name,
+            description=course_description,
             capacity="15",
             price="14900",
-            file_path=IMAGE_16_9
+            file_path=IMAGE_16_9,
         )
 
-        expect(create_page.name_input).to_have_value("Playwright Testování Pokročilý")
+        expect(create_page.name_input).to_have_value(unique_course_name)
         expect(create_page.capacity_input).to_have_value("15")
         expect(create_page.price_input).to_have_value("14900")
-        expect(create_page.submit_button).to_be_visible()
+        with page.expect_response(
+            lambda r: r.request.method == "POST" and r.url.rstrip("/").endswith("/api/courses")
+        ) as response_info:
+            create_page.submit()
+
+        # 3. ASSERT: 3úrovňové ověření (Routing, Session, Data State v katalogu)
+        assert response_info.value.status == 201, (
+            f"Očekáván HTTP 201 při vytvoření kurzu, vráceno: {response_info.value.status}"
+        )
+        expect(page).to_have_url(re.compile(r".*/courses/?$"))
+        expect(courses_page.navbar.logout_button).to_be_visible()
+
+        courses_page.open()
+        expect(courses_page.courses_header).to_be_visible()
+        created_course_card = courses_page.get_course_card_by_name(unique_course_name)
+        expect(created_course_card).to_be_visible()
+        expect(courses_page.get_card_name(created_course_card)).to_have_text(unique_course_name)
+        expect(courses_page.get_card_description(created_course_card)).to_have_text(course_description)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="Aplikace v testovacím prostředí v rozporu s US-13 nekontroluje poměr stran obrázku na frontendu",
-        strict=True,
-    )
     def test_tc33_lec_reject_invalid_aspect_ratio_image(self, page: Page):
         """TC-33-LEC: Odmítnutí náhledového obrázku s nevyhovujícím poměrem stran."""
         login_lecturer(page)
@@ -106,10 +123,6 @@ class TestLecturerCourseManagement:
         expect(create_page.form).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="Aplikace v testovacím prostředí postrádá validaci povinných polí a číselných hodnot",
-        strict=True,
-    )
     def test_tc34_lec_validation_required_fields_and_numeric_values(self, page: Page):
         """TC-34-LEC: Validace povinných polí a číselné kapacity/ceny kurzu."""
         login_lecturer(page)
@@ -155,10 +168,6 @@ class TestLecturerCourseManagement:
         expect(course_detail_page.heading).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason="Aplikace v testovacím prostředí odesílá formulář termínu bez klientské validace povinných polí (US-14 AK-3)",
-        strict=True,
-    )
     def test_tc36_lec_validation_iteration_required_fields(self, page: Page):
         """TC-36-LEC: Validace povinných polí při vypsání termínu."""
         login_lecturer(page)
@@ -220,29 +229,56 @@ class TestLecturerCourseManagement:
         expect(participants_page.primary_ico).to_be_visible()
 
     @pytest.mark.smoke
-    @pytest.mark.xfail(
-        reason="BR-01: Aplikace v rozporu s US-18 nezabezpečuje /courses/create před rolí Zákazník",
-        strict=True,
+    @pytest.mark.parametrize(
+        "role, expected_api_statuses",
+        [
+            pytest.param("customer", (403,), id="customer"),
+            pytest.param("guest", (401, 403), id="guest"),
+        ],
     )
-    def test_tc38_lec_customer_cannot_access_lecturer_create_course(self, page: Page, test_user: dict):
-        """TC-38-LEC: Zamezení přístupu k lektorským operacím pro běžného zákazníka."""
-        login_user(page, test_user["email"], test_user["password"])
+    def test_tc38_lec_unauthorized_cannot_access_participants(
+        self, page: Page, test_user: dict, role: str, expected_api_statuses: tuple[int, ...]
+    ):
+        """TC-38-LEC: Zamezení přístupu k účastníkům pro zákazníka i nepřihlášeného návštěvníka."""
+        # 1. ARRANGE: Příprava uživatele podle role (Customer vs. Guest) a zachytávání JS chyb
+        if role == "customer":
+            login_user(page, test_user["email"], test_user["password"])
 
-        create_page = CreateCoursePage(page)
-        create_page.open()
+        courses_page = CoursesPage(page)
+        participants_page = ParticipantsPage(page)
+        page_errors: list[str] = []
+        page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+        # 2. ACT: Přímý API dotaz na seznam účastníků a přímá navigace na /courses/1/participants
+        api_response = page.request.get(
+            f"{settings.BASE_URL}/api/courses/iterations/1/enrolled",
+            headers={
+                "Accept": "application/json",
+                "X-Requested-With": "XMLHttpRequest",
+                "Origin": settings.BASE_URL,
+                "Referer": f"{settings.BASE_URL}/courses/1/participants",
+            },
+        )
+        participants_page.open(course_id=1)
         page.wait_for_load_state("networkidle")
 
-        # Zákazník nesmí mít přístup k lektorskému formuláři
-        expect(create_page.form).not_to_be_visible()
+        # 3. ASSERT: Nejprve pozitivní ověření odmítnutí (API 403/401, redirect mimo /participants, bez JS crashe)
+        assert api_response.status in expected_api_statuses, (
+            f"Očekáván HTTP status {expected_api_statuses} pro roli '{role}' na "
+            f"GET /api/courses/iterations/1/enrolled, vráceno: {api_response.status}"
+        )
+        expect(page).to_have_url(courses_page.URL)
+        expect(courses_page.courses_header).to_be_visible()
+        assert not page_errors, (
+            f"Aplikace spadla s neošetřenou JS chybou při neoprávněném přístupu ({role}) "
+            f"na /courses/1/participants: {page_errors}"
+        )
+
+        # Teprve po pozitivním ustálení stavu ověříme, že tabulka ani citlivé řádky účastníků nejsou zobrazeny
+        expect(participants_page.table).not_to_be_visible()
+        expect(participants_page.rows).to_have_count(0)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "BR-09 (US-15 AK-4): Aplikace nezobrazuje srozumitelnou informační zprávu "
-            "prázdného stavu pro běh bez přihlášených účastníků (vykreslí pouze prázdnou tabulku bez řádků)"
-        ),
-        strict=True,
-    )
     def test_tc55_lec_empty_participants_list_state(self, page: Page):
         """TC-55-LEC: Prázdný stav seznamu účastníků bez zapsaných studentů (Empty State)."""
         # 1. ARRANGE: Přihlášení lektora a vypsání čerstvého běhu kurzu s 0 zapsanými studenty
@@ -287,14 +323,6 @@ class TestLecturerCourseManagement:
         expect(participants_page.empty_state_message).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-13 AK-2/AK-3): Formulář vytvoření kurzu nezobrazuje validační hlášky "
-            "pro prázdné/mezerové vstupy, kapacitu 0/10.5 ani zápornou cenu -1 a přesměruje na /courses/; "
-            "při extrémní délce textu (256+ / 10000 znaků) navíc API vrací HTTP 500."
-        ),
-        strict=True,
-    )
     def test_tc98_lec_course_boundary_lengths_and_numeric_limits(self, page: Page):
         """TC-98-LEC: Hraniční délky, prázdné vstupy a limity kapacity/ceny kurzu."""
         # 1. ARRANGE: Přihlášení lektora a otevření formuláře pro vytvoření kurzu
@@ -351,13 +379,6 @@ class TestLecturerCourseManagement:
         assert not server_errors, f"Server vrátil chybu 500 při extrémní délce textu: {server_errors}"
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-13 AK-4/AK-5): Aplikace při vytváření kurzu nevaliduje formát souboru "
-            "(.txt/.svg) ani 5% toleranci poměru stran 16:9 (1920x1150 přijme s HTTP 201 bez chyby)."
-        ),
-        strict=True,
-    )
     def test_tc99_lec_image_aspect_ratio_tolerance_and_invalid_format(self, page: Page, tmp_path: Path):
         """TC-99-LEC: Hraniční tolerance poměru stran 16:9 a neplatný formát/velikost obrázku."""
         # 1. ARRANGE: Přihlášení lektora a příprava testovacích souborů v dočasném adresáři
@@ -511,13 +532,6 @@ class TestLecturerCourseManagement:
         assert not triggered_dialogs, f"Byl spuštěn XSS JavaScript dialog: {triggered_dialogs}"
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-14 AK-2/AK-3): Formulář vypsání termínu přijme logicky neplatný rozsah "
-            "(datum_konec < datum_zacatek) s HTTP 201 bez validační chyby."
-        ),
-        strict=True,
-    )
     def test_tc102_lec_iteration_invalid_dates_and_single_day_boundary(self, page: Page):
         """TC-102-LEC: Neplatné formáty a logika dat a času při vypsání běhu kurzu."""
         # 1. ARRANGE: Přihlášení lektora a otevření formuláře vypsání termínu
@@ -555,13 +569,6 @@ class TestLecturerCourseManagement:
         expect(course_detail_page.container).to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-14 AK-2/AK-3): Formulář vypsání termínu při zadání pouze mezer do pole "
-            "Místo nezobrazí validační chybu a přesměruje na detail kurzu (API vrátí 422 bez UI feedbacku)."
-        ),
-        strict=True,
-    )
     def test_tc103_lec_iteration_location_boundary_spaces_and_xss(self, page: Page):
         """TC-103-LEC: Hraniční délky, mezery a XSS sanitizace pole místo/forma výuky."""
         # 1. ARRANGE: Přihlášení lektora a otevření formuláře vypsání termínu
@@ -609,13 +616,6 @@ class TestLecturerCourseManagement:
         assert not triggered_dialogs, f"Byl spuštěn XSS JavaScript dialog: {triggered_dialogs}"
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-14 AK-4/AK-5): Opakované odeslání zcela totožného termínu kurzu "
-            "není ošetřeno – aplikace vytvoří duplicitní běh a přesměruje na /courses/1 bez varování."
-        ),
-        strict=True,
-    )
     def test_tc104_lec_duplicate_iteration_double_click_and_resubmit(self, page: Page):
         """TC-104-LEC: Duplicitní vypsání běhu kurzu (dvojklik, reload, shodný termín)."""
         # 1. ARRANGE: Přihlášení lektora a vygenerování unikátního budoucího termínu
@@ -686,15 +686,6 @@ class TestLecturerCourseManagement:
         expect(matching_iterations).to_have_count(1)
 
     @pytest.mark.regression
-    @pytest.mark.xfail(
-        reason=(
-            "Product Bug (US-15 AK-1): Neexistující/nečíselné ID běhu (/courses/999999/participants, "
-            "/courses/abc/participants) způsobí pád React aplikace "
-            "(TypeError: Cannot read properties of null (reading 'map')) a prázdnou bílou stránku "
-            "místo srozumitelné 404/chybové stránky."
-        ),
-        strict=True,
-    )
     def test_tc105_lec_invalid_iteration_id_and_special_chars_in_participants(self, page: Page):
         """TC-105-LEC: Neplatné/neexistující ID běhu a bezpečné zobrazení speciálních znaků v tabulce."""
         # 1. ARRANGE: Přihlášení lektora a zachytávání JS chyb, XSS dialogů a HTTP 500

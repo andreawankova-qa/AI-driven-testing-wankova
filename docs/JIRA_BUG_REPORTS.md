@@ -278,6 +278,9 @@ E     Error: element(s) not found (Page redirected to /courses/)
 * **Související Test Casy:** 
   - `TC-14-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
   - `TC-16-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-82-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-83-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-84-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 1. 11. 2026
@@ -427,6 +430,8 @@ if (ico && ico.trim() !== "") {
   - `TC-17-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
   - `TC-18-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
   - `TC-19-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-85-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-86-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 23. 11. 2026
@@ -486,7 +491,7 @@ URL: http://testovani.kitner.cz/email/verify -> status: 200, TITLE: Document, TE
 ---
 
 #### 🔄 Záznam o verifikaci opravy (Verification Log)
-* *23. 11. 2026:* Chyba potvrzena v testovacím prostředí (`TC-17-AUTH`, `TC-18-AUTH`, `TC-19-AUTH` označeny jako `@pytest.mark.xfail(..., strict=True)`). Čeká na opravu.
+* *23. 11. 2026:* Chyba potvrzena v testovacím prostředí (testy `TC-17-AUTH`, `TC-18-AUTH`, `TC-19-AUTH` na defektu padají asercí). Čeká na opravu.
 
 ---
 
@@ -505,6 +510,7 @@ URL: http://testovani.kitner.cz/email/verify -> status: 200, TITLE: Document, TE
   - [`US-11: Zápis zákazníka na běh kurzu`](požadavky_ust_podle_src.md#us-11-zápis-zákazníka-na-běh-kurzu)
 * **Související Test Casy:** 
   - `TC-52-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc52_enr_duplicate_enrollment_same_iteration_rejected`)
+  - `TC-95-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc95_enr_submit_idempotency_on_double_click_and_back`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -548,7 +554,7 @@ Zákazník, který je již zapsán na konkrétní běh kurzu, se může opakovan
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Jeden zákazník může nechtěně i úmyslně (DoS na kapacitu) vyčerpat všechna volná místa v běhu kurzu opakovaným zápisem a zablokovat ostatní zájemce.
 * **Bezpečnostní klasifikace:** Business Logic Flaw / nedostatečná integrita dat na backendu.
-* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-52-ENR` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-52-ENR` (test na defektu padá asercí).
 
 ---
 
@@ -597,6 +603,7 @@ Detail /courses/1 (iteration 1503, 4. 12. 2063): Kapacita: 0/12 -> 1/12 -> 2/12
   - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
 * **Související Test Casy:** 
   - `TC-53-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc53_enr_lecturer_cannot_access_my_courses`)
+  - `TC-67-NAV` (v [`tests/navigation/test_mobile_navigation.py`](../tests/navigation/test_mobile_navigation.py), testovací funkce `test_tc67_nav_lecturer_boundary_viewports_rbac_hides_my_courses`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -639,7 +646,7 @@ Sekce „Moje kurzy“ (`/my-courses`) má být dle `US-12 AK-1` přístupná z 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Matoucí rozhraní pro lektory (zobrazuje se prázdná zákaznická sekce, kterou lektor nemůže používat) a nekonzistentní prosazování rolí.
 * **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A01 (Broken Access Control).
-* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-53-ENR` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-53-ENR` (test na defektu padá asercí).
 
 ---
 
@@ -728,7 +735,7 @@ Pokud se zákazník zapíše na dva různé běhy (termíny) téhož kurzu, back
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Zákazník zapsaný na více termínů téhož kurzu ztrácí přehled o svém druhém termínu (datum, čas, místo konání), což vede k dotazům na podporu nebo zmeškání výuky.
 * **Bezpečnostní klasifikace:** N/A (funkční / datová chyba agregace na backendu).
-* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-54-ENR` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-54-ENR` (test na defektu padá asercí).
 
 ---
 
@@ -819,7 +826,7 @@ Pokud lektor otevře seznam přihlášených účastníků u běhu kurzu, na kte
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Lektor na první pohled nepozná, zda na běh skutečně nikdo není přihlášen, nebo zda selhalo načtení dat.
 * **Bezpečnostní klasifikace:** N/A (UX vada).
-* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-55-LEC` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje přechod automatizovaného testu `TC-55-LEC` (test na defektu padá asercí).
 
 ---
 
@@ -864,6 +871,8 @@ DOM: <h1>Seznam přihlášených</h1> + <table><thead>...</thead><tbody></tbody>
   - [`US-17: Úprava uživatelského profilu`](požadavky_ust_podle_src.md#us-17-úprava-uživatelského-profilu)
 * **Související Test Casy:** 
   - `TC-56-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py), testovací funkce `test_tc56_prf_required_name_email_and_email_format_validation[empty-name]`)
+  - `TC-110-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py), testovací funkce `test_tc110_prf_duplicate_email_case_insensitive_rejected` a `test_tc110_prf_double_click_and_back_resubmit_idempotent`)
+  - `TC-119-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc119_nav_profile_form_retry_after_server_500_preserves_data`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -905,7 +914,7 @@ Při pokusu o uložení profilu (`/profile`) s vymazaným povinným polem „Už
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Uživatel je přesměrován stejně jako při úspěšném uložení a nemá žádnou zpětnou vazbu, že jeho akce selhala (porušení `US-17 AK-2` i `US-25 AK-2`).
 * **Bezpečnostní klasifikace:** N/A (validační / UX chyba).
-* **Dopad na testování:** Blokuje scénář `empty-name` v automatizovaném testu `TC-56-PRF` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje scénář `empty-name` v automatizovaném testu `TC-56-PRF` (test na defektu padá asercí).
 
 ---
 
@@ -952,6 +961,7 @@ Final URL: http://testovani.kitner.cz/home (bez validační hlášky)
   - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
 * **Související Test Casy:** 
   - `TC-57-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc57_sec_authenticated_user_redirected_from_auth_pages`)
+  - `TC-112-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc112_sec_rbac_url_resilience_and_lecturer_maintenance_blocked`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -994,7 +1004,7 @@ Již přihlášený uživatel (Customer i Lecturer) má být dle `US-18 AK-7` p�
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Nekonzistentní UX a riziko nechtěného přepsání či zmatení aktivní uživatelské session při návratu tlačítkem Zpět nebo přes záložku `/login`.
 * **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A07 (Identification and Authentication Failures – nedostatečná správa autentizačních tras).
-* **Dopad na testování:** Blokuje všech 4 parametrizovaných běhů testu `TC-57-SEC` (označeno `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje všech 4 parametrizovaných běhů testu `TC-57-SEC` (testy na defektu padají asercí).
 
 ---
 
@@ -1044,6 +1054,7 @@ GET /api/user -> 200 OK (aktivní session, v navigaci viditelné "Odhlásit se")
   - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
 * **Související Test Casy:** 
   - `TC-58-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc58_sec_maintenance_endpoints_protected`)
+  - `TC-112-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py), testovací funkce `test_tc112_sec_rbac_url_resilience_and_lecturer_maintenance_blocked`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -1085,7 +1096,7 @@ Servisní a údržbové endpointy aplikace nejsou chráněny proti přístupu ne
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Kdokoliv z internetu může opakovaně mazat aplikační cache (výkonnostní DoS), spouštět databázové migrace a číst interní strukturu serveru.
 * **Bezpečnostní klasifikace:** OWASP Top 10:2021 – A01 (Broken Access Control) a A05 (Security Misconfiguration).
-* **Dopad na testování:** Blokuje všech 8 parametrizovaných běhů testu `TC-58-SEC` (označeno `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje všech 8 parametrizovaných běhů testu `TC-58-SEC` (testy na defektu padají asercí).
 
 ---
 
@@ -1139,6 +1150,8 @@ GET http://testovani.kitner.cz/optimize-clear -> 200 OK (SPA catch-all)
 * **Související Test Casy:** 
   - `TC-65-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc65_nav_not_found_page_and_return_to_catalog`)
   - `TC-60-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc60_nav_kitner_link_stability_in_error_and_session_states`)
+  - `TC-116-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc116_nav_not_found_404_on_whitespace_and_extreme_long_url`)
+  - `TC-117-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc117_nav_invalid_course_id_and_xss_payload_in_url_404`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chrome / Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -1177,7 +1190,7 @@ Při přechodu na neexistující URL adresu (např. `/neexistujici-stranka-kitne
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Uživatel při překlepu v URL nebo kliknutí na zastaralý odkaz narazí na prázdnou bílou obrazovku bez možnosti návratu, což působí jako výpadek portálu a vede k opuštění stránky.
-* **Dopad na testování:** Blokuje úspěšný průchod `TC-60-NAV` a `TC-65-NAV` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje úspěšný průchod `TC-60-NAV` a `TC-65-NAV` (testy na defektu padají asercí).
 
 ---
 
@@ -1269,7 +1282,7 @@ Aplikace nedodržuje požadavek `US-26` na jednotný a konzistentní titulek zá
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Nekonzistentní branding a zobrazení technického `"Document"` v záložce prohlížeče snižují profesionální dojem z portálu.
-* **Dopad na testování:** Blokuje průchod `TC-71-NAV` a `TC-72-NAV` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-71-NAV` a `TC-72-NAV` (testy na defektu padají asercí).
 
 ---
 
@@ -1321,6 +1334,7 @@ Aplikace nedodržuje požadavek `US-26` na jednotný a konzistentní titulek zá
 * **Související Test Casy:** 
   - `TC-64-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc64_nav_loading_replaced_by_error_state_on_courses_api_failure`)
   - `TC-68-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc68_nav_get_error_displays_user_friendly_message`)
+  - `TC-120-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc120_nav_non_json_and_empty_server_error_responses_handled_gracefully`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chrome / Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -1360,7 +1374,7 @@ Pokud selže načítání dat ze serveru (`GET /api/courses`, detail kurzu nebo 
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Při dočasném výpadku backendu se katalog tváří jako prázdný (žádné kurzy v nabídce), což mate zákazníky a snižuje důvěryhodnost portálu.
-* **Dopad na testování:** Blokuje průchod `TC-64-NAV` (chybová větev) a `TC-68-NAV` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-64-NAV` (chybová větev) a `TC-68-NAV` (testy na defektu padají asercí).
 
 ---
 
@@ -1406,6 +1420,7 @@ Výsledek UI: "Loading..." zmizelo, seznam kurzů je prázdný, v DOM chybí jak
   - [`US-11: Zápis zákazníka na běh kurzu`](požadavky_ust_podle_src.md#us-11-zápis-zákazníka-na-běh-kurzu)
 * **Související Test Casy:** 
   - `TC-69-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc69_nav_post_error_shows_error_without_false_success`)
+  - `TC-119-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc119_nav_profile_form_retry_after_server_500_preserves_data`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chrome / Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -1450,7 +1465,7 @@ Při selhání odeslání formuláře zápisu na kurz (`POST /api/courses/enroll
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Zákazník obdrží explicitní potvrzení, že je zapsán na kurz, ačkoli se objednávka neuložila – přímá ztráta zákazníků, reklamace a poškození důvěryhodnosti portálu.
-* **Dopad na testování:** Blokuje průchod smoke testu `TC-69-NAV` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod smoke testu `TC-69-NAV` (test na defektu padá asercí).
 
 ---
 
@@ -1537,7 +1552,7 @@ Po úspěšném uložení formuláře v uživatelském profilu (`/profile`) je u
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Uživatel si nemůže být jistý, zda se úprava profilu skutečně uložila (zvláště v kombinaci s `BR-10`, kdy i při chybě dojde ke stejnému přesměrování na `/home`).
-* **Dopad na testování:** Blokuje průchod `TC-70-NAV` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-70-NAV` (test na defektu padá asercí).
 
 ---
 
@@ -1620,7 +1635,7 @@ Registrační formulář na `/register` i backendový endpoint `POST /register` 
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Vznikají účty s nedoručitelnou e-mailovou adresou (nemožnost obnovy hesla ani doručení organizačních informací ke kurzům).
-* **Dopad na testování:** Blokuje průchod `TC-74-AUTH` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-74-AUTH` (test na defektu padá asercí).
 
 ---
 
@@ -1704,7 +1719,7 @@ Pokud má přihlášený uživatel otevřenou aplikaci ve dvou záložkách (Zá
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Uživatel se mylně domnívá, že změny profilu byly uloženy a že je stále přihlášen.
-* **Dopad na testování:** Blokuje průchod `TC-78-AUTH` a `TC-111-SEC` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-78-AUTH` a `TC-111-SEC` (testy na defektu padají asercí).
 
 ---
 
@@ -1788,7 +1803,7 @@ Formulář obnovy hesla na `/forgot-password` vykazuje dvě závažné vady:
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Bezpečnostní klasifikace:** OWASP Identification and Authentication Failures (Account Enumeration).
 * **Byznysový dopad:** Žádný uživatel si nemůže obnovit zapomenuté heslo.
-* **Dopad na testování:** Blokuje průchod `TC-79-AUTH`, `TC-80-AUTH` a `TC-81-AUTH` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-79-AUTH`, `TC-80-AUTH` a `TC-81-AUTH` (testy na defektu padají asercí).
 
 ---
 
@@ -1836,6 +1851,7 @@ Formulář obnovy hesla na `/forgot-password` vykazuje dvě závažné vady:
 * **Související Test Casy:**
   - `TC-90-CRS` (v [`tests/courses/test_courses.py`](../tests/courses/test_courses.py))
   - `TC-105-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py))
+  - `TC-117-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py))
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -1871,7 +1887,7 @@ Při otevření detailu neexistujícího kurzu (`/courses/999999`) nebo neexistu
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Uživatel s neplatným nebo starým odkazem na kurz zůstane na prázdné bílé obrazovce bez možnosti návratu do aplikace.
-* **Dopad na testování:** Blokuje průchod `TC-90-CRS` a `TC-105-LEC` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-90-CRS` a `TC-105-LEC` (testy na defektu padají asercí).
 
 ---
 
@@ -1956,7 +1972,7 @@ Omezení kapacity běhu kurzu je řešeno pouze skrytím tlačítka registrace n
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Overbooking kurzů nad fyzickou/organizační kapacitu učeben a lektorů.
 * **Bezpečnostní klasifikace:** Business Logic Flaw / Race Condition (chybějící server-side enforcement).
-* **Dopad na testování:** Blokuje průchod `TC-91-CRS` a `TC-96-ENR` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-91-CRS` a `TC-96-ENR` (testy na defektu padají asercí).
 
 ---
 
@@ -2040,7 +2056,7 @@ Validace polí Telefon a IČO na formuláři zápisu `/courses/<id>/register` a 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Veřejné instituce a starší subjekty s IČO začínajícím `0` (např. univerzity, obce) nemohou dokončit zápis se svým IČO.
 * **Bezpečnostní dopad:** Únik detailů databázového schématu a stack trace v `HTTP 500` odpovědi.
-* **Dopad na testování:** Blokuje průchod `TC-92-ENR`, `TC-93-ENR` a `TC-94-ENR` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-92-ENR`, `TC-93-ENR` a `TC-94-ENR` (testy na defektu padají asercí).
 
 ---
 
@@ -2085,6 +2101,7 @@ Test B (phone=256 digits): POST /api/courses/enroll/1577 -> 500 SQLSTATE[22001]:
   - [`US-13: Vytvoření nového kurzu s kontrolou poměru stran obrázku`](požadavky_ust_podle_src.md#us-13-vytvoření-nového-kurzu-s-kontrolou-poměru-stran-obrázku)
 * **Související Test Casy:**
   - `TC-99-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py))
+  - `TC-33-LEC` (v [`tests/lecturer/test_lecturer.py`](../tests/lecturer/test_lecturer.py))
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools & Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -2121,7 +2138,7 @@ Formulář pro založení nového kurzu na `/courses/create` ani backendový end
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Bezpečnostní dopad:** Chybějící validace typu nahrávaných souborů (Unrestricted File Upload riziko).
-* **Dopad na testování:** Blokuje průchod `TC-99-LEC` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-99-LEC` (test na defektu padá asercí).
 
 ---
 
@@ -2203,7 +2220,7 @@ Formulář pro vypsání nového termínu kurzu (`/courses/:id/create-iteration`
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Studenti vidí nesmyslné nebo duplicitní termíny výuky.
-* **Dopad na testování:** Blokuje průchod `TC-102-LEC`, `TC-103-LEC` a `TC-104-LEC` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-102-LEC`, `TC-103-LEC` a `TC-104-LEC` (testy na defektu padají asercí).
 
 ---
 
@@ -2289,7 +2306,7 @@ Validace formuláře uživatelského profilu na `/profile` má tři nesoulady v�
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Uživatel nemůže odstranit staré firemní IČO z profilu a v databázi vznikají nevalidní telefonní čísla s písmeny.
-* **Dopad na testování:** Blokuje průchod `TC-107-PRF`, `TC-108-PRF` a `TC-109-PRF` (označeny `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-107-PRF`, `TC-108-PRF` a `TC-109-PRF` (testy na defektu padají asercí).
 
 ---
 
@@ -2369,7 +2386,7 @@ V mobilním zobrazení (viewport `375×667` px, pod breakpointem `768px`) po roz
 
 #### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
 * **Byznysový dopad:** Zhoršená použitelnost aplikace na mobilních telefonech.
-* **Dopad na testování:** Blokuje průchod `TC-118-NAV` (označen `@pytest.mark.xfail(strict=True)`).
+* **Dopad na testování:** Blokuje průchod `TC-118-NAV` (test na defektu padá asercí).
 
 ---
 
