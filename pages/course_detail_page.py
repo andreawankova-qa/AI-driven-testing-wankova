@@ -15,12 +15,15 @@ class CourseDetailPage(BasePage):
         self.heading: Locator = page.get_by_test_id("course_name")
         self.description: Locator = page.get_by_test_id("course_description")
         self.price: Locator = page.get_by_test_id("course_price")
+        self.image: Locator = self.container.get_by_role("img", name="Course icon")
         self.runs_heading: Locator = page.get_by_test_id("iterations_heading")
         self.iterations: Locator = page.get_by_test_id(re.compile(r"^iteration_"))
         self.primary_iteration: Locator = page.get_by_test_id("iteration_1")
         # Plně obsazená iterace (např. Kapacita: 12/12)
         self.full_iteration: Locator = page.get_by_test_id("iteration_2")
-        self.guest_registration_prompt: Locator = self.container.get_by_test_id("registration_link")
+        self.guest_registration_prompt: Locator = self.container.get_by_test_id("registration_link").filter(
+            has_text="Zaregistrujte se zde"
+        )
 
     @property
     def available_run_enroll_button(self) -> Locator:
@@ -47,6 +50,10 @@ class CourseDetailPage(BasePage):
     def get_iteration_enroll_button(self, iteration: Locator) -> Locator:
         """Vrátí lokátor tlačítka nezávazné registrace uvnitř daného termínu."""
         return iteration.get_by_test_id("registration_link")
+
+    def get_iteration_script_tags(self, iteration: Locator) -> Locator:
+        """Vrátí lokátor případných vložených <script> elementů uvnitř daného termínu."""
+        return iteration.locator("script")
 
     def get_iterations(self) -> list[dict]:
         """Vrátí seznam všech vypsaných termínů (iterací) aktuálního kurzu z API."""

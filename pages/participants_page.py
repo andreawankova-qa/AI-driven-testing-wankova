@@ -14,6 +14,7 @@ class ParticipantsPage(BasePage):
         self.section: Locator = page.get_by_test_id("courses_section")
         self.header_title: Locator = page.get_by_test_id("header_title")
         self.table: Locator = page.get_by_test_id("participants_table")
+        self.table_html_tags: Locator = self.table.locator("img, script")
         self.name_header: Locator = page.get_by_test_id("name_header")
         self.email_header: Locator = page.get_by_test_id("email_header")
         self.phone_header: Locator = page.get_by_test_id("phone_header")

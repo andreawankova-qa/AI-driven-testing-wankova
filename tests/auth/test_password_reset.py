@@ -10,12 +10,13 @@ Architektura testů:
 import re
 import pytest
 from playwright.sync_api import Page, expect
+from config.settings import settings
 from pages.forgot_password_page import ForgotPasswordPage
 from pages.reset_password_page import ResetPasswordPage
 from pages.email_verification_page import EmailVerificationPage
 from pages.login_page import LoginPage
+from pages.courses_page import CoursesPage
 from helpers.auth_helpers import register_and_login_user, logout_user
-from config.settings import settings
 
 
 @pytest.mark.auth
@@ -73,22 +74,42 @@ class TestPasswordReset:
     @pytest.mark.regression
     def test_tc14_auth_successful_password_reset_with_valid_token(self, page: Page):
         """TC-14-AUTH: Úspěšná změna hesla pomocí platného tokenu."""
+        # 1. ARRANGE (Izolovaný uživatel místo hardcoded e-mailu)
+        user = register_and_login_user(page)
+        logout_user(page)
+
         reset_page = ResetPasswordPage(page)
         login_page = LoginPage(page)
+        courses_page = CoursesPage(page)
+        new_password = "NoveBezpecneHeslo123!"
+        target_email = user["email"]
 
         # Otevření stránky resetu s platným tokenem
-        reset_page.open(token="valid_sample_token_xyz123", email="tester@kitner.cz")
+        reset_page.open(token="valid_sample_token_xyz123", email=target_email)
 
         # Ověření zobrazení formuláře pro zadání nového hesla
         expect(reset_page.password_input).to_be_visible()
         expect(reset_page.password_again_input).to_be_visible()
         expect(reset_page.submit_button).to_be_visible()
 
-        # Odeslání nového hesla
-        reset_page.reset_password(password="NoveBezpecneHeslo123!", password_again="NoveBezpecneHeslo123!")
+        # 2. ACT: Odeslání nového hesla
+        reset_page.reset_password(password=new_password, password_again=new_password)
 
-        # Ověření přesměrování na login s potvrzením
+        # 3. ASSERT: Routing + zpráva o úspěšné změně + následné přihlášení novým heslem
         expect(page).to_have_url(login_page.URL, timeout=10000)
+        expect(login_page.success_feedback).to_be_visible()
+        expect(login_page.heading).to_be_visible()
+        expect(login_page.heading).to_have_text("Přihlášení")
+        expect(login_page.email_input).to_be_visible()
+        expect(login_page.login_button).to_be_visible()
+        expect(login_page.navbar.logout_button).not_to_be_visible()
+        expect(login_page.email_error).not_to_be_visible()
+        expect(login_page.password_error).not_to_be_visible()
+
+        # Následné přihlášení novým heslem
+        login_page.login(target_email, new_password)
+        expect(page).to_have_url(courses_page.URL, timeout=10000)
+        expect(courses_page.navbar.logout_button).to_be_visible()
 
     @pytest.mark.regression
     def test_tc15_auth_password_reset_invalid_or_expired_token(self, page: Page):
@@ -97,12 +118,12 @@ class TestPasswordReset:
         reset_page = ResetPasswordPage(page)
 
         # 2. ACT: Otevření stránky resetu s neplatným tokenem
-        reset_page.open(token="neplatny_nebo_expirovany_token_404", email="tester@kitner.cz")
+        reset_page.open(token="neplatny_nebo_expirovany_token_404", email=settings.TEST_USER["email"])
 
-        # 3. ASSERT: Nejprve pozitivní kontrola 404/chybové zprávy, poté absence formuláře změny hesla
+        # 3. ASSERT: Konkrétní hlášení o neplatném/expirovaném tokenu (nikoliv obecná 404 na BR-03)
         expect(reset_page.page_container).to_be_visible()
         expect(reset_page.page_container).to_contain_text(
-            re.compile(r"404|neplatn|expiro|chyb|nenalezen|invalid", re.IGNORECASE)
+            re.compile(r"neplatn|expiro|invalid|token", re.IGNORECASE)
         )
         expect(reset_page.form).not_to_be_visible()
         expect(reset_page.password_input).not_to_be_visible()
@@ -110,26 +131,44 @@ class TestPasswordReset:
     @pytest.mark.regression
     def test_tc16_auth_password_reset_mismatched_confirmation(self, page: Page):
         """TC-16-AUTH: Změna hesla s neshodným potvrzením nového hesla."""
+        # 1. ARRANGE
         reset_page = ResetPasswordPage(page)
-        reset_page.open(token="valid_sample_token_xyz123", email="tester@kitner.cz")
+        reset_page.open(token="valid_sample_token_xyz123", email=settings.TEST_USER["email"])
 
         expect(reset_page.password_input).to_be_visible()
         expect(reset_page.password_again_input).to_be_visible()
 
+        # 2. ACT
         reset_page.reset_password(password="PrvniHeslo123!", password_again="DruheOdlišneHeslo456!")
+
+        # 3. ASSERT: Routing + konkrétní validační chyba neshody hesel
+        expect(page).to_have_url(re.compile(r".*/reset-password.*"))
+        expect(reset_page.form).to_be_visible()
         expect(reset_page.password_error).to_be_visible()
+        expect(reset_page.password_error).to_contain_text(
+            re.compile(r"match|confirm|shod|stejn", re.IGNORECASE)
+        )
 
     @pytest.mark.regression
     def test_tc16_auth_password_reset_short_password(self, page: Page):
         """TC-16-AUTH: Změna hesla s heslem nesplňujícím minimální délku 8 znaků."""
+        # 1. ARRANGE
         reset_page = ResetPasswordPage(page)
-        reset_page.open(token="valid_sample_token_xyz123", email="tester@kitner.cz")
+        reset_page.open(token="valid_sample_token_xyz123", email=settings.TEST_USER["email"])
 
         expect(reset_page.password_input).to_be_visible()
         expect(reset_page.password_again_input).to_be_visible()
 
+        # 2. ACT
         reset_page.reset_password(password="12345", password_again="12345")
+
+        # 3. ASSERT: Routing + konkrétní validační chyba minimální délky
+        expect(page).to_have_url(re.compile(r".*/reset-password.*"))
+        expect(reset_page.form).to_be_visible()
         expect(reset_page.password_error).to_be_visible()
+        expect(reset_page.password_error).to_contain_text(
+            re.compile(r"8|characters|znak|krátk|min", re.IGNORECASE)
+        )
 
     # =========================================================================
     # 3. OVĚŘENÍ E-MAILOVÉ ADRESY (EMAIL VERIFICATION - US-06)
@@ -158,18 +197,27 @@ class TestPasswordReset:
     @pytest.mark.regression
     def test_tc19_auth_resend_verification_email_rate_limit(self, page: Page):
         """TC-19-AUTH: Znovuzaslání ověřovacího e-mailu a časový limit."""
-        # 1. ARRANGE
+        # 1. ARRANGE – Registrace a přihlášení izolovaného neověřeného uživatele
+        register_and_login_user(page)
         verify_page = EmailVerificationPage(page)
         verify_page.open_prompt()
 
-        # 2. ASSERT (výzva) & ACT (klik na „Znovu odeslat“)
+        # 2. ACT & ASSERT – Krok 1–2: Výzva k ověření a první znovuzaslání
         expect(verify_page.container).to_be_visible()
         expect(verify_page.container).to_contain_text(re.compile(r"odeslat|ověř|e-mail", re.IGNORECASE))
         expect(verify_page.resend_button).to_be_visible()
         verify_page.click_resend()
-
-        # 3. ASSERT (potvrzení znovuzaslání v UI)
         expect(verify_page.success_feedback).to_be_visible()
+
+        # 3. ACT & ASSERT – Krok 3: Okamžité 2. kliknutí na znovuzaslání (rate limit / HTTP 429)
+        with page.expect_response(lambda r: "email" in r.url and r.request.method == "POST") as rate_resp:
+            verify_page.click_resend()
+        assert rate_resp.value.status in (422, 429), (
+            f"Očekáván HTTP 429/422 při okamžitém opakovaném odeslání, získán {rate_resp.value.status}"
+        )
+        expect(verify_page.container).to_contain_text(
+            re.compile(r"limit|počk|sekund|wait|too many|throttl", re.IGNORECASE)
+        )
 
     # =========================================================================
     # 4. ROZŠÍŘENÉ HRANIČNÍ, NEGATIVNÍ A BEZPEČNOSTNÍ SCÉNÁŘE (TC-79 až TC-86)
@@ -315,16 +363,18 @@ class TestPasswordReset:
         expect(forgot_page.email_error).to_contain_text(re.compile(r"wait|sekund|počk|throttl", re.IGNORECASE))
 
     @pytest.mark.regression
-    def test_tc82_auth_password_reset_boundary_lengths_whitespace_and_special_chars(
-        self, page: Page, test_user: dict
-    ):
+    def test_tc82_auth_password_reset_boundary_lengths_whitespace_and_special_chars(self, page: Page):
         """TC-82-AUTH: Hraniční délky, prázdné/mezerníkové vstupy a speciální znaky při změně hesla."""
         # =====================================================================
-        # 1. ARRANGE
+        # 1. ARRANGE (Izolovaný uživatel místo sdíleného test_user)
         # =====================================================================
+        user = register_and_login_user(page)
+        logout_user(page)
+
         reset_page = ResetPasswordPage(page)
         login_page = LoginPage(page)
-        reset_page.open_with_path_token(token="valid_sample_token_xyz123", email=test_user["email"])
+        courses_page = CoursesPage(page)
+        reset_page.open_with_path_token(token="valid_sample_token_xyz123", email=user["email"])
         expect(reset_page.form).to_be_visible()
 
         # =====================================================================
@@ -352,42 +402,74 @@ class TestPasswordReset:
         with page.expect_response(lambda r: "/reset-password" in r.url and r.request.method == "POST") as max_resp:
             reset_page.reset_password(password=long_password, password_again=long_password)
         assert max_resp.value.status < 500, f"Heslo 256 znaků způsobilo HTTP {max_resp.value.status}"
+        expect(page).to_have_url(re.compile(r".*/password-reset.*"))
+        expect(reset_page.password_error).to_be_visible()
 
         # =====================================================================
-        # 2. ACT & 3. ASSERT – Krok 4: Přesné min (8 znaků se speciálními znaky a diakritikou)
+        # 2. ACT & 3. ASSERT – Krok 4: Přesné min (8 znaků se speciálními znaky) + přihlášení
         # =====================================================================
         reset_page.reset_password(password="Hěslo!12", password_again="Hěslo!12")
         expect(page).to_have_url(login_page.URL, timeout=10000)
 
+        login_page.login(user["email"], "Hěslo!12")
+        expect(page).to_have_url(courses_page.URL, timeout=10000)
+        expect(courses_page.navbar.logout_button).to_be_visible()
+
     @pytest.mark.regression
-    def test_tc83_auth_password_reset_consumed_token_reuse_and_double_click(
-        self, page: Page, test_user: dict
-    ):
+    def test_tc83_auth_password_reset_consumed_token_reuse_and_double_click(self, page: Page):
         """TC-83-AUTH: Opakované použití spotřebovaného resetovacího tokenu a dvojklik při uložení."""
         # =====================================================================
-        # 1. ARRANGE
+        # 1. ARRANGE (Izolovaný uživatel místo sdíleného test_user)
         # =====================================================================
+        user = register_and_login_user(page)
+        logout_user(page)
+
         reset_page = ResetPasswordPage(page)
         login_page = LoginPage(page)
+        courses_page = CoursesPage(page)
         token = "single_use_token_sample_83"
-        reset_page.open_with_path_token(token=token, email=test_user["email"])
+
+        reset_statuses: list[int] = []
+        page.on(
+            "response",
+            lambda r: reset_statuses.append(r.status)
+            if "/reset-password" in r.url and r.request.method == "POST"
+            else None,
+        )
+
+        reset_page.open_with_path_token(token=token, email=user["email"])
         expect(reset_page.form).to_be_visible()
 
         # =====================================================================
-        # 2. ACT – Krok 1: Rychlý dvojklik při uložení nového hesla
+        # 2. ACT & ASSERT – Krok 1: Rychlý dvojklik při uložení nového hesla bez HTTP 500
         # =====================================================================
         reset_page.password_input.fill("NoveHeslo123!")
         reset_page.password_again_input.fill("NoveHeslo123!")
         reset_page.double_click_submit()
 
-        # =====================================================================
-        # 3. ASSERT – Přesměrování na login a zamítnutí opakovaného použití tokenu
-        # =====================================================================
         expect(page).to_have_url(login_page.URL, timeout=10000)
+        assert reset_statuses and all(status < 500 for status in reset_statuses), (
+            f"Dvojklik při resetu hesla způsobil HTTP 5xx: {reset_statuses}"
+        )
 
-        reset_page.open_with_path_token(token=token, email=test_user["email"])
+        # =====================================================================
+        # 2. ACT & ASSERT – Krok 2: Zamítnutí původního (starého) hesla
+        # =====================================================================
+        login_page.login(user["email"], user["password"])
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.email_error).to_be_visible()
+
+        # =====================================================================
+        # 2. ACT & 3. ASSERT – Krok 3: Zamítnutí spotřebovaného tokenu a přihlášení novým heslem
+        # =====================================================================
+        reset_page.open_with_path_token(token=token, email=user["email"])
         reset_page.reset_password(password="DalsiHeslo456!", password_again="DalsiHeslo456!")
         expect(reset_page.error_message).to_be_visible()
+
+        login_page.open()
+        login_page.login(user["email"], "NoveHeslo123!")
+        expect(page).to_have_url(courses_page.URL, timeout=10000)
+        expect(courses_page.navbar.logout_button).to_be_visible()
 
     @pytest.mark.regression
     def test_tc84_auth_password_reset_missing_or_malformed_token_in_url(self, page: Page):
@@ -400,57 +482,98 @@ class TestPasswordReset:
         page.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
 
         # =====================================================================
-        # 2. ACT & ASSERT – XSS a chybějící token nesmí spustit XSS ani HTTP 500
+        # 2. ACT & 3. ASSERT – Všechny malformované tokeny bezpečně odmítnuty bez HTTP 500 a XSS
         # =====================================================================
         for malformed_token in ["", "x" * 500, "<script>alert(1)</script>"]:
             reset_page.open_with_path_token(token=malformed_token)
+            assert reset_page.last_response is not None, (
+                f"Chybí HTTP odpověď pro malformovaný token '{malformed_token[:30]}'"
+            )
+            assert reset_page.last_response.status < 500, (
+                f"Malformovaný token '{malformed_token[:30]}' způsobil HTTP {reset_page.last_response.status}"
+            )
             assert dialogs == [], f"Malformovaný token '{malformed_token[:30]}' spustil XSS dialog: {dialogs}"
-
-        # Očekává se bezpečné odmítnutí s viditelnou chybovou hláškou nebo 404 stránkou
-        expect(reset_page.page_container).to_contain_text(
-            re.compile(r"404|neplatn|expiro|chyb|nenalezen|invalid", re.IGNORECASE)
-        )
+            expect(reset_page.page_container).to_be_visible()
+            expect(reset_page.page_container).to_contain_text(
+                re.compile(r"404|neplatn|expiro|chyb|nenalezen|invalid", re.IGNORECASE)
+            )
 
     @pytest.mark.regression
     def test_tc85_auth_email_verification_reopen_used_link_and_resend_for_verified_account(self, page: Page):
         """TC-85-AUTH: Opakované otevření použitého ověřovacího odkazu a znovuzaslání pro ověřený účet."""
         # =====================================================================
-        # 1. ARRANGE & 2. ACT
+        # 1. ARRANGE & 2. ACT – Krok 1: Opakované otevření použitého odkazu
         # =====================================================================
         verify_page = EmailVerificationPage(page)
         verify_page.open_verification_link(token="pouzity_verifikacni_token_85")
 
         # =====================================================================
-        # 3. ASSERT – Informace o již ověřeném účtu bez chyby 500
+        # 3. ASSERT – Krok 1: Bez HTTP 500 + informace o již ověřeném účtu
         # =====================================================================
+        assert verify_page.last_response is not None, "Chybí HTTP odpověď pro použitý ověřovací odkaz."
+        assert verify_page.last_response.status < 500, (
+            f"Opakované otevření ověřovacího odkazu způsobilo HTTP {verify_page.last_response.status}"
+        )
         expect(verify_page.container).to_be_visible()
         expect(verify_page.container).to_contain_text(
             re.compile(r"již ověř|ověřeno|potvrzen|domovsk", re.IGNORECASE)
         )
 
+        # =====================================================================
+        # 2. ACT & 3. ASSERT – Krok 2: Pro ověřený účet nelze znovu odeslat ověřovací e-mail
+        # =====================================================================
+        verify_page.open_prompt()
+        assert verify_page.last_response is not None, "Chybí HTTP odpověď pro /email/verify."
+        assert verify_page.last_response.status < 500, (
+            f"Otevření /email/verify pro ověřený účet způsobilo HTTP {verify_page.last_response.status}"
+        )
+        expect(verify_page.container).to_be_visible()
+        expect(verify_page.resend_button).not_to_be_visible()
+
     @pytest.mark.regression
     def test_tc86_auth_email_verification_malformed_url_params_and_resend_cooldown(self, page: Page):
         """TC-86-AUTH: Malformované parametry ověřovacího URL a hraniční časový limit znovuzaslání."""
         # =====================================================================
-        # 1. ARRANGE
+        # 1. ARRANGE (Přihlášený neověřený uživatel)
         # =====================================================================
+        register_and_login_user(page)
         verify_page = EmailVerificationPage(page)
         dialogs: list[str] = []
         page.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
 
         # =====================================================================
-        # 2. ACT – Otevření malformovaných ověřovacích URL (bez podpisu, s XSS)
+        # 2. ACT & 3. ASSERT – Krok 1: Malformované ověřovací URL (bez HTTP 500 a XSS)
         # =====================================================================
         for query in ["id=1&hash=corrupted_hash", "token=<script>alert(1)</script>"]:
             verify_page.open_verification_with_query(query=query)
+            assert verify_page.last_response is not None, (
+                f"Chybí HTTP odpověď pro malformovaný parametr '{query}'"
+            )
+            assert verify_page.last_response.status < 500, (
+                f"Malformovaný ověřovací parametr '{query}' způsobil HTTP {verify_page.last_response.status}"
+            )
             assert dialogs == [], f"Malformovaný ověřovací parametr '{query}' spustil XSS: {dialogs}"
+            expect(verify_page.container).to_be_visible()
+            expect(verify_page.container).to_contain_text(
+                re.compile(r"neplatn|expiro|chyb|invalid|podpis", re.IGNORECASE)
+            )
 
         # =====================================================================
-        # 3. ASSERT – Chybová hláška pro malformovaný odkaz (bez HTTP 500 a bez XSS)
+        # 2. ACT & 3. ASSERT – Krok 2: Znovuzaslání po uplynutí 60s cooldownu (bez time.sleep)
         # =====================================================================
-        expect(verify_page.container).to_be_visible()
-        expect(verify_page.container).to_contain_text(
-            re.compile(r"neplatn|expiro|chyb|invalid|podpis", re.IGNORECASE)
+        verify_page.open_prompt()
+        expect(verify_page.resend_button).to_be_visible()
+        verify_page.click_resend()
+        expect(verify_page.success_feedback).to_be_visible()
+
+        cooldown_ms = 62000
+        page.wait_for_function(
+            "ms => (window.__tc86CooldownEnd = window.__tc86CooldownEnd || (Date.now() + ms)) && Date.now() >= window.__tc86CooldownEnd",
+            arg=cooldown_ms,
+            timeout=cooldown_ms + 15000,
         )
+
+        verify_page.click_resend()
+        expect(verify_page.success_feedback).to_be_visible()
 
 

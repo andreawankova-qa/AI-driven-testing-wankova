@@ -17,6 +17,7 @@ Pokrývá testovací případy:
 import re
 import pytest
 from playwright.sync_api import Page, expect
+from pages.courses_page import CoursesPage
 from pages.home_page import HomePage
 from pages.profile_page import ProfilePage
 from helpers.auth_helpers import login_user, logout_user, register_and_login_user
@@ -37,12 +38,25 @@ class TestUserProfileAndDashboard:
         self, authenticated_customer_page: Page, test_user: dict
     ):
         """TC-39-PRF: Zobrazení personalizovaného uvítání na domovské nástěnce."""
-        # 1. ARRANGE & 2. ACT: Otevření domovské nástěnky s předpřihlášenou relací zákazníka
-        home_page = HomePage(authenticated_customer_page)
+        # 1. ARRANGE & 2. ACT (Krok 1): Otevření domovské nástěnky s předpřihlášenou relací zákazníka
+        page = authenticated_customer_page
+        home_page = HomePage(page)
+        courses_page = CoursesPage(page)
         home_page.open()
 
-        # 3. ASSERT: Ověření personalizovaného uvítání a aktivní relace
-        expect(authenticated_customer_page).to_have_url(home_page.URL)
+        # 3. ASSERT (Krok 1): Ověření personalizovaného uvítání a aktivní relace
+        expect(page).to_have_url(home_page.URL)
+        expect(home_page.navbar.logout_button).to_be_visible()
+        expect(home_page.welcome_section).to_be_visible()
+        expect(home_page.welcome_section).to_contain_text(test_user["name"])
+
+        # 2. ACT & 3. ASSERT (Krok 2 – US-16 AK-2): Přechod z jiné stránky (/courses) přes odkaz „Domů“ v navigaci
+        courses_page.open()
+        expect(page).to_have_url(courses_page.URL)
+        expect(home_page.navbar.home_link).to_be_visible()
+        home_page.navbar.click_home()
+
+        expect(page).to_have_url(home_page.URL)
         expect(home_page.navbar.logout_button).to_be_visible()
         expect(home_page.welcome_section).to_be_visible()
         expect(home_page.welcome_section).to_contain_text(test_user["name"])
@@ -66,10 +80,11 @@ class TestUserProfileAndDashboard:
         # 2. ACT: Aktualizace údajů profilu a odeslání formuláře
         profile_page.update_profile(ico=valid_ico, phone=valid_phone)
 
-        # 3. ASSERT: Routing, Session a perzistence uložených dat po návratu do profilu (US-17)
+        # 3. ASSERT: Routing, Session, potvrzovací hláška a perzistence uložených dat po návratu do profilu (US-17)
         expect(page).to_have_url(home_page.URL, timeout=10000)
         expect(home_page.navbar.logout_button).to_be_visible()
         expect(home_page.welcome_section).to_be_visible()
+        expect(home_page.success_feedback).to_be_visible()
         page.wait_for_load_state("networkidle")
 
         profile_page.open()
@@ -79,28 +94,35 @@ class TestUserProfileAndDashboard:
 
     @pytest.mark.regression
     @pytest.mark.parametrize(
-        "ico_val, phone_val, error_attr, expected_error",
+        "ico_val, phone_val, expected_errors",
         [
             pytest.param(
                 None,
                 "777123456",
-                "ico_error",
-                re.compile(r"ičo|ico|neplatn|platn|chyb|valid|číslic", re.IGNORECASE),
+                [("ico_error", re.compile(r"ičo|ico|neplatn|platn|chyb|valid|číslic", re.IGNORECASE))],
                 id="invalid-ico",
             ),
             pytest.param(
                 "25596641",
                 "123",
-                "phone_error",
-                re.compile(r"telefon|phone|neplatn|platn|chyb|valid|číslic|délk", re.IGNORECASE),
+                [("phone_error", re.compile(r"telefon|phone|neplatn|platn|chyb|valid|číslic|délk", re.IGNORECASE))],
                 id="short-phone",
+            ),
+            pytest.param(
+                None,
+                "123",
+                [
+                    ("ico_error", re.compile(r"ičo|ico|neplatn|platn|chyb|valid|číslic", re.IGNORECASE)),
+                    ("phone_error", re.compile(r"telefon|phone|neplatn|platn|chyb|valid|číslic|délk", re.IGNORECASE)),
+                ],
+                id="invalid-ico-and-short-phone",
             ),
         ],
     )
     def test_tc41_prf_ico_and_phone_validation_in_profile(
-        self, page: Page, ico_val, phone_val: str, error_attr: str, expected_error
+        self, page: Page, ico_val, phone_val: str, expected_errors: list[tuple[str, re.Pattern]]
     ):
-        """TC-41-PRF: Validace formátu IČO a telefonu v profilu (izolované ověření obou polí)."""
+        """TC-41-PRF: Validace formátu IČO a telefonu v profilu (izolované i současné ověření obou polí)."""
         # 1. ARRANGE: Izolovaný zákazník pro bezpečný paralelní běh (-n 4)
         register_and_login_user(page)
         profile_page = ProfilePage(page)
@@ -110,13 +132,14 @@ class TestUserProfileAndDashboard:
         # 2. ACT
         profile_page.update_profile(ico=target_ico, phone=phone_val)
 
-        # 3. ASSERT: Formulář zůstává na /profile se zobrazenou chybou u dotčeného pole a zachovanými hodnotami
+        # 3. ASSERT: Formulář zůstává na /profile se zobrazenými chybami u dotčených polí a zachovanými hodnotami
         expect(page).to_have_url(profile_page.URL)
         expect(profile_page.navbar.logout_button).to_be_visible()
         expect(profile_page.form).to_be_visible()
-        error_locator = getattr(profile_page, error_attr)
-        expect(error_locator).to_be_visible()
-        expect(error_locator).to_contain_text(expected_error)
+        for error_attr, expected_error in expected_errors:
+            error_locator = getattr(profile_page, error_attr)
+            expect(error_locator).to_be_visible()
+            expect(error_locator).to_contain_text(expected_error)
         expect(profile_page.ico_input).to_have_value(target_ico)
         expect(profile_page.phone_input).to_have_value(phone_val)
 
@@ -281,10 +304,11 @@ class TestUserProfileExtended:
             phone="",
         )
 
-        # 3. ASSERT: Routing, Session a perzistence vymazaných nepovinných polí po návratu do profilu
+        # 3. ASSERT: Routing, Session, potvrzovací hláška a perzistence vymazaných nepovinných polí po návratu do profilu
         expect(page).to_have_url(home_page.URL, timeout=10000)
         expect(home_page.navbar.logout_button).to_be_visible()
         expect(home_page.welcome_section).to_be_visible()
+        expect(home_page.success_feedback).to_be_visible()
 
         profile_page.open()
         expect(profile_page.name_input).to_have_value("Jan Novák")

@@ -19,17 +19,23 @@ Pokrývá testovací případy:
 - TC-97-ENR: Izolace dat zapsaných kurzů mezi různými zákazníky
 """
 
+from pathlib import Path
 import re
+import uuid
 import pytest
 from playwright.sync_api import Browser, Page, expect
 from pages.courses_page import CoursesPage
 from pages.course_detail_page import CourseDetailPage
+from pages.create_course_page import CreateCoursePage
+from pages.create_iteration_page import CreateIterationPage
 from pages.enrollment_page import EnrollmentPage
 from pages.my_courses_page import MyCoursesPage
 from pages.profile_page import ProfilePage
-from helpers.auth_helpers import login_user, login_lecturer, register_and_login_user
-from config.settings import settings
+from helpers.auth_helpers import login_lecturer, logout_user, register_and_login_user
 from utils.data_generator import generate_valid_ico, generate_invalid_ico
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+IMAGE_16_9 = str(PROJECT_ROOT / "data" / "test_image_16_9.bmp")
 
 
 @pytest.mark.enrollment
@@ -63,6 +69,7 @@ class TestCourseEnrollment:
         expect(my_courses_page.navbar.logout_button).to_be_visible()
         expect(my_courses_page.section).to_be_visible()
         expect(my_courses_page.section).to_contain_text("Mé zapsané kurzy")
+        expect(my_courses_page.get_course_card(1)).to_be_visible()
 
         # Ověření propsání zadaných údajů do profilu zákazníka (US-11 AK-7)
         profile_page = ProfilePage(page)
@@ -95,6 +102,7 @@ class TestCourseEnrollment:
         expect(page).to_have_url(my_courses_page.URL)
         expect(my_courses_page.navbar.logout_button).to_be_visible()
         expect(my_courses_page.section).to_be_visible()
+        expect(my_courses_page.get_course_card(1)).to_be_visible()
 
     @pytest.mark.regression
     def test_tc29_enr_invalid_ico_validation(self, authenticated_customer_page: Page):
@@ -231,6 +239,9 @@ class TestMyCoursesOverview:
         expect(my_courses_page.header).to_be_visible()
         expect(my_courses_page.title).to_have_text("Mé zapsané kurzy")
         expect(my_courses_page.course_cards).to_have_count(0)
+        expect(my_courses_page.section).to_contain_text(
+            re.compile(r"nemáte|žádn|prázdn|nejsou|nezapsán|zapsaných\s+kurzů", re.IGNORECASE)
+        )
 
     @pytest.mark.regression
     def test_tc52_enr_reject_duplicate_enrollment_for_same_iteration(self, page: Page):
@@ -420,8 +431,8 @@ class TestCourseEnrollmentBoundaries:
         expect(page).to_have_url(my_courses_page.URL)
         expect(my_courses_page.navbar.logout_button).to_be_visible()
         expect(my_courses_page.section).to_be_visible()
-        expect(my_courses_page.title).to_have_text("Mé zapsané kurzy")
         expect(my_courses_page.get_course_card(1)).to_be_visible()
+        expect(my_courses_page.title).to_have_text("Mé zapsané kurzy")
 
     @pytest.mark.regression
     @pytest.mark.parametrize(
@@ -489,6 +500,7 @@ class TestCourseEnrollmentBoundaries:
         expect(page).to_have_url(my_courses_page.URL)
         expect(my_courses_page.navbar.logout_button).to_be_visible()
         expect(my_courses_page.section).to_be_visible()
+        expect(my_courses_page.get_course_card(1)).to_be_visible()
 
     @pytest.mark.regression
     @pytest.mark.parametrize(
@@ -520,6 +532,8 @@ class TestCourseEnrollmentBoundaries:
         # 3. ASSERT
         expect(page).to_have_url(my_courses_page.URL)
         expect(my_courses_page.navbar.logout_button).to_be_visible()
+        expect(my_courses_page.section).to_be_visible()
+        expect(my_courses_page.get_course_card(1)).to_be_visible()
         profile_page.open()
         expect(profile_page.ico_input).to_have_value(valid_ico)
 
@@ -586,6 +600,7 @@ class TestCourseEnrollmentBoundaries:
         expect(page).to_have_url(my_courses_page.URL)
         expect(my_courses_page.navbar.logout_button).to_be_visible()
         expect(my_courses_page.section).to_be_visible()
+        expect(my_courses_page.get_course_card(1)).to_be_visible()
 
         profile_page = ProfilePage(page)
         profile_page.open()
@@ -672,13 +687,54 @@ class TestCourseEnrollmentBoundaries:
                 lambda r: statuses_b.append(r.status) if "/api/courses/enroll" in r.url else None,
             )
 
-            # 1. ARRANGE: Dva nezávislí zákazníci na stejném běhu s přesně 1 posledním volným místem
+            # 1. ARRANGE: Vytvoření izolovaného kurzu s kapacitou 1 a 1 volným během (0/1)
+            courses_page = login_lecturer(page_a)
+            unique_suffix = uuid.uuid4().hex[:8]
+            course_name = f"AUTOTEST TC96 Race {unique_suffix}"
+            capacity = 1
+
+            create_course_page = CreateCoursePage(page_a)
+            create_course_page.open()
+            create_course_page.fill_course_form(
+                name=course_name,
+                description="Izolovaný kurz pro test souběžného zápisu TC-96-ENR",
+                capacity=str(capacity),
+                price="1500",
+                file_path=IMAGE_16_9,
+            )
+            with page_a.expect_response(
+                lambda r: r.url.endswith("/api/courses") and r.request.method == "POST"
+            ):
+                create_course_page.submit()
+            expect(courses_page.courses_header).to_be_visible()
+
+            course_id = courses_page.find_course_id_by_name(course_name)
+            course_detail_setup = CourseDetailPage(page_a, course_id=course_id)
+            create_iter_page = CreateIterationPage(page_a)
+
+            create_iter_page.open(course_id=course_id)
+            create_iter_page.fill_iteration_form(
+                start_date="2026-12-01",
+                end_date="2026-12-05",
+                day="Pondělí",
+                time="18:00",
+                location="Online",
+            )
+            with page_a.expect_response(
+                lambda r: "/api/courses" in r.url and r.request.method == "POST"
+            ):
+                create_iter_page.submit()
+            expect(course_detail_setup.container).to_be_visible()
+
+            iteration_id = course_detail_setup.get_iterations()[0]["id"]
+            logout_user(page_a)
+
+            # Dva nezávislí zákazníci na stejném běhu s přesně 1 posledním volným místem
             register_and_login_user(page_a)
             register_and_login_user(page_b)
 
             enrollment_a = EnrollmentPage(page_a)
             enrollment_b = EnrollmentPage(page_b)
-            course_id, iteration_id, capacity = enrollment_a.find_single_slot_iteration(preferred_course_id=1)
 
             enrollment_a.open(iteration_id)
             expect(enrollment_a.form).to_be_visible()
@@ -710,6 +766,15 @@ class TestCourseEnrollmentBoundaries:
             assert success_count == 1, (
                 f"Očekáván právě 1 úspěšný zápis (HTTP 200), ale uspělo {success_count} "
                 f"(A={statuses_a}, B={statuses_b})."
+            )
+
+            rejected_page, rejected_enrollment = (
+                (page_a, enrollment_a) if 200 not in statuses_a else (page_b, enrollment_b)
+            )
+            my_courses_rejected = MyCoursesPage(rejected_page)
+            expect(rejected_page).not_to_have_url(my_courses_rejected.URL)
+            expect(rejected_enrollment.form).to_contain_text(
+                re.compile(r"kapacit|plně\s+obsazen|obsazen|plný", re.IGNORECASE)
             )
         finally:
             context_a.close()

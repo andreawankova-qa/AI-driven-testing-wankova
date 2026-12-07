@@ -8,6 +8,7 @@ class BasePage:
 
     def __init__(self, page: Page):
         self.page = page
+        self.last_response = None
         self.navbar = NavbarComponent(page)
         # Sdílený kořenový kontejner obsahu stránky
         self.page_container: Locator = page.get_by_test_id("page_container")
@@ -33,7 +34,7 @@ class BasePage:
 
     def navigate_to(self, url: str):
         """Přejde na zadanou URL adresu a počká na ustálení síťového provozu (SPA renderování)."""
-        self.page.goto(url, wait_until="networkidle")
+        self.last_response = self.page.goto(url, wait_until="networkidle")
 
     def navigate_dom_loaded(self, url: str):
         """Přejde na zadanou URL bez čekání na networkidle (vhodné pro zachycení stavu Loading...)."""

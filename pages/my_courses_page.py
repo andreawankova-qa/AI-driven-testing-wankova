@@ -15,20 +15,20 @@ class MyCoursesPage(BasePage):
         self.title: Locator = page.get_by_test_id("courses_title")
         self.section: Locator = page.get_by_test_id("courses_section")
 
-        # Karta zapsaného kurzu a její atributy
+        # Karta zapsaného kurzu a její atributy (řetězení z primary_course_card proti strict mode violation)
         self.course_cards: Locator = page.get_by_test_id(re.compile(r"^course_\d+$"))
         self.primary_course_card: Locator = page.get_by_test_id("course_1")
-        self.course_name: Locator = page.get_by_test_id("course_name")
-        self.course_description: Locator = page.get_by_test_id("course_description")
-        self.course_price: Locator = page.get_by_test_id("course_price")
-        self.course_image: Locator = page.get_by_test_id("course_image")
+        self.course_name: Locator = self.primary_course_card.get_by_test_id("course_name")
+        self.course_description: Locator = self.primary_course_card.get_by_test_id("course_description")
+        self.course_price: Locator = self.primary_course_card.get_by_test_id("course_price")
+        self.course_image: Locator = self.primary_course_card.get_by_test_id("course_image")
 
-        # Organizační údaje lekcí běhu kurzu
-        self.date_time_div: Locator = page.get_by_test_id("date_time_div")
-        self.date_time_from: Locator = page.get_by_test_id("date_time_from")
-        self.date_time_to: Locator = page.get_by_test_id("date_time_to")
-        self.day_information: Locator = page.get_by_test_id("day_information")
-        self.place_information: Locator = page.get_by_test_id("place_information")
+        # Organizační údaje lekcí běhu kurzu (řetězení z primary_course_card)
+        self.date_time_div: Locator = self.primary_course_card.get_by_test_id("date_time_div")
+        self.date_time_from: Locator = self.primary_course_card.get_by_test_id("date_time_from")
+        self.date_time_to: Locator = self.primary_course_card.get_by_test_id("date_time_to")
+        self.day_information: Locator = self.primary_course_card.get_by_test_id("day_information")
+        self.place_information: Locator = self.primary_course_card.get_by_test_id("place_information")
 
     def open(self):
         """Otevře sekci Moje kurzy přímo."""

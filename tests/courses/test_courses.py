@@ -86,9 +86,14 @@ class TestCoursesCatalog:
         expect(courses_page.get_card_price(card)).to_be_visible()
         expect(courses_page.get_card_capacity(card)).to_be_visible()
         expect(courses_page.get_card_image(card)).to_be_visible()
+        detail_button = courses_page.get_card_detail_button(card)
+        expect(detail_button).to_be_visible()
+        expect(detail_button).to_be_enabled()
 
-        # Cena obsahuje měnu a je zaokrouhlena (např. Kč) – web-first ověření
-        expect(courses_page.get_card_price(card)).to_contain_text(re.compile(r"Kč|\d+", re.IGNORECASE))
+        # Cena obsahuje měnu a je zaokrouhlena na celé koruny bez desetinné části (US-08 AK-2)
+        expect(courses_page.get_card_price(card)).to_have_text(
+            re.compile(r"^Cena:\s*\d+(?:[\s\u00a0]\d{3})*\s*Kč$")
+        )
 
         # Fallback výchozího obrázku u kurzu bez nahraného souboru (US-08 AK-3, naturalWidth > 0)
         no_image_card = courses_page.get_course_card_by_name(no_image_course["name"])
@@ -103,6 +108,12 @@ class TestCoursesCatalog:
             f"(naturalWidth={natural_width})."
         )
 
+        # Ověření funkčního přechodu na detail kurzu z karty v katalogu (US-08 AK-4)
+        courses_page.click_course_detail(card)
+        course_detail = CourseDetailPage(page, course_id=1)
+        expect(page).to_have_url(course_detail.URL)
+        expect(course_detail.container).to_be_visible()
+
     @pytest.mark.smoke
     def test_tc24_crs_course_detail_and_iterations_display(self, page: Page):
         """TC-24-CRS: Zobrazení detailu kurzu a seznamu vypsaných termínů."""
@@ -111,22 +122,27 @@ class TestCoursesCatalog:
         courses_page.open()
         courses_page.click_course_detail()
 
-        # 2. ASSERT: 3úrovňové ověření detailu kurzu a jeho atributů (US-09 AK-1, AK-2, AK-3)
+        # 2. ASSERT: 3úrovňové ověření detailu kurzu a jeho atributů (US-09 AK-1, AK-2, AK-3, AK-4)
         course_detail = CourseDetailPage(page, course_id=1)
         expect(page).to_have_url(course_detail.URL)
+        expect(course_detail.navbar.login_link).to_be_visible()
 
-        # Název, popis, cena kurzu
+        # Název, popis, obrázek a cena kurzu
         expect(course_detail.heading).to_be_visible()
         expect(course_detail.description).to_be_visible()
+        expect(course_detail.image).to_be_visible()
         expect(course_detail.price).to_be_visible()
         expect(course_detail.price).to_contain_text("Kč")
 
-        # Sekce běhů kurzu a organizační údaje (zahájení, ukončení, kapacita)
+        # Sekce běhů kurzu a organizační údaje (zahájení, ukončení, poměr obsazenosti)
         expect(course_detail.runs_heading).to_be_visible()
         expect(course_detail.primary_iteration).to_be_visible()
         expect(course_detail.primary_iteration).to_contain_text("Zahájení:")
         expect(course_detail.primary_iteration).to_contain_text("Ukončení:")
-        expect(course_detail.primary_iteration).to_contain_text("Kapacita:")
+        expect(course_detail.primary_iteration).to_contain_text(re.compile(r"Kapacita:\s*\d+/\d+"))
+
+        # Výzva k přihlášení/registraci pro nepřihlášeného návštěvníka (US-09 AK-4)
+        expect(course_detail.guest_registration_prompt).to_be_visible()
 
     @pytest.mark.smoke
     def test_tc25_crs_enrollment_button_for_available_capacity(self, page: Page, test_user: dict):
@@ -164,7 +180,10 @@ class TestCoursesCatalog:
             price="1200",
             file_path=IMAGE_16_9,
         )
-        create_course_page.submit()
+        with page.expect_response(
+            lambda r: r.url.endswith("/api/courses") and r.request.method == "POST"
+        ):
+            create_course_page.submit()
         expect(courses_page.courses_header).to_be_visible()
 
         course_id = courses_page.find_course_id_by_name(course_name)
@@ -219,6 +238,9 @@ class TestCoursesCatalog:
         expect(course_detail.navbar.logout_button).to_be_visible()
         expect(full_iteration).to_be_visible()
         expect(full_iteration).to_contain_text(re.compile(r"Kapacita:\s*1/1"))
+        expect(full_iteration).to_contain_text(
+            re.compile(r"plně\s+obsazen|kapacita\s+naplněn|obsazeno|plný", re.IGNORECASE)
+        )
         expect(course_detail.get_iteration_enroll_button(full_iteration)).not_to_be_visible()
 
     @pytest.mark.regression
@@ -284,8 +306,19 @@ class TestCoursesCatalog:
         expect(course_detail.iterations).to_have_count(0)
         expect(course_detail.guest_registration_prompt).not_to_be_visible()
 
-        # 3. ACT & ASSERT (Část 2): Neexistující ID kurzu /courses/999999 -> srozumitelná 404 s návratem
-        course_detail.open(course_id=999999)
+        # 3. ACT & ASSERT (Část 2): Neexistující ID kurzu /courses/999999 -> bez HTTP 500, srozumitelná 404 s návratem
+        server_errors: list[int] = []
+        page.on(
+            "response",
+            lambda r: server_errors.append(r.status) if "999999" in r.url and r.status >= 500 else None,
+        )
+        status = not_found_page.open_with_status("/courses/999999")
+        assert status is not None and status < 500, (
+            f"Stránka /courses/999999 vrátila chybu serveru HTTP {status}."
+        )
+        assert not server_errors, (
+            f"Požadavek pro /courses/999999 vrátil chybu serveru HTTP {server_errors}."
+        )
         expect(not_found_page.not_found_message).to_be_visible()
         expect(not_found_page.return_link).to_be_visible()
 
@@ -306,7 +339,10 @@ class TestCoursesCatalog:
             price="1500",
             file_path=IMAGE_16_9,
         )
-        create_course_page.submit()
+        with page.expect_response(
+            lambda r: r.url.endswith("/api/courses") and r.request.method == "POST"
+        ):
+            create_course_page.submit()
         expect(courses_page.courses_header).to_be_visible()
 
         course_id = courses_page.find_course_id_by_name(course_name)
@@ -406,4 +442,8 @@ class TestCoursesCatalog:
         )
         assert users_count_after == 1, (
             f"Kapacita plného běhu {iter_b_id} byla překročena na {users_count_after}/1."
+        )
+        expect(page).not_to_have_url(my_courses_page.URL)
+        expect(enrollment_page.form).to_contain_text(
+            re.compile(r"kapacit|plně\s+obsazen|obsazen|plný", re.IGNORECASE)
         )

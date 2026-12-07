@@ -55,6 +55,18 @@ def _create_bmp_image(file_path: Path, width: int, height: int) -> Path:
     return file_path
 
 
+def _create_oversized_bmp_image(file_path: Path, width: int = 3200, height: int = 1800) -> Path:
+    """Vygeneruje validní 24bitový 16:9 BMP obrázek překračující běžný limit velikosti (~17,3 MB)."""
+    row_size = ((width * 3 + 3) // 4) * 4
+    img_size = row_size * height
+    pixel_offset = 14 + 40
+    file_size = pixel_offset + img_size
+    header = struct.pack("<2sIHHI", b"BM", file_size, 0, 0, pixel_offset)
+    dib = struct.pack("<IiiHHIIiiII", 40, width, height, 1, 24, 0, img_size, 2835, 2835, 0, 0)
+    file_path.write_bytes(header + dib + b"\x00" * img_size)
+    return file_path
+
+
 @pytest.mark.lecturer
 class TestLecturerCourseManagement:
     """Testovací sada pro lektorské operace a správu kurzů."""
@@ -149,48 +161,78 @@ class TestLecturerCourseManagement:
             re.compile(r"povinn|chyba|neplatn|valid", re.IGNORECASE)
         )
 
-        # 2. ACT & ASSERT – Pokus o nečíselné / záporné hodnoty
-        create_page.capacity_input.fill("-5")
-        create_page.price_input.fill("zdarma")
+        # 2. ACT & ASSERT – Pokus o nečíselné / záporné hodnoty (s platným názvem a popisem pro izolaci validace)
+        create_page.fill_course_form(
+            name="Testovací kurz pro validaci čísel",
+            description="Validní popis kurzu pro izolaci validace kapacity a ceny",
+            capacity="-5",
+            price="zdarma",
+            file_path=IMAGE_16_9,
+        )
         create_page.submit()
         expect(page).to_have_url(create_page.URL)
+        expect(create_page.navbar.logout_button).to_be_visible()
         expect(create_page.form).to_be_visible()
         expect(create_page.validation_message).to_be_visible()
         expect(create_page.validation_message).to_contain_text(
-            re.compile(r"záporn|kladn|čísl|neplatn|chyba|valid", re.IGNORECASE)
+            re.compile(r"kapacit|cen|záporn|kladn|čísl", re.IGNORECASE)
         )
 
     @pytest.mark.smoke
     def test_tc35_lec_create_course_iteration_by_lecturer(self, authenticated_lecturer_page: Page):
         """TC-35-LEC: Úspěšné vypsání nového termínu kurzu lektorem."""
-        # 1. ARRANGE: Přihlášený lektor, ověření tlačítka 'Přidat iteraci' u karty (US-14 AK-1) a otevření formuláře
+        # 1. ARRANGE: Přihlášený lektor, ověření tlačítka 'Přidat iteraci' u karty (US-14 AK-1) a unikátní termín
         page = authenticated_lecturer_page
         courses_page = CoursesPage(page)
         courses_page.open()
         expect(courses_page.primary_course_card).to_be_visible()
         expect(courses_page.primary_course_card).to_contain_text("Přidat iteraci")
 
+        year = random.randint(2035, 2095)
+        month = random.randint(1, 12)
+        day = random.randint(1, 20)
+        start_iso = f"{year}-{month:02d}-{day:02d}"
+        end_iso = f"{year}-{month:02d}-{day + 5:02d}"
+        display_start = f"Zahájení: {month}/{day}/{year}"
+        display_end = f"Ukončení: {month}/{day + 5}/{year}"
+        unique_location = f"Online (Google Meet) {uuid.uuid4().hex[:6]}"
+
         create_iter_page = CreateIterationPage(page)
         create_iter_page.open(course_id=1)
 
         expect(create_iter_page.form).to_be_visible()
 
-        # 2. ACT: Vyplnění formuláře rozvrhu a uložení nového termínu
+        # 2. ACT: Vyplnění formuláře rozvrhu a uložení nového termínu s ověřením API odpovědi
         create_iter_page.fill_iteration_form(
-            start_date="2026-12-01",
-            end_date="2026-12-20",
+            start_date=start_iso,
+            end_date=end_iso,
             day="Úterý",
             time="18:00",
-            location="Online (Google Meet)"
+            location=unique_location,
         )
-        create_iter_page.submit()
+        with page.expect_response(
+            lambda r: r.request.method == "POST" and "/iterations" in r.url
+        ) as response_info:
+            create_iter_page.submit()
 
-        # 3. ASSERT: 3úrovňové ověření (Routing, Session, Data State)
+        # 3. ASSERT: 3úrovňové ověření (API 201, Routing, Session, zobrazení konkrétní nové iterace)
+        assert response_info.value.status == 201, (
+            f"Očekáván HTTP 201 při vytvoření termínu, vráceno: {response_info.value.status}"
+        )
         course_detail_page = CourseDetailPage(page, course_id=1)
         expect(page).to_have_url(course_detail_page.URL)
         expect(courses_page.navbar.logout_button).to_be_visible()
         expect(course_detail_page.container).to_be_visible()
         expect(course_detail_page.heading).to_be_visible()
+
+        course_detail_page.open(course_id=1)
+        created_iteration = (
+            course_detail_page.iterations
+            .filter(has_text=display_start)
+            .filter(has_text=display_end)
+        )
+        expect(created_iteration).to_be_visible()
+        expect(created_iteration).to_contain_text("Kapacita: 0/")
 
     @pytest.mark.regression
     @pytest.mark.parametrize("role", ["guest", "customer"], ids=["guest", "customer"])
@@ -442,7 +484,8 @@ class TestLecturerCourseManagement:
         "name, description, capacity, price",
         [
             pytest.param("   ", "   ", "", "", id="whitespace-and-empty"),
-            pytest.param("BVA Test Kurz", "Validní popis kurzu", "0", "-1", id="zero-capacity-negative-price"),
+            pytest.param("BVA Test Kurz", "Validní popis kurzu", "0", "1000", id="zero-capacity"),
+            pytest.param("BVA Test Kurz", "Validní popis kurzu", "10", "-1", id="negative-price"),
             pytest.param("BVA Test Kurz", "Validní popis kurzu", "10.5", "0", id="decimal-capacity-zero-price"),
             pytest.param("A" * 260, "B" * 10000, "1", "0", id="extreme-lengths-260-10000"),
         ],
@@ -487,9 +530,11 @@ class TestLecturerCourseManagement:
         courses_page = CoursesPage(page)
         create_page = CreateCoursePage(page)
         uid = uuid.uuid4().hex[:6]
+        course_name = f"TC99 Validace Obrazku {uid}"
 
         invalid_txt = tmp_path / "dokument.txt"
         invalid_txt.write_text("Neobrazový obsah pro negativní test", encoding="utf-8")
+        oversized_img = _create_oversized_bmp_image(tmp_path / "oversized_16_9.bmp")
         out_of_tolerance_img = _create_bmp_image(tmp_path / "ratio_out_1920x1150.bmp", 1920, 1150)
         within_tolerance_img = _create_bmp_image(tmp_path / "ratio_in_1920x1120.bmp", 1920, 1120)
 
@@ -499,12 +544,12 @@ class TestLecturerCourseManagement:
             lambda r: server_errors.append((r.status, r.url)) if r.status >= 500 else None,
         )
 
-        # 2. ACT & ASSERT – Neobrazový soubor musí být odmítnut s validační hláškou
+        # 2. ACT & ASSERT – Neobrazový soubor musí být odmítnut s validační hláškou bez chyby 500
         create_page.open()
         expect(create_page.form).to_be_visible()
         create_page.fill_course_form(
-            name=f"TC99 Neplatný Soubor {uid}",
-            description="Test validace typu souboru",
+            name=course_name,
+            description="Test validace typu, velikosti a poměru stran souboru",
             capacity="10",
             price="5000",
             file_path=str(invalid_txt),
@@ -515,6 +560,15 @@ class TestLecturerCourseManagement:
         expect(courses_page.navbar.logout_button).to_be_visible()
         expect(create_page.form).to_be_visible()
         expect(create_page.validation_message).to_be_visible()
+        assert not server_errors, f"Server vrátil chybu 500 při neobrazovém souboru: {server_errors}"
+
+        # Nadměrný 16:9 soubor (oversized image) musí být odmítnut s validační hláškou bez chyby 500
+        create_page.upload_file(str(oversized_img))
+        create_page.submit()
+        expect(page).to_have_url(create_page.URL)
+        expect(create_page.form).to_be_visible()
+        expect(create_page.validation_message).to_be_visible()
+        assert not server_errors, f"Server vrátil chybu 500 při nadměrném obrázku: {server_errors}"
 
         # Obrázek těsně mimo 5% toleranci 16:9 (1920x1150) musí být odmítnut
         create_page.upload_file(str(out_of_tolerance_img))
@@ -522,12 +576,25 @@ class TestLecturerCourseManagement:
         expect(page).to_have_url(create_page.URL)
         expect(create_page.validation_message).to_be_visible()
 
-        # Obrázek těsně uvnitř 5% tolerance 16:9 (1920x1120) musí být přijat a kurz uložen
+        # Obrázek těsně uvnitř 5% tolerance 16:9 (1920x1120) musí být přijat (HTTP 201) a kurz zobrazen v katalogu
         create_page.upload_file(str(within_tolerance_img))
-        create_page.submit()
+        with page.expect_response(
+            lambda r: r.request.method == "POST" and r.url.rstrip("/").endswith("/api/courses")
+        ) as response_info:
+            create_page.submit()
+
+        assert response_info.value.status == 201, (
+            f"Očekáván HTTP 201 pro obrázek 1920x1120 uvnitř 5% tolerance, vráceno: {response_info.value.status}"
+        )
         expect(page).to_have_url(re.compile(r".*/courses/?$"))
         expect(courses_page.navbar.logout_button).to_be_visible()
         assert not server_errors, f"Server vrátil chybu 500: {server_errors}"
+
+        courses_page.open()
+        expect(courses_page.courses_header).to_be_visible()
+        created_course_card = courses_page.get_course_card_by_name(course_name)
+        expect(created_course_card).to_be_visible()
+        expect(courses_page.get_card_name(created_course_card)).to_have_text(course_name)
 
     @pytest.mark.regression
     def test_tc100_lec_duplicate_course_submit_double_click_and_back(self, authenticated_lecturer_page: Page):
@@ -561,23 +628,22 @@ class TestLecturerCourseManagement:
         ) as response_info:
             create_page.double_click_submit()
 
-        # 3. ASSERT: 3úrovňové ověření (Routing, Session, Data State – právě 1 kurz bez chyby 500)
+        # 3. ASSERT: 3úrovňové ověření (API 201, Routing, Session, právě 1 POST bez chyby 500)
         assert response_info.value.status == 201, f"Očekáván HTTP 201, vráceno: {response_info.value.status}"
         expect(page).to_have_url(re.compile(r".*/courses/?$"))
         expect(courses_page.navbar.logout_button).to_be_visible()
-        courses_page.open()
-        expect(courses_page.course_names.filter(has_text=unique_name)).to_have_count(1)
         assert all(status < 500 for status in post_statuses), f"Server vrátil 500: {post_statuses}"
         assert len(post_statuses) == 1, f"Dvojklik vyvolal více než jeden POST /api/courses: {post_statuses}"
 
-        # Návrat tlačítkem Zpět v prohlížeči nesmí vyvolat nechtěné znovuposlání
-        create_page.open()
+        # Krok 3: Návrat tlačítkem Zpět v prohlížeči přímo z /courses (před courses_page.open())
+        page.go_back(wait_until="networkidle")
+        expect(page).to_have_url(create_page.URL)
         expect(create_page.form).to_be_visible()
-        page.go_back()
+        expect(create_page.name_input).to_have_value("")
         expect(courses_page.navbar.logout_button).to_be_visible()
         assert len(post_statuses) == 1, f"Návrat Zpět vyvolal duplicitní POST /api/courses: {post_statuses}"
 
-        # Zpětná kontrola v katalogu: stále právě jeden záznam kurzu
+        # Krok 2 / zpětná kontrola v katalogu: právě jeden nově založený záznam kurzu
         courses_page.open()
         expect(courses_page.course_names.filter(has_text=unique_name)).to_have_count(1)
 
@@ -661,17 +727,61 @@ class TestLecturerCourseManagement:
         expect(create_iter_page.form).to_be_visible()
         expect(create_iter_page.validation_message).to_be_visible()
 
-        # Scénář C: Hraniční jednodenní běh (datum_konec == datum_zacatek) musí být uložen
+        # Scénář B: Neplatný formát data/času (31.02.2026 / abc, čas 25:99) musí být odmítnut
+        for invalid_start, invalid_end, invalid_time in (
+            ("31.02.2026", "31.02.2026", "25:99"),
+            ("abc", "abc", "25:99"),
+        ):
+            create_iter_page.open(course_id=1)
+            expect(create_iter_page.form).to_be_visible()
+            create_iter_page.fill_iteration_form(day="Úterý", location="Online")
+            create_iter_page.fill_raw_invalid_schedule(
+                start_date=invalid_start,
+                end_date=invalid_end,
+                time=invalid_time,
+            )
+            create_iter_page.submit()
+            expect(page).to_have_url(create_iter_page.URL_PATTERN)
+            expect(courses_page.navbar.logout_button).to_be_visible()
+            expect(create_iter_page.form).to_be_visible()
+            expect(create_iter_page.validation_message).to_be_visible()
+
+        # Scénář C: Hraniční jednodenní běh (datum_konec == datum_zacatek) musí být uložen (HTTP 201) a zobrazen
+        year = random.randint(2035, 2095)
+        month = random.randint(1, 12)
+        day = random.randint(1, 28)
+        single_day_iso = f"{year}-{month:02d}-{day:02d}"
+        display_start = f"Zahájení: {month}/{day}/{year}"
+        display_end = f"Ukončení: {month}/{day}/{year}"
+        unique_location = f"Praha {uuid.uuid4().hex[:6]}"
+
+        create_iter_page.open(course_id=1)
+        expect(create_iter_page.form).to_be_visible()
         create_iter_page.fill_iteration_form(
-            start_date="2026-12-15",
-            end_date="2026-12-15",
+            start_date=single_day_iso,
+            end_date=single_day_iso,
             day="Úterý",
             time="09:00",
-            location="Praha",
+            location=unique_location,
         )
-        create_iter_page.submit()
+        with page.expect_response(
+            lambda r: r.request.method == "POST" and "/iterations" in r.url
+        ) as response_info:
+            create_iter_page.submit()
+
+        assert response_info.value.status == 201, (
+            f"Očekáván HTTP 201 pro jednodenní běh, vráceno: {response_info.value.status}"
+        )
         expect(page).to_have_url(course_detail_page.URL)
+        expect(courses_page.navbar.logout_button).to_be_visible()
         expect(course_detail_page.container).to_be_visible()
+        course_detail_page.open(course_id=1)
+        single_day_iteration = (
+            course_detail_page.iterations
+            .filter(has_text=display_start)
+            .filter(has_text=display_end)
+        )
+        expect(single_day_iteration).to_be_visible()
 
     @pytest.mark.regression
     def test_tc103_lec_iteration_location_boundary_spaces_and_xss(self, authenticated_lecturer_page: Page):
@@ -714,11 +824,47 @@ class TestLecturerCourseManagement:
         expect(create_iter_page.validation_message).to_be_visible()
         assert not server_errors, f"Server vrátil chybu 500 při dlouhém poli Místo: {server_errors}"
 
-        # Scénář C: Speciální znaky a XSS tag s okrajovými mezerami
-        create_iter_page.fill_iteration_form(location='  Učebna "A" <script>alert(1)</script>  ')
-        create_iter_page.submit()
+        # Scénář C: Speciální znaky a XSS tag s okrajovými mezerami – unikátní datum a ověření trim/escapingu v DOM
+        year = random.randint(2035, 2095)
+        month = random.randint(1, 12)
+        day = random.randint(1, 20)
+        start_iso = f"{year}-{month:02d}-{day:02d}"
+        end_iso = f"{year}-{month:02d}-{day + 3:02d}"
+        display_start = f"Zahájení: {month}/{day}/{year}"
+        display_end = f"Ukončení: {month}/{day + 3}/{year}"
+        uid = uuid.uuid4().hex[:6]
+        raw_location = f'  Učebna "A" {uid} <script>alert(1)</script>  '
+        expected_location = raw_location.strip()
+
+        create_iter_page.fill_iteration_form(
+            start_date=start_iso,
+            end_date=end_iso,
+            day="Úterý",
+            time="18:00",
+            location=raw_location,
+        )
+        with page.expect_response(
+            lambda r: r.request.method == "POST" and "/iterations" in r.url
+        ) as response_info:
+            create_iter_page.submit()
+
+        assert response_info.value.status == 201, (
+            f"Očekáván HTTP 201 pro uložení místa se speciálními znaky, vráceno: {response_info.value.status}"
+        )
         expect(page).to_have_url(course_detail_page.URL)
+        expect(courses_page.navbar.logout_button).to_be_visible()
         expect(course_detail_page.container).to_be_visible()
+
+        course_detail_page.open(course_id=1)
+        xss_iteration = (
+            course_detail_page.iterations
+            .filter(has_text=display_start)
+            .filter(has_text=display_end)
+        )
+        expect(xss_iteration).to_be_visible()
+        expect(xss_iteration).to_contain_text(expected_location)
+        expect(xss_iteration).not_to_contain_text(raw_location)
+        expect(course_detail_page.get_iteration_script_tags(xss_iteration)).to_have_count(0)
         assert not triggered_dialogs, f"Byl spuštěn XSS JavaScript dialog: {triggered_dialogs}"
 
     @pytest.mark.regression
@@ -826,8 +972,29 @@ class TestLecturerCourseManagement:
         assert not page_errors, f"Aplikace spadla s JS chybou pro ID abc: {page_errors}"
         assert not server_errors, f"Server vrátil chybu 500 pro ID abc: {server_errors}"
 
-        # Platný běh: bezpečné vykreslení tabulky účastníků bez XSS
+        # Platný běh: deterministický účastník se speciálními znaky a HTML tagem bez XSS v DOM
+        special_name = 'Jan "Tester" <img src=x>'
+        mock_participants = [
+            {
+                "name": special_name,
+                "email": "jan.tester.xss@example.test",
+                "phone": "+420777888999",
+                "ico": "25596641",
+            }
+        ]
+        page.route(
+            "**/api/courses/iterations/1/enrolled",
+            lambda route: route.fulfill(
+                status=200,
+                content_type="application/json",
+                body=json.dumps(mock_participants),
+            ),
+        )
         participants_page.open(course_id=1)
         expect(page).to_have_url(participants_page.URL_PATTERN)
+        expect(courses_page.navbar.logout_button).to_be_visible()
         expect(participants_page.table).to_be_visible()
+        expect(participants_page.primary_row).to_be_visible()
+        expect(participants_page.primary_name).to_have_text(special_name)
+        expect(participants_page.table_html_tags).to_have_count(0)
         assert not triggered_dialogs, f"Byl spuštěn XSS dialog v tabulce účastníků: {triggered_dialogs}"

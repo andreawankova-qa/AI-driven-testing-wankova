@@ -19,7 +19,6 @@ from urllib.parse import unquote
 import pytest
 from playwright.sync_api import Page, BrowserContext, expect
 from pages.profile_page import ProfilePage
-from pages.my_courses_page import MyCoursesPage
 from pages.create_course_page import CreateCoursePage
 from pages.create_iteration_page import CreateIterationPage
 from pages.course_detail_page import CourseDetailPage
@@ -84,6 +83,49 @@ class TestSecurityAndAuthorization:
         expect(enrollment_page.form).not_to_be_visible()
         expect(participants_page.table).not_to_be_visible()
         expect(home_page.welcome_section).not_to_be_visible()
+
+    @pytest.mark.regression
+    def test_tc43_sec_unauthenticated_enrollment_post_api_blocked(
+        self, page: Page, context: BrowserContext
+    ):
+        """TC-43-SEC: Zákaz neautentizovaného zápisu na kurz přes POST API pro nepřihlášeného hosta."""
+        # Arrange: Nepřihlášený návštěvník (Guest) otevře veřejný katalog a získá případný CSRF token
+        courses_page = CoursesPage(page)
+        enrollment_page = EnrollmentPage(page)
+        courses_page.open()
+        page.wait_for_load_state("networkidle")
+        expect(page).to_have_url(courses_page.URL)
+        expect(courses_page.navbar.login_link).to_be_visible()
+
+        cookies = {c["name"]: c["value"] for c in context.cookies()}
+        xsrf_token = unquote(cookies.get("XSRF-TOKEN", ""))
+        headers = {
+            "Accept": "application/json",
+            "X-Requested-With": "XMLHttpRequest",
+            "Origin": settings.BASE_URL,
+            "Referer": enrollment_page.get_url(1),
+        }
+        if xsrf_token:
+            headers["X-XSRF-TOKEN"] = xsrf_token
+
+        # Act: Přímý neautentizovaný zápisový požadavek POST /api/courses/enroll/1
+        enroll_response = context.request.post(
+            f"{settings.BASE_URL}/api/courses/enroll/1",
+            headers=headers,
+            data={
+                "ico": generate_valid_ico(),
+                "phone": "+420 600 111 222",
+            },
+        )
+
+        # Assert: Backend musí neautentizovaný zápis odmítnout (HTTP 401/403/419) a uživatel zůstává nepřihlášen
+        assert enroll_response.status in (401, 403, 419), (
+            "Očekáváno odmítnutí neautentizovaného POST /api/courses/enroll/1 (HTTP 401/403/419), "
+            f"server vrátil HTTP {enroll_response.status}."
+        )
+        expect(page).to_have_url(courses_page.URL)
+        expect(courses_page.navbar.login_link).to_be_visible()
+        expect(courses_page.navbar.logout_button).not_to_be_visible()
 
     @pytest.mark.regression
     @pytest.mark.parametrize(
@@ -431,23 +473,25 @@ class TestSecurityAndAuthorization:
             "migrated:",
             "sqlstate",
             "stack trace",
+            "methodnotallowedhttpexception",
         )
 
-        # Act: Odeslání GET požadavku na servisní/údržbový endpoint
-        response = context.request.get(f"{settings.BASE_URL}{endpoint}")
-        response_body = response.text()
-        body_lower = response_body.lower()
+        # Act & Assert: Odeslání GET i POST požadavku na servisní/údržbový endpoint
+        for method in ("GET", "POST"):
+            response = context.request.fetch(f"{settings.BASE_URL}{endpoint}", method=method)
+            response_body = response.text()
+            body_lower = response_body.lower()
 
-        # Assert: Neautorizovaný přístup musí být odmítnut (401/403/404) bez citlivého výstupu
-        assert response.status in (401, 403, 404), (
-            f"[{role}] Servisní endpoint {endpoint} vrátil HTTP {response.status} "
-            f"místo 401/403/404. Ukázka těla: {response_body[:160]!r}"
-        )
-        matched_indicators = [ind for ind in sensitive_indicators if ind in body_lower]
-        assert not matched_indicators, (
-            f"[{role}] Servisní endpoint {endpoint} vrátil citlivý/údržbový výstup "
-            f"({matched_indicators})."
-        )
+            # Neautorizovaný přístup musí být odmítnut (401/403/404) bez citlivého výstupu
+            assert response.status in (401, 403, 404), (
+                f"[{role}] {method} servisní endpoint {endpoint} vrátil HTTP {response.status} "
+                f"místo 401/403/404. Ukázka těla: {response_body[:160]!r}"
+            )
+            matched_indicators = [ind for ind in sensitive_indicators if ind in body_lower]
+            assert not matched_indicators, (
+                f"[{role}] {method} servisní endpoint {endpoint} vrátil citlivý/údržbový výstup "
+                f"({matched_indicators})."
+            )
 
     @pytest.mark.regression
     def test_tc111_sec_private_operation_rejected_after_logout_in_other_tab(

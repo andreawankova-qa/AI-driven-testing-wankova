@@ -4,8 +4,9 @@ description: >-
   Aktivuj tento skill VŽDY, když uživatel požaduje nezávislou kontrolu, audit, review nebo inspekci
   testů, Page Objectů či celého projektu (např. 'zkontroluj testy', 'udělej audit kódu', 'projdi kvalitu',
   'review souboru', 'odpovídá to AGENTS.md?', 'qa check', 'prověř stav testů'). Skill funguje ve STRIKTNÍM
-  READ-ONLY REŽIMU. Agent provede inspekci pomocí existujících skenerů a standardů v AGENTS.md, vystaví
-  jednotný Quality Gate Report a NIKDY sám neupravuje soubory.
+  READ-ONLY REŽIMU. Agent provede inspekci pomocí existujících skenerů, významové kontroly testů proti
+  zadání v docs/TEST_CASES.md a standardů v AGENTS.md, vystaví jednotný Quality Gate Report a NIKDY sám
+  neupravuje soubory.
 ---
 
 # 🕵️ QA Auditor & Code Reviewer (qa-auditor)
@@ -27,14 +28,15 @@ Funguje na principu **Maker vs. Checker**: Auditor pouze diagnostikuje a reportu
 
 ---
 
-## 🧭 Postup auditu ve 4 krocích
+## 🧭 Postup auditu v 5 krocích
 
 | Krok | Název kroku | Co auditor dělá | Nástroj / Příkaz |
 | :--- | :--- | :--- | :--- |
 | **1.** | **Vymezení rozsahu (Scope)** | Určí rozsah auditu: buď **konkrétní soubor/modul**, nebo **celý projekt**. | Zadání uživatele. |
 | **2.** | **Automatizovaný statický sken** | Spustí existující projektové skenery v read-only režimu a zaznamená nálezy. | CLI příkazy (viz níže). |
-| **3.** | **Přezkum architektury a běhu** | Zkontroluje soulad s [AGENTS.md](../../../AGENTS.md) (žádné selektory v testech, žádné asserty v POM, AAA struktura, dynamická data, zákaz podmíněných `if` asercí, zákaz mělkých asercí na obecný kontejner/URL, zákaz `@pytest.mark.xfail` pro maskování defektů — pád na chybě aplikace musí poctivě padat asercí a být zdokumentovaný v `docs/JIRA_BUG_REPORTS.md`) a volitelně ověří stabilitu testů přes Pytest. | `pytest <cesta> -v` |
-| **4.** | **Vystavení Quality Gate Reportu** | Sestaví strukturovaný report pro testera s jasným výsledkem `PASSED` / `FAILED`. | Šablona reportu (viz níže). |
+| **3.** | **Významová kontrola (Spec vs. Kód)** | Porovná implementaci testů proti zadání v [docs/TEST_CASES.md](../../../docs/TEST_CASES.md) a hlídá, zda každý test skutečně provádí klíčovou akci a ověřuje konkrétní reakci aplikace (viz pravidla níže). | Čtení `tests/` vs. `docs/TEST_CASES.md`. |
+| **4.** | **Přezkum architektury a běhu** | Zkontroluje soulad s [AGENTS.md](../../../AGENTS.md) (žádné selektory v testech, žádné asserty v POM, AAA struktura, dynamická data, zákaz podmíněných `if` asercí, zákaz mělkých asercí na obecný kontejner/URL, zákaz `@pytest.mark.xfail` pro maskování defektů — pád na chybě aplikace musí poctivě padat asercí a být zdokumentovaný v `docs/JIRA_BUG_REPORTS.md`) a volitelně ověří stabilitu testů přes Pytest. | `pytest <cesta> -v` |
+| **5.** | **Vystavení Quality Gate Reportu** | Sestaví strukturovaný report pro testera s jasným výsledkem `PASSED` / `FAILED`. | Šablona reportu (viz níže). |
 
 ---
 
@@ -55,7 +57,24 @@ python3 .agents/skills/traceability/scripts/scan_traceability.py --verify-marker
 
 ---
 
-## 📋 Šablona výstupního reportu (Krok 4)
+## 🔎 Pravidla pro Krok 3 (Významová kontrola: Spec vs. Kód)
+
+Statické skenery odhalí jen syntaktické chyby, nikoliv falešně zelené testy. Auditor proto **vždy** provede významovou kontrolu proti [docs/TEST_CASES.md](../../../docs/TEST_CASES.md):
+
+1. **Rozsah kontroly:**
+   - Při auditu konkrétního souboru nebo modulu zkontroluj **všechny testy** v rozsahu proti jejich záznamu v `docs/TEST_CASES.md`.
+   - Při auditu celého projektu zkontroluj minimálně **všechny testy s ≤ 2 asercemi**, všechny `smoke` testy a reprezentativní vzorek z každé domény.
+2. **Provedení klíčové akce:**
+   - Ověř, že test skutečně vykoná hlavní krok ze specifikace (např. odešle formulář přes `submit()`, otevře správnou cílovou URL/stránku, zavolá příslušný endpoint u RBAC/bezpečnostních testů) a nekončí jen vyplněním polí nebo testováním jiné stránky.
+3. **Ověření konkrétní reakce aplikace:**
+   - Ověř, že aserce kontrolují **reálný očekávaný výsledek z test casu** (uložení dat v UI/katalogu, HTTP status, konkrétní validační/chybovou hlášku, přesměrování, rotaci session/cookie, skrytí citlivých dat po ustálení stavu) — nikoliv pouze obecnou viditelnost formuláře/kontejneru nebo osamocené `not_to_be_visible()`.
+   - Hlídej i „mrtvé“ proměnné (např. načtené cookies, response nebo text, se kterými žádná aserce dále nepracuje).
+4. **Klasifikace nálezů:**
+   - Každý rozpor mezi zadáním test casu a kódem (chybějící klíčová akce, testování jiné stránky, chybějící ověření očekávaného výsledku / falešně zelený test) reportuj jako `🔴 [BLOCKER]`.
+
+---
+
+## 📋 Šablona výstupního reportu (Krok 5)
 
 Auditor vždy předkládá výsledek v této jednotné struktuře:
 
@@ -67,6 +86,7 @@ Auditor vždy předkládá výsledek v této jednotné struktuře:
 - **Architektura a vrstvy (AGENTS.md):** ✅ OK / ❌ Neshoda
 - **Lokátory a POM (locators):** ✅ OK / ❌ Neshoda
 - **Aserce a čekání (assertions):** ✅ OK / ❌ Neshoda
+- **Významová shoda (Spec vs. Kód):** ✅ OK / ❌ Neshoda
 - **Trasovatelnost a markery (traceability):** ✅ OK / ❌ Neshoda
 - **Běh testů (pytest):** ✅ Všechny testy prošly / ❌ X testů selhalo / ⚪ Netestováno běhově
 

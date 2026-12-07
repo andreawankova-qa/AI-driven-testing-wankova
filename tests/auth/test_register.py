@@ -131,8 +131,8 @@ class TestRegistration:
         register_page.register(
             name="Kratke Heslo",
             email=test_email,
-            password="12345",
-            password_again="12345"
+            password="1234567",
+            password_again="1234567"
         )
 
         expect(page).to_have_url(register_page.URL)
@@ -308,37 +308,8 @@ class TestRegistration:
         expect(register_page.password_error).not_to_be_visible()
 
     @pytest.mark.regression
-    @pytest.mark.parametrize(
-        "name_val, email_val, password_val, expected_name_err, expected_email_err",
-        [
-            pytest.param(
-                "   ",
-                "   ",
-                "        ",
-                "The name field is required.",
-                "The email field is required.",
-                id="whitespace-only",
-            ),
-            pytest.param(
-                "A" * 256,
-                f"{'a' * 250}@example.com",
-                "P" * 256,
-                re.compile(r"255|greater", re.IGNORECASE),
-                re.compile(r"255|greater", re.IGNORECASE),
-                id="over-max-length-256",
-            ),
-        ],
-    )
-    def test_tc73_auth_registration_invalid_boundary_lengths_and_whitespace(
-        self,
-        page: Page,
-        name_val: str,
-        email_val: str,
-        password_val: str,
-        expected_name_err,
-        expected_email_err,
-    ):
-        """TC-73-AUTH: Odmítnutí mezerníkových a nadlimitních (max+1) vstupů při registraci."""
+    def test_tc73_auth_registration_whitespace_only_rejected(self, page: Page):
+        """TC-73-AUTH: Odmítnutí mezerníkových vstupů ve všech povinných polích při registraci."""
         # 1. ARRANGE
         register_page = RegisterPage(page)
         register_page.open()
@@ -346,18 +317,43 @@ class TestRegistration:
         # 2. ACT
         with page.expect_response(lambda r: "/register" in r.url and r.request.method == "POST") as resp:
             register_page.register(
-                name=name_val,
-                email=email_val,
-                password=password_val,
-                password_again=password_val,
+                name="   ",
+                email="   ",
+                password="        ",
+                password_again="        ",
             )
 
         # 3. ASSERT
-        assert resp.value.status < 500, f"Registrace s hraničním vstupem způsobila HTTP {resp.value.status}"
+        assert resp.value.status < 500, f"Registrace s mezerami způsobila HTTP {resp.value.status}"
         expect(page).to_have_url(register_page.URL)
         expect(register_page.register_form).to_be_visible()
-        expect(register_page.name_error).to_have_text(expected_name_err)
-        expect(register_page.email_error).to_have_text(expected_email_err)
+        expect(register_page.name_error).to_have_text("The name field is required.")
+        expect(register_page.email_error).to_have_text("The email field is required.")
+        expect(register_page.password_error).to_be_visible()
+        expect(register_page.password_error).to_have_text("The password field is required.")
+
+    @pytest.mark.regression
+    def test_tc73_auth_registration_over_max_length_rejected(self, page: Page):
+        """TC-73-AUTH: Odmítnutí nadlimitních (max+1, 256 znaků) vstupů při registraci."""
+        # 1. ARRANGE
+        register_page = RegisterPage(page)
+        register_page.open()
+
+        # 2. ACT
+        with page.expect_response(lambda r: "/register" in r.url and r.request.method == "POST") as resp:
+            register_page.register(
+                name="A" * 256,
+                email=f"{'a' * 250}@example.com",
+                password="P" * 256,
+                password_again="P" * 256,
+            )
+
+        # 3. ASSERT
+        assert resp.value.status < 500, f"Registrace s nadlimitním vstupem způsobila HTTP {resp.value.status}"
+        expect(page).to_have_url(register_page.URL)
+        expect(register_page.register_form).to_be_visible()
+        expect(register_page.name_error).to_have_text(re.compile(r"255|greater", re.IGNORECASE))
+        expect(register_page.email_error).to_have_text(re.compile(r"255|greater", re.IGNORECASE))
 
     @pytest.mark.regression
     def test_tc73_auth_registration_exact_min_password_length_accepted(self, page: Page):

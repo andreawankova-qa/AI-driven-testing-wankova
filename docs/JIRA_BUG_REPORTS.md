@@ -44,6 +44,8 @@ Každá zaznamenaná chyba má přiděleno unikátní identifikační číslo (`
 | [**BR-33**](#br-33-sec-post-apicourses-ukládá-uploaded_file-do-veřejného-úložiště-public-bez-backendové-validace-mime-typu-a-přípony) | `SEC` | `POST /api/courses` ukládá `uploaded_file` do veřejného úložiště `public/` bez backendové validace MIME typu a přípony | **High** | **High** | US-13 | 🔴 Otevřeno |
 | [**BR-34**](#br-34-prf-formulář-profilu-profile-přijme-a-uloží-neplatné-krátké-telefonní-číslo-123-bez-validační-chyby) | `PRF` | Formulář profilu (`/profile`) přijme a uloží neplatné krátké telefonní číslo (`123`) bez validační chyby | **Medium** | **Medium** | US-17 | 🔴 Otevřeno |
 | [**BR-35**](#br-35-sec-chybějící-přesměrování-url-pro-nepřihlášeného-uživatele-guest-na-chráněných-trasách-v-appjsx) | `SEC` | Chybějící přesměrování URL pro nepřihlášeného uživatele (Guest) na chráněných trasách v `App.jsx` | **Medium** | **Medium** | US-18, US-03 | 🔴 Otevřeno |
+| [**BR-36**](#br-36-crs-chybějící-textová-a-vizuální-indikace-plně-obsazeného-běhu-na-detailu-kurzu-coursesid) | `CRS` | Chybějící textová a vizuální indikace plně obsazeného běhu na detailu kurzu (`/courses/:id`) | **Low** | **Low** | US-10 | 🔴 Otevřeno |
+| [**BR-37**](#br-37-enr-chybějící-informační-zpráva-prázdného-stavu-empty-state-na-stránce-moje-kurzy-my-courses) | `ENR` | Chybějící informační zpráva prázdného stavu (Empty State) na stránce „Moje kurzy“ (`/my-courses`) | **Low** | **Low** | US-12 | 🔴 Otevřeno |
 
 > [!NOTE]
 > **Životní cyklus stavů incidentu:** `🔴 Otevřeno (Open)` ➔ `🟡 V řešení (In Progress)` ➔ `🟢 Vyřešeno (Closed / Verified)`  
@@ -284,11 +286,12 @@ E     Error: element(s) not found (Page redirected to /courses/)
 * **Vázané User Stories:** 
   - [`US-05: Dokončení změny hesla pomocí tokenu`](požadavky_ust_podle_src.md#us-05-dokončení-změny-hesla-pomocí-tokenu)
 * **Související Test Casy:** 
-  - `TC-14-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
-  - `TC-16-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
-  - `TC-82-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
-  - `TC-83-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
-  - `TC-84-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-14-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc14_auth_successful_password_reset_with_valid_token`)
+  - `TC-15-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc15_auth_password_reset_invalid_or_expired_token`)
+  - `TC-16-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc16_auth_password_reset_mismatched_confirmation`, `test_tc16_auth_password_reset_short_password`)
+  - `TC-82-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc82_auth_password_reset_boundary_lengths_whitespace_and_special_chars`)
+  - `TC-83-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc83_auth_password_reset_consumed_token_reuse_and_double_click`)
+  - `TC-84-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc84_auth_password_reset_missing_or_malformed_token_in_url`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 1. 11. 2026
@@ -469,11 +472,11 @@ if (ico && ico.trim() !== "") {
 * **Vázané User Stories:**
   - [`US-06: Ověření e-mailové adresy (Email Verification)`](požadavky_ust_podle_src.md#us-06-ověření-e-mailové-adresy-email-verification)
 * **Související Test Casy:**
-  - `TC-17-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
-  - `TC-18-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
-  - `TC-19-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
-  - `TC-85-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
-  - `TC-86-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-17-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc17_auth_email_verification_success`)
+  - `TC-18-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc18_auth_email_verification_invalid_link`)
+  - `TC-19-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc19_auth_resend_verification_email_rate_limit`)
+  - `TC-85-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc85_auth_email_verification_reopen_used_link_and_resend_for_verified_account`)
+  - `TC-86-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc86_auth_email_verification_malformed_url_params_and_resend_cooldown`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 23. 11. 2026
@@ -912,6 +915,7 @@ DOM: <h1>Seznam přihlášených</h1> + <table><thead>...</thead><tbody></tbody>
 * **Vázané User Stories:** 
   - [`US-17: Úprava uživatelského profilu`](požadavky_ust_podle_src.md#us-17-úprava-uživatelského-profilu)
 * **Související Test Casy:** 
+  - `TC-42-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py), testovací funkce `test_tc42_prf_duplicate_email_change_rejected`)
   - `TC-56-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py), testovací funkce `test_tc56_prf_required_name_email_and_email_format_validation[empty-name]`)
   - `TC-110-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py), testovací funkce `test_tc110_prf_duplicate_email_case_insensitive_rejected` a `test_tc110_prf_double_click_and_back_resubmit_idempotent`)
   - `TC-119-NAV` (v [`tests/navigation/test_loading_and_errors.py`](../tests/navigation/test_loading_and_errors.py), testovací funkce `test_tc119_nav_profile_form_retry_after_server_500_preserves_data`)
@@ -1280,6 +1284,7 @@ Console: [issue] Page layout may be unexpected due to Quirks Mode
 * **Vázané User Stories:** 
   - [`US-26: Jednotný titulek záložky prohlížeče`](požadavky_ust_podle_src.md#us-26-jednotný-titulek-záložky-prohlížeče)
 * **Související Test Casy:** 
+  - `TC-06-AUTH` (v [`tests/auth/test_login.py`](../tests/auth/test_login.py), testovací funkce `test_tc06_auth_title_and_password_masking`)
   - `TC-71-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc71_nav_consistent_browser_tab_title_across_pages`)
   - `TC-72-NAV` (v [`tests/navigation/test_navigation.py`](../tests/navigation/test_navigation.py), testovací funkce `test_tc72_nav_tab_title_consistency_after_reload_and_errors`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chrome / Playwright
@@ -1723,7 +1728,7 @@ Final URL: http://testovani.kitner.cz/home ("Vítej uživateli Verify TLD!")
   - [`US-03: Bezpečné odhlášení ze systému`](požadavky_ust_podle_src.md#us-03-bezpečné-odhlášení-ze-systému)
   - [`US-18: Řízení přístupu na základě rolí (RBAC)`](požadavky_ust_podle_src.md#us-18-řízení-přístupu-na-základě-rolí-rbac)
 * **Související Test Casy:**
-  - `TC-78-AUTH` (v [`tests/auth/test_logout.py`](../tests/auth/test_logout.py))
+  - `TC-78-AUTH` (v [`tests/auth/test_logout.py`](../tests/auth/test_logout.py), `test_tc78_auth_duplicate_logout_double_click_and_two_tabs`)
   - `TC-111-SEC` (v [`tests/security/test_security.py`](../tests/security/test_security.py))
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
@@ -1805,7 +1810,10 @@ Final URL in Tab A: http://testovani.kitner.cz/home (UI stále zobrazuje "Vítej
 * **Vázané User Stories:**
   - [`US-04: Žádost o obnovu zapomenutého hesla`](požadavky_ust_podle_src.md#us-04-žádost-o-obnovu-zapomenutého-hesla)
 * **Související Test Casy:**
-  - `TC-79-AUTH`, `TC-80-AUTH`, `TC-81-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py))
+  - `TC-12-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc12_auth_forgot_password_request_submission`)
+  - `TC-79-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc79_auth_forgot_password_normalized_email_accepted`)
+  - `TC-80-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc80_auth_forgot_password_nonexistent_email_neutral_response`)
+  - `TC-81-AUTH` (v [`tests/auth/test_password_reset.py`](../tests/auth/test_password_reset.py), `test_tc81_auth_forgot_password_duplicate_request_double_click_and_cooldown`)
 * **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
 * **Nahlásil:** Andrea Wanková
 * **Datum nálezu:** 01. 12. 2026
@@ -3242,6 +3250,192 @@ Console: Uncaught (in promise) I
    V chráněných trasách (wrapper `ProtectedRoute` / `RequireAuth`) při chybějící autentizaci namísto pouhého podmíněného vykreslení komponenty `<Courses />` nebo `<Register />` použít deklarativní přesměrování `<Navigate to="/courses" replace />` (případně `<Navigate to="/login" replace />`), aby se správně aktualizovala URL i historie prohlížeče.
 2. **Frontend (AuthContext / `GET /api/user`):**
    Ošetřit odpověď `HTTP 401` z `GET /api/user` v bloku `try/catch` jako validní odhlášený stav (`user = null`), aby v konzoli nevznikaly neošetřené výjimky `Uncaught (in promise)`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-36 [CRS]: Chybějící textová a vizuální indikace plně obsazeného běhu na detailu kurzu (`/courses/:id`)
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[CRS/UI] Chybějící textová a vizuální indikace plně obsazeného běhu na detailu kurzu (/courses/:id)`
+* **Komponenta:** Frontend / UI / Detail kurzu
+* **Závažnost (Severity):** Low (Chybějící explicitní textová/vizuální indikace stavu plného termínu; samotné tlačítko registrace se korektně nezobrazuje)
+* **Priorita (Priority):** Low (UX a srozumitelnost pro zákazníka — lze zařadit do běžného backlogu)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (07. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-10: Vizuální indikace a zamezení zápisu při naplněné kapacitě`](požadavky_ust_podle_src.md#us-10-vizuální-indikace-a-zamezení-zápisu-při-naplněné-kapacitě)
+* **Související Test Casy:** 
+  - `TC-26-CRS` (v [`tests/courses/test_courses.py`](../tests/courses/test_courses.py), testovací funkce `test_tc26_crs_indication_when_capacity_full_or_unauthenticated`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 07. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Na stránce detailu kurzu (`/courses/:id`) v sekci „Vypsané běhy kurzu:“ aplikace u plně obsazených běhů (např. `Kapacita: 1/1` nebo `Kapacita: 12/12`) sice skryje tlačítko „Nezávazná registrace“, ale nezobrazuje žádnou textovou ani vizuální indikaci toho, že je termín plně obsazen (např. štítek „Plně obsazeno“ nebo „Kapacita naplněna“).
+
+Karta plně obsazeného běhu vypadá vizuálně totožně jako karta volného běhu, pouze bez tlačítka — pro zákazníka tak není na první pohled zřejmé, proč se na daný termín nemůže přihlásit.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Uživatel je přihlášen v roli **Zákazník (Customer)** (např. `tester@kitner.cz` / `TajneHeslo123` nebo nově registrovaný zákazník).
+2. V systému existuje kurz, který má alespoň jeden vypsaný běh s naplněnou kapacitou (např. `/courses/1` s běhy `Kapacita: 12/12` nebo izolovaný kurz s kapacitou `1/1`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se v prohlížeči jako zákazník (`http://testovani.kitner.cz/login`).
+2. Otevři detail kurzu s plně obsazeným během: `http://testovani.kitner.cz/courses/1`.
+3. V sekci „Vypsané běhy kurzu:“ vyhledej termín s naplněnou kapacitou (např. `Kapacita: 12/12`).
+4. Zkontroluj obsah karty daného běhu a přítomnost textové či vizuální indikace plného stavu.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* U plně obsazeného běhu se tlačítko „Nezávazná registrace“ nezobrazuje.
+* Běh je zároveň jasně textově i vizuálně označen jako plně obsazený (např. štítek/badge „Plně obsazeno“ nebo „Kapacita naplněna“) dle `US-10 AK-3` a `TC-26-CRS`.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Karta plně obsazeného běhu obsahuje pouze texty `Zahájení: ...`, `Ukončení: ...` a `Kapacita: 12/12` (resp. `Kapacita: 1/1`).
+* Chybí jakákoliv textová či vizuální indikace plné obsazenosti (žádný štítek „Plně obsazeno“ / „Kapacita naplněna“ ani barevné odlišení stavu).
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Snížená přehlednost a horší uživatelská zkušenost (UX) při výběru termínu kurzu — uživatel musí sám porovnávat číselný poměr obsazenosti, aby zjistil, proč u běhu chybí tlačítko registrace.
+* **Bezpečnostní klasifikace:** N/A (čistě funkční/UX defekt).
+* **Dopad na testování:** Způsobuje pád regresního testu `TC-26-CRS`.
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-36_20261207_1856.png`
+
+![Screenshot BR-36 (verify_BR-36_20261207_1856.png)](screenshots/verify_BR-36_20261207_1856.png)
+
+* **Chybový výpis z testu (`TC-26-CRS`):**
+
+```text
+FAILED tests/courses/test_courses.py::TestCoursesCatalog::test_tc26_crs_indication_when_capacity_full_or_unauthenticated[chromium]
+AssertionError: Locator expected to contain text 're.compile('plně\\s+obsazen|kapacita\\s+naplněn|obsazeno|plný', re.IGNORECASE)'
+Actual value: Zahájení: 12/1/2026Ukončení: 12/5/2026Kapacita: 1/1
+Call log:
+  - Expect "to_contain_text" with timeout 5000ms
+  - waiting for get_by_test_id("iteration_1")
+    14 × locator resolved to <div data-test="iteration_1" data-testid="iteration_1" class="mb-4 p-4 border rounded shadow-md">…</div>
+       - unexpected value "Zahájení: 12/1/2026Ukončení: 12/5/2026Kapacita: 1/1"
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (komponenta detailu kurzu / výpisu iterací):**  
+   V podmínce `iteration.users_count >= course.capacity` (místo skrytého tlačítka „Nezávazná registrace“) vykreslit srozumitelný stavový štítek/badge s textem `Plně obsazeno` (případně `Kapacita naplněna`) a dedikovaným atributem `data-testid="iteration_full_badge"`.
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-37 [ENR]: Chybějící informační zpráva prázdného stavu (Empty State) na stránce „Moje kurzy“ (`/my-courses`)
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[ENR/UI] Chybějící informační zpráva prázdného stavu (Empty State) na stránce Moje kurzy (/my-courses)`
+* **Komponenta:** Frontend / UI / Moje kurzy
+* **Závažnost (Severity):** Low (Chybějící informační text prázdného stavu; stránka jinak nevykazuje chyby ani rozpad layoutu)
+* **Priorita (Priority):** Low (UX vylepšení přehlednosti pro nové zákazníky — zařaditelné do backlogu)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (07. 12. 2026)
+* **Vázané User Stories:** 
+  - [`US-12: Přehled mých zapsaných kurzů`](požadavky_ust_podle_src.md#us-12-přehled-mých-zapsaných-kurzů)
+* **Související Test Casy:** 
+  - `TC-48-ENR` (v [`tests/enrollment/test_enrollment.py`](../tests/enrollment/test_enrollment.py), testovací funkce `test_tc48_enr_empty_state_my_courses_without_enrollments`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Chromium / Playwright
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 07. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Pokud si čerstvě registrovaný zákazník (nebo zákazník bez aktivního zápisu na kurz) otevře sekci „Moje kurzy“ (`/my-courses`), zobrazí se na stránce pouze nadpis `Mé zapsané kurzy` a pod ním zcela prázdný bílý prostor.
+
+Aplikace nezobrazuje žádnou srozumitelnou informační zprávu prázdného stavu (Empty State), která by uživateli sdělila, že zatím nemá žádné zapsané kurzy (případně jej nasměrovala zpět do katalogu kurzů). Jde o obdobný nedostatek jako dříve nahlášený `BR-09` na stránce seznamu účastníků.
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. V systému je zaregistrován a přihlášen nový zákazník bez jakéhokoliv zápisu na kurz (např. `verify_empty_20261207_1855@example.com` / `TajneHeslo123`).
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Zaregistruj nového uživatele na `http://testovani.kitner.cz/register` (bez zápisu na jakýkoliv kurz).
+2. Po přesměrování na `/home` klikni v horní navigaci na položku „Moje kurzy“ (`http://testovani.kitner.cz/my-courses`).
+3. Zkontroluj obsah sekce `courses_section` pod nadpisem „Mé zapsané kurzy“.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Stránka `/my-courses` zobrazí nadpis „Mé zapsané kurzy“ a pod ním srozumitelný informační text prázdného stavu (např. *„Zatím nemáte žádné zapsané kurzy.“*) dle `US-12 AK-3` a `TC-48-ENR`.
+* Žádná karta kurzu (`course_\d+`) se nezobrazuje.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* V kontejneru `courses_section` je přítomen výhradně nadpis `<h1>Mé zapsané kurzy</h1>`.
+* Pod nadpisem je prázdná bílá plocha bez jakéhokoliv informačního textu či výzvy k prohlédnutí katalogu.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Nový uživatel může mít dojem, že se obsah stránky nenačetl nebo došlo k chybě aplikace; chybí přirozená navigace k výběru prvního kurzu.
+* **Bezpečnostní klasifikace:** N/A (čistě UX/UI defekt).
+* **Dopad na testování:** Způsobuje pád regresního testu `TC-48-ENR`.
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-37_20261207_1856.png`
+
+![Screenshot BR-37 (verify_BR-37_20261207_1856.png)](screenshots/verify_BR-37_20261207_1856.png)
+
+* **Chybový výpis z testu (`TC-48-ENR`):**
+
+```text
+FAILED tests/enrollment/test_enrollment.py::TestMyCoursesOverview::test_tc48_enr_empty_state_my_courses_without_enrollments[chromium]
+AssertionError: Locator expected to contain text 're.compile('nemáte|žádn|prázdn|nejsou|nezapsán|zapsaných\\s+kurzů', re.IGNORECASE)'
+Actual value: Mé zapsané kurzy
+Call log:
+  - Expect "to_contain_text" with timeout 5000ms
+  - waiting for get_by_test_id("courses_section")
+    14 × locator resolved to <div data-test="courses_section" data-testid="courses_section" class="_coursesSection_1nlxo_1">…</div>
+       - unexpected value "Mé zapsané kurzy"
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (komponenta `MyCourses`):**  
+   Po dokončení načítání dat z `/api/courses/my` při prázdném poli (`courses.length === 0`) vykreslit informační odstavec s `data-testid="empty_courses_message"`, např.: *„Zatím nemáte zapsané žádné kurzy.“* spolu s odkazem na `/courses`.
 
 ---
 

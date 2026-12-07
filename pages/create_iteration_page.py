@@ -51,6 +51,27 @@ class CreateIterationPage(BasePage):
             self.location_input.fill(location)
         return self
 
+    def fill_raw_invalid_schedule(self, start_date: str, end_date: str, time: str):
+        """Nastaví do polí data/času surové neplatné hodnoty (i u nativních input[type=date/time])."""
+        for locator, value in (
+            (self.start_input, start_date),
+            (self.end_input, end_date),
+            (self.time_input, time),
+        ):
+            locator.evaluate(
+                """(el, val) => {
+                    el.type = 'text';
+                    const setter = Object.getOwnPropertyDescriptor(
+                        window.HTMLInputElement.prototype, 'value'
+                    ).set;
+                    setter.call(el, val);
+                    el.dispatchEvent(new Event('input', { bubbles: true }));
+                    el.dispatchEvent(new Event('change', { bubbles: true }));
+                }""",
+                value,
+            )
+        return self
+
     def submit(self):
         """Odešle formulář pro vypsání nového termínu."""
         self.submit_button.click()

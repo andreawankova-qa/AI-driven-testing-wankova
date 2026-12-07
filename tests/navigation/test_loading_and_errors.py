@@ -8,11 +8,13 @@ Architektura testů:
 - Pokrytí: TC-63-NAV, TC-64-NAV, TC-68-NAV, TC-69-NAV, TC-70-NAV, TC-115-NAV, TC-119-NAV, TC-120-NAV
 """
 
+import re
+
 import pytest
 from playwright.sync_api import Page, Route, expect
 
 from config.settings import settings
-from helpers.auth_helpers import login_lecturer, login_user, register_and_login_user
+from helpers.auth_helpers import register_and_login_user
 from pages.course_detail_page import CourseDetailPage
 from pages.courses_page import CoursesPage
 from pages.enrollment_page import EnrollmentPage
@@ -626,12 +628,17 @@ class TestLoadingAndErrors:
                 route.continue_()
 
         # Act & Assert 1 – GET /api/courses vrací HTTP 502 s HTML tělem
+        raw_html_or_trace = re.compile(
+            r"<html|<body|<h1|</html>|</body>|</h1>|stack trace|sqlstate",
+            re.IGNORECASE,
+        )
         page.route("**/api/courses", fail_courses_html_502)
         try:
             courses_page.open()
             expect(page).to_have_url(courses_page.URL)
             expect(courses_page.loading_indicator).not_to_be_visible()
             expect(courses_page.error_feedback).to_be_visible()
+            expect(courses_page.error_feedback).not_to_contain_text(raw_html_or_trace)
             assert not page_errors, f"Neošetřená JS výjimka při 502 HTML odpovědi: {page_errors}"
         finally:
             page.unroute("**/api/courses", fail_courses_html_502)
@@ -646,6 +653,7 @@ class TestLoadingAndErrors:
             expect(page).to_have_url(profile_page.URL)
             expect(profile_page.form).to_be_visible()
             expect(profile_page.error_feedback).to_be_visible()
+            expect(profile_page.error_feedback).not_to_contain_text(raw_html_or_trace)
             expect(profile_page.success_feedback).not_to_be_visible()
             assert not dialogs, f"Neočekávaný nativní dialog při prázdné 500 odpovědi: {dialogs}"
             assert not page_errors, f"Neošetřená JS výjimka při prázdné 500 odpovědi: {page_errors}"

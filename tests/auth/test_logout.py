@@ -7,6 +7,7 @@ Architektura testů:
 - Markery: @pytest.mark.auth, @pytest.mark.smoke
 """
 
+import re
 import pytest
 from playwright.sync_api import Page, expect
 from helpers.auth_helpers import login_user, register_and_login_user
@@ -125,8 +126,12 @@ class TestLogoutAndSession:
             # =================================================================
             # 2. ACT – Krok 1: Rychlý dvojklik na Odhlásit se v Záložce A
             # =================================================================
+            public_url_pattern = re.compile(
+                rf"^({re.escape(home_page_a.URL)}|{re.escape(courses_page_b.URL)})/?$"
+            )
             home_page_a.navbar.logout_button.dblclick()
 
+            expect(page).to_have_url(public_url_pattern, timeout=10000)
             expect(home_page_a.navbar.login_link).to_be_visible()
             expect(home_page_a.navbar.logout_button).not_to_be_visible()
             assert all(status < 500 for status in statuses_a), (
@@ -142,6 +147,7 @@ class TestLogoutAndSession:
             assert all(status < 500 and status != 419 for status in statuses_b), (
                 f"Opakované odhlášení v Záložce B vrátilo chybu 500/419: {statuses_b}"
             )
+            expect(tab_b).to_have_url(public_url_pattern, timeout=10000)
             expect(courses_page_b.navbar.login_link).to_be_visible()
             expect(courses_page_b.navbar.logout_button).not_to_be_visible()
         finally:

@@ -30,14 +30,14 @@ class TestLogin:
 
     @pytest.mark.regression
     @pytest.mark.parametrize(
-        "submit_method, test_id",
+        "submit_method",
         [
-            pytest.param("click", "standard_button_click", id="standard-click", marks=pytest.mark.smoke),
-            pytest.param("enter_key", "submit_with_enter_key", id="enter-key"),
+            pytest.param("click", id="standard-click", marks=pytest.mark.smoke),
+            pytest.param("enter_key", id="enter-key"),
         ],
     )
     def test_tc06_auth_successful_login_variants(
-        self, page: Page, test_user: dict, submit_method: str, test_id: str
+        self, page: Page, test_user: dict, submit_method: str
     ):
         """TC-06-AUTH: Ověření úspěšného přihlášení uživatele (Happy Path a jeho varianty)."""
         # 1. ARRANGE
@@ -118,17 +118,25 @@ class TestLogin:
     @pytest.mark.parametrize(
         "email, password, error_field, expected_error_text",
         [
-            (settings.TEST_USER["email"], "SpatneHeslo123!", "email_error", re.compile(r"\S+")),
-            ("neexistujici_uzivatel_999@kitner.cz", "LibovolneHeslo123", "email_error", re.compile(r"\S+")),
+            (
+                settings.TEST_USER["email"],
+                "SpatneHeslo123!",
+                "email_error",
+                re.compile(r"credentials|match", re.IGNORECASE),
+            ),
+            (
+                "neexistujici_uzivatel_999@kitner.cz",
+                "LibovolneHeslo123",
+                "email_error",
+                re.compile(r"credentials|match", re.IGNORECASE),
+            ),
             (settings.TEST_USER["email"], "", "password_error", "The password field is required."),
-            ("", "", "email_error", "The email field is required."),
         ],
         ids=[
             "invalid-password",
             "non-existent-user",
             "empty-password-required",
-            "empty-form-submit",
-        ]
+        ],
     )
     def test_tc07_auth_invalid_and_incomplete_login_credentials(
         self, page: Page, email: str, password: str, error_field: str, expected_error_text
@@ -147,24 +155,47 @@ class TestLogin:
         expect(error_locator).to_have_text(expected_error_text)
 
     @pytest.mark.regression
-    @pytest.mark.parametrize(
-        "item",
-        load_json_data("invalid_emails.json"),
-        ids=lambda item: item["scenario_id"]
-    )
-    def test_tc08_auth_invalid_email_format_validation(self, page: Page, item: dict):
-        """TC-08-AUTH: Data-driven ověření zamezení odeslání při neplatných formátech e-mailu (ze souboru data/invalid_emails.json)."""
+    def test_tc08_auth_empty_login_form_validation(self, page: Page):
+        """TC-08-AUTH: Odeslání prázdného přihlašovacího formuláře s ověřením chyb obou polí."""
+        # 1. ARRANGE
         login_page = LoginPage(page)
         login_page.open()
 
+        # 2. ACT
+        login_page.click_login()
+
+        # 3. ASSERT
+        expect(page).to_have_url(login_page.URL)
+        expect(login_page.email_error).to_be_visible(timeout=5000)
+        expect(login_page.email_error).to_have_text("The email field is required.")
+        expect(login_page.password_error).to_be_visible(timeout=5000)
+        expect(login_page.password_error).to_have_text("The password field is required.")
+        expect(login_page.navbar.login_link).to_be_visible()
+
+    @pytest.mark.regression
+    @pytest.mark.parametrize(
+        "item",
+        load_json_data("invalid_emails.json"),
+        ids=lambda item: item["scenario_id"],
+    )
+    def test_tc76_auth_invalid_email_format_validation(self, page: Page, item: dict):
+        """TC-76-AUTH: Data-driven ověření zamezení odeslání při neplatných formátech e-mailu (ze souboru data/invalid_emails.json)."""
+        # 1. ARRANGE
+        login_page = LoginPage(page)
+        login_page.open()
+
+        # 2. ACT
         login_page.fill_email(item["email"])
         login_page.fill_password("PlatneHeslo123")
         login_page.click_login()
 
-        # Uživatel musí zůstat nepřihlášen na přihlašovací stránce (formulář se neodešle / přihlášení neproběhne)
+        # 3. ASSERT – Uživatel zůstává na /login a HTML5 validace odmítne neplatný formát e-mailu
         expect(page).to_have_url(login_page.URL)
         expect(login_page.login_button).to_be_visible()
         expect(login_page.navbar.login_link).to_be_visible()
+        assert login_page.is_email_valid_html5() is False, (
+            f"HTML5 validace měla odmítnout neplatný e-mail '{item['email']}'"
+        )
 
     # =========================================================================
     # 3. UI A BEZPEČNOSTNÍ KONTROLY
@@ -513,6 +544,29 @@ class TestLogin:
             re.compile(r"Too many login attempts.*\d+\s*seconds", re.IGNORECASE)
         )
         expect(login_page.navbar.login_link).to_be_visible()
+
+        # =====================================================================
+        # 2. ACT & 3. ASSERT – Krok 4: Vyčkání na odblokování a úspěšné přihlášení
+        # =====================================================================
+        lockout_text = login_page.email_error.inner_text()
+        seconds_match = re.search(r"(\d+)\s*seconds?", lockout_text, re.IGNORECASE)
+        assert seconds_match is not None, f"Z hlášky blokace nelze vyčíst počet sekund: '{lockout_text}'"
+        lockout_seconds = int(seconds_match.group(1))
+        assert lockout_seconds <= 90, (
+            f"Doba blokace ({lockout_seconds}s) přesahuje rozumný limit testu (90s)."
+        )
+
+        # Čekání na vypršení serverové blokace přes Playwright wait_for_function (bez time.sleep)
+        wait_ms = (lockout_seconds + 2) * 1000
+        page.wait_for_function(
+            "ms => (window.__tc87UnblockAt = window.__tc87UnblockAt || (Date.now() + ms)) && Date.now() >= window.__tc87UnblockAt",
+            arg=wait_ms,
+            timeout=wait_ms + 15000,
+        )
+
+        login_page.login(user["email"], user["password"])
+        expect(page).to_have_url(courses_page.URL, timeout=10000)
+        expect(courses_page.navbar.logout_button).to_be_visible()
 
     @pytest.mark.regression
     def test_tc88_auth_rate_limiting_resilience_normalization_reload_and_account_isolation(self, page: Page):

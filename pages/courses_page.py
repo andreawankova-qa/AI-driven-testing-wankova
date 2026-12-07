@@ -53,6 +53,10 @@ class CoursesPage(BasePage):
         """Vrátí lokátor obrázku kurzu v dané kartě."""
         return card.get_by_test_id("course_image")
 
+    def get_card_detail_button(self, card: Locator) -> Locator:
+        """Vrátí lokátor tlačítka pro přechod na detail kurzu v dané kartě."""
+        return card.get_by_role("button", name="Chci vidět více")
+
     def is_logged_in(self) -> bool:
         """Ověří, zda je uživatel přihlášen podle přítomnosti tlačítka Odhlásit se."""
         return self.navbar.is_logged_in()
@@ -105,7 +109,7 @@ class CoursesPage(BasePage):
     def click_course_detail(self, card: Locator = None):
         """Rozklikne detail kurzu kliknutím na tlačítko 'Chci vidět více'."""
         target_card = card or self.primary_course_card
-        target_card.get_by_role("button", name="Chci vidět více").click()
+        self.get_card_detail_button(target_card).click()
         return self
 
     def logout(self):

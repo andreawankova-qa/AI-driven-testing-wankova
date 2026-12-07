@@ -21,7 +21,7 @@ class CreateCoursePage(BasePage):
         self.submit_button: Locator = self.form.get_by_test_id("registration_link")
         self.validation_message: Locator = self.form.get_by_text(
             re.compile(
-                r"povinn|chyba|neplatn|valid|poměr|16:9|formát|velikost|délk|záporn|kladn",
+                r"povinn|chyba|neplatn|valid|poměr|16:9|formát|velikost|délk|záporn|kladn|kapacit|cen|čísl",
                 re.IGNORECASE,
             )
         )
