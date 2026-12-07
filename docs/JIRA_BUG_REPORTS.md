@@ -42,6 +42,7 @@ Každá zaznamenaná chyba má přiděleno unikátní identifikační číslo (`
 | [**BR-31**](#br-31-sec-chybějící-frontendová-ochrana-coursesidparticipants-pro-zákazníka-pád-reactu-typeerror-po-api-http-403) | `SEC` | Chybějící frontendová ochrana `/courses/:id/participants` pro Zákazníka → pád Reactu (`TypeError`) po API HTTP 403 | **Medium** | **Medium** | US-15, US-18 | 🔴 Otevřeno |
 | [**BR-32**](#br-32-sec-chybějící-frontendová-ochrana-coursesidcreate-iteration-pro-zákazníka-a-coursesidregister-pro-lektora) | `SEC` | Chybějící frontendová ochrana `/courses/:id/create-iteration` pro Zákazníka a `/courses/:id/register` pro Lektora | **High** | **Medium** | US-11, US-14, US-18 | 🔴 Otevřeno |
 | [**BR-33**](#br-33-sec-post-apicourses-ukládá-uploaded_file-do-veřejného-úložiště-public-bez-backendové-validace-mime-typu-a-přípony) | `SEC` | `POST /api/courses` ukládá `uploaded_file` do veřejného úložiště `public/` bez backendové validace MIME typu a přípony | **High** | **High** | US-13 | 🔴 Otevřeno |
+| [**BR-34**](#br-34-prf-formulář-profilu-profile-přijme-a-uloží-neplatné-krátké-telefonní-číslo-123-bez-validační-chyby) | `PRF` | Formulář profilu (`/profile`) přijme a uloží neplatné krátké telefonní číslo (`123`) bez validační chyby | **Medium** | **Medium** | US-17 | 🔴 Otevřeno |
 
 > [!NOTE]
 > **Životní cyklus stavů incidentu:** `🔴 Otevřeno (Open)` ➔ `🟡 V řešení (In Progress)` ➔ `🟢 Vyřešeno (Closed / Verified)`  
@@ -3036,6 +3037,97 @@ Endpoint `POST /api/courses` (`app_src/kitner/app/Http/Controllers/API/CourseCon
    (plus případnou kontrolu poměru stran 16:9 v 5% toleranci). Nikdy neukládat libovolné soubory bez kontroly MIME/magic bytes.
 2. **Frontend (`CreateCourse.jsx`):**
    Přidat `accept="image/jpeg,image/png,image/webp"` a klientskou validaci typu/velikosti s korektním zobrazením HTTP 422 chyb (viz též `BR-24`).
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---
+
+### 🐞 BR-34 [PRF]: Formulář profilu (`/profile`) přijme a uloží neplatné krátké telefonní číslo (`123`) bez validační chyby
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login & Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[PRF/Validace] Formulář uživatelského profilu na /profile přijme neplatné krátké telefonní číslo ("123") a uloží jej přes POST /api/users/edit s HTTP 200`
+* **Komponenta:** Frontend & Backend API / Uživatelský profil (`/profile`, `POST /api/users/edit`)
+* **Závažnost (Severity):** Medium (Narušení datové integrity kontaktních údajů v profilu – lze uložit neplatné 3místné telefonní číslo; s workaroundem ručního zadání platného čísla)
+* **Priorita (Priority):** Medium (Plánovaná oprava v následujícím sprintu – přímé porušení validačních požadavků `US-17`, souvisí s `BR-26`)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (07. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-17: Zobrazení a aktualizace uživatelského profilu`](požadavky_ust_podle_src.md#us-17-zobrazení-a-aktualizace-uživatelského-profilu)
+* **Související Test Casy:**
+  - `TC-41-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py), testovací funkce `test_tc41_prf_ico_and_phone_validation_in_profile[short-phone]`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 07. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Formulář pro úpravu uživatelského profilu na trase `/profile` nevaliduje minimální délku ani formát telefonního čísla při zadání krátké hodnoty (např. `123`). Po odeslání formuláře s platným IČO (`25596641`) a 3místným telefonním číslem (`123`) nedojde na frontendu ani na backendu k žádnému odmítnutí: endpoint `POST /api/users/edit` vrátí `HTTP 200 OK`, aplikace uživatele přesměruje na `/home` a po návratu na `/profile` je neplatná hodnota `123` trvale uložena v databázi (souvisí s širším problémem validace profilu v `BR-26`).
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Existuje přihlášený uživatel s rolí **Zákazník**.
+   - **E-mail:** `tester@kitner.cz`
+   - **Heslo:** `TajneHeslo123`
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se do aplikace na `http://testovani.kitner.cz/login` účtem `tester@kitner.cz`.
+2. Otevři stránku `http://testovani.kitner.cz/profile`.
+3. Do pole **IČO** zadej platné IČO `25596641` a do pole **Telefon** zadej krátké neplatné číslo `123`.
+4. Klikni na tlačítko **Uložit** a sleduj požadavek `POST /api/users/edit` v DevTools Network.
+5. Po přesměrování na `/home` otevři znovu `http://testovani.kitner.cz/profile` a zkontroluj uloženou hodnotu pole **Telefon**.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Formulář zůstane na `/profile` a u pole **Telefon** se zobrazí čitelná validační chyba (`phone_error`) informující o neplatném formátu/délce telefonního čísla (min. 9 číslic).
+* Backend `POST /api/users/edit` odmítne krátké neplatné telefonní číslo s `HTTP 422 Unprocessable Content`.
+* Neplatná hodnota `123` se do databáze neuloží.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Nezobrazí se žádná klientská ani serverová validační chyba.
+* Požadavek `POST http://testovani.kitner.cz/api/users/edit` (`multipart/form-data`) projde s **`HTTP 200 OK`** a odpovědí `{"message":"Profile updated successfully."}`.
+* Aplikace okamžitě přesměruje na `http://testovani.kitner.cz/home` a po návratu na `/profile` je v poli **Telefon** trvale uložena hodnota `123`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security & Business Impact)
+* **Byznysový dopad:** Uživatelé si mohou do profilu uložit neplatné/neúplné telefonní číslo, což znemožňuje následný kontakt ze strany organizátora kurzu a degraduje kvalitu zákaznických dat.
+* **Dopad na testování:** Blokuje průchod parametrizované varianty `TC-41-PRF` (`test_tc41_prf_ico_and_phone_validation_in_profile[short-phone]`), která na defektu poctivě padá asercí.
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log & Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-34_20261207_1035.png`
+
+![Screenshot BR-34 (verify_BR-34_20261207_1035.png)](screenshots/verify_BR-34_20261207_1035.png)
+* **Síťová odpověď v Chrome DevTools:**
+
+```text
+POST http://testovani.kitner.cz/api/users/edit (multipart/form-data)
+Payload: name="Test Tester", email="tester@kitner.cz", ico="25596641", phone="123"
+Status: 200 OK
+Response: {"message":"Profile updated successfully."}
+Result: Redirect na /home; po návratu na /profile je v poli Telefon uloženo "123" bez chybové hlášky.
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (`Profile.jsx`):** Zpřesnit klientskou validaci pole Telefon — pokud není prázdné, vyžadovat platný telefonní formát (např. volitelné `+`, číslice a mezery, min. 9 číslic) a při chybě zobrazit `phone_error` bez odeslání požadavku.
+2. **Backend API (`POST /api/users/edit`):** Doplnit odpovídající serverovou validaci (`nullable|regex:/^\+?[0-9\s]{9,20}$/`) vracející `HTTP 422` při neplatném formátu (sjednotit společně s opravou `BR-26`).
 
 ---
 

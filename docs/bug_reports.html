@@ -320,19 +320,19 @@
     <div class="container">
         <header>
             <h1>🐞 Centrální registr chyb (JIRA Bug Reports)</h1>
-            <p class="subtitle">Přehled evidovaných defektů aplikace testovani.kitner.cz | Zdroj: <code>docs/JIRA_BUG_REPORTS.md</code> | Vygenerováno: 07. 12. 2026 10:09</p>
+            <p class="subtitle">Přehled evidovaných defektů aplikace testovani.kitner.cz | Zdroj: <code>docs/JIRA_BUG_REPORTS.md</code> | Vygenerováno: 07. 12. 2026 10:36</p>
         </header>
 
         <div class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-title">Celkem defektů</div>
-                <div class="kpi-value">33</div>
-                <div class="kpi-sub">Otevřeno: 33 | V řešení: 0 | Vyřešeno: 0</div>
+                <div class="kpi-value">34</div>
+                <div class="kpi-sub">Otevřeno: 34 | V řešení: 0 | Vyřešeno: 0</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">Critical &amp; High</div>
                 <div class="kpi-value" style="color: var(--danger);">16</div>
-                <div class="kpi-sub">Critical: 2 | High: 14 | Medium: 14 | Low: 3</div>
+                <div class="kpi-sub">Critical: 2 | High: 14 | Medium: 15 | Low: 3</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-title">Zasažené moduly</div>
@@ -7644,7 +7644,9 @@ Endpoint `POST /api/courses` (`app_src/kitner/app/Http/Controllers/API/CourseCon
 #### 🔄 Záznam o verifikaci opravy (Verification Log)
 * **Datum re-testu:** *(vyplní se po nasazení opravy)*
 * **Verifikoval:** *(jméno testera po re-testu)*
-* **Výsledek re-testu:** *(zatím neproveden)*</textarea>
+* **Výsledek re-testu:** *(zatím neproveden)*
+
+---</textarea>
                         </div>
                         <div class="detail-section">
                             <h4>📋 JIRA Ticket Metadata</h4>
@@ -7740,6 +7742,225 @@ Endpoint `POST /api/courses` (`app_src/kitner/app/Http/Controllers/API/CourseCon
 <li>**Frontend (<code>CreateCourse.jsx</code>):**</li>
 </ol>
 <p>Přidat <code>accept=&quot;image/jpeg,image/png,image/webp&quot;</code> a klientskou validaci typu/velikosti s korektním zobrazením HTTP 422 chyb (viz též <code>BR-24</code>).</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>🔄 Záznam o verifikaci opravy (Verification Log)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Datum re-testu:</strong> <em>(vyplní se po nasazení opravy)</em></li>
+<li><strong>Verifikoval:</strong> <em>(jméno testera po re-testu)</em></li>
+<li><strong>Výsledek re-testu:</strong> <em>(zatím neproveden)</em></li>
+</ul></div>
+                </div>
+                
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            
+            <tr class="story-row"
+                data-status="open"
+                data-severity="medium"
+                data-module="PRF"
+                data-search="br-34 prf formulář profilu (`/profile`) přijme a uloží neplatné krátké telefonní číslo (`123`) bez validační chyby medium medium us-17 ### 🐞 br-34 [prf]: formulář profilu (`/profile`) přijme a uloží neplatné krátké telefonní číslo (`123`) bez validační chyby
+
+#### jira ticket metadata
+* **project:** demo login &amp; courses portal (`dlcp`)
+* **issue type:** 🐞 bug / defect
+* **summary (název):** `[prf/validace] formulář uživatelského profilu na /profile přijme neplatné krátké telefonní číslo (&quot;123&quot;) a uloží jej přes post /api/users/edit s http 200`
+* **komponenta:** frontend &amp; backend api / uživatelský profil (`/profile`, `post /api/users/edit`)
+* **závažnost (severity):** medium (narušení datové integrity kontaktních údajů v prof"
+                onclick="toggleDetail('detail-33', this)">
+                <td><strong>BR-34</strong></td>
+                <td><span class="module-tag mod-prf">PRF</span></td>
+                <td class="col-title">Formulář profilu (`/profile`) přijme a uloží neplatné krátké telefonní číslo (`123`) bez validační chyby</td>
+                <td class="text-center"><span class="badge badge-warning">Medium</span></td>
+                <td class="text-center"><span class="badge badge-warning">Medium</span></td>
+                <td>US-17</td>
+                <td class="text-center"><span class="badge badge-danger">🔴 Otevřeno</span></td>
+                <td class="text-center"><button class="btn-toggle" aria-label="Zobrazit detail">▼</button></td>
+            </tr>
+            <tr id="detail-33" class="accordion-content">
+                <td colspan="8">
+                    <div class="accordion-inner">
+                        <div class="detail-actions">
+                            <div class="detail-title-group">
+                                <span class="detail-id-label">📌 Detail hlášení BR-34</span>
+                                <span class="badge badge-danger" title="Ověření v prohlížeči">🌐 Reprodukováno (07. 12. 2026)</span>
+                            </div>
+                            <button type="button" class="btn-copy" onclick="copyJiraMarkdown(event, 'raw-33', this)">
+                                📋 Kopírovat pro JIRA
+                            </button>
+                            <textarea id="raw-33" class="hidden-raw" readonly>### 🐞 BR-34 [PRF]: Formulář profilu (`/profile`) přijme a uloží neplatné krátké telefonní číslo (`123`) bez validační chyby
+
+#### JIRA Ticket Metadata
+* **Project:** Demo Login &amp; Courses Portal (`DLCP`)
+* **Issue Type:** 🐞 Bug / Defect
+* **Summary (Název):** `[PRF/Validace] Formulář uživatelského profilu na /profile přijme neplatné krátké telefonní číslo (&quot;123&quot;) a uloží jej přes POST /api/users/edit s HTTP 200`
+* **Komponenta:** Frontend &amp; Backend API / Uživatelský profil (`/profile`, `POST /api/users/edit`)
+* **Závažnost (Severity):** Medium (Narušení datové integrity kontaktních údajů v profilu – lze uložit neplatné 3místné telefonní číslo; s workaroundem ručního zadání platného čísla)
+* **Priorita (Priority):** Medium (Plánovaná oprava v následujícím sprintu – přímé porušení validačních požadavků `US-17`, souvisí s `BR-26`)
+* **Reprodukovatelnost:** Vždy (100 %)
+* **Ověření v prohlížeči:** Reprodukováno (07. 12. 2026)
+* **Vázané User Stories:**
+  - [`US-17: Zobrazení a aktualizace uživatelského profilu`](požadavky_ust_podle_src.md#us-17-zobrazení-a-aktualizace-uživatelského-profilu)
+* **Související Test Casy:**
+  - `TC-41-PRF` (v [`tests/profile/test_profile.py`](../tests/profile/test_profile.py), testovací funkce `test_tc41_prf_ico_and_phone_validation_in_profile[short-phone]`)
+* **Prostředí:** Testovací prostředí (`http://testovani.kitner.cz`), Browser: Google Chrome / Chrome DevTools
+* **Nahlásil:** Andrea Wanková
+* **Datum nálezu:** 07. 12. 2026
+
+---
+
+#### 📝 Popis problému (Description)
+Formulář pro úpravu uživatelského profilu na trase `/profile` nevaliduje minimální délku ani formát telefonního čísla při zadání krátké hodnoty (např. `123`). Po odeslání formuláře s platným IČO (`25596641`) a 3místným telefonním číslem (`123`) nedojde na frontendu ani na backendu k žádnému odmítnutí: endpoint `POST /api/users/edit` vrátí `HTTP 200 OK`, aplikace uživatele přesměruje na `/home` a po návratu na `/profile` je neplatná hodnota `123` trvale uložena v databázi (souvisí s širším problémem validace profilu v `BR-26`).
+
+---
+
+#### ⚙️ Předpoklady (Preconditions)
+1. Existuje přihlášený uživatel s rolí **Zákazník**.
+   - **E-mail:** `tester@kitner.cz`
+   - **Heslo:** `TajneHeslo123`
+
+---
+
+#### 👣 Kroky k reprodukci (Steps to Reproduce)
+1. Přihlas se do aplikace na `http://testovani.kitner.cz/login` účtem `tester@kitner.cz`.
+2. Otevři stránku `http://testovani.kitner.cz/profile`.
+3. Do pole **IČO** zadej platné IČO `25596641` a do pole **Telefon** zadej krátké neplatné číslo `123`.
+4. Klikni na tlačítko **Uložit** a sleduj požadavek `POST /api/users/edit` v DevTools Network.
+5. Po přesměrování na `/home` otevři znovu `http://testovani.kitner.cz/profile` a zkontroluj uloženou hodnotu pole **Telefon**.
+
+---
+
+#### ✅ Očekávané chování (Expected Result)
+* Formulář zůstane na `/profile` a u pole **Telefon** se zobrazí čitelná validační chyba (`phone_error`) informující o neplatném formátu/délce telefonního čísla (min. 9 číslic).
+* Backend `POST /api/users/edit` odmítne krátké neplatné telefonní číslo s `HTTP 422 Unprocessable Content`.
+* Neplatná hodnota `123` se do databáze neuloží.
+
+---
+
+#### ❌ Skutečné chování (Actual Result)
+* Nezobrazí se žádná klientská ani serverová validační chyba.
+* Požadavek `POST http://testovani.kitner.cz/api/users/edit` (`multipart/form-data`) projde s **`HTTP 200 OK`** a odpovědí `{&quot;message&quot;:&quot;Profile updated successfully.&quot;}`.
+* Aplikace okamžitě přesměruje na `http://testovani.kitner.cz/home` a po návratu na `/profile` je v poli **Telefon** trvale uložena hodnota `123`.
+
+---
+
+#### ⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)
+* **Byznysový dopad:** Uživatelé si mohou do profilu uložit neplatné/neúplné telefonní číslo, což znemožňuje následný kontakt ze strany organizátora kurzu a degraduje kvalitu zákaznických dat.
+* **Dopad na testování:** Blokuje průchod parametrizované varianty `TC-41-PRF` (`test_tc41_prf_ico_and_phone_validation_in_profile[short-phone]`), která na defektu poctivě padá asercí.
+
+---
+
+#### 💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)
+* **Screenshot z živého ověření:** `docs/screenshots/verify_BR-34_20261207_1035.png`
+
+![Screenshot BR-34 (verify_BR-34_20261207_1035.png)](screenshots/verify_BR-34_20261207_1035.png)
+* **Síťová odpověď v Chrome DevTools:**
+
+```text
+POST http://testovani.kitner.cz/api/users/edit (multipart/form-data)
+Payload: name=&quot;Test Tester&quot;, email=&quot;tester@kitner.cz&quot;, ico=&quot;25596641&quot;, phone=&quot;123&quot;
+Status: 200 OK
+Response: {&quot;message&quot;:&quot;Profile updated successfully.&quot;}
+Result: Redirect na /home; po návratu na /profile je v poli Telefon uloženo &quot;123&quot; bez chybové hlášky.
+```
+
+---
+
+#### 💡 Doporučené řešení pro vývojáře (Fix Recommendation)
+1. **Frontend (`Profile.jsx`):** Zpřesnit klientskou validaci pole Telefon — pokud není prázdné, vyžadovat platný telefonní formát (např. volitelné `+`, číslice a mezery, min. 9 číslic) a při chybě zobrazit `phone_error` bez odeslání požadavku.
+2. **Backend API (`POST /api/users/edit`):** Doplnit odpovídající serverovou validaci (`nullable|regex:/^\+?[0-9\s]{9,20}$/`) vracející `HTTP 422` při neplatném formátu (sjednotit společně s opravou `BR-26`).
+
+---
+
+#### 🔄 Záznam o verifikaci opravy (Verification Log)
+* **Datum re-testu:** *(vyplní se po nasazení opravy)*
+* **Verifikoval:** *(jméno testera po re-testu)*
+* **Výsledek re-testu:** *(zatím neproveden)*</textarea>
+                        </div>
+                        <div class="detail-section">
+                            <h4>📋 JIRA Ticket Metadata</h4>
+                            <table class='meta-table'><tr><td class='meta-key'>Project</td><td class='meta-val'>Demo Login &amp; Courses Portal (<code>DLCP</code>)</td></tr><tr><td class='meta-key'>Issue Type</td><td class='meta-val'>🐞 Bug / Defect</td></tr><tr><td class='meta-key'>Summary (Název)</td><td class='meta-val'><code>[PRF/Validace] Formulář uživatelského profilu na /profile přijme neplatné krátké telefonní číslo (&quot;123&quot;) a uloží jej přes POST /api/users/edit s HTTP 200</code></td></tr><tr><td class='meta-key'>Komponenta</td><td class='meta-val'>Frontend &amp; Backend API / Uživatelský profil (<code>/profile</code>, <code>POST /api/users/edit</code>)</td></tr><tr><td class='meta-key'>Závažnost (Severity)</td><td class='meta-val'>Medium (Narušení datové integrity kontaktních údajů v profilu – lze uložit neplatné 3místné telefonní číslo; s workaroundem ručního zadání platného čísla)</td></tr><tr><td class='meta-key'>Priorita (Priority)</td><td class='meta-val'>Medium (Plánovaná oprava v následujícím sprintu – přímé porušení validačních požadavků <code>US-17</code>, souvisí s <code>BR-26</code>)</td></tr><tr><td class='meta-key'>Reprodukovatelnost</td><td class='meta-val'>Vždy (100 %)</td></tr><tr><td class='meta-key'>Ověření v prohlížeči</td><td class='meta-val'>Reprodukováno (07. 12. 2026)</td></tr><tr><td class='meta-key'>Vázané User Stories</td><td class='meta-val'>- [<code>US-17: Zobrazení a aktualizace uživatelského profilu</code>](požadavky_ust_podle_src.md#us-17-zobrazení-a-aktualizace-uživatelského-profilu)</td></tr><tr><td class='meta-key'>Související Test Casy</td><td class='meta-val'>- <code>TC-41-PRF</code> (v [<code>tests/profile/test_profile.py</code>](../tests/profile/test_profile.py), testovací funkce <code>test_tc41_prf_ico_and_phone_validation_in_profile[short-phone]</code>)</td></tr><tr><td class='meta-key'>Prostředí</td><td class='meta-val'>Testovací prostředí (<code>http://testovani.kitner.cz</code>), Browser: Google Chrome / Chrome DevTools</td></tr><tr><td class='meta-key'>Nahlásil</td><td class='meta-val'>Andrea Wanková</td></tr><tr><td class='meta-key'>Datum nálezu</td><td class='meta-val'>07. 12. 2026</td></tr></table>
+                        </div>
+                        <div class="sections-grid">
+                            
+                <div class="detail-section">
+                    <h4>📝 Popis problému (Description)</h4>
+                    <div class="sec-body"><p>Formulář pro úpravu uživatelského profilu na trase <code>/profile</code> nevaliduje minimální délku ani formát telefonního čísla při zadání krátké hodnoty (např. <code>123</code>). Po odeslání formuláře s platným IČO (<code>25596641</code>) a 3místným telefonním číslem (<code>123</code>) nedojde na frontendu ani na backendu k žádnému odmítnutí: endpoint <code>POST /api/users/edit</code> vrátí <code>HTTP 200 OK</code>, aplikace uživatele přesměruje na <code>/home</code> a po návratu na <code>/profile</code> je neplatná hodnota <code>123</code> trvale uložena v databázi (souvisí s širším problémem validace profilu v <code>BR-26</code>).</p></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>⚙️ Předpoklady (Preconditions)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Existuje přihlášený uživatel s rolí <strong>Zákazník</strong>.</li>
+</ol>
+<ul class="md-list">
+<li><strong>E-mail:</strong> <code>tester@kitner.cz</code></li>
+<li><strong>Heslo:</strong> <code>TajneHeslo123</code></li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>👣 Kroky k reprodukci (Steps to Reproduce)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>Přihlas se do aplikace na <code>http://testovani.kitner.cz/login</code> účtem <code>tester@kitner.cz</code>.</li>
+<li>Otevři stránku <code>http://testovani.kitner.cz/profile</code>.</li>
+<li>Do pole <strong>IČO</strong> zadej platné IČO <code>25596641</code> a do pole <strong>Telefon</strong> zadej krátké neplatné číslo <code>123</code>.</li>
+<li>Klikni na tlačítko <strong>Uložit</strong> a sleduj požadavek <code>POST /api/users/edit</code> v DevTools Network.</li>
+<li>Po přesměrování na <code>/home</code> otevři znovu <code>http://testovani.kitner.cz/profile</code> a zkontroluj uloženou hodnotu pole <strong>Telefon</strong>.</li>
+</ol></div>
+                </div>
+                
+                <div class="detail-section sec-expected">
+                    <h4>✅ Očekávané chování (Expected Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Formulář zůstane na <code>/profile</code> a u pole <strong>Telefon</strong> se zobrazí čitelná validační chyba (<code>phone_error</code>) informující o neplatném formátu/délce telefonního čísla (min. 9 číslic).</li>
+<li>Backend <code>POST /api/users/edit</code> odmítne krátké neplatné telefonní číslo s <code>HTTP 422 Unprocessable Content</code>.</li>
+<li>Neplatná hodnota <code>123</code> se do databáze neuloží.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-actual">
+                    <h4>❌ Skutečné chování (Actual Result)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li>Nezobrazí se žádná klientská ani serverová validační chyba.</li>
+<li>Požadavek <code>POST http://testovani.kitner.cz/api/users/edit</code> (<code>multipart/form-data</code>) projde s **<code>HTTP 200 OK</code>** a odpovědí <code>{&quot;message&quot;:&quot;Profile updated successfully.&quot;}</code>.</li>
+<li>Aplikace okamžitě přesměruje na <code>http://testovani.kitner.cz/home</code> a po návratu na <code>/profile</code> je v poli <strong>Telefon</strong> trvale uložena hodnota <code>123</code>.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section sec-impact">
+                    <h4>⚠️ Bezpečnostní a byznysový dopad (Security &amp; Business Impact)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Byznysový dopad:</strong> Uživatelé si mohou do profilu uložit neplatné/neúplné telefonní číslo, což znemožňuje následný kontakt ze strany organizátora kurzu a degraduje kvalitu zákaznických dat.</li>
+<li><strong>Dopad na testování:</strong> Blokuje průchod parametrizované varianty <code>TC-41-PRF</code> (<code>test_tc41_prf_ico_and_phone_validation_in_profile[short-phone]</code>), která na defektu poctivě padá asercí.</li>
+</ul></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💻 Technický důkaz a vizuální záznamy (Failure Log &amp; Visual Evidence)</h4>
+                    <div class="sec-body"><ul class="md-list">
+<li><strong>Screenshot z živého ověření:</strong> <code>docs/screenshots/verify_BR-34_20261207_1035.png</code></li>
+</ul>
+<p><a href="screenshots/verify_BR-34_20261207_1035.png" target="_blank" rel="noopener"><img src="screenshots/verify_BR-34_20261207_1035.png" alt="Screenshot BR-34 (verify_BR-34_20261207_1035.png)" class="inline-thumb" loading="lazy"></a></p>
+<ul class="md-list">
+<li><strong>Síťová odpověď v Chrome DevTools:</strong></li>
+</ul>
+<pre class="code-block"><code>POST http://testovani.kitner.cz/api/users/edit (multipart/form-data)
+Payload: name=&quot;Test Tester&quot;, email=&quot;tester@kitner.cz&quot;, ico=&quot;25596641&quot;, phone=&quot;123&quot;
+Status: 200 OK
+Response: {&quot;message&quot;:&quot;Profile updated successfully.&quot;}
+Result: Redirect na /home; po návratu na /profile je v poli Telefon uloženo &quot;123&quot; bez chybové hlášky.</code></pre><div class="evidence-gallery"><a class="evidence-card" href="screenshots/verify_BR-34_20261207_1035.png" target="_blank" rel="noopener" title="Otevřít verify_BR-34_20261207_1035.png v novém okně"><img src="screenshots/verify_BR-34_20261207_1035.png" alt="verify_BR-34_20261207_1035.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-34_20261207_1035.png</span></a><a class="evidence-card" href="screenshots/verify_BR-34_20261207_1035.png" target="_blank" rel="noopener" title="Otevřít verify_BR-34_20261207_1035.png v novém okně"><img src="screenshots/verify_BR-34_20261207_1035.png" alt="verify_BR-34_20261207_1035.png" class="evidence-thumb" loading="lazy"><span class="evidence-caption">🖼️ verify_BR-34_20261207_1035.png</span></a></div></div>
+                </div>
+                
+                <div class="detail-section">
+                    <h4>💡 Doporučené řešení pro vývojáře (Fix Recommendation)</h4>
+                    <div class="sec-body"><ol class="md-list">
+<li>**Frontend (<code>Profile.jsx</code>):** Zpřesnit klientskou validaci pole Telefon — pokud není prázdné, vyžadovat platný telefonní formát (např. volitelné <code>+</code>, číslice a mezery, min. 9 číslic) a při chybě zobrazit <code>phone_error</code> bez odeslání požadavku.</li>
+<li>**Backend API (<code>POST /api/users/edit</code>):** Doplnit odpovídající serverovou validaci (<code>nullable|regex:/^\+?[0-9\s]{9,20}$/</code>) vracející <code>HTTP 422</code> při neplatném formátu (sjednotit společně s opravou <code>BR-26</code>).</li>
+</ol></div>
                 </div>
                 
                 <div class="detail-section">
